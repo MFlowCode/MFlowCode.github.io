@@ -5,5 +5,5 @@ var searchData=
   ['jobs_2',['Lint Gate (runs first, blocks the build and test jobs)',['../contributing.html#autotoc_md135',1,'']]],
   ['jouguet_20detonation_20against_20the_20equilibrium_20cj_20solution_3',['1D Chapman-Jouguet Detonation Against the Equilibrium CJ Solution',['../examples.html#autotoc_md375',1,'']]],
   ['jump_20of_20a_202d_20drop_4',['Laplace Pressure Jump of a 2D Drop',['../examples.html#autotoc_md473',1,'']]],
-  ['jump_20of_20a_20static_20drop_5',['Surface tension: Laplace pressure jump of a static drop',['../validation_surface_tension.html#autotoc_md945',1,'']]]
+  ['jump_20of_20a_20static_20drop_5',['Surface tension: Laplace pressure jump of a static drop',['../validation_surface_tension.html#autotoc_md942',1,'']]]
 ];

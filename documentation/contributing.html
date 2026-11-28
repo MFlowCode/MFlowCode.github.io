@@ -595,7 +595,16 @@ How to Add a Test Case</h3>
 </div><!-- fragment --><p>Golden files are text, stored as <span class="tt">tests/&lt;UUID&gt;/golden.txt</span> with <span class="tt">golden-metadata.txt</span>.</p>
 <p><b>Step 3: Run</b></p>
 <div class="fragment"><div class="line">./mfc.sh test -j $(nproc)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="how-to-add-a-validation-family"></a>
+How to Add a Validation Family</h3>
+<p>Each family of checks has one page; nothing about it is repeated elsewhere.</p>
+<ol type="1">
+<li>Create <span class="tt">docs/documentation/validation_&lt;family&gt;.md</span> starting with its <span class="tt">@page</span> line (id <span class="tt">validation_&lt;family&gt;</span>, then the title), then a <span class="tt">**Status:**</span> line within its first 12 lines giving a status word from <a class="el" href="validation.html" title="Validation">Validation</a>, the code version and the examples. Follow it with one setup table per check, the reference and how it was obtained, a results table with signed errors, the limits, and a Reproduce section. Cite with <span class="tt">\cite</span> keys from <span class="tt">docs/references.bib</span>.</li>
+<li>Put the example, its checker script and a README under <span class="tt">examples/&lt;name&gt;/</span>, and keep a small version as a registered test (see How to Add a Test Case).</li>
+<li>Add one <span class="tt">@subpage</span> line with the page id to the group page it belongs to (<span class="tt">docs/documentation/validation_group_*.md</span>). Do not list it on the <a class="el" href="validation.html" title="Validation">Validation</a> page or describe it in the group page.</li>
+</ol>
+<p><span class="tt">python3 toolchain/mfc/lint_docs.py</span> (run by <span class="tt">./mfc.sh precheck</span>) fails if a validation page is in no group or in more than one, if a group page is missing from the Validation page, or if a page has no <span class="tt">**Status:**</span> line near the top.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 How to Create a New Fortran Module</h3>
 <p><b>Step 1: Create the file</b></p>
 <p>Name it <span class="tt">src/&lt;target&gt;/m_&lt;feature&gt;.fpp</span>. CMake auto-discovers <span class="tt">.fpp</span> files — no build system changes needed.</p>
@@ -850,7 +859,7 @@ Code Review and Merge</h2>
 <li>A maintainer will merge your PR once all reviews are approved and CI is green</li>
 </ul>
 <p>If your PR is large or architectural, consider opening an issue first to discuss the approach.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-26</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

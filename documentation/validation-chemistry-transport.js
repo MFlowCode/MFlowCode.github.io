@@ -1,7 +1,7 @@
 var validation_chemistry_transport =
 [
     [ "Gas-Phase Chemistry", "validation_gas_chemistry.html", [
-      [ "Gas-phase chemistry validation", "validation_gas_chemistry.html#autotoc_md850", [
+      [ "Gas-phase chemistry validation", "validation_gas_chemistry.html#autotoc_md847", [
         [ "Constant-volume ignition", "validation_gas_chemistry.html#sec-validation-gas-chemistry-ignition", null ],
         [ "One-dimensional premixed flame speed", "validation_gas_chemistry.html#sec-validation-gas-chemistry-flame", null ],
         [ "Reactive shock tube", "validation_gas_chemistry.html#sec-validation-gas-chemistry-shocktube", [
@@ -10,19 +10,24 @@ var validation_chemistry_transport =
       ] ]
     ] ],
     [ "Species Diffusion, Heat Conduction and the Transport Time Step", "validation_species_transport.html", [
-      [ "1D species diffusion, conduction and <span class=\"tt\">chem_params%transport_dt</span>", "validation_species_transport.html#autotoc_md918", [
-        [ "Purpose", "validation_species_transport.html#autotoc_md919", null ],
-        [ "Setup", "validation_species_transport.html#autotoc_md920", null ],
-        [ "Reference data", "validation_species_transport.html#autotoc_md921", null ],
-        [ "Quantities", "validation_species_transport.html#autotoc_md922", null ],
-        [ "Results", "validation_species_transport.html#autotoc_md923", null ],
-        [ "Assessment", "validation_species_transport.html#autotoc_md924", null ],
-        [ "Known limitations", "validation_species_transport.html#autotoc_md925", null ],
-        [ "Reproduce", "validation_species_transport.html#autotoc_md926", null ]
+      [ "1D species diffusion, conduction and <span class=\"tt\">chem_params%transport_dt</span>", "validation_species_transport.html#autotoc_md915", [
+        [ "Purpose", "validation_species_transport.html#autotoc_md916", null ],
+        [ "Setup", "validation_species_transport.html#autotoc_md917", null ],
+        [ "Reference data", "validation_species_transport.html#autotoc_md918", null ],
+        [ "Quantities", "validation_species_transport.html#autotoc_md919", null ],
+        [ "Results", "validation_species_transport.html#autotoc_md920", null ],
+        [ "Assessment", "validation_species_transport.html#autotoc_md921", null ],
+        [ "Known limitations", "validation_species_transport.html#autotoc_md922", null ],
+        [ "Reproduce", "validation_species_transport.html#autotoc_md923", null ]
+      ] ]
+    ] ],
+    [ "Thermally Developed Channel", "validation_thermal_channel.html", [
+      [ "Thermally developed plane channel: the mean-temperature source and the developed Nusselt number", "validation_thermal_channel.html#sec-validation-mean-forcing-channel", [
+        [ "Reproduce", "validation_thermal_channel.html#sec-validation-mean-forcing-channel-run", null ]
       ] ]
     ] ],
     [ "Detonation", "validation_detonation.html", [
-      [ "Detonation validation", "validation_detonation.html#autotoc_md847", [
+      [ "Detonation validation", "validation_detonation.html#autotoc_md844", [
         [ "One-dimensional CJ wave", "validation_detonation.html#sec-validation-detonation-cj", null ],
         [ "H2/air at 1 atm", "validation_detonation.html#sec-validation-detonation-h2air", null ],
         [ "Two-dimensional cell width", "validation_detonation.html#sec-validation-detonation-cells", null ],
@@ -30,7 +35,7 @@ var validation_chemistry_transport =
       ] ]
     ] ],
     [ "Flame-Vortex Interaction", "validation_flame_vortex.html", [
-      [ "Flame-vortex interaction validation", "validation_flame_vortex.html#autotoc_md849", [
+      [ "Flame-vortex interaction validation", "validation_flame_vortex.html#autotoc_md846", [
         [ "Setup", "validation_flame_vortex.html#sec-validation-flame-vortex-setup", null ],
         [ "2D vortex pair", "validation_flame_vortex.html#sec-validation-flame-vortex-2d", null ],
         [ "3D vortex ring", "validation_flame_vortex.html#sec-validation-flame-vortex-3d", null ],
@@ -38,10 +43,10 @@ var validation_chemistry_transport =
       ] ]
     ] ],
     [ "Burning Carbon Body", "validation_burning_body.html", [
-      [ "Burning carbon body validation", "validation_burning_body.html#autotoc_md834", [
+      [ "Burning carbon body validation", "validation_burning_body.html#autotoc_md831", [
         [ "Setup", "validation_burning_body.html#sec-validation-burning-body-setup", [
-          [ "Cylinder", "validation_burning_body.html#autotoc_md835", null ],
-          [ "Sphere", "validation_burning_body.html#autotoc_md836", null ]
+          [ "Cylinder", "validation_burning_body.html#autotoc_md832", null ],
+          [ "Sphere", "validation_burning_body.html#autotoc_md833", null ]
         ] ],
         [ "Known limitations", "validation_burning_body.html#sec-validation-burning-body-limits", null ]
       ] ]

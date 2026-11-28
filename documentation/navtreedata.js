@@ -211,6 +211,7 @@ var NAVTREE =
           [ "How to Allocate and Manage GPU Arrays", "contributing.html#autotoc_md124", null ],
           [ "How to Add an Equation of State", "contributing.html#autotoc_md125", null ],
           [ "How to Add a Test Case", "contributing.html#autotoc_md126", null ],
+          [ "How to Add a Validation Family", "contributing.html#how-to-add-a-validation-family", null ],
           [ "How to Create a New Fortran Module", "contributing.html#autotoc_md127", null ],
           [ "Working with the Precision System", "contributing.html#autotoc_md128", null ],
           [ "How to Extend MPI Halo Exchange", "contributing.html#autotoc_md129", null ],
@@ -1030,30 +1031,30 @@ var NAVTREE =
     ] ],
     [ "Validation", "validation.html", "validation" ],
     [ "Flow visualization", "visualization.html", [
-      [ "Flow visualization", "visualization.html#autotoc_md991", [
-        [ "Quick visualization with <span class=\"tt\">./mfc.sh viz</span>", "visualization.html#autotoc_md993", [
-          [ "Basic usage", "visualization.html#autotoc_md994", null ],
-          [ "Exploring available data", "visualization.html#autotoc_md995", null ],
-          [ "Timestep selection", "visualization.html#autotoc_md996", null ],
-          [ "Rendering options", "visualization.html#autotoc_md997", null ],
-          [ "3D slicing", "visualization.html#autotoc_md998", null ],
-          [ "Video generation", "visualization.html#autotoc_md999", null ],
-          [ "Tiled 1D rendering", "visualization.html#autotoc_md1000", null ],
-          [ "Interactive mode", "visualization.html#autotoc_md1001", null ],
-          [ "Terminal UI (TUI)", "visualization.html#autotoc_md1002", null ],
-          [ "Plot styling", "visualization.html#autotoc_md1003", null ],
-          [ "Format selection", "visualization.html#autotoc_md1004", null ],
-          [ "Complete option reference", "visualization.html#autotoc_md1005", null ]
+      [ "Flow visualization", "visualization.html#autotoc_md988", [
+        [ "Quick visualization with <span class=\"tt\">./mfc.sh viz</span>", "visualization.html#autotoc_md990", [
+          [ "Basic usage", "visualization.html#autotoc_md991", null ],
+          [ "Exploring available data", "visualization.html#autotoc_md992", null ],
+          [ "Timestep selection", "visualization.html#autotoc_md993", null ],
+          [ "Rendering options", "visualization.html#autotoc_md994", null ],
+          [ "3D slicing", "visualization.html#autotoc_md995", null ],
+          [ "Video generation", "visualization.html#autotoc_md996", null ],
+          [ "Tiled 1D rendering", "visualization.html#autotoc_md997", null ],
+          [ "Interactive mode", "visualization.html#autotoc_md998", null ],
+          [ "Terminal UI (TUI)", "visualization.html#autotoc_md999", null ],
+          [ "Plot styling", "visualization.html#autotoc_md1000", null ],
+          [ "Format selection", "visualization.html#autotoc_md1001", null ],
+          [ "Complete option reference", "visualization.html#autotoc_md1002", null ]
         ] ],
-        [ "Visualizing with ParaView", "visualization.html#autotoc_md1007", [
-          [ "Visualizing data in cylindrical coordinates", "visualization.html#autotoc_md1008", null ]
+        [ "Visualizing with ParaView", "visualization.html#autotoc_md1004", [
+          [ "Visualizing data in cylindrical coordinates", "visualization.html#autotoc_md1005", null ]
         ] ],
-        [ "Visualizing with VisIt", "visualization.html#autotoc_md1009", null ],
-        [ "Serial data output", "visualization.html#autotoc_md1010", null ],
-        [ "Remote Visualization on PACE Phoenix", "visualization.html#autotoc_md1011", [
-          [ "Step 1: Setting up your Environment", "visualization.html#autotoc_md1012", null ],
-          [ "Step 2: Customizing the script", "visualization.html#autotoc_md1013", null ],
-          [ "Step 3: Running pace-paraview-server", "visualization.html#autotoc_md1014", null ]
+        [ "Visualizing with VisIt", "visualization.html#autotoc_md1006", null ],
+        [ "Serial data output", "visualization.html#autotoc_md1007", null ],
+        [ "Remote Visualization on PACE Phoenix", "visualization.html#autotoc_md1008", [
+          [ "Step 1: Setting up your Environment", "visualization.html#autotoc_md1009", null ],
+          [ "Step 2: Customizing the script", "visualization.html#autotoc_md1010", null ],
+          [ "Step 3: Running pace-paraview-server", "visualization.html#autotoc_md1011", null ]
         ] ]
       ] ]
     ] ],
@@ -1064,10 +1065,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "amr.html",
-"equations.html#autotoc_md213",
-"examples.html#autotoc_md457",
-"running.html#autotoc_md728",
-"validation_shock_tubes.html#autotoc_md897"
+"equations.html#autotoc_md212",
+"examples.html#autotoc_md456",
+"running.html#autotoc_md727",
+"validation_species_transport.html#autotoc_md917"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

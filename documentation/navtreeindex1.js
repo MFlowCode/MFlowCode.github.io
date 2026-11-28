@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"equations.html#autotoc_md212":[9,0,16,1],
 "equations.html#autotoc_md213":[9,0,16,1,0],
 "equations.html#autotoc_md214":[9,0,16,1,1],
 "equations.html#autotoc_md215":[9,0,16,1,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "examples.html#autotoc_md452":[10,0,80,0],
 "examples.html#autotoc_md453":[10,0,80,1],
 "examples.html#autotoc_md454":[10,0,81],
-"examples.html#autotoc_md455":[10,0,81,0],
-"examples.html#autotoc_md456":[10,0,81,1]
+"examples.html#autotoc_md455":[10,0,81,0]
 };
