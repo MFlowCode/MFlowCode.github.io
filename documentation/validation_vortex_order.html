@@ -14,8 +14,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MFC: Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay</title>
-<meta name="description" content="Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay — MFC documentation. Open-source exascale multiphase flow solver." />
+<title>MFC: Isentropic Vortex Order of Accuracy and Taylor-Green Decay</title>
+<meta name="description" content="Isentropic Vortex Order of Accuracy and Taylor-Green Decay — MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -154,7 +154,7 @@ $(function(){initNavTree('validation_vortex_order.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay </div></div>
+  <div class="headertitle"><div class="title">Isentropic Vortex Order of Accuracy and Taylor-Green Decay </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md961"></a>
@@ -249,10 +249,10 @@ Why the vortex is second order</h3>
 <ul>
 <li>The linear wave reaches the design order (5 and 7) when the initial condition is the exact cell averages, and only second order from point values: a point value differs from the cell average by \(O(h^2)\), and the scheme carries that difference along.</li>
 <li>The nonlinear wave is second order for every order and both WENO and TENO, starting from exact averages, in 1D. The fifth- and seventh-order errors agree to three digits (2.61e-7 at N = 256; 1.04e-6 at N = 128 for both). A numpy replica of the same scheme (WENO5, LLF flux) gives 2.61e-7 at N = 256 with primitive reconstruction and 3.3e-10 at fifth order with conservative reconstruction (posted on <a href="https://github.com/MFlowCode/MFC/issues/2464">#2464</a>). So the primitive conversion alone sets the second-order limit of the vortex, and the face quadrature adds a second one in 2D.</li>
-<li>The WENO order still matters. It sets the error at moderate resolution: on the \(\gamma = 3\) wave WENO3 is 30 times less accurate than WENO5 at N = 32 and 7 times at 256, and on the vortex 5.6 to 3.2 times (N = 64 to 256). It also sets the shock-capturing quality (<a class="el" href="validation_shock_tubes.html" title="Validation: Shock Tubes and the Shu-Osher Problem">Validation: Shock Tubes and the Shu-Osher Problem</a>). Above about 64 cells per wavelength, fifth and seventh order give the same error on nonlinear smooth flows.</li>
+<li>The WENO order still matters. It sets the error at moderate resolution: on the \(\gamma = 3\) wave WENO3 is 30 times less accurate than WENO5 at N = 32 and 7 times at 256, and on the vortex 5.6 to 3.2 times (N = 64 to 256). It also sets the shock-capturing quality (<a class="el" href="validation_shock_tubes.html" title="Shock Tubes and the Shu-Osher Problem">Shock Tubes and the Shu-Osher Problem</a>). Above about 64 cells per wavelength, fifth and seventh order give the same error on nonlinear smooth flows.</li>
 </ul>
 <p>The convergence tests of the suite (<span class="tt">Convergence -&gt; 1D/2D/3D -&gt; WENO5, WENO7, TENO5, TENO7</span> in <span class="tt">toolchain/mfc/test/cases.py</span>, run by <span class="tt">run_h_sweep</span> in <span class="tt">toolchain/mfc/test/convergence.py</span> on <span class="tt">examples/1D_euler_convergence</span>, <span class="tt">2D_advection_convergence</span> and <span class="tt">3D_advection_convergence</span>) assert the design order and pass. They are the linear case above: a density sine carried at uniform u and p, where the average-to-primitive conversion is exact and the flux is linear in the face state, so neither limit applies. They also start from point values but compare the solution with the initial array shifted by a whole number of cells (or after a whole period), not with exact averages, so the \(O(h^2)\) initial-condition difference cancels. They test the reconstruction stencils and weights, not the accuracy on a nonlinear smooth flow.</p>
-<p>The 1D Alfven wave of <a class="el" href="validation_mhd.html" title="Validation: Ideal MHD">Validation: Ideal MHD</a> reaches fifth order once the time step is small: its density is uniform, so the conversion is exact there too. Its order of 3.0 at CFL 0.4 is the SSP-RK3 time error.</p>
+<p>The 1D Alfven wave of <a class="el" href="validation_mhd.html" title="Ideal MHD">Ideal MHD</a> reaches fifth order once the time step is small: its density is uniform, so the conversion is exact there too. Its order of 3.0 at CFL 0.4 is the SSP-RK3 time error.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md966"></a>
 2D Taylor-Green vortex</h2>
 <table class="markdownTable">
@@ -305,7 +305,7 @@ Reproduce</h2>
 <div class="line">python3 examples/2D_TaylorGreenVortex/check_tgv.py &lt;run N=32&gt; &lt;run N=64&gt;</div>
 </div><!-- fragment --><p>The 1D smooth waves are <span class="tt">examples/1D_smooth_wave_order</span> (<span class="tt">--problem advect|gamma3</span>, <span class="tt">--ic avg|point</span>, <span class="tt">--order</span>, <span class="tt">--teno</span>, <span class="tt">--cfl</span>); its README gives the sweep commands. It is not in the test suite.</p>
 <p><span class="tt">--convect</span> also takes <span class="tt">--scheme wenojs|wenom|wenoz|teno</span>, <span class="tt">--cfl</span>, <span class="tt">--t-end</span> and <span class="tt">--time-stepper</span>; without it the example runs its original 10-step stationary vortex on a stretched grid. The N = 256 vortex takes about 70 s on one CPU core, the 128-cell Taylor-Green run about 12 minutes. Both examples are registered in the suite at reduced size in their default mode; no test is added here.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-26</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

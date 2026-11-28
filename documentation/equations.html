@@ -582,7 +582,7 @@ Example: Non-Dimensionalizing a Bubble Case</h4>
 \[\tau_{yy} = \mu\left(\frac{4}{3}\frac{\partial v}{\partial r} - \frac{2}{3}\frac{\partial u}{\partial x} - \frac{2}{3}\frac{v}{r}\right)\]
 </p>
 </li>
-<li><b>Azimuthal direction (3D):</b> \(z\) is \(\theta\) in radians, so every \(\theta\) derivative carries \(1/r\): once in the face gradient of a diffusive flux and once in its divergence, \((1/r)\,\partial F_\theta/\partial\theta\) (verified in <a class="el" href="validation_coordinates.html" title="Validation: Cylindrical Coordinates and Stretched Grids">Validation: Cylindrical Coordinates and Stretched Grids</a>)</li>
+<li><b>Azimuthal direction (3D):</b> \(z\) is \(\theta\) in radians, so every \(\theta\) derivative carries \(1/r\): once in the face gradient of a diffusive flux and once in its divergence, \((1/r)\,\partial F_\theta/\partial\theta\) (verified in <a class="el" href="validation_coordinates.html" title="Cylindrical Coordinates and Stretched Grids">Cylindrical Coordinates and Stretched Grids</a>)</li>
 <li><b>Axis singularity:</b> axis placed at cell boundary with spectral filtering in the azimuthal direction</li>
 </ul>
 <hr  />
@@ -990,7 +990,7 @@ WENO (<span class="tt">weno_order = 3, 5, 7</span>)</h4>
 \[\gamma_r = 1 + \frac{\tau}{\beta_r}, \qquad \xi_r = \frac{\gamma_r}{\sum_s \gamma_s}\]
 </p>
 <p>If \(\xi_r &lt; C_T\), set \(\alpha_r = 0\) (stencil excluded).</p>
-<p>Primitive variables are reconstructed, which keeps material interfaces in pressure and velocity equilibrium (no spurious oscillations). The cell values are converted from the conserved averages cell by cell and treated as averages of the primitives; that conversion is exact only where the primitives are linear in the conserved variables (uniform u and p), so on nonlinear smooth flows the spatial order is two for every <span class="tt">weno_order</span>. In multiple dimensions the single-point (midpoint) face flux of the dimension-by-dimension scheme is a second such limit Zhang et al. <a class="el" href="citelist.html#CITEREF_zhangzhangshu2011">[109]</a>. The reconstruction order still sets the error at moderate resolution and the shock capturing; see <a class="el" href="validation_vortex_order.html" title="Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay">Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay</a>.</p>
+<p>Primitive variables are reconstructed, which keeps material interfaces in pressure and velocity equilibrium (no spurious oscillations). The cell values are converted from the conserved averages cell by cell and treated as averages of the primitives; that conversion is exact only where the primitives are linear in the conserved variables (uniform u and p), so on nonlinear smooth flows the spatial order is two for every <span class="tt">weno_order</span>. In multiple dimensions the single-point (midpoint) face flux of the dimension-by-dimension scheme is a second such limit Zhang et al. <a class="el" href="citelist.html#CITEREF_zhangzhangshu2011">[109]</a>. The reconstruction order still sets the error at moderate resolution and the shock capturing; see <a class="el" href="validation_vortex_order.html" title="Isentropic Vortex Order of Accuracy and Taylor-Green Decay">Isentropic Vortex Order of Accuracy and Taylor-Green Decay</a>.</p>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md210"></a>
 MUSCL (<span class="tt">muscl_order = 2</span>)</h4>
 <p><b>Source:</b> <span class="tt">src/simulation/m_muscl.fpp</span></p>

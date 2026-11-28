@@ -14,8 +14,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MFC: Validation: Acoustic Sources</title>
-<meta name="description" content="Validation: Acoustic Sources — MFC documentation. Open-source exascale multiphase flow solver." />
+<title>MFC: Acoustic Sources</title>
+<meta name="description" content="Acoustic Sources — MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -154,12 +154,12 @@ $(function(){initNavTree('validation_acoustics.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Validation: Acoustic Sources </div></div>
+  <div class="headertitle"><div class="title">Acoustic Sources </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md816"></a>
 Acoustic sources: planar pulses and a focused transducer</h1>
-<p><b>Status:</b> validated for 1D planar sources. The emitted pulses arrive on time and converge to linear acoustics at third order, down to a floor of about 2e-4. <b>Code:</b> <span class="tt">master</span> at 3e4c53258 with the stage-time fix of <a href="https://github.com/MFlowCode/MFC/issues/2462">#2462</a>. <b>Examples:</b> <span class="tt">examples/1D_acoustic_gauss_sigmatime</span>, <span class="tt">examples/1D_acoustic_gauss_sigmadist</span>, <span class="tt">examples/1D_acoustic_sine_frequency</span>, <span class="tt">examples/1D_acoustic_dipole</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a> and <a class="el" href="validation_coordinates.html" title="Validation: Cylindrical Coordinates and Stretched Grids">Validation: Cylindrical Coordinates and Stretched Grids</a> (the same pulse on a stretched grid).</p>
+<p><b>Status:</b> validated for 1D planar sources. The emitted pulses arrive on time and converge to linear acoustics at third order, down to a floor of about 2e-4. <b>Code:</b> <span class="tt">master</span> at 3e4c53258 with the stage-time fix of <a href="https://github.com/MFlowCode/MFC/issues/2462">#2462</a>. <b>Examples:</b> <span class="tt">examples/1D_acoustic_gauss_sigmatime</span>, <span class="tt">examples/1D_acoustic_gauss_sigmadist</span>, <span class="tt">examples/1D_acoustic_sine_frequency</span>, <span class="tt">examples/1D_acoustic_dipole</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a> and <a class="el" href="validation_coordinates.html" title="Cylindrical Coordinates and Stretched Grids">Cylindrical Coordinates and Stretched Grids</a> (the same pulse on a stretched grid).</p>
 <p>The tables were measured on the CPU with NVHPC 25.11 (one rank, double precision), except the stage-time rows of the time-step refinement, which ran on the A100. On an NVIDIA A100 (NVHPC 25.5, OpenACC) the 400-cell Gaussian run and the dipole deck give the CPU values to the digits shown.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md817"></a>
 Source model</h2>
@@ -233,7 +233,7 @@ Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/1D_acoustic_gauss_sigmatime/case.py -t pre_process simulation post_process -n 1 -- -N 400</div>
 <div class="line">python3 examples/1D_acoustic_gauss_sigmatime/check_acoustic.py examples/1D_acoustic_gauss_sigmatime --case-args &quot;-N 400&quot;</div>
 </div><!-- fragment --><p><span class="tt">case.py</span> also takes <span class="tt">--mag</span> (the <span class="tt">mag</span> = 1e3 Pa column), <span class="tt">--wenom</span> (WENO5-M instead of TENO) and <span class="tt">--dt-div q</span> (dt/q at the same end and save times). For the time-step refinement, run copies of the directory with <span class="tt">-N 800 --mag 1000 --dt-div q</span> for q = 1, 2, 4, 8 and pass them in that order to <span class="tt">check_acoustic.py --dt-sweep</span>.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-26</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

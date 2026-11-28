@@ -14,8 +14,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MFC: Validation: Solid-Wall Thermal Models</title>
-<meta name="description" content="Validation: Solid-Wall Thermal Models — MFC documentation. Open-source exascale multiphase flow solver." />
+<title>MFC: Solid-Wall Thermal Models</title>
+<meta name="description" content="Solid-Wall Thermal Models — MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -154,7 +154,7 @@ $(function(){initNavTree('validation_wall_thermal.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Validation: Solid-Wall Thermal Models </div></div>
+  <div class="headertitle"><div class="title">Solid-Wall Thermal Models </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md982"></a>
@@ -184,7 +184,7 @@ Setup</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md985"></a>
 Reference data</h2>
 <ul>
-<li><b>Lumped model.</b> A body of mass per area \(\rho_s c_s D/4\) (2D cylinder) in a stream of heat-transfer coefficient \(h = \mathrm{Nu}\,k_f/D\) relaxes to the adiabatic-wall temperature with \(\tau = \rho_s c_s D^2/(4\,\mathrm{Nu}\,k_f)\). Nu and \(T_{aw}\) come from two fixed-wall <span class="tt">thermal_bc = 1</span> runs of the same case and grid (wall at 1.0 and 1.1 times the free-stream temperature): MFC's own fixed-wall result, so this tests the lumped update against the face heat it is fed, not the Nusselt number against the literature (for that see <a class="el" href="validation_cyl_drag_nu.html" title="Validation: Circular Cylinder Drag and Nusselt Number">Validation: Circular Cylinder Drag and Nusselt Number</a>).</li>
+<li><b>Lumped model.</b> A body of mass per area \(\rho_s c_s D/4\) (2D cylinder) in a stream of heat-transfer coefficient \(h = \mathrm{Nu}\,k_f/D\) relaxes to the adiabatic-wall temperature with \(\tau = \rho_s c_s D^2/(4\,\mathrm{Nu}\,k_f)\). Nu and \(T_{aw}\) come from two fixed-wall <span class="tt">thermal_bc = 1</span> runs of the same case and grid (wall at 1.0 and 1.1 times the free-stream temperature): MFC's own fixed-wall result, so this tests the lumped update against the face heat it is fed, not the Nusselt number against the literature (for that see <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>).</li>
 <li><b>Cold wall.</b> <span class="tt">examples/2D_ibm_cold_wall_transient/ref1d.py</span> solves conduction into the cylinder's surrounding gas at uniform pressure in the mass coordinate \(\psi = \int \rho r\,dr\) (the wall at \(\psi = 0\), no gas crosses it), \(c_p\,\partial T/\partial t = \partial_\psi(\rho r^2 \lambda\,\partial T/\partial\psi)\) with \(r^2 = R^2 + 2\int d\psi/\rho\), by finite volumes on a grid stretched from the wall and BDF in time, with the Cantera \(\lambda(T)\) and \(c_p(T)\) of the same air; the heat into the body \(Q(t) = \int 2\pi R\,q\,dt\) is carried as one more unknown. Q changes by under 2e-4 between 800 and 1600 cells and between outer radii of 8 R and 16 R, and the solver shares no code with MFC. The initial gas profile is MFC's own, \(T = T_\infty + (T_w - T_\infty)(R/r)^{1/2}\mathrm{erfc}((r-R)/\delta)\).</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md986"></a>
@@ -271,7 +271,7 @@ Reproduce</h2>
 <div class="line">./mfc.sh run examples/2D_ibm_cold_wall_transient/case.py -t pre_process simulation -n 1 -- --cells_per_R 40 --half 4 --tend 0.1 --wall_column 1</div>
 <div class="line">python3 examples/2D_ibm_cold_wall_transient/check_heat.py examples/2D_ibm_cold_wall_transient</div>
 </div><!-- fragment --><p>Each run writes into the example directory, so copy it between runs. The 40 cells per R cold-wall run takes about 20 minutes on one core. The suite runs the CI-sized cold wall (12 cells per R, 0.03 \(R^2/\alpha_\infty\)) as <span class="tt">2D -&gt; Chemistry -&gt; IBM -&gt; Cold Wall Transient -&gt; Wall Column</span>.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-25</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

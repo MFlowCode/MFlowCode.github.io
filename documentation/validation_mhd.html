@@ -14,8 +14,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MFC: Validation: Ideal MHD</title>
-<meta name="description" content="Validation: Ideal MHD — MFC documentation. Open-source exascale multiphase flow solver." />
+<title>MFC: Ideal MHD</title>
+<meta name="description" content="Ideal MHD — MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -154,7 +154,7 @@ $(function(){initNavTree('validation_mhd.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Validation: Ideal MHD </div></div>
+  <div class="headertitle"><div class="title">Ideal MHD </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md858"></a>
@@ -186,7 +186,7 @@ Circularly polarized Alfven wave</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">0.025  </td><td class="markdownTableBodyRight">1.36e-5  </td><td class="markdownTableBodyRight">4.26e-7  </td><td class="markdownTableBodyRight">1.33e-8  </td><td class="markdownTableBodyRight">4.13e-10  </td><td class="markdownTableBodyLeft">5.00, 5.00, 5.01  </td></tr>
 </table>
-<p>The primitive-variable reconstruction that limits nonlinear smooth flows to second order (<a class="el" href="validation_vortex_order.html" title="Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay">Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay</a>) does not act here: \(\rho\) is uniform, so the velocity is linear in the momentum, and the pressure recovered from the cell averages differs from p by a constant ( \(|v_\perp|\) and \(|B_\perp|\) are uniform), which has no gradient. WENO3 is second order on coarse grids, where its weights are far from optimal at the extrema of the sine, and steepens toward its optimal-weight order as the grid is refined (the 4.1 between 256 and 512 cells is pre-asymptotic). The wave amplitude 0.1 is not small, so this checks the nonlinear HLLD fluxes as well as the linear Alfven speed.</p>
+<p>The primitive-variable reconstruction that limits nonlinear smooth flows to second order (<a class="el" href="validation_vortex_order.html" title="Isentropic Vortex Order of Accuracy and Taylor-Green Decay">Isentropic Vortex Order of Accuracy and Taylor-Green Decay</a>) does not act here: \(\rho\) is uniform, so the velocity is linear in the momentum, and the pressure recovered from the cell averages differs from p by a constant ( \(|v_\perp|\) and \(|B_\perp|\) are uniform), which has no gradient. WENO3 is second order on coarse grids, where its weights are far from optimal at the extrema of the sine, and steepens toward its optimal-weight order as the grid is refined (the 4.1 between 256 and 512 cells is pre-asymptotic). The wave amplitude 0.1 is not small, so this checks the nonlinear HLLD fluxes as well as the linear Alfven speed.</p>
 <p>Limits: one dimension, so \(\nabla\cdot B = 0\) holds trivially (the divergence error is measured on the Orszag-Tang vortex below); the 2D and 3D versions of the wave are not run.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-mhd-briowu"></a>
 Brio-Wu shock tube</h2>
@@ -272,7 +272,7 @@ Orszag-Tang vortex: divergence error</h2>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/1D_mhd_smooth_alfven_wave/case.py -t pre_process simulation post_process -n 1 -- -N 128 --cfl 0.4 --weno 5</div>
 <div class="line">python3 examples/1D_mhd_smooth_alfven_wave/check_alfven.py examples/1D_mhd_smooth_alfven_wave</div>
-</div><!-- fragment --><div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-26</div> </div></div><!-- contents -->
+</div><!-- fragment --><div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -14,8 +14,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MFC: Adaptive mesh refinement</title>
-<meta name="description" content="Adaptive mesh refinement — MFC documentation. Open-source exascale multiphase flow solver." />
+<title>MFC: Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake</title>
+<meta name="description" content="Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake — MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -154,7 +154,7 @@ $(function(){initNavTree('validation_amr.html','',''); });
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">Adaptive mesh refinement </div></div>
+  <div class="headertitle"><div class="title">Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md819"></a>
@@ -421,7 +421,7 @@ Cylinder wake</h2>
 </ul>
 <p>Limits:</p><ul>
 <li>One Reynolds number and one block; the block's downstream extent (6 D) and the 16 cells/D base were not varied.</li>
-<li>The mean Cd rises by about 0.6 % through the window (uniform 32: 1.365 at t = 400-450, 1.373 at 600-650) while the Cl amplitude is steady; probably the far-field pressure creep of the extrapolated outflow seen in <a class="el" href="validation_cyl_drag_nu.html" title="Validation: Circular Cylinder Drag and Nusselt Number">Validation: Circular Cylinder Drag and Nusselt Number</a>, not verified.</li>
+<li>The mean Cd rises by about 0.6 % through the window (uniform 32: 1.365 at t = 400-450, 1.373 at 600-650) while the Cl amplitude is steady; probably the far-field pressure creep of the extrapolated outflow seen in <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>, not verified.</li>
 <li>Cl amplitude 0.29 against 0.33 (Park), as in the uniform-grid cylinder check.</li>
 <li>Not in the test suite: a run is 130 D/U long (the uniform fine run took 42 min on one GCD). <span class="tt">2D_amr_cylinder_wake</span> is on the example skip list; the AMR immersed-boundary path is covered by <span class="tt">amr_golden_tests</span>.</li>
 </ul>
@@ -430,7 +430,7 @@ Reproduce</h3>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_amr_cylinder_wake/case.py -t pre_process simulation -n 1 --gpu</div>
 <div class="line">python3 examples/2D_amr_cylinder_wake/check_wake.py examples/2D_amr_cylinder_wake [&lt;uniform 32 cells/D run&gt;]</div>
 </div><!-- fragment --><p>The uniform and subcycled runs are edits at the top of <span class="tt">case.py</span> in a copy of the directory (<span class="tt">amr = False</span> with <span class="tt">N = 32</span> or <span class="tt">N = 16</span>; <span class="tt">subcycle = True</span>). Measured on one MI250X GCD, amdflang with OpenMP offload, double precision.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-27</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
