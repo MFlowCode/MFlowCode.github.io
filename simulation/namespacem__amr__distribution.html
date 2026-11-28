@@ -211,7 +211,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a942cc28d416825c2409013f6d4bef481" id="r_a942cc28d416825c2409013f6d4bef481"><td class="memItemLeft">pure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a942cc28d416825c2409013f6d4bef481">s_amr_rank_interior</a> (r, ilo, ihi)</td></tr>
 <tr class="memdesc:a942cc28d416825c2409013f6d4bef481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rank r's coarse interior box (global, no ghosts) from s_amr_rank_decomp; restriction targets are identified by interior overlap alone.  <br /></td></tr>
 <tr class="memitem:a1e0d6a4a6cb0df82e6750bf78c6b1993" id="r_a1e0d6a4a6cb0df82e6750bf78c6b1993"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a1e0d6a4a6cb0df82e6750bf78c6b1993">s_amr_body_bbox</a> (i, mrg, blo, bhi)</td></tr>
-<tr class="memdesc:a1e0d6a4a6cb0df82e6750bf78c6b1993"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margin-padded global coarse-index bounding box of immersed body i (supported analytic geometries only; aborts on others). Reads the body's live centroid and orientation, so a moving body's box tracks it.  <br /></td></tr>
+<tr class="memdesc:a1e0d6a4a6cb0df82e6750bf78c6b1993"><td class="mdescLeft">&#160;</td><td class="mdescRight">Margin-padded global coarse-index bounding box of immersed body i. Reads the body's live centroid and orientation, so a moving body's box tracks it.  <br /></td></tr>
 <tr class="memitem:aeb3b9af000f5eea9fa04a9cc3e6b8c4a" id="r_aeb3b9af000f5eea9fa04a9cc3e6b8c4a"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aeb3b9af000f5eea9fa04a9cc3e6b8c4a">s_amr_expand_box_over_bodies</a> (lo, hi)</td></tr>
 <tr class="memdesc:aeb3b9af000f5eea9fa04a9cc3e6b8c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand a candidate regrid box (global indices) to fully contain every immersed body it overlaps, with a margin; aborts if a body exceeds the per-rank block cap.  <br /></td></tr>
 <tr class="memitem:aadf7d51df42ec191a346bbc51098b475" id="r_aadf7d51df42ec191a346bbc51098b475"><td class="memItemLeft">pure integer function, dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#aadf7d51df42ec191a346bbc51098b475">f_amr_rank_tile</a> (boxes, nboxes)</td></tr>
@@ -400,7 +400,7 @@ Here is the caller graph for this function:</div>
 
 <p>Tile size for the level-1 regrid boxes: from amr_maxc_fit, shrink one cell in one dimension at a time (in turn, not below amr_rank_tile_min) until there is at least one tile per rank, P = min(num_procs, amr_max_blocks), so a small refined region gives every rank work while blocks stay as large as that allows. A size is skipped if its tile count overflows the block pool or a box would leave a last tile narrower than the seam halo (buff_size fine cells); if none reaches P, the valid size with the most tiles; if no size is valid, the size the unguarded rule picks. amr_maxc_fit as is with amr_max_grid_size set or on one rank. Replicated input: rank-invariant. (Choosing the size that best balances ceil(n/P)*P/n was 8 % slower at 128 MI250X ranks: more, smaller blocks.). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01189">1189</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01191">1191</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -524,18 +524,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Margin-padded global coarse-index bounding box of immersed body i (supported analytic geometries only; aborts on others). Reads the body's live centroid and orientation, so a moving body's box tracks it. </p>
+<p>Margin-padded global coarse-index bounding box of immersed body i. Reads the body's live centroid and orientation, so a moving body's box tracks it. </p>
 
 <p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01125">1125</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_a1e0d6a4a6cb0df82e6750bf78c6b1993_cgraph.svg" width="363" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_a1e0d6a4a6cb0df82e6750bf78c6b1993_cgraph.svg" width="566" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_a1e0d6a4a6cb0df82e6750bf78c6b1993_icgraph.svg" width="100%" height="484"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_a1e0d6a4a6cb0df82e6750bf78c6b1993_icgraph.svg" width="100%" height="459"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -694,11 +694,11 @@ Here is the caller graph for this function:</div>
 
 <p>Expand a candidate regrid box (global indices) to fully contain every immersed body it overlaps, with a margin; aborts if a body exceeds the per-rank block cap. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01155">1155</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01157">1157</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_aeb3b9af000f5eea9fa04a9cc3e6b8c4a_cgraph.svg" width="607" height="160"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__distribution_aeb3b9af000f5eea9fa04a9cc3e6b8c4a_cgraph.svg" width="100%" height="417"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1228,7 +1228,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01239">1239</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01241">1241</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 
 </div>
 </div>

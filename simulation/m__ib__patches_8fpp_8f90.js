@@ -11,6 +11,7 @@ var m__ib__patches_8fpp_8f90 =
     [ "m_ib_patches::s_encode_patch_periodicity", "namespacem__ib__patches.html#aefc22ad9a7d433709711d12c2095cd21", null ],
     [ "m_ib_patches::s_finalize_ib_patches", "namespacem__ib__patches.html#af83a29762cb2ac6b05d4ac4424bd805b", null ],
     [ "m_ib_patches::s_get_bounding_indices", "namespacem__ib__patches.html#a391bc6342b15b9fc9d1064acdbde06cb", null ],
+    [ "m_ib_patches::s_get_ib_aabb", "namespacem__ib__patches.html#af7e884bd9861a74dcbb0987ac36f3094", null ],
     [ "m_ib_patches::s_get_ib_bound", "namespacem__ib__patches.html#a22773266b33691fb98deeeec33a6c7ea", null ],
     [ "m_ib_patches::s_get_ib_boxes", "namespacem__ib__patches.html#a9650167f1a82661c074e7a73c9746eb4", null ],
     [ "m_ib_patches::s_get_neighborhood_idx", "namespacem__ib__patches.html#a1fe3204ba624ed93b87b79285ab85def", null ],

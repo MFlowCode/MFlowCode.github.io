@@ -8,7 +8,7 @@ var m__collisions_8fpp_8f90 =
     [ "m_collisions::s_clear_pair_bits", "namespacem__collisions.html#a847d6d17bb00c9078f23285071db1533", null ],
     [ "m_collisions::s_detect_el_collisions", "namespacem__collisions.html#aebdb5eb128ce1ee1f4c8408c5e23bb34", null ],
     [ "m_collisions::s_detect_ib_collisions", "namespacem__collisions.html#a8dac6fb2b3da2ea0e6d3df93df7c9e94", null ],
-    [ "m_collisions::s_detect_wall_overlaps", "namespacem__collisions.html#a83d00dc2ceed62b00e15df8bc6b2d993", null ],
+    [ "m_collisions::s_detect_wall_overlaps", "namespacem__collisions.html#aa0d1f5852a2c6b0d5cd3e3ef9913b60a", null ],
     [ "m_collisions::s_finalize_collisions_module", "namespacem__collisions.html#a6da9569c8e2a07f8609c8a706bbf1849", null ],
     [ "m_collisions::s_friction_direction", "namespacem__collisions.html#a53e6c9d6efb87045bbac1ac9b5b1e653", null ],
     [ "m_collisions::s_initialize_collisions_module", "namespacem__collisions.html#ab75b5d1e5a69e4f989675e0ba2c868ed", null ],

@@ -7,6 +7,7 @@ var m__check__patches_8fpp_8f90 =
     [ "m_check_patches::s_check_3d_varcircle_patch_geometry", "namespacem__check__patches.html#a3fce463bbf53c650510dbed04c103bc9", null ],
     [ "m_check_patches::s_check_active_patch_alteration_rights", "namespacem__check__patches.html#a85726210700570c3c7cf87e00959088b", null ],
     [ "m_check_patches::s_check_active_patch_primitive_variables", "namespacem__check__patches.html#abcc37fb6bf5cba50d9df215c7425ce22", null ],
+    [ "m_check_patches::s_check_airfoil_patch_geometry", "namespacem__check__patches.html#a6af4083bc4b9d69a76752e148069f8f8", null ],
     [ "m_check_patches::s_check_circle_patch_geometry", "namespacem__check__patches.html#a2152c985b5ddb60fc3c9c9fffb7737b1", null ],
     [ "m_check_patches::s_check_cuboid_patch_geometry", "namespacem__check__patches.html#aff58389823c6de7e64b64c6db37ec738", null ],
     [ "m_check_patches::s_check_cylinder_patch_geometry", "namespacem__check__patches.html#a25b917f3677913a46bd2dbec73ff783e", null ],

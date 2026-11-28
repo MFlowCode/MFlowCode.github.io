@@ -11,7 +11,7 @@ var searchData=
   ['added_5fmass_5fforce_8',['added_mass_force',['../structm__derived__types_1_1particle__lagrange__parameters.html#a6bd85d43e2aad71ce7577e6057679c1d',1,'m_derived_types::particle_lagrange_parameters']]],
   ['adv_9',['adv',['../structm__derived__types_1_1eqn__idx__info.html#a9c8048f8cbd185a632861ad52a55ff52',1,'m_derived_types::eqn_idx_info']]],
   ['adv_5fn_10',['adv_n',['../namespacem__global__parameters__common.html#abd8385fa406337311dd37ea801da3321',1,'m_global_parameters_common']]],
-  ['airfoil_5fid_11',['airfoil_id',['../structm__derived__types_1_1ib__patch__parameters.html#a5161bd8f7561e29cfb7369d85ba3c3f8',1,'m_derived_types::ib_patch_parameters']]],
+  ['airfoil_5fid_11',['airfoil_id',['../structm__derived__types_1_1ic__patch__parameters.html#a3f857bfb1725d1823832c83a1fa89d51',1,'m_derived_types::ic_patch_parameters::airfoil_id'],['../structm__derived__types_1_1ib__patch__parameters.html#a5161bd8f7561e29cfb7369d85ba3c3f8',1,'m_derived_types::ib_patch_parameters::airfoil_id']]],
   ['alf_12',['alf',['../structm__derived__types_1_1eqn__idx__info.html#a9e6d97eade4e864784a160c8b0184e8b',1,'m_derived_types::eqn_idx_info']]],
   ['alpha_13',['alpha',['../structm__derived__types_1_1ic__patch__parameters.html#a4d452b46502845d770dbae70bfadc821',1,'m_derived_types::ic_patch_parameters']]],
   ['alpha_5fin_14',['alpha_in',['../structm__derived__types_1_1int__bounds__info.html#a3c50b1d2f238ceac75dcd06bcbc37561',1,'m_derived_types::int_bounds_info']]],

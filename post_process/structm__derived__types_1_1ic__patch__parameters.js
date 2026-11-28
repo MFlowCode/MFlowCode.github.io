@@ -1,6 +1,7 @@
 var structm__derived__types_1_1ic__patch__parameters =
 [
     [ "a", "structm__derived__types_1_1ic__patch__parameters.html#a18d3fb00e6b277410a5d3957bdf1ac51", null ],
+    [ "airfoil_id", "structm__derived__types_1_1ic__patch__parameters.html#a3f857bfb1725d1823832c83a1fa89d51", null ],
     [ "alpha", "structm__derived__types_1_1ic__patch__parameters.html#a4d452b46502845d770dbae70bfadc821", null ],
     [ "alpha_rho", "structm__derived__types_1_1ic__patch__parameters.html#a58b8b5fefb9c5b596bb364b5b53bbbba", null ],
     [ "alter_patch", "structm__derived__types_1_1ic__patch__parameters.html#a4069bfb6be1aba121be3fcffb2d660f0", null ],

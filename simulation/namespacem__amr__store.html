@@ -194,8 +194,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a56cd668918edc6a65bb1384c413b7520" id="r_a56cd668918edc6a65bb1384c413b7520"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a56cd668918edc6a65bb1384c413b7520">s_amr_br_store_faces</a> (loc, olo, ohi, glo, ghi, woff, w_lo, w_hi)</td></tr>
 <tr class="memitem:a514a5867fd647628fdfd56c9572b513b" id="r_a514a5867fd647628fdfd56c9572b513b"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a514a5867fd647628fdfd56c9572b513b">s_amr_br_load_batch</a> (<a class="el" href="namespacem__global__parameters.html#ad76c4758994b52559f478d251dc0cba5">nb</a>)</td></tr>
 <tr class="memdesc:a514a5867fd647628fdfd56c9572b513b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Batched bridge load: every batch member (amr_bat_blk/amr_bat_loc, extents amr_bat_ext) lands at offset (ibm-1)*amr_bat_w along amr_bat_sd with its ghost shell, in one kernel. Nothing is stored back: s_compute_rhs does not write its cons dummy on the fine path.  <br /></td></tr>
-<tr class="memitem:a7f9af124ebbd8d270bc0e704c1680599" id="r_a7f9af124ebbd8d270bc0e704c1680599"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a7f9af124ebbd8d270bc0e704c1680599">s_amr_bat_member_prim</a> (ibm, src, dst)</td></tr>
-<tr class="memdesc:a7f9af124ebbd8d270bc0e704c1680599"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy batch member ibm's primitive state from the slab scratch into the block-frame scratch over its buffered extent, for the per-member IB correction.  <br /></td></tr>
+<tr class="memitem:ad163e996fae344b22e160b7cc6ec3fc6" id="r_ad163e996fae344b22e160b7cc6ec3fc6"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ad163e996fae344b22e160b7cc6ec3fc6">s_amr_bat_member_prim</a> (ibm, src, dst, t_src, t_dst)</td></tr>
+<tr class="memdesc:ad163e996fae344b22e160b7cc6ec3fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy batch member ibm's primitive state (and, given T_src, its temperature) from the slab scratch into the block-frame scratch over its buffered extent, for the per-member hooks.  <br /></td></tr>
 <tr class="memitem:a98b43a790075b1ee9db418b6a1dbad66" id="r_a98b43a790075b1ee9db418b6a1dbad66"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a98b43a790075b1ee9db418b6a1dbad66">s_amr_st_finalize</a> ()</td></tr>
 <tr class="memdesc:a98b43a790075b1ee9db418b6a1dbad66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free the flat store and dense-index maps (idempotent; called from both finalize paths).  <br /></td></tr>
 <tr class="memitem:a8c0df7a3b5a4e1cb9aed5d84015b8841" id="r_a8c0df7a3b5a4e1cb9aed5d84015b8841"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a8c0df7a3b5a4e1cb9aed5d84015b8841">s_amr_alloc_slot</a> (islot)</td></tr>
@@ -258,7 +258,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate slot islot's coords and its dense store index (idempotent). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03679">3679</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03815">3815</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -272,8 +272,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a7f9af124ebbd8d270bc0e704c1680599" name="a7f9af124ebbd8d270bc0e704c1680599"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f9af124ebbd8d270bc0e704c1680599">&#9670;&#160;</a></span>s_amr_bat_member_prim()</h2>
+<a id="ad163e996fae344b22e160b7cc6ec3fc6" name="ad163e996fae344b22e160b7cc6ec3fc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad163e996fae344b22e160b7cc6ec3fc6">&#9670;&#160;</a></span>s_amr_bat_member_prim()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,18 +291,28 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>&#160;)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>t_src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout), optional</td>          <td class="paramname"><span class="paramname"><em>t_dst</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Copy batch member ibm's primitive state from the slab scratch into the block-frame scratch over its buffered extent, for the per-member IB correction. </p>
+<p>Copy batch member ibm's primitive state (and, given T_src, its temperature) from the slab scratch into the block-frame scratch over its buffered extent, for the per-member hooks. </p>
 
 <p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l02972">2972</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a7f9af124ebbd8d270bc0e704c1680599_icgraph.svg" width="656" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_ad163e996fae344b22e160b7cc6ec3fc6_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -328,7 +338,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_afd3fc334fe80ead9b56e1b06613539d7_icgraph.svg" width="100%" height="409"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_afd3fc334fe80ead9b56e1b06613539d7_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -354,7 +364,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a514a5867fd647628fdfd56c9572b513b_icgraph.svg" width="431" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a514a5867fd647628fdfd56c9572b513b_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -438,7 +448,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a93b0cfab2c1076f8cd05408a2b6821d4_icgraph.svg" width="100%" height="409"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a93b0cfab2c1076f8cd05408a2b6821d4_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -564,7 +574,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a9d0c6a6c5de424feecba325a72e07b03_icgraph.svg" width="431" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__store_a9d0c6a6c5de424feecba325a72e07b03_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -639,7 +649,7 @@ Here is the call graph for this function:</div>
 
 <p>Free slot islot's per-block field arrays (inverse of s_amr_alloc_slot). Idempotent (no-op if not live). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03716">3716</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03852">3852</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -732,7 +742,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reconcile allocated slots to current ownership: allocate every active block this rank owns, free the rest. Call after ownership is set; regrid must allocate its transient slots before this call. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03748">3748</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03884">3884</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -791,7 +801,7 @@ Here is the caller graph for this function:</div>
 
 <p>Free the flat store and dense-index maps (idempotent; called from both finalize paths). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03033">3033</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__store_8fpp_8f90_source.html#l03079">3079</a> of file <a class="el" href="m__amr__store_8fpp_8f90_source.html">m_amr_store.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

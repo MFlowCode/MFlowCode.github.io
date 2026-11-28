@@ -14,6 +14,7 @@ var m__time__steppers_8fpp_8f90 =
     [ "m_time_steppers::s_initialize_time_steppers_module", "namespacem__time__steppers.html#a1694b8625ff0c8865b20b7888842f7b2", null ],
     [ "m_time_steppers::s_report_chem_stiffness", "namespacem__time__steppers.html#aea9b0e9e771b98c027d0ce972e756804", null ],
     [ "m_time_steppers::s_report_chem_stiffness_summary", "namespacem__time__steppers.html#ab52f748ed75acd97f192b09844c99d42", null ],
+    [ "m_time_steppers::s_split_sources", "namespacem__time__steppers.html#a753450dfdd82cef58748ffa0042c8711", null ],
     [ "m_time_steppers::s_time_step_cycling", "namespacem__time__steppers.html#a575aa7f95bf96994f49d81d71d19c192", null ],
     [ "m_time_steppers::s_tvd_rk", "namespacem__time__steppers.html#ae8912bf24b14160a2d3b6f52595cb868", null ],
     [ "m_time_steppers::bc_type", "namespacem__time__steppers.html#a14ff78f2da4ac39de3e5777ef727a567", null ],

@@ -21,6 +21,7 @@ var m__particles__EL_8fpp_8f90 =
     [ "m_particles_el::s_gradient_field", "namespacem__particles__el.html#a75b96eea7a14697ecc4231cf1a2769aa", null ],
     [ "m_particles_el::s_grow_particle_arrays", "namespacem__particles__el.html#a18c383d2f134270e5aeaed12723fb10b", null ],
     [ "m_particles_el::s_initialize_particles_el_module", "namespacem__particles__el.html#a75f9452fd94e8265a9c8074f4f783304", null ],
+    [ "m_particles_el::s_lag_particle_bbox_local", "namespacem__particles__el.html#aa7965d0e50f35900c4391b7569dad9f2", null ],
     [ "m_particles_el::s_load_particles", "namespacem__particles__el.html#a3ae69a6f686dfc06bf64fd48f9068baa", null ],
     [ "m_particles_el::s_mpi_sendrecv_lag_particles", "namespacem__particles__el.html#ab9dc1cb7d0529f4fbfa3b45e75c60684", null ],
     [ "m_particles_el::s_pack_lag_particle", "namespacem__particles__el.html#aa1e8a0b339cef95b49cc3e54cc579c96", null ],

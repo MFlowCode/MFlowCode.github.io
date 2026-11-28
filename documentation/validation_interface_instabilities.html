@@ -157,13 +157,13 @@ $(function(){initNavTree('validation_interface_instabilities.html','',''); });
   <div class="headertitle"><div class="title">Validation: Interface Instabilities </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md847"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md851"></a>
 Interface instabilities: viscous Rayleigh-Taylor growth rate</h1>
 <p><b>Status:</b> validated (growth rate within 1 % of linear theory; a -0.7 % offset remains at the finest grid). <b>Code:</b> <span class="tt">master</span> at 5838b641c. <b>Example:</b> <span class="tt">examples/2D_rayleigh_taylor</span>. <b>Last run:</b> 2026-11-24. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md848"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
 Purpose</h2>
 <p>A heavy fluid above a light one under gravity is unstable; while the interface amplitude is small each Fourier mode grows exponentially at a rate fixed by the density and viscosity profiles Chandrasekhar <a class="el" href="citelist.html#CITEREF_chandrasekhar61">[13]</a>. This checks the coupling of the two-fluid model, gravity (<span class="tt">bf_y</span>) and the viscous stresses against that rate.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md849"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md853"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -184,7 +184,7 @@ Setup</h2>
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">the interface height (alpha = 1/2 crossing in each column) and its cos(k x) amplitude a(t); n from a least-squares fit of \(a = A e^{nt} + B e^{-mt}\) over the saves with k a &lt;= 0.25 (the second term absorbs the start from rest); <span class="tt">check_rt.py</span>  </td></tr>
 </table>
 <p>The eigen solver gives n = 6.5067 1/s (3200 points; 6.5070 with 800). For a sharp interface it gives 6.534 against 6.535 from the exact two-fluid dispersion relation (a 4 x 4 determinant of the semi-infinite solutions), and without viscosity 12.03 for the diffuse and 12.37 for a ten times thinner profile, against \(\sqrt{Agk}\) = 12.41 for a sharp one. The diffuse interface lowers the viscous rate by 0.4 %; viscosity halves it.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md850"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md854"></a>
 Results</h2>
 <p>Linear theory n = 6.5067 1/s. Fit over k a &lt;= 0.25 (t &lt;= 0.29 to 0.33 s, 30 to 34 saves); the two other columns move the cap:</p>
 <table class="markdownTable">
@@ -200,21 +200,21 @@ Results</h2>
 <td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyLeft">A100  </td><td class="markdownTableBodyRight">6.4611  </td><td class="markdownTableBodyRight">-0.70 %  </td><td class="markdownTableBodyRight">-1.05 %  </td><td class="markdownTableBodyRight">-0.75 %  </td></tr>
 </table>
 <p>The A100 runs used NVHPC 25.11 with <span class="tt">--case-optimization</span>. The 32-cell CPU and GPU runs agree to the digits shown.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md851"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md855"></a>
 Assessment</h2>
 <ul>
 <li>The growth rate is within 1.2 % of the viscous linear rate on every grid and approaches it with refinement (-1.12, -0.78, -0.70 %). Viscosity halves the rate against \(\sqrt{Agk}\), so the agreement checks the viscous stresses of both fluids, not only the buoyancy.</li>
 <li>The remaining -0.7 % at 100 cells is twice the spread between fit windows (0.35 %). Part of it may come from the fit, which assumes one growing and one decaying exponential for a start from rest; it was not separated from a solver error. Compressibility ( \(n/(kc)\approx 6\times10^{-4}\)) is too small to explain it.</li>
 <li>At 32 cells the initial amplitude is 0.04 instead of 0.05 in k a: the tanh profile (2.5 mm) is thinner than a cell (6.25 mm) and is sampled at the cell centres. The growth rate does not depend on the amplitude in the linear regime.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md856"></a>
 Known limitations</h2>
 <ul>
 <li>The Kelvin-Helmholtz example (<span class="tt">examples/2D_kelvin_helmholtz</span>) is not checked: its shear layers are sharp, so the linear growth rate of the perturbation depends on the numerical thickness of the layer, and its perturbation (0.1 of the velocity jump) is not small.</li>
 <li>Only one wavelength, Atwood number and viscosity; the late-time (bubble and spike) regime is not compared with anything.</li>
 <li>The 3D cases (<span class="tt">examples/3D_rayleigh_taylor</span>) are not run.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md853"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md857"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_rayleigh_taylor/case.py -t pre_process simulation post_process -n 1 --gpu --case-optimization -- -N 100 --tend 0.6 --saves 60</div>
 <div class="line">python3 examples/2D_rayleigh_taylor/check_rt.py examples/2D_rayleigh_taylor --case-args &quot;-N 100 --tend 0.6 --saves 60&quot;</div>

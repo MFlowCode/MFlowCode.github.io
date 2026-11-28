@@ -1464,9 +1464,37 @@ python3 examples/1D_smooth_wave_order/check_smooth.py run32 run64 run128 run256 
     --case-args "-N 32 --problem gamma3;-N 64 --problem gamma3;-N 128 --problem gamma3;-N 256 --problem gamma3"
 </pre><p>The linear wave reaches the design order (5.0 for WENO5 and TENO5, 7.0 for WENO7 and TENO7). The $\gamma = 3$ wave is second order for every scheme, because MFC reconstructs primitive variables from cell averages. The tables are on <a class="el" href="validation_vortex_order.html" title="Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay">Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay</a>. The example is not in the test suite.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md396"></a>
+2D IB Accuracy Limits: Wall-Temperature Order Study</h2>
+<p>The order study behind the wall-temperature rows of <a class="el" href="ib_accuracy_limits.html" title="Accuracy Limits of the Ghost-Cell Immersed Boundary">Accuracy Limits of the Ghost-Cell Immersed Boundary</a>. <span class="tt">case.py</span> is the <span class="tt">2D_ibm_conduction_annulus</span> deck (steady conduction between an isothermal circle, <span class="tt">T1 = 2</span>, and an isothermal STL ring, <span class="tt">T2 = 3</span>, with the exact solution <span class="tt">T(r) = T1 + (T2 - T1) ln(r / R) / ln(r2 / R)</span>), run from this directory. <span class="tt">order_study.py</span> runs it at 10, 20 and 40 cells per inner radius with inverse-distance (<span class="tt">ib_ip_interp = 1</span>) and TSC (<span class="tt">ib_ip_interp = 2</span>) image points, measures each run with <span class="tt">../2D_ibm_conduction_annulus/check_annulus.py</span> (the wall value of a quadratic fit through the first gas cells, minus the wall temperature, relative to <span class="tt">T2 - T1</span>), prints the observed orders and exits 1 if one differs from the page by more than 0.1.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md397"></a>
+Results</h3>
+<p>Magnitude of the wall error relative to <span class="tt">T2 - T1</span>, 1 rank, 8 conduction times, on an MI300A (CCE 19.0.0, OpenMP offload), <span class="tt">master</span> <span class="tt">ef766cc1</span> plus the change that added this example:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadRight">cells / R  </th><th class="markdownTableHeadRight">idw inner  </th><th class="markdownTableHeadRight">idw outer  </th><th class="markdownTableHeadRight">TSC inner  </th><th class="markdownTableHeadRight">TSC outer  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">10  </td><td class="markdownTableBodyRight">1.83e-2  </td><td class="markdownTableBodyRight">1.18e-2  </td><td class="markdownTableBodyRight">3.68e-3  </td><td class="markdownTableBodyRight">1.27e-4  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">20  </td><td class="markdownTableBodyRight">1.18e-2  </td><td class="markdownTableBodyRight">7.71e-3  </td><td class="markdownTableBodyRight">7.67e-4  </td><td class="markdownTableBodyRight">6.10e-5  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">40  </td><td class="markdownTableBodyRight">5.00e-3  </td><td class="markdownTableBodyRight">3.42e-3  </td><td class="markdownTableBodyRight">1.87e-4  </td><td class="markdownTableBodyRight">2.97e-5  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">observed order 10-20, 20-40  </td><td class="markdownTableBodyRight">0.64, 1.24  </td><td class="markdownTableBodyRight">0.61, 1.17  </td><td class="markdownTableBodyRight">2.26, 2.04  </td><td class="markdownTableBodyRight">1.05, 1.04  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">page  </td><td class="markdownTableBodyRight">0.6, 1.2  </td><td class="markdownTableBodyRight">0.6, 1.2  </td><td class="markdownTableBodyRight">2.3, 2.0  </td><td class="markdownTableBodyRight">1.1, 1.0  </td></tr>
+</table>
+<p>All four match the page within 0.05, and the errors agree with the <span class="tt">2D_ibm_conduction_annulus</span> README table to within 1 %. The finest grid (184 x 184 cells, 8648 steps) takes about 3 minutes on one MI300A; the whole study takes about 9.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md398"></a>
+Run</h3>
+<pre class="fragment">python3 examples/2D_ibm_accuracy_limits/order_study.py -- -n 1 --gpu mp -c tuo   # options for ./mfc.sh run after --
+</pre><p>Without options after <span class="tt">--</span> each run uses <span class="tt">-n 1</span>. A single run: <span class="tt">./mfc.sh run examples/2D_ibm_accuracy_limits/case.py -n 1 -- --cells_per_R 20 --interp 2</span>. The study is not a registered test (it is in <span class="tt">casesToSkip</span>): the suite registers the same deck as <span class="tt">2D -&gt; IBM -&gt; Conduction Annulus -&gt; Inverse Distance</span> and <span class="tt">-&gt; TSC</span> at 12 cells/R.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md399"></a>
+Limits</h3>
+<p>The ones of <span class="tt">2D_ibm_conduction_annulus</span>: constant conductivity, a quiescent inviscid gas, a prescribed wall temperature. The wall-normal gradient and the rotating-wall shear rows of the page are not reproduced here (see the page and <span class="tt">examples/2D_ibm_taylor_couette</span>).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md400"></a>
 2D Shear-Thinning Lid-Driven Cavity</h2>
 <p>Qualitative demonstration of MFC's Herschel-Bulkley non-Newtonian viscosity in a recirculating flow. A shear-thinning fluid fills a unit square cavity driven by a moving top lid. Unlike the Poiseuille examples, <b>this case has no closed-form analytic solution</b> — it is a qualitative demonstration of the expected shear-thinning trend (a primary vortex center shifted toward the moving lid, with stronger near-wall velocity gradients relative to the Newtonian case).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md397"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md401"></a>
 Regime and parameters</h3>
 <p>Two identical Papanastasiou-regularized Herschel-Bulkley fluids (a two-fluid setup sharing one rheology), pure power law (<span class="tt">tau0 = 0</span>):</p>
 <table class="markdownTable">
@@ -1485,20 +1513,20 @@ Regime and parameters</h3>
 </table>
 <p>Unit square <span class="tt">[0,1]^2</span>, <span class="tt">m = n = 99</span> (coarse smoke-run grid), all walls no-slip with the top lid moving at <span class="tt">bc_yve1 = 0.5</span>. Effective Reynolds number <span class="tt">Re_eff = 1/K = 100</span> at unit shear rate; the conventional lid-based Reynolds number <span class="tt">rho*U*L/mu(1) = 0.5/1e-2 = 50</span> with <span class="tt">U = 0.5</span> and <span class="tt">mu(1) = K</span>.</p>
 <p>The auto-registered CI test of this example is truncated to 50 time steps and serves as smoke coverage only, not a physics anchor.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md398"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md402"></a>
 Governing physics</h3>
 <p>Incompressible recirculating cavity flow with the shear-dependent power-law viscosity <span class="tt">mu = K*gamma_dot^(n-1)</span>. With <span class="tt">n &lt; 1</span> the fluid thins under the strong shear beneath the lid and in the corner boundary layers, while the slow cavity core stays comparatively viscous.</p>
 <p><b>What to look for</b> (qualitative, no analytic match): a primary recirculating vortex whose center, relative to a Newtonian cavity at the same Reynolds number, is shifted toward the moving lid, with stronger near-wall velocity gradients — the expected shear-thinning trend. Do not expect a quantitative error; the committed grid (<span class="tt">m = n = 99</span>) is intentionally coarse. For quantitative comparison use <span class="tt">m = n = 499</span> or finer with a longer <span class="tt">t_step_stop</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md399"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md403"></a>
 How to run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_lid_driven_cavity_nn/case.py -n 2
 </pre><p>Post-process and inspect the velocity / vorticity (<span class="tt">omega_wrt(3)</span>) fields; there is no <span class="tt">compare_analytic.py</span> for this qualitative case.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md400"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md404"></a>
 References</h3>
 <ul>
 <li>Papanastasiou, T. C. (1987). Flows of materials with yield. <em>J. Rheol.</em> 31, 385.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md401"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md405"></a>
 Automatic <span class="tt">ib_neighborhood_radius</span> when ranks are not cubes</h2>
 <p><span class="tt">ib_neighborhood_radius</span> is a count of <b>rank hops</b>. A rank keeps an immersed-boundary patch only while the patch's centroid lies inside its own subdomain grown outward by that many hops (<span class="tt">s_get_neighbor_bounds</span>, <span class="tt">f_neighborhood_ranks_own_location</span>), and drops it otherwise. So the radius has to be large enough that the body is reachable within that many hops <b>in every direction</b> — and the hop that needs the most is the one stepping across the <em>thinnest</em> rank.</p>
 <p>When the radius is not set in the case file, MFC chooses it from the body's half-extent divided by a rank width. The width it used was assembled the wrong way round:</p>
@@ -1507,7 +1535,7 @@ Automatic <span class="tt">ib_neighborhood_radius</span> when ranks are not cube
 <div class="line">    local_rank_width = max(local_rank_width, &lt;this rank<span class="stringliteral">&#39;s extent in that direction&gt;)</span></div>
 <div class="line"><span class="stringliteral"></span> </div>
 </div><!-- fragment --><p>Each rank reports its <b>widest</b> extent, and the minimum is taken over ranks. On a decomposition where every rank is long in one direction and thin in another, the reported width is the long one, the radius comes out too small, and ranks that should have kept the patch drop it.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md402"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md406"></a>
 The case</h3>
 <p>A thin plate in a long, narrow channel: 20 chords by 8 by 6, with 400 x 50 x 50 cells chosen so MFC's topology search settles on <b>16 x 2 x 2</b> at 64 ranks. That is an ordinary shape for a wake, a jet or a channel — the flow direction resolved far more finely than the cross-stream ones — and it makes the ranks strongly anisotropic:</p>
 <table class="markdownTable">
@@ -1521,7 +1549,7 @@ The case</h3>
 <td class="markdownTableBodyNone">z  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">3.000  </td></tr>
 </table>
 <p>The plate is 1.0 x 2.4 x 0.1, so <span class="tt">s_get_ib_bound</span> (geometry 9, the cuboid's half-diagonal) returns <b>1.3010</b>. Crossing that at 1.250 per hop needs <span class="tt">ceil(1.1 * 1.3010 / 1.250) = 2</span> hops. The old width of 4.000 gives <span class="tt">ceil(1.1 * 1.3010 / 4.000) = 1</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md403"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md407"></a>
 Running it</h3>
 <div class="fragment"><div class="line">./mfc.sh run examples/3D_ibm_neighborhood_radius/case.py -n 64</div>
 </div><!-- fragment --><p>and read the line MFC prints at start-up:</p>
@@ -1536,7 +1564,7 @@ Running it</h3>
 </table>
 <p>Both runs complete; the case is 1 M cells and takes a few minutes on two CPU nodes. <span class="tt">SUMMARY=1 python3
 case.py</span> prints the half-extent, the rank extents and the arithmetic above without running anything.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md404"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md408"></a>
 It is not only this case</h3>
 <p>The same two production grids that motivated the fix, measured from their own <span class="tt">lustre_*_cb.dat</span>:</p>
 <table class="markdownTable">
@@ -1548,13 +1576,13 @@ It is not only this case</h3>
 <td class="markdownTableBodyNone">flapping wing, 128 ranks  </td><td class="markdownTableBodyNone">8 x 4 x 4  </td><td class="markdownTableBodyNone">1.745  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">1.027  </td><td class="markdownTableBodyNone"><b>2</b>  </td></tr>
 </table>
 <p>Both pick 1 where 2 is required.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md405"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md409"></a>
 Scope</h3>
 <p>The new width is never larger than the old one, so the chosen radius never decreases: the change can only make the neighbourhood more conservative, at the cost of more hops in the force reduction. Cases that set <span class="tt">ib_neighborhood_radius</span> explicitly are untouched, and so is any decomposition whose ranks are close to cubic, where the widest and narrowest extents coincide — which is why a uniform grid with a balanced topology shows no difference.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md406"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md410"></a>
 2D IBM-Walled Power-Law Poiseuille Channel</h2>
 <p>Validates the <b>immersed boundary (IBM) + non-Newtonian viscosity interaction</b>: the channel's no-slip walls are two rectangular IB slabs instead of domain boundary conditions, so the flow exercises the Herschel-Bulkley viscous fluxes at the IB walls, which <span class="tt">s_accumulate_ib_face_fluxes</span> in <span class="tt">m_ibm.fpp</span> also sums into the IB force. Companion to <span class="tt">examples/2D_poiseuille_thickening_nn</span>, which validates the same fluid against the same analytic profile with BC walls.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md407"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md411"></a>
 Geometry and parameters</h3>
 <p>Domain <span class="tt">x in [0, 0.2]</span> (periodic), <span class="tt">y in [0, 0.3]</span>, grid <span class="tt">m = 24</span>, <span class="tt">n = 95</span> (<span class="tt">dy = 0.003125</span>). Two rectangle IB slabs (<span class="tt">patch_ibgeometry = 3</span>, no-slip) bound the flow gap <span class="tt">y in [0.05, 0.25]</span> (half-height <span class="tt">H = 0.1</span>, centerline <span class="tt">y_c = 0.15</span>, 64 cells across the gap). Each slab extends beyond the domain in <span class="tt">x</span> and mostly outside the domain in <span class="tt">y</span>, so the only IB surface seen by the flow is its flat gap face; the slab centroids sit just <em>inside</em> the domain (a centroid exactly on the boundary is owned by no rank and its <span class="tt">ib_state</span> force record is never written). The domain BCs behind the slabs are no-slip walls (<span class="tt">bc_y = -16</span>), which keep the body-forced dead fluid inside the slabs benign. <span class="tt">patch_ibmass = 0</span> so the reported IB force is the fluid force alone (no <span class="tt">bf_x*mass</span> bookkeeping term); <span class="tt">ib_state_wrt = T</span> writes it at every save.</p>
 <p>Fluid and forcing match the BC-walled template (single Papanastasiou-regularized Herschel-Bulkley fluid, no yield stress):</p>
@@ -1573,11 +1601,11 @@ Geometry and parameters</h3>
 <td class="markdownTableBodyNone"><span class="tt">fluid_pp(1)mu_min</span>/<span class="tt">mu_max</span>  </td><td class="markdownTableBodyNone"><span class="tt">1e-6</span> / <span class="tt">0.035</span>  </td><td class="markdownTableBodyNone">viscosity clamp (<span class="tt">~1.5x mu_wall = 0.0232</span>, clamp inactive)  </td></tr>
 </table>
 <p>Driven by <span class="tt">g_x = 5e-2</span>, <span class="tt">rho = 1</span>, <span class="tt">pres = 10</span> (Mach ~3e-3); <span class="tt">cfl_adap_dt</span> with <span class="tt">cfl_target = 0.3</span> to <span class="tt">t_stop = 0.9</span> (~2 wall-viscous diffusion times).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md408"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md412"></a>
 Analytic solution</h3>
 <p>In the gap the steady fully-developed power-law profile is </p><pre class="fragment">u(y) = (n/(n+1)) * (rho*g/K)^(1/n) * ( H^((n+1)/n) - |y - y_c|^((n+1)/n) )
 </pre><p>and the steady x-force per wall per unit depth is <span class="tt">tau_w * L_x</span> with <span class="tt">tau_w = rho*g*H = 5e-3</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md409"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md413"></a>
 How to run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_ibm_poiseuille_nn/case.py -n 2
 ./build/venv/bin/python3 examples/2D_ibm_poiseuille_nn/compare_analytic.py
@@ -1588,17 +1616,17 @@ How to run</h3>
 done
 ./build/venv/bin/python3 examples/2D_ibm_poiseuille_nn/check_equivalence.py \
     build/ibm_nn_equiv/newtonian build/ibm_nn_equiv/nn1
-</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md410"></a>
+</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md414"></a>
 Validation results</h3>
 <p><b>A — n = 1 Newtonian equivalence (IBM mu_eff degeneracy).</b> A power-law fluid with <span class="tt">nn = 1, tau0 = 0, K = 0.02</span> is analytically the same fluid as a Newtonian one with <span class="tt">mu = 0.02</span>. Running both modes with the same fixed <span class="tt">dt = 6e-5</span> to <span class="tt">t = 0.3</span> gives <b>bitwise identical</b> velocity fields (max abs and rel L2 difference <span class="tt">0.0</span>) <em>and</em> bitwise identical IB wall forces — the non-Newtonian IBM path reduces exactly to the Newtonian one.</p>
 <p><b>B — analytic power-law profile (n = 1.5).</b> Relative L2 error of the steady x-averaged gap profile vs. the analytic solution: <b>5.8%</b> with the nominal <span class="tt">H = 0.1</span> (slab faces), <b>2.6%</b> with <span class="tt">H = 0.1016</span> fitted from the <span class="tt">u -&gt; 0</span> crossings (IBM walls are sharp only to ~half a cell; the fitted walls sit <span class="tt">~dy/2 = 0.0016</span> outside the faces). Steady-state drift between the last two saves 2.0e-3; profile bluntness (mean/peak) 0.640 vs. the <span class="tt">n = 1.5</span> theory 0.625 (parabola 0.667), confirming the pointed shear-thickening profile. The BC-walled template achieves 1.46% on the same fluid; the extra error is the diffuse-wall representation, not the viscosity model.</p>
 <p><b>C — IB wall force.</b> The IB force, the momentum flux the solver applies across the faces between slab and fluid cells, reaches <b>9.97e-4</b> per wall at <span class="tt">t = 0.9</span> (both walls identical by symmetry) vs. the analytic <span class="tt">tau_w*L_x = 1.0e-3</span>, a ratio of <b>0.997</b>. The earlier volume-integration estimator, which differenced ghost-cell states inside the body, gave 0.971.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md411"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md415"></a>
 References</h3>
 <ul>
 <li>Papanastasiou, T. C. (1987). Flows of materials with yield. <em>J. Rheol.</em> 31, 385.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md412"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md416"></a>
 1D Chapman-Jouguet Detonation Against the Equilibrium CJ Solution</h2>
 <p>A detonation in 2H2 + O2 + 7Ar at 100 kPa and 298 K travels down a tube from a closed end (x = 0, reflecting wall) at the speed an equilibrium Chapman-Jouguet (CJ) analysis predicts, and is followed by a Taylor-Zeldovich expansion. <span class="tt">case.py</span> runs it with the 5-equation model (one fluid), mapped WENO5 with <span class="tt">mp_weno</span>, HLLC, SSP-RK3 and the split alpha-QSS reaction integrator with adaptive substeps (<span class="tt">h2o2.yaml</span>, no diffusion or viscosity), at a fixed <span class="tt">dt = 0.3 dx / (u_vN + c_vN)</span> from the frozen von Neumann (vN) state. </p><pre class="fragment">python3 examples/1D_cj_detonation/cj_ref.py          # rewrites cj_ref.json and taylor_eq.txt (Cantera only)
 ./mfc.sh run examples/1D_cj_detonation/case.py -n 1 -t pre_process simulation post_process -- --ic tz --ppi 5 --L 0.5
@@ -1620,26 +1648,26 @@ python3 examples/1D_cj_detonation/check_cj.py examples/1D_cj_detonation --case-a
 </table>
 <p>The grids agree to 0.02 % in the front speed at the same time and the shortfall shrinks with distance (the 10 cm tubes end at 52 us, the 50 cm tubes at 264 us), so it is the approach to CJ and not discretization error. The plateau pressure is within 0.3 % and the front peak pressure reaches 0.92 to 0.99 of the vN value at 2.5 to 5 cells per Delta_i. NVHPC 25.11 on an A100 and on the CPU agree to the digits shown (10 cm, 2.5 cells per Delta_i); all runs are double precision.</p>
 <p>The suite registers <span class="tt">1D -&gt; Chemistry -&gt; CJ Detonation -&gt; Front Formation</span> (<span class="tt">--ic driver</span>, 200 cells, 300 steps). Results and limits: <a class="el" href="validation_detonation.html" title="Detonation">Detonation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md413"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md417"></a>
 2D axisymmetric focused transducer</h2>
 <p>A spherical-cap transducer (<span class="tt">acoustic(1)support = 6</span>, <span class="tt">cyl_coord = T</span>) in water: radius of curvature F = 0.54 mm, aperture 0.8 mm, apex on the axis at x = 0.06 mm, one Gaussian pulse ($\sigma_t$ = 20 ns, delay 100 ns, <span class="tt">mag</span> = 1 Pa). The converging wave focuses on the axis at x = 0.6 mm, so the case tests the axisymmetric source, the geometric source terms and the axis together.</p>
 <p>On the axis the exact linear field of a cap with uniform normal velocity (O'Neil 1949) is</p>
 <p>$$ p(z, t) = \frac{F}{F - z}\left[p_0(t - z/c) - p_0(t - R_e/c)\right], \quad R_e = \sqrt{a^2 + (z - h)^2}, \quad h = F - \sqrt{F^2 - a^2}, $$</p>
 <p>which at the focus is $(h/c)\,dp_0/dt$: two peaks of $\pm\,\mathrm{mag}\,h/(c\sigma_t\sqrt{e})$ = ±3.60 Pa here. <span class="tt">check_focus.py</span> reads the pressure of a probe in the cell just past the focus (written every step with <span class="tt">--probe</span>) and prints the peak values and times against this solution and the L2 error of the signal.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md414"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md418"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_acoustic_support6_axisym/case.py -t pre_process simulation -n 1 -- --refine 4 --probe
 python3 examples/2D_acoustic_support6_axisym/check_focus.py examples/2D_acoustic_support6_axisym --case-args "--refine 4 --probe"
 </pre><p><span class="tt">--refine k</span> multiplies the 100 x 50 cells by k and divides dt by k. The peaks converge to the O'Neil value (−0.4 % at k = 8); see <a class="el" href="validation_coordinates.html" title="Validation: Cylindrical Coordinates and Stretched Grids">Validation: Cylindrical Coordinates and Stretched Grids</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md415"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md419"></a>
 2D Riemann Test (2D)</h2>
 <p>Reference: </p><blockquote class="doxtable">
 <p>Chamarthi, A., &amp; Hoffmann, N., &amp; Nishikawa, H., &amp; Frankel S. (2023). Implicit gradients based conservative numerical scheme for compressible flows. arXiv:2110.05461 </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md416"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md420"></a>
 Density Initial and Final Conditions</h3>
 <p><img src="alpha_rho1_initial-2D_riemann_test-example.png" alt="" width="45%" class="inline"/> <img src="alpha_rho1_final-2D_riemann_test-example.png" alt="" width="45%" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md417"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md421"></a>
 1D Multi-Component Reactive Shock Tube</h2>
 <p>References: </p><blockquote class="doxtable">
 <p>P. J. Martínez Ferrer, R. Buttay, G. Lehnasch, and A. Mura, “A detailed verification procedure for compressible reactive multicomponent Navier–Stokes solvers”, Computers &amp; Fluids, vol. 89, pp. 88–110, Jan. 2014. Accessed: Oct. 13, 2024. [Online]. Available: <a href="https://doi.org/10.1016/j.compfluid.2013.10.014">https://doi.org/10.1016/j.compfluid.2013.10.014</a> </p>
@@ -1647,50 +1675,50 @@ Density Initial and Final Conditions</h3>
 <blockquote class="doxtable">
 <p>H. Chen, C. Si, Y. Wu, H. Hu, and Y. Zhu, “Numerical investigation of the effect of equivalence ratio on the propagation characteristics and performance of rotating detonation engine”, Int. J. Hydrogen Energy, Mar. 2023. Accessed: Oct. 13, 2024. [Online]. Available: <a href="https://doi.org/10.1016/j.ijhydene.2023.03.190">https://doi.org/10.1016/j.ijhydene.2023.03.190</a> </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md418"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md422"></a>
 Initial Condition</h3>
 <p><img src="initial-1D_reactive_shocktube-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md419"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md423"></a>
 Results</h3>
 <p><img src="result-1D_reactive_shocktube-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md420"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md424"></a>
 Comparison with the reference</h3>
 <p><span class="tt">compare_reference.py</span> compares the temperature at 170, 190 and 230 us with the curves of Fig. 4.9 of the thesis of Martinez Ferrer (2013), which treats this case (<span class="tt">ref_T.txt</span>: read from the vector figure; the thesis uses the Kee et al. (1993) mechanism, not <span class="tt">h2o2.yaml</span>). Save every 5 us: </p><pre class="fragment">./mfc.sh run examples/1D_reactive_shocktube/case.py -t pre_process simulation post_process -n 1 -- --t_save_us 5
 python3 examples/1D_reactive_shocktube/compare_reference.py examples/1D_reactive_shocktube
 </pre><p><span class="tt">case.py</span> also takes <span class="tt">--substeps</span> (<span class="tt">chem_paramsreaction_substeps</span>, default 4) and <span class="tt">--scale</span>. At 401 cells the leading shock is at 43.16, 58.76 and 100.62 mm (reference 43.25, 59.81, 99.89), and the burnt gas is about 100 K hotter than the reference. See <a class="el" href="validation_gas_chemistry.html" title="Gas-phase chemistry">Gas-phase chemistry</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md421"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md425"></a>
 Richtmyer-Meshkov Instability (2D)</h2>
 <p>Reference: See Example 4.18. </p><blockquote class="doxtable">
 <p>A.S. Chamarthi, S.H. Frankel, A. Chintagunta, Implicit gradients based novel finite volume scheme for compressible single and multi-component flows, arXiv preprint arXiv:2106.01738 (2021). </p>
 </blockquote>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md422"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md426"></a>
 Initial State</h4>
 <p><img src="figure0-2D_richtmyer_meshkov-example.png" alt="" height="400" class="inline"/></p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md423"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md427"></a>
 Evolved State</h4>
 <p><img src="figure1-2D_richtmyer_meshkov-example.png" alt="" height="400" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md424"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md428"></a>
 Lax shock tube problem (1D)</h2>
 <p>Reference: </p><blockquote class="doxtable">
 <p>P. D. Lax, Weak solutions of nonlinear hyperbolic equations and their numerical computation, Communications on pure and applied mathematics 7 (1) (1954) 159–193. </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md425"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md429"></a>
 Initial Condition</h3>
 <p><img src="initial-1D_laxshocktube-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md426"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md430"></a>
 Result</h3>
 <p><img src="result-1D_laxshocktube-example.png" alt="" height="400" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md427"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md431"></a>
 2D Circular Blast with Two AMR Levels</h2>
 <p>A disc of gas at $(\rho, p) = (1, 1)$, radius 0.1, expands into gas at $(0.125, 0.1)$ (the 2D Sod explosion). By default the 128² grid carries two nested 2:1 levels on the shock and the contact (see <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>); <span class="tt">--no-amr -N &lt;N&gt;</span> runs the same blast on a uniform $N^2$ grid to the same time, $t = 0.15625$.</p>
 <p><span class="tt">check_blast.py</span> solves the radially symmetric problem on 16000 cells (second-order finite volume) and prints, per run, the L1 density error against it and the shock radius: </p><pre class="fragment">./mfc.sh run examples/2D_amr_blast_multilevel/case.py -t pre_process simulation -n 1
 python3 examples/2D_amr_blast_multilevel/check_blast.py &lt;run&gt; [&lt;run&gt; ...]
 </pre><p>The AMR run is as accurate as a uniform 512² grid (L1 5.5e-4 against 5.9e-4) and the shock radius agrees with the reference within a tenth of a cell. Results and limits (the AMR run aborts on an NVIDIA GPU, #2467): <a class="el" href="validation_blast.html" title="Validation: Circular Blast Wave">Validation: Circular Blast Wave</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md428"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md432"></a>
 Azimuthal Fourier conduction convergence (3D cylindrical)</h2>
 <p>Third member of the conduction verification set, after <span class="tt">examples/1D_conduction_convergence</span> (Cartesian) and <span class="tt">examples/2D_axisym_conduction_convergence</span> (radial, plus the axis cell). Both of those run at <span class="tt">p = 0</span> and therefore have no azimuthal direction at all. This case covers it.</p>
 <p>In 3D cylindrical mode (<span class="tt">grid_geometry == 3</span>) the third coordinate is the azimuth and <span class="tt">dz</span> is in <b>radians</b>, so the azimuthal term carries two metric factors, <span class="tt">(1/r^2) d2T/dtheta2</span>: one for the gradient and one for the divergence. <span class="tt">m_rhs.fpp</span> divides the conduction flux difference by <span class="tt">dz(l)</span> alone, so both factors have to come out of <span class="tt">grid_spacing</span> in <span class="tt">m_conduction.fpp</span>, which is why that direction uses <span class="tt">y_cc(y)**2 * (z_cc(z+1) - z_cc(z))</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md429"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md433"></a>
 Exact solution</h3>
 <p>Ideal gas, so <span class="tt">T = p / ((Gamma - 1) * rho * cv)</span>. Setting </p><pre class="fragment">rho(r, theta) = RHO0 / (1 + A (r/R)^2 cos(theta))
 </pre><p>at uniform pressure gives exactly </p><pre class="fragment">T(r, theta) = T0 (1 + A (r/R)^2 cos(theta)),   T0 = P0 / ((Gamma - 1) RHO0 cv),
@@ -1699,13 +1727,13 @@ Exact solution</h3>
 </pre><p>and the sum, <span class="tt">3 A T0 cos(theta) / R^2</span>, is <b>independent of <span class="tt">r</span></b>. At <span class="tt">t = 0</span> the velocity is zero and the pressure uniform, so every Euler flux and every cylindrical geometric source vanishes and the whole right-hand side is conduction: </p><pre class="fragment">(rho E(dt) - rho E(0)) / dt = k grad^2 T + O(dt).
 </pre><p>The radial half is reproduced <em>exactly</em> by the discretization: the 3D cylindrical <span class="tt">r</span>-grid is uniform (<span class="tt">m_grid.f90</span> only half-cells the axis for <span class="tt">grid_geometry == 2</span>), <span class="tt">T</span> is quadratic in <span class="tt">r</span>, and both the two-point face gradient and the two-point average of <span class="tt">F</span> are exact for that. Subtracting it therefore isolates the azimuthal half, and <span class="tt">compare_analytic.py</span> reports it ring by ring. Dropping either metric factor multiplies the azimuthal half by <span class="tt">r^2</span>, which no refinement removes.</p>
 <p>Boundaries: periodic in <span class="tt">x</span> and in <span class="tt">theta</span>, so the azimuthal direction has no boundary error at all. Excluded from the bulk error are cell <span class="tt">k = 0</span>, which reads the ghost across the axis (the documented non-converging axis error), and the two outermost cells: <span class="tt">k = NR-1</span> reads the mirrored wall ghost where <span class="tt">dT/dr</span> is not actually zero, and <span class="tt">k = NR-2</span> picks up an <span class="tt">O(dt)</span> share of that through the later Runge-Kutta stages.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md430"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md434"></a>
 Running</h3>
 <pre class="fragment">for np_ in 32 64 128 256; do
     NP=$np_ ./mfc.sh run examples/3D_cyl_azimuthal_conduction_convergence/case.py -n 1
     NP=$np_ ./build/venv/bin/python3 examples/3D_cyl_azimuthal_conduction_convergence/compare_analytic.py
 done
-</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md431"></a>
+</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md435"></a>
 Observed results</h3>
 <p><span class="tt">NR = 32</span>, <span class="tt">NX = 32</span>, exact <span class="tt">= 7.5e-01 cos(theta)</span>. The azimuthal truncation error of a centered second difference is <span class="tt">-dtheta^2/12</span> of the azimuthal half, i.e. <span class="tt">dtheta^2/36</span> of the total, and nothing else contributes:</p>
 <table class="markdownTable">
@@ -1729,7 +1757,7 @@ Observed results</h3>
 </table>
 <p>Flat across a 20x span in <span class="tt">r</span>, i.e. a 380x span in <span class="tt">r^2</span>. Refining <span class="tt">NR</span> at fixed <span class="tt">NP</span> leaves the bulk error unchanged (2.676e-04 at <span class="tt">NR = 32</span>, 2.656e-04 at <span class="tt">NR = 64</span>), confirming that the radial half contributes no error and that the table above is a pure azimuthal measurement.</p>
 <p>Without the <span class="tt">r^2</span> in <span class="tt">grid_spacing</span> the same <span class="tt">NP = 64</span> run gives a bulk L2 of 3.542e-01 and a ring-by-ring azimuthal ratio of 0.0088, 0.282, 1.063, 3.397 at those four radii &ndash; exactly <span class="tt">r^2</span>, and independent of resolution.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md432"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md436"></a>
 Premixed H2/Air Flame and a Vortex Ring (3D)</h2>
 <p>The 3D companion of <span class="tt">2D_flame_vortex_pair</span>: the same flame, mechanism, boundaries and fixed-dt numerics in a 3.2 mm cube, hit by a vortex ring (radius 0.4 mm, Gaussian core 0.15 mm, circulation 0.022 m^2/s, axis along x, centre at x = 0.9 mm). The ring's velocity is the exact axisymmetric Stokes stream function of its core. <span class="tt">pre_process</span> writes a uniform state and <span class="tt">ic3d.py</span> overwrites the restart file with the flame and the ring, so the run takes three commands and the case is not in the test suite. The restart file needs <span class="tt">parallel_io</span> (an MPI build). </p><pre class="fragment">./mfc.sh run examples/3D_flame_vortex_ring/case.py -n 1 -t pre_process -- --N 64
 python3 examples/3D_flame_vortex_ring/ic3d.py examples/3D_flame_vortex_ring
@@ -1738,7 +1766,7 @@ python3 examples/3D_flame_vortex_ring/analyze_fv3d.py RUN64 RUN128              
 </pre><p><span class="tt">analyze_fv3d.py</span> prints the H2O mass, the flame area (T = 1200 K isosurface) and the heat release at 40, 70 and 100 us, with the observed order and Richardson value for three grids (it needs scikit-image). <span class="tt">ic3d.py --gamma 0</span> with <span class="tt">--nyz 32</span> gives the flat-flame control.</p>
 <p>Run on an A100 at 32^3 to 20 us on <span class="tt">master</span> at 0cdfdf02a to check the three-command procedure (H2O mass 4.73474e-10 kg, flame area 1.02521e-5 m^2, heat release 59.59 W at 20 us). Convergence of the pre-merge study (64^3, 128^3, 256^3; not re-measured here) is in the page below: H2O mass orders 1.8 to 2.6, flame area order 2.0 at 70 us.</p>
 <p>Results and limits: <a class="el" href="validation_flame_vortex.html" title="Flame-vortex interaction">Flame-vortex interaction</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md433"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md437"></a>
 2D Inviscid Flow Around a Fixed Slip Cylinder: Mass Budget and Exact Vortex</h2>
 <p>An immersed-boundary cylinder with a slip wall (<span class="tt">patch_ib(1)slip = T</span>) in inviscid gas. Two checks of the ghost-cell wall, selected by <span class="tt">--mode</span>:</p>
 <ul>
@@ -1746,7 +1774,7 @@ python3 examples/3D_flame_vortex_ring/analyze_fv3d.py RUN64 RUN128              
 <li><span class="tt">vortex</span>: the steady isentropic vortex u_theta = M c0 R / r (stagnation state 1e5 Pa and 1.2 kg/m^3 at infinity) is an exact Euler solution tangent to the wall. The pressure and velocity errors in the cells next to the wall measure the ghost state: the curvature term of the ghost pressure, the image-point interpolation (<span class="tt">ib_ip_interp</span>) and the isentropic ghost density with a total-enthalpy tangential speed (<span class="tt">ib_slip_ccst</span>). The initial condition is an analytic patch, so this mode compiles its own <span class="tt">pre_process</span> and <span class="tt">simulation</span> and is not in the test suite.</li>
 </ul>
 <p><span class="tt">check_slip.py</span> reads the run and prints the numbers of the tables. The results, limits and the slip-wall cases that fail are on the <a class="el" href="validation_slip_walls.html" title="Validation: Slip Immersed Walls">Validation: Slip Immersed Walls</a> page.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md434"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md438"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_ibm_slip_cylinder/case.py -t pre_process simulation post_process -n 1 -- --steps 0 --cells_per_R 16 --half 8 --mass_relax 1
 python3 examples/2D_ibm_slip_cylinder/check_slip.py examples/2D_ibm_slip_cylinder --case-args '--steps 0 --cells_per_R 16 --half 8 --mass_relax 1'
@@ -1754,7 +1782,7 @@ python3 examples/2D_ibm_slip_cylinder/check_slip.py examples/2D_ibm_slip_cylinde
 ./mfc.sh run examples/2D_ibm_slip_cylinder/case.py -t pre_process simulation post_process -n 1 -- --mode vortex --mach 0.3 --cells_per_R 20 --ip_interp 2 --ccst
 python3 examples/2D_ibm_slip_cylinder/check_slip.py examples/2D_ibm_slip_cylinder --case-args '--mode vortex --mach 0.3 --cells_per_R 20 --ip_interp 2 --ccst'
 </pre><p>Each run writes into the example directory, so check it before the next one. <span class="tt">--steps 0</span> runs one flow-through of the box in <span class="tt">leak</span> mode; the default 100 fixed steps on 8 cells per radius is the CI-sized case. The suite runs it as <span class="tt">2D -&gt; IBM -&gt; Slip Cylinder -&gt; Mass Budget</span> (the golden holds the conservative fields; skipped in the single-precision lane). On an NVIDIA A100 <span class="tt">--mass_relax 1</span> had no effect in this case (see the page); the CPU result is the one in the tables.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md435"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md439"></a>
 Results</h3>
 <p>Gas mass of the fluid cells, change relative to the first save, one flow-through of a box of side 16 R (GNU 13, one rank, <span class="tt">master</span> at 0cdfdf02a):</p>
 <table class="markdownTable">
@@ -1772,11 +1800,11 @@ Results</h3>
 <td class="markdownTableBodyRight">32  </td><td class="markdownTableBodyLeft">1  </td><td class="markdownTableBodyRight">-1.0e-13  </td><td class="markdownTableBodyRight">-2.3e-13  </td></tr>
 </table>
 <p>See the page for the exact-vortex tables (M = 0.3 and 0.6, 10 to 40 cells per R, four option sets). The first-band pressure error of the M = 0.3 vortex at 10 / 20 / 40 cells per R is 3.28e-2 / 1.58e-2 / 6.38e-3 with the defaults and 4.51e-3 / 1.22e-3 / 2.40e-4 with <span class="tt">ib_ip_interp = 2</span> and <span class="tt">ib_slip_ccst = T</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md436"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md440"></a>
 2D Lumped Cylinder Cooling in a Gas Stream</h2>
 <p>A hot, inert cylinder (an immersed boundary with <span class="tt">thermal_bc = 3</span>) sits in a cold air stream. The body is one lumped solid: a single temperature <span class="tt">Twall</span>, advanced every step by the heat the gas takes from it, </p><pre class="fragment">m c_s dT/dt = Q_in + P - eps sigma A (T^4 - T_rad^4)
 </pre><p>with <span class="tt">Q_in</span> the energy flux through the faces between the body's cells and the gas (see <span class="tt">thermal_bc</span> in the case documentation). Here <span class="tt">P</span> (<span class="tt">heat_power</span>) and the radiation term are zero and the surface is inert, so the body only cools. <span class="tt">ib_heat_wrt</span> writes the heat rate and <span class="tt">Twall</span> of every step to <span class="tt">D/ib_heat.dat</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md437"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md441"></a>
 What it shows</h3>
 <ul>
 <li><span class="tt">Twall</span> falls from 900 K toward the 300 K stream as a roughly exponential relaxation, with the heat rate largest at the start.</li>
@@ -1785,43 +1813,43 @@ What it shows</h3>
 </ul>
 <p><img src="lumped_wall-2D_ibm_lumped_wall-example.png" alt="" height="400" class="inline"/></p>
 <p>Left: the wall temperature of the lumped body (solid) against the exponential estimate (dashed). Right: the heat the body loses per unit length. The first 0.1 ms is the cylinder meeting the gas: the heat rate rises as the thermal layer and the wake develop, then decays as the body cools. Over the 2 ms run the body goes from 899.9 K to 321.8 K and loses 0.583 J/m, and the step-by-step balance <span class="tt">m c_s dT = Q dt</span> closes to a largest per-step imbalance of 2.5e-10 J/m (run on an AMD MI250X; the plot is what <span class="tt">heat_balance.py</span> writes).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md438"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md442"></a>
 Setup</h3>
 <p>Air at 1 atm and 300 K flows at 20 m/s (Re_D about 800 at the film temperature) past a cylinder of diameter 2 mm and initial temperature 900 K. The gas is the reduced 11-species mechanism shared with <span class="tt">2D_ibm_reacting_surface</span>, with transport and species diffusion on and reactions off; the flow numerics are the ones of that example. The 20-flow-through run takes about 11000 steps on a 168 x 120 grid.</p>
 <p>The heat capacity is deliberately tiny. A real metal rod of this size cools over seconds, about 10^4 flow-through times; <span class="tt">case.py</span> instead sets <span class="tt">cp_solid</span> so the thermal time is a quarter of the simulated 2 ms, using a Churchill-Bernstein Nusselt number for the film coefficient, and prints the estimate. The dashed curve in the plot is that exponential. It is an order-of-magnitude estimate: the actual coefficient is not uniform around the cylinder and changes as the wake develops, so the computed curve is not expected to lie on it.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md439"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md443"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_ibm_lumped_wall/case.py -t pre_process simulation -n 1 -g 0 --gpu acc
 cd examples/2D_ibm_lumped_wall &amp;&amp; python3 heat_balance.py
 </pre><p>Use <span class="tt">--gpu mp</span> for an OpenMP-offload build, or drop the GPU flags on a CPU build. The plot is written to <span class="tt">lumped_wall-2D_ibm_lumped_wall-example.png</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md440"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md444"></a>
 Limitations</h3>
 <p>One temperature per body is valid only while the Biot number is small; the geometry and mass are fixed (no recession); the update is explicit; the body must be a non-moving circle, sphere or cylinder; and the chemistry module is required even though no reaction occurs. The balance has been checked against first-order estimates, not an analytic solution.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md441"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md445"></a>
 Cooling in a cross flow, against the time constant of the fixed-wall Nusselt number</h3>
 <p><span class="tt">examples/2D_ibm_cylinder_drag_nu</span> runs the same lumped body (<span class="tt">--thermal_bc 3 --rho_cs &lt;J/m^3/K&gt;</span>) in the Re 20 and 40 cross flow of that example, and <span class="tt">check_lumped_cooling.py</span> compares its decay with the time constant <span class="tt">rho_s c_s D^2 / (4 Nu k_f)</span> that the Nusselt number of two fixed-wall twin runs implies. The results are on the <a class="el" href="validation_wall_thermal.html" title="Validation: Solid-Wall Thermal Models">Validation: Solid-Wall Thermal Models</a> page.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md442"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md446"></a>
 1D Multi-Component Inert Shock Tube</h2>
 <p>Reference: </p><blockquote class="doxtable">
 <p>P. J. Martínez Ferrer, R. Buttay, G. Lehnasch, and A. Mura, “A detailed verification procedure for compressible reactive multicomponent Navier–Stokes solvers”, Computers &amp; Fluids, vol. 89, pp. 88–110, Jan. 2014. Accessed: Oct. 13, 2024. [Online]. Available: <a href="https://doi.org/10.1016/j.compfluid.2013.10.014">https://doi.org/10.1016/j.compfluid.2013.10.014</a> </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md443"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md447"></a>
 Initial Condition</h3>
 <p><img src="initial-1D_inert_shocktube-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md444"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md448"></a>
 Results</h3>
 <p><img src="result-1D_inert_shocktube-example.png" alt="" height="400" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md445"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md449"></a>
 Bow-Shock Stand-Off of a Cylinder and a Sphere, Mach 1.5-3</h2>
 <p>A fixed no-slip body (immersed boundary) in supersonic flow, an impulsive start with extrapolation on every face, inviscid. The detached bow shock settles at a stand-off distance from the body that depends on the Mach number and the body shape, and the resolution needed to place it is high. <span class="tt">standoff.py</span> measures the distance on the stagnation line (where the pressure first reaches the mean of the free-stream and post-shock pressures, scanning inward from the inflow) and compares it with Billig's correlation. <span class="tt">bodyfitted_sphere.py</span> is an independent reference: an axisymmetric Euler solver on a body-fitted polar mesh around the sphere (NumPy, no immersed boundary). The full results and limits are on the <a class="el" href="validation_standoff.html" title="Validation: Bow-Shock Stand-Off of a Cylinder and a Sphere">Validation: Bow-Shock Stand-Off of a Cylinder and a Sphere</a> page.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md446"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md450"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_ibm_cylinder_standoff/case.py -t pre_process simulation -n 1 --gpu -- \
     --dim 3 --cells_per_D 40 --steps 0 --tstar 40 --frames 8
 python3 examples/2D_ibm_cylinder_standoff/standoff.py examples/2D_ibm_cylinder_standoff
 python3 examples/2D_ibm_cylinder_standoff/bodyfitted_sphere.py --mach 2 --nr 160 --nphi 160
 </pre><p><span class="tt">--dim 2</span> is the cylinder (the default), <span class="tt">--dim 3</span> the sphere; <span class="tt">--mach</span>, <span class="tt">--xu</span>, <span class="tt">--xd</span> and <span class="tt">--hy</span> set the Mach number and the domain (a cylinder at Mach 1.5 needs <span class="tt">--xu 3.5</span>, because its shock stands about 1.5 D from the body). The output goes next to <span class="tt">case.py</span>: copy the directory for each run. A build without MPI adds <span class="tt">--serial_io</span>. Without arguments the case is the CI-sized test: the cylinder at Mach 2 with 16 cells per diameter in a 4 D box and 150 fixed steps, before the shock has settled; it runs in the suite as <span class="tt">2D -&gt; IBM -&gt; Bow Shock Standoff</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md447"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md451"></a>
 Results</h3>
 <p>NVIDIA A100, NVHPC 25.11, double precision, <span class="tt">master</span> at 0cdfdf02a. Sphere, inviscid, no-slip, <span class="tt">ib_ip_interp = 1</span>, domain [-1.5 D, 2.5 D] x [-2 D, 2 D]^2, run to t u/R = 40, the stand-off \(\Delta/R\) averaged over the last three of eight saves. The shock position oscillates by 0.003-0.008 R between saves at every grid. "Body-fitted" is <span class="tt">bodyfitted_sphere.py</span> at 160 x 160 cells (M 1.5: 0.6131, M 2: 0.3498, M 3: 0.2179).</p>
 <table class="markdownTable">
@@ -1846,13 +1874,13 @@ Results</h3>
 </table>
 <p>The body-fitted solver gives 0.3489 and 0.3498 R at M 2 on 80 and 160 cells (Billig is 8.8 % lower), 0.6130 and 0.6131 at M 1.5, and 0.2153 and 0.2179 at M 3 (not converged to better than about 1 %).</p>
 <p>The cylinder (<span class="tt">--dim 2</span>, GNU 13 CPU, run to t u/R = 60) does not settle in that time: at Mach 2 the stand-off is 1.414 R at 20 cells/D (Billig 1.241 R, +14.0 %), 1.464 R at 40 cells/D, still rising (1.425, 1.458, 1.508 R over the last three saves), and 1.377 R at 80 cells/D (+11.0 %, also still rising). The sphere is the validated quantity; the cylinder is the CI-sized regression case and a slower, larger-subsonic-region problem.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md448"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md452"></a>
 Limits</h3>
 <p>Resolution-limited, not a measurement problem: the shock stands 4-12 cells from the sphere at these grids. Mach 3 is unsteady (the stand-off oscillates by 0.007-0.036 R) and was not examined further. Inviscid only; no reacting variant (see <span class="tt">2D_ibm_reacting_surface</span>).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md449"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md453"></a>
 2D Power-Law (Shear-Thinning) Poiseuille Channel</h2>
 <p>Validates the <b>power-law term</b> of MFC's Herschel-Bulkley non-Newtonian viscosity against a closed-form analytic Poiseuille profile. Demonstrates the shear-thinning regime (<span class="tt">nn &lt; 1</span>): the velocity profile is blunter (flatter-topped) than a parabola.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md450"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md454"></a>
 Regime and parameters</h3>
 <p>Single Papanastasiou-regularized Herschel-Bulkley fluid with <b>no yield stress</b> (<span class="tt">tau0 = 0</span>), so the effective viscosity is the pure power law <span class="tt">mu = K*gamma_dot^(n-1)</span>, clamped to <span class="tt">[mu_min, mu_max]</span>:</p>
 <table class="markdownTable">
@@ -1870,30 +1898,30 @@ Regime and parameters</h3>
 <td class="markdownTableBodyNone"><span class="tt">fluid_pp(1)mu_min</span>/<span class="tt">mu_max</span>  </td><td class="markdownTableBodyNone"><span class="tt">1e-6</span> / <span class="tt">10.0</span>  </td><td class="markdownTableBodyNone">viscosity clamp  </td></tr>
 </table>
 <p>Driven by a constant body acceleration <span class="tt">g_x = 8e-2</span>, <span class="tt">rho = 1</span>, <span class="tt">pres = 10</span> (sound speed ~3.74), giving <span class="tt">u_max ~ 0.011</span> and Mach ~3e-3 (effectively incompressible). Channel <span class="tt">L_y = 0.2</span>, half-height <span class="tt">H = L_y/2 = 0.1</span>, no-slip walls at <span class="tt">y = 0, L_y</span>, periodic in <span class="tt">x</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md451"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md455"></a>
 Governing physics and analytic solution</h3>
 <p>Fully-developed steady channel flow balances the body force against the shear stress, <span class="tt">tau = rho*g*(H - y)</span>. With <span class="tt">tau = K*|du/dy|^n</span> (power law) the closed form is </p><pre class="fragment">u(y) = (n/(n+1)) * (rho*g/K)^(1/n) * ( H^((n+1)/n) - |y - H|^((n+1)/n) )
 </pre><p>(<span class="tt">n &lt; 1</span> blunt/flat-topped; <span class="tt">n = 1</span> parabola; <span class="tt">n &gt; 1</span> pointed). For <span class="tt">n &lt; 1</span> the viscosity diverges at the shear-free centerline, so any regularized solver caps it there; the near-wall momentum balance <span class="tt">K*|du/dy|^n = rho*g*(H-y)</span> is the cleanest pointwise correctness test and holds regardless of the cap.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md452"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md456"></a>
 How to run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_poiseuille_nn/case.py -n 2
 python examples/2D_poiseuille_nn/compare_analytic.py
-</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md453"></a>
+</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md457"></a>
 Validation result</h3>
 <p>Relative L2 error vs. the analytic power-law profile: <b>0.68%</b> (2-rank run, steady state confirmed). The local momentum balance holds to ~0.1% across the channel, and the profile bluntness (mean/peak = <b>0.706</b>) matches the <span class="tt">n = 0.7</span> theory <span class="tt">(n+1)/(2n+1) = 0.708</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md454"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md458"></a>
 References</h3>
 <ul>
 <li>Papanastasiou, T. C. (1987). Flows of materials with yield. <em>J. Rheol.</em> 31, 385.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md455"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md459"></a>
 2D Moving Immersed Boundary: Gas-Mass Budget and Galilean Twin</h2>
 <p>A circle translates through gas at rest in a doubly periodic box (non-dimensional ideal gas, no chemistry), and the same circle is held while the gas streams past it at the same relative speed (the Galilean twin). In the closed box the gas mass is constant, so whatever the box gains is created by the body: a ghost-cell immersed boundary does not conserve mass at a moving wall, because gas flows through the faces between the fluid and the body into ghost cells whose values are then overwritten, and cells change side as the body moves. <span class="tt">ib_mass_relax</span> (default 30 for a moving body) takes that mass back. The twin checks the conducted heat and the force of the moving body against the held one. The full results and limits are on the <a class="el" href="validation_moving_body_budget.html" title="Validation: Moving-Body Mass Budget and Galilean Twin">Validation: Moving-Body Mass Budget and Galilean Twin</a> page.</p>
 <p><span class="tt">check_budget.py</span> reads the run directory: </p><pre class="fragment">check_budget.py mass RUN ...                       gas mass (cells outside the body) at every save, and the steady
                                                    rate in % of the gas per diameter travelled after the first diameter
 check_budget.py twin --moving RUN --fixed RUN      moving/fixed ratio of the conducted heat (from the temperature field) and of
                                                    F_x (ib_forces.dat), and the RMS of F_moving(t) - F_fixed(t)
-</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md456"></a>
+</pre><h3 class="doxsection"><a class="anchor" id="autotoc_md460"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/2D_ibm_moving_mass_budget/case.py -t pre_process simulation -n 1 --gpu -- \
     --cells_per_D 24 --mach 0.3 --box 5 --travel 6 --nsave 24 --relax 0
@@ -1902,7 +1930,7 @@ python3 examples/2D_ibm_moving_mass_budget/check_budget.py mass examples/2D_ibm_
 ... -- (the same) --frame fixed
 python3 examples/2D_ibm_moving_mass_budget/check_budget.py twin --moving &lt;moving run&gt; --fixed &lt;fixed run&gt;
 </pre><p>Without arguments the case is the CI-sized test: 24 cells per diameter in a box of 5 D, 100 fixed steps (a quarter of a diameter of travel). It runs in the suite as <span class="tt">2D -&gt; IBM -&gt; Moving Circle -&gt; Mass Budget</span> (and <span class="tt">-&gt; Cold Wall</span>, the viscous isothermal twin). A build without MPI needs <span class="tt">--serial_io</span>; the checker then reads <span class="tt">p_all/</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md457"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md461"></a>
 Results</h3>
 <p>GNU 13 CPU, double precision, <span class="tt">master</span> at 0cdfdf02a. Inviscid, Mach 0.3, box 5 D, 6 D travelled, 24 saves, inverse-distance image points (<span class="tt">ib_ip_interp = 1</span>). Steady rate of the gas mass, % of the gas per diameter travelled (least squares after the first D), and the total change after 6 D:</p>
 <table class="markdownTable">
@@ -1930,10 +1958,10 @@ Results</h3>
 <td class="markdownTableBodyRight">0.2  </td><td class="markdownTableBodyRight">32  </td><td class="markdownTableBodyRight">0.894  </td><td class="markdownTableBodyRight">0.928  </td><td class="markdownTableBodyRight">0.784  </td><td class="markdownTableBodyRight">0.785  </td></tr>
 </table>
 <p>The heat of a wall close to the gas temperature agrees with its twin within 1 % with the correction; the force differs by 2 %. A cold wall (0.2 of the gas temperature) is not like for like: the conducted heat is 18 % low at 16 cells/D and 7 % at 32, and the force of the moving body differs from its twin by tens of percent with no consistent sign. See the page for the causes.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md458"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md462"></a>
 Limits</h3>
 <p>The box is closed and the body is a prescribed (kinematic) circle: this checks conservation and Galilean invariance, not a drag or heat-transfer value against a measurement. Not run here: reacting moving bodies and the 3D particle array (the examples <span class="tt">2D_ibm_wall_mass_budget</span> and <span class="tt">2D_ibm_reacting_surface</span> hold the fixed-body budget).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md459"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md463"></a>
 3D Soft-Sphere Collision of a Heavy Sphere with a Wall</h2>
 <p>A sphere (R = 5 m, mass 1e6, heavy enough that the gas force is negligible) moves at 3.9 m/s toward the wall <span class="tt">y = 0</span> (<span class="tt">bc_ybeg = -15</span>) and rebounds under <span class="tt">collision_model = 1</span>. For a homogeneous sphere on a fixed wall with Coulomb friction coefficient mu and normal restitution e, rigid-body impact theory (Maw et al. <a class="el" href="citelist.html#CITEREF_maw1976">[54]</a>) gives, for incoming normal and tangential speeds v_n and v_t:</p>
 <ul>
@@ -1969,49 +1997,63 @@ Limits</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">0.8  </td><td class="markdownTableBodyNone">-1.54 %  </td><td class="markdownTableBodyNone">not run  </td><td class="markdownTableBodyNone">-0.37 %  </td></tr>
 </table>
+<p>With <span class="tt">--wall-bc -2</span> the face y = 0 is reflective (a symmetry plane). The sphere then meets its mirror image: the image contact has half the effective mass, twice the overlap and twice the closing speed, so the normal force equals the wall's, and the image's surface moves with the body's along the face, so there is no friction. Measured on an MI300A (CCE 19, OpenMP offload), same setup:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Case  </th><th class="markdownTableHeadNone">slip wall (<span class="tt">-15</span>)  </th><th class="markdownTableHeadNone">reflective (<span class="tt">-2</span>)  </th><th class="markdownTableHeadNone">expected  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">normal, e = 0.5, 20 steps: e_n  </td><td class="markdownTableBodyNone">0.47651  </td><td class="markdownTableBodyNone">0.47651  </td><td class="markdownTableBodyNone">0.5 (same discretisation error)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">normal, e = 0.5, 80 steps: e_n  </td><td class="markdownTableBodyNone">0.49420  </td><td class="markdownTableBodyNone">0.49420  </td><td class="markdownTableBodyNone">0.5  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">normal, e = 0.8, 20 steps: e_n  </td><td class="markdownTableBodyNone">0.78767  </td><td class="markdownTableBodyNone">0.78767  </td><td class="markdownTableBodyNone">0.8  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">50 deg, e = 0.98: <span class="tt">vx_out</span> (slip with mu = 0, reflective with mu = 0.092)  </td><td class="markdownTableBodyNone">2.987518  </td><td class="markdownTableBodyNone">2.987518  </td><td class="markdownTableBodyNone">2.98757 (v_t unchanged)  </td></tr>
+</table>
+<p>A sphere of mass 3000 (the gas force now matters) over the reflective face and the same sphere paired with its mirror image in a domain twice as tall, with slip walls far away, follow the same path: velocities agree to 1.7e-5 of the impact speed and centroids to 2e-9 R.</p>
 <p>The restitution error is first order in the steps per collision (it halves at each doubling). At the default 20 steps expect a few percent at low e. Its size and sign depend on where in a step the contact begins: an earlier run with the contact beginning on a step boundary gave +2.17 % and +0.69 % for e = 0.5 and 0.8 at 20 steps. The test registration therefore starts the contact half a step into a step, which keeps the contact timing the same on every compiler.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md460"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md464"></a>
 Run</h3>
 <pre class="fragment">./mfc.sh run examples/3D_mibm_wall_collision/case.py -t pre_process simulation -n 1 --gpu mp
 python3 examples/3D_mibm_wall_collision/check_collision.py examples/3D_mibm_wall_collision
-</pre><p><span class="tt">case.py</span> takes <span class="tt">--angle</span>, <span class="tt">--e</span>, <span class="tt">--mu</span>, <span class="tt">--speed</span>, <span class="tt">--cells</span>, <span class="tt">--steps-per-collision</span>, <span class="tt">--lead-steps</span> and <span class="tt">--weno_order</span>. The suite registers the normal impact and the 50 degree sliding impact as <span class="tt">3D -&gt; IBM -&gt; Wall Collision -&gt; ...</span>. The sticking case is not a golden: where the contact point stops sliding, the friction direction is the sign of a velocity that goes to zero, so the rebound depends on round-off. The tests are skipped in the single-precision lane, where one-step shifts of the contact onset flip the rebound.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md461"></a>
+</pre><p><span class="tt">case.py</span> takes <span class="tt">--angle</span>, <span class="tt">--e</span>, <span class="tt">--mu</span>, <span class="tt">--wall-bc</span>, <span class="tt">--speed</span>, <span class="tt">--cells</span>, <span class="tt">--steps-per-collision</span>, <span class="tt">--lead-steps</span> and <span class="tt">--weno_order</span>. The suite registers the normal impact, the 50 degree sliding impact and the 50 degree impact on a reflective face as <span class="tt">3D -&gt; IBM -&gt; Wall Collision -&gt; ...</span>. The sticking case is not a golden: where the contact point stops sliding, the friction direction is the sign of a velocity that goes to zero, so the rebound depends on round-off. The tests are skipped in the single-precision lane, where one-step shifts of the contact onset flip the rebound.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md465"></a>
 Limits</h3>
 <p>One sphere against a wall, at 3.9 m/s and three angles. Body-body collisions, spin and other speeds are not covered. The collision force is first order in the time step; this check does not separate the force evaluation from the detection. The <span class="tt">3D_mibm_sphere_head_on_collision</span> example places the start position with <span class="tt">sin(angle)</span> in both offsets, where a straight approach needs <span class="tt">cos(angle)</span> for the y offset; this example uses <span class="tt">cos</span>. See <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md462"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md466"></a>
 IBM Bow Shock (3D)</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md463"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md467"></a>
 Final Condition</h3>
 <p><img src="result-3D_ibm_bowshock-example.png" alt="" height="400" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md464"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md468"></a>
 Rayleigh-Taylor Instability (3D)</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md465"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md469"></a>
 Final Condition and Linear Theory</h3>
 <p><img src="final_condition-3D_rayleigh_taylor-example.png" alt="" height="400" class="inline"/> <img src="linear_theory-3D_rayleigh_taylor-example.png" alt="" height="400" class="inline"/></p>
 <p><span class="tt">mpp_lim</span> is off: this case runs without it, and it breaks pressure equilibrium at material interfaces (see <span class="tt">mpp_lim</span> in <a class="el" href="case.html" title="Case Files">Case Files</a>).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md466"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md470"></a>
 Shu-Osher problem (1D)</h2>
 <p>Reference: </p><blockquote class="doxtable">
 <p>C. W. Shu, S. Osher, Efficient implementation of essentially non-oscillatory shock-capturing schemes, Journal of Computational Physics 77 (2) (1988) 439–471. doi:10.1016/0021-9991(88)90177-5. </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md467"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md471"></a>
 Initial Condition</h3>
 <p><img src="initial-1D_shuosher_old-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md468"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md472"></a>
 Result</h3>
 <p><img src="result-1D_shuosher_old-example.png" alt="" height="400" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md469"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md473"></a>
 Perfectly Stirred Reactor</h2>
 <p>Reference: </p><blockquote class="doxtable">
 <p>G. B. Skinner and G. H. Ringrose, “Ignition Delays of a Hydrogen—Oxygen—Argon Mixture at Relatively Low Temperatures”, J. Chem. Phys., vol. 42, no. 6, pp. 2190–2192, Mar. 1965. Accessed: Oct. 13, 2024. </p>
 </blockquote>
 <p><img src="result-nD_perfect_reactor-example.png" alt="" height="400" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md470"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md474"></a>
 Validation</h3>
 <p>After running the simulation, compare MFC species mass fractions and induction time against a Cantera 0-D ideal-gas reactor reference:</p>
 <div class="fragment"><div class="line">python analyze.py</div>
 </div><!-- fragment --><p>This reads the Silo output, runs an equivalent Cantera reactor, prints the induction times (Skinner et al. / Cantera / (Che)MFC), and saves <span class="tt">plots-nD_perfect_reactor-example.png</span>. All dependencies are installed automatically by the MFC toolchain.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md471"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md475"></a>
 Isentropic vortex through AMR blocks</h2>
 <p>Shu's isentropic vortex ( \(\epsilon = 5\), \(\gamma = 1.4\)) carried by a uniform stream \(u = 1\) across a periodic \([-10, 10]^2\), from \(x = -3\) to \(x = 3\) at \(t = 6\). The exact solution is the initial vortex translated, so the density error at the end measures the accuracy of the coarse/fine coupling for a smooth flow. Every level starts from the exact cell averages of the conserved variables (3x3-point Gauss in the patch expressions, which use <span class="tt">dx</span>, <span class="tt">dy</span>).</p>
 <ul>
@@ -2026,14 +2068,14 @@ Isentropic vortex through AMR blocks</h2>
 <div class="line">python3 examples/2D_amr_isentropic_vortex/check_vortex.py &lt;run directories in increasing N&gt;</div>
 </div><!-- fragment --><p>The checkers import <span class="tt">mfc.viz</span>, so run them in MFC's Python environment (<span class="tt">source build/venv/bin/activate</span> after any <span class="tt">./mfc.sh</span> command).</p>
 <p>Each run writes next to <span class="tt">case.py</span>: copy the directory per run. Results and limits: the AMR section of the validation page.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md472"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md476"></a>
 2D Shock–Particle Curtain Interaction</h2>
 <p>A Mach 1.66 planar shock, held by a Dirichlet inflow, hits a 2 mm thick curtain of glass particles (radius 57.5 µm, volume fraction 0.21) in 82.7 kPa air between slip walls. It uses the Euler-Lagrange solid-particle solver (<span class="tt">particles_lagrange</span>) with two-way coupling, Osnes quasi-steady drag, pressure-gradient force and added mass.</p>
 <p>The setup follows the multiphase shock tube experiment of Wagner et al. (2012): </p><blockquote class="doxtable">
 <p>J. L. Wagner, S. J. Beresh, S. P. Kearney, W. M. Trott, J. N. Castaneda, B. O. Pruett, and M. R. Baer, "A multiphase shock tube for shock wave interactions with dense particle fields", Experiments in Fluids, vol. 52, no. 6, pp. 1507–1517, 2012. <a href="https://doi.org/10.1007/s00348-012-1272-x">https://doi.org/10.1007/s00348-012-1272-x</a> </p>
 </blockquote>
 <p><span class="tt">gen_particles.py</span> writes the particles (seeded, uniform in the curtain band) to <span class="tt">input/particles.dat</span>; <span class="tt">case.py</span> calls it when pre_process runs, or run it yourself with <span class="tt">python3 gen_particles.py</span>. In 2D each particle stands for a slab of depth <span class="tt">charwidth</span>, so projected particles may overlap.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md473"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md477"></a>
 Result</h3>
 <p>Density-gradient schlieren |∇ρ|/ρ with the particles (white) at t = 500 µs.</p>
 <p><img src="result-2D_particle_curtain-example.png" alt="" class="inline"/></p>

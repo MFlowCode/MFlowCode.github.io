@@ -158,6 +158,7 @@ var namespaces_dup =
       [ "ib_cuboid", "namespacem__constants.html#a1ac8b5606c4931e5d9f8dc689cf3a540", null ],
       [ "ib_cylinder", "namespacem__constants.html#af77013ae0d43692c334a63867a5d8d36", null ],
       [ "ib_ellipse", "namespacem__constants.html#a80458b2f664e9b1598f1e3b417d1c277", null ],
+      [ "ib_ellipsoid", "namespacem__constants.html#ae22203363f311beec3255cb2527b81c0", null ],
       [ "ib_model_2d", "namespacem__constants.html#a89fd24b3eb6034e28225677b31afd5a3", null ],
       [ "ib_model_3d", "namespacem__constants.html#a40e663e4e804a2225eaf738a52c7d798", null ],
       [ "ib_rectangle", "namespacem__constants.html#abbaa304e0b29ee3faec2375a619e616c", null ],
@@ -165,6 +166,7 @@ var namespaces_dup =
       [ "ib_state_nfields", "namespacem__constants.html#a22274c00c0b2c3406cb739c0a5c491b4", null ],
       [ "icpp_2d_modal", "namespacem__constants.html#a2b8832f25a55af96459facb9fac0b8bf", null ],
       [ "icpp_3d_varcircle", "namespacem__constants.html#a65d01fd283992213ba5cd8414f259ef8", null ],
+      [ "icpp_airfoil", "namespacem__constants.html#abdaefbbe56118dca9d79040c0e9a0d73", null ],
       [ "icpp_bubble_pulse", "namespacem__constants.html#a90c767f4a6aedcfded1d7402c881ee02", null ],
       [ "icpp_circle", "namespacem__constants.html#a5251ea570ab9791d5e836622ccda05a9", null ],
       [ "icpp_cuboid", "namespacem__constants.html#a328990583de6f031a053afc5a6d92170", null ],
@@ -787,7 +789,9 @@ var namespaces_dup =
       [ "f_is_inside_cuboid", "namespacem__patch__geometries.html#a488e8317d848547d5652b53bafabd1fa", null ],
       [ "f_is_inside_cylinder", "namespacem__patch__geometries.html#a4f236151439e8fe80d81a54b3300dd12", null ],
       [ "f_is_inside_ellipse", "namespacem__patch__geometries.html#ab3f1c9d66160b9f49a9170ee2a4e2502", null ],
-      [ "f_is_inside_sphere", "namespacem__patch__geometries.html#a057b01b6ea14457a8c272602d0cda0ba", null ]
+      [ "f_is_inside_ellipsoid", "namespacem__patch__geometries.html#a0b3cd1025748202bf7f032b2d36b5307", null ],
+      [ "f_is_inside_sphere", "namespacem__patch__geometries.html#a057b01b6ea14457a8c272602d0cda0ba", null ],
+      [ "s_build_airfoil_grid", "namespacem__patch__geometries.html#ab0f3cc8c28684e5296363abedd9639a2", null ]
     ] ],
     [ "m_phase_change", "namespacem__phase__change.html", [
       [ "s_compute_ptg_residual", "namespacem__phase__change.html#a9259d42615856a835e1b10ab12e81b41", null ],

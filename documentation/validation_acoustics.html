@@ -157,11 +157,11 @@ $(function(){initNavTree('validation_acoustics.html','',''); });
   <div class="headertitle"><div class="title">Validation: Acoustic Sources </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md812"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md816"></a>
 Acoustic sources: planar pulses and a focused transducer</h1>
 <p><b>Status:</b> validated for 1D planar sources. The emitted pulses arrive on time and converge to linear acoustics at third order, down to a floor of about 2e-4. <b>Code:</b> <span class="tt">master</span> at 3e4c53258 with the stage-time fix of <a href="https://github.com/MFlowCode/MFC/issues/2462">#2462</a>. <b>Examples:</b> <span class="tt">examples/1D_acoustic_gauss_sigmatime</span>, <span class="tt">examples/1D_acoustic_gauss_sigmadist</span>, <span class="tt">examples/1D_acoustic_sine_frequency</span>, <span class="tt">examples/1D_acoustic_dipole</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a> and <a class="el" href="validation_coordinates.html" title="Validation: Cylindrical Coordinates and Stretched Grids">Validation: Cylindrical Coordinates and Stretched Grids</a> (the same pulse on a stretched grid).</p>
 <p>The tables were measured on the CPU with NVHPC 25.11 (one rank, double precision), except the stage-time rows of the time-step refinement, which ran on the A100. On an NVIDIA A100 (NVHPC 25.5, OpenACC) the 400-cell Gaussian run and the dipole deck give the CPU values to the digits shown.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md813"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md817"></a>
 Source model</h2>
 <p>The source adds \(S = \mathrm{mag}\,g(t)\,f(\mathbf{x})\) to the momentum along the emission direction, \(S/c\) to the mass and \(S c/(\gamma - 1)\) to the energy, so \(\partial_t p = c S\) and only the invariant travelling along the emission direction, \(p + \rho c u\), is driven. With <span class="tt">dipole = T</span> the mass and energy terms are doubled and the momentum term is dropped, so both invariants are driven and two pulses of the same sign leave the source, one each way. In 1D (<span class="tt">support = 1</span>) the support \(f\) is a Gaussian of standard deviation \(1.25\Delta x\) normalized to unit integral, and linear acoustics gives, away from the support, </p><p class="formulaDsp">
 \[ p&#39;(x, t) = \mathrm{mag} \sum_j f_j \Delta x_j\, g\big(t - t_d - |x - x_j|/c\big), \]
@@ -225,7 +225,7 @@ Planar Gaussian and sine pulses</h2>
 </table>
 <p>The step-start source time made the whole solution first order in \(\Delta t\). With the stage times the time error of WENO5-M falls at second to third order. With TENO (<span class="tt">teno_CT</span> = 1e-8) it stays at the 1e-4 level and does not fall regularly, consistent with the stencil selection switching between runs of different \(\Delta t\); that was not traced further.</p>
 <p>Limits: 1D planar sources only on this page; two linear amplitudes (1 Pa and 1e3 Pa on 1e5 Pa); the square and broadband pulses (<span class="tt">pulse = 3, 4</span>) and the 2D and 3D planar supports are not checked. Multifluid sources are the subject of <a href="https://github.com/MFlowCode/MFC/issues/1921">#1921</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md814"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md818"></a>
 Focused transducer</h2>
 <p>The axisymmetric focused transducer (<span class="tt">support = 6</span>, <span class="tt">examples/2D_acoustic_support6_axisym</span>) is on validation_coordinates: its focal peak pressure converges to the exact on-axis solution of a spherical cap (−0.4 % at the finest grid) and arrives on time (the 1.5 \(\Delta t\) lag measured before the fix was \(\Delta t/2\) of source time and \(\Delta t\) of probe time axis in the checker).</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-acoustics-run"></a>

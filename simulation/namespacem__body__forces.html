@@ -177,15 +177,15 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a418c876a8a4e110aec2d4754123b1311"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the body force of Wei &amp; Freund (JFM, 2005).  <br /></td></tr>
 <tr class="memitem:ad7fa644abec73f19de32e59aa7d4a7f7" id="r_ad7fa644abec73f19de32e59aa7d4a7f7"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad7fa644abec73f19de32e59aa7d4a7f7">s_compute_mixture_density</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, bounds)</td></tr>
 <tr class="memdesc:ad7fa644abec73f19de32e59aa7d4a7f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the mixture density at each cell center.  <br /></td></tr>
-<tr class="memitem:ab360b8ac3779a8dbffcc6301e14ec77b" id="r_ab360b8ac3779a8dbffcc6301e14ec77b"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab360b8ac3779a8dbffcc6301e14ec77b">s_compute_body_forces_rhs</a> (q_prim_vf, <a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, rhs_vf, bounds, q_t_sf)</td></tr>
-<tr class="memdesc:ab360b8ac3779a8dbffcc6301e14ec77b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the body force source terms for momentum and energy equations.  <br /></td></tr>
+<tr class="memitem:a8a252017f5b7cb68e75a1b3676856b81" id="r_a8a252017f5b7cb68e75a1b3676856b81"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a8a252017f5b7cb68e75a1b3676856b81">s_compute_body_forces_rhs</a> (q_prim_vf, <a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, rhs_vf, bounds, marks, q_t_sf)</td></tr>
+<tr class="memdesc:a8a252017f5b7cb68e75a1b3676856b81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the body force source terms for momentum and energy equations.  <br /></td></tr>
 <tr class="memitem:a5b334b27d585d11c6f7a45291271bef0" id="r_a5b334b27d585d11c6f7a45291271bef0"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a5b334b27d585d11c6f7a45291271bef0">s_compute_mts_terms</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_t_sf)</td></tr>
 <tr class="memdesc:a5b334b27d585d11c6f7a45291271bef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source terms of the thermally developed state, psi = T - T_s, central in x: g1 = rho cp u psi - d(lam psi)/dx - lam dpsi/dx, g2 = lam psi, for every cell. The applied source S = beta (g1 + beta g2) and the controller's A1 = sum(g1 dV), A2 = sum(g2
 dV) share them.  <br /></td></tr>
-<tr class="memitem:a5e32691a145c9153e9e088af725cb1eb" id="r_a5e32691a145c9153e9e088af725cb1eb"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a5e32691a145c9153e9e088af725cb1eb">s_remove_mts_dissipation</a> (q_prim_vf, q_t_sf, rhs_vf, dqx_vf, dqy_vf, dqz_vf)</td></tr>
-<tr class="memdesc:a5e32691a145c9153e9e088af725cb1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">With mean_temp_wall, remove the viscous dissipation Phi = tau : grad u (cell-centre gradients of the viscous stresses) from the energy of each fluid cell: the developed state T_s + psi exp(-beta x) excludes it (Patankar et al. 1977), and the controller would otherwise remove it through the mode, biasing Nu and cooling a fast core without bound (#2418). The shear viscosity is the one the viscous fluxes use: Cantera's mixture average at the cell's T and Y with chemistry.  <br /></td></tr>
-<tr class="memitem:ad30d63d19e73248a6a01a62f2ce39c3e" id="r_ad30d63d19e73248a6a01a62f2ce39c3e"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ad30d63d19e73248a6a01a62f2ce39c3e">s_apply_bodyforces</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_prim_vf_in, rhs_vf_in, ldt, q_t_sf)</td></tr>
-<tr class="memdesc:ad30d63d19e73248a6a01a62f2ce39c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the body forces source term at each Runge-Kutta stage.  <br /></td></tr>
+<tr class="memitem:a55b546890abc9056a0262775a613acf2" id="r_a55b546890abc9056a0262775a613acf2"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a55b546890abc9056a0262775a613acf2">s_remove_mts_dissipation</a> (q_prim_vf, q_t_sf, rhs_vf, dqx_vf, dqy_vf, dqz_vf, marks)</td></tr>
+<tr class="memdesc:a55b546890abc9056a0262775a613acf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">With mean_temp_wall, remove the viscous dissipation Phi = tau : grad u (cell-centre gradients of the viscous stresses) from the energy of each fluid cell: the developed state T_s + psi exp(-beta x) excludes it (Patankar et al. 1977), and the controller would otherwise remove it through the mode, biasing Nu and cooling a fast core without bound (#2418). The shear viscosity is the one the viscous fluxes use: Cantera's mixture average at the cell's T and Y with chemistry.  <br /></td></tr>
+<tr class="memitem:a46b85693adf4283dc698d99194967710" id="r_a46b85693adf4283dc698d99194967710"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a46b85693adf4283dc698d99194967710">s_apply_bodyforces</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_prim_vf_in, rhs_vf_in, ldt, on_block, q_t_sf)</td></tr>
+<tr class="memdesc:a46b85693adf4283dc698d99194967710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the body forces source term at each Runge-Kutta stage.  <br /></td></tr>
 <tr class="memitem:a50eae5fd4940e011039d3ec6e9e5bd18" id="r_a50eae5fd4940e011039d3ec6e9e5bd18"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a50eae5fd4940e011039d3ec6e9e5bd18">s_apply_synthetic_turbulence_force</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_prim_vf_in, rhs_vf_in, ldt)</td></tr>
 <tr class="memdesc:a50eae5fd4940e011039d3ec6e9e5bd18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the synthetic turbulence forcing to the momentum and energy over the stage's local dt.  <br /></td></tr>
 <tr class="memitem:a9593ac2c8bd70031af48de04fea5f6d8" id="r_a9593ac2c8bd70031af48de04fea5f6d8"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9593ac2c8bd70031af48de04fea5f6d8">s_open_history</a> (unit, fname)</td></tr>
@@ -194,7 +194,7 @@ dV) share them.  <br /></td></tr>
 <tr class="memdesc:a97f9792833a46866ce1d7f98b10737e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integral (deadbeat for G = 1 and a constant load) update of a mean source s holding a fluid-mean quantity y at y_target: s += (G/dt) c (y_target - 2y^n + y^(n-1)), c the source-to-y capacity. y_old carries y^(n-1) between steps.  <br /></td></tr>
 <tr class="memitem:ab60a9148215d63dfd6a5ec6ec125b4a6" id="r_ab60a9148215d63dfd6a5ec6ec125b4a6"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab60a9148215d63dfd6a5ec6ec125b4a6">s_update_mean_sources</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_t_sf, t_step)</td></tr>
 <tr class="memdesc:ab60a9148215d63dfd6a5ec6ec125b4a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Once per step, fluid-cell averages driving the mean sources (sums over fluid cells). Mean pressure gradient: bulk mass flux Q_i = sum(rho u_i dV)/sum(dV), controlled to <a class="el" href="namespacem__global__parameters__common.html#aa2b9a473f29904ba40aed6049284d18c">mean_mflux(i)</a> by -dP/dx; logged to mean_dpdx.dat. Thermostat: mass-averaged temperature T_b = sum(rho T dV)/sum(rho dV), controlled to mean_temp by the heat source with capacity rho c_v (fluid mean); logged to mean_temp.dat with the mixing-cup T_m = sum(rho u_1 T dV)/sum(rho u_1 dV) and the fluid volume. With mean_temp_wall, the controller holds T_m instead and beta solves source total = beta (A1 + beta A2), A1 = sum(rho cp u_1 psi
-dV), A2 = sum(lam psi dV), psi = T - T_s, with A1 including the discrete conduction terms of the applied source; beta, A1, A2 are logged too.  <br /></td></tr>
+dV), A2 = sum(lam psi dV), psi = T - T_s, with A1 including the discrete conduction terms of the applied source; beta, A1, A2 are logged too. Under AMR the sums run over level 0, whose covered cells hold the fold of the fine state: exact for the momentum, mass and volume sums, second order for the temperature.  <br /></td></tr>
 <tr class="memitem:a68d941c7ca102fa11d8551de404c0cb9" id="r_a68d941c7ca102fa11d8551de404c0cb9"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a68d941c7ca102fa11d8551de404c0cb9">s_compute_synthetic_forces_rhs</a> (q_prim_vf, <a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, rhs_vf)</td></tr>
 <tr class="memdesc:a68d941c7ca102fa11d8551de404c0cb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the synthetic turbulence RHS contribution.  <br /></td></tr>
 <tr class="memitem:adf9ca798003a8cc4fb2c278fd9756ce0" id="r_adf9ca798003a8cc4fb2c278fd9756ce0"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#adf9ca798003a8cc4fb2c278fd9756ce0">s_finalize_body_forces_module</a></td></tr>
@@ -352,8 +352,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ad30d63d19e73248a6a01a62f2ce39c3e" name="ad30d63d19e73248a6a01a62f2ce39c3e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad30d63d19e73248a6a01a62f2ce39c3e">&#9670;&#160;</a></span>s_apply_bodyforces()</h2>
+<a id="a46b85693adf4283dc698d99194967710" name="a46b85693adf4283dc698d99194967710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b85693adf4283dc698d99194967710">&#9670;&#160;</a></span>s_apply_bodyforces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -381,6 +381,11 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>on_block</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>&#160;)</td>
         </tr>
       </table>
@@ -390,21 +395,22 @@ Here is the caller graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">ldt</td><td>local dt </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">q_t_sf</td><td>absent in the AMR fine advance (mean_temp: no amr) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">on_block</td><td>a fine block: ib_markers_fine </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">q_t_sf</td><td>read with mean_temp_wall only </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02170">2170</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02173">2173</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ad30d63d19e73248a6a01a62f2ce39c3e_cgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a46b85693adf4283dc698d99194967710_cgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ad30d63d19e73248a6a01a62f2ce39c3e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a46b85693adf4283dc698d99194967710_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -446,7 +452,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02231">2231</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02239">2239</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -455,7 +461,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a50eae5fd4940e011039d3ec6e9e5bd18_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a50eae5fd4940e011039d3ec6e9e5bd18_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -485,11 +491,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the acceleration at time t. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01341">1341</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01342">1342</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ab227c5ae90649946f0090c234e5d0163_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ab227c5ae90649946f0090c234e5d0163_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -523,17 +529,17 @@ Here is the caller graph for this function:</div>
 
 <p>Apply the body force of Wei &amp; Freund (JFM, 2005). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01381">1381</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01382">1382</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a418c876a8a4e110aec2d4754123b1311_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a418c876a8a4e110aec2d4754123b1311_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ab360b8ac3779a8dbffcc6301e14ec77b" name="ab360b8ac3779a8dbffcc6301e14ec77b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab360b8ac3779a8dbffcc6301e14ec77b">&#9670;&#160;</a></span>s_compute_body_forces_rhs()</h2>
+<a id="a8a252017f5b7cb68e75a1b3676856b81" name="a8a252017f5b7cb68e75a1b3676856b81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a252017f5b7cb68e75a1b3676856b81">&#9670;&#160;</a></span>s_compute_body_forces_rhs()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -561,23 +567,34 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1integer__field.html">integer_field</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>marks</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Compute the body force source terms for momentum and energy equations. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">marks</td><td>the frame's IB markers </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01556">1556</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01557">1557</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ab360b8ac3779a8dbffcc6301e14ec77b_cgraph.svg" width="458" height="350"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a8a252017f5b7cb68e75a1b3676856b81_cgraph.svg" width="458" height="350"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ab360b8ac3779a8dbffcc6301e14ec77b_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a8a252017f5b7cb68e75a1b3676856b81_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -611,11 +628,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the mixture density at each cell center. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01500">1500</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01501">1501</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ad7fa644abec73f19de32e59aa7d4a7f7_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_ad7fa644abec73f19de32e59aa7d4a7f7_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -650,11 +667,11 @@ Here is the caller graph for this function:</div>
 <p>Source terms of the thermally developed state, psi = T - T_s, central in x: g1 = rho cp u psi - d(lam psi)/dx - lam dpsi/dx, g2 = lam psi, for every cell. The applied source S = beta (g1 + beta g2) and the controller's A1 = sum(g1 dV), A2 = sum(g2
 dV) share them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01910">1910</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01912">1912</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a5b334b27d585d11c6f7a45291271bef0_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a5b334b27d585d11c6f7a45291271bef0_icgraph.svg" width="100%" height="429"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -686,11 +703,11 @@ Here is the caller graph for this function:</div>
 <p>Compute the synthetic turbulence RHS contribution. </p>
 <p>Each Fourier mode m has wave vector k_m and a pre-computed solenoidal (divergence-free) direction e_m perpendicular to k_m. The force field is F = rho * (sum_m A_m * cos(k_m.(x-U*t*xhat) + phi_m) * e_m) * (U/Lx) * G. This excites all velocity components correctly and is zero outside the bounding box of the Gaussian window. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02537">2537</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02546">2546</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a68d941c7ca102fa11d8551de404c0cb9_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a68d941c7ca102fa11d8551de404c0cb9_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -709,7 +726,7 @@ Here is the caller graph for this function:</div>
 
 <p>Finalize the body forces module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02713">2713</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02722">2722</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -735,7 +752,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize a body force with spatial support presented in Wei &amp; Freund (JFM, 2005). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01155">1155</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l01156">1156</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -821,7 +838,7 @@ Here is the caller graph for this function:</div>
 
 <p>Integral (deadbeat for G = 1 and a constant load) update of a mean source s holding a fluid-mean quantity y at y_target: s += (G/dt) c (y_target - 2y^n + y^(n-1)), c the source-to-y capacity. y_old carries y^(n-1) between steps. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02307">2307</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02315">2315</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -859,7 +876,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank 0 opens a per-step history file in case_dir, appending on restart. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02291">2291</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02299">2299</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -868,8 +885,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a5e32691a145c9153e9e088af725cb1eb" name="a5e32691a145c9153e9e088af725cb1eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e32691a145c9153e9e088af725cb1eb">&#9670;&#160;</a></span>s_remove_mts_dissipation()</h2>
+<a id="a55b546890abc9056a0262775a613acf2" name="a55b546890abc9056a0262775a613acf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55b546890abc9056a0262775a613acf2">&#9670;&#160;</a></span>s_remove_mts_dissipation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -902,18 +919,29 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dqz_vf</em></span>&#160;)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dqz_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1integer__field.html">integer_field</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>marks</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>With mean_temp_wall, remove the viscous dissipation Phi = tau : grad u (cell-centre gradients of the viscous stresses) from the energy of each fluid cell: the developed state T_s + psi exp(-beta x) excludes it (Patankar et al. 1977), and the controller would otherwise remove it through the mode, biasing Nu and cooling a fast core without bound (#2418). The shear viscosity is the one the viscous fluxes use: Cantera's mixture average at the cell's T and Y with chemistry. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">marks</td><td>the frame's IB markers </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02009">2009</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02011">2011</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a5e32691a145c9153e9e088af725cb1eb_cgraph.svg" width="403" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__body__forces_a55b546890abc9056a0262775a613acf2_cgraph.svg" width="403" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -943,9 +971,9 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Once per step, fluid-cell averages driving the mean sources (sums over fluid cells). Mean pressure gradient: bulk mass flux Q_i = sum(rho u_i dV)/sum(dV), controlled to <a class="el" href="namespacem__global__parameters__common.html#aa2b9a473f29904ba40aed6049284d18c">mean_mflux(i)</a> by -dP/dx; logged to mean_dpdx.dat. Thermostat: mass-averaged temperature T_b = sum(rho T dV)/sum(rho dV), controlled to mean_temp by the heat source with capacity rho c_v (fluid mean); logged to mean_temp.dat with the mixing-cup T_m = sum(rho u_1 T dV)/sum(rho u_1 dV) and the fluid volume. With mean_temp_wall, the controller holds T_m instead and beta solves source total = beta (A1 + beta A2), A1 = sum(rho cp u_1 psi
-dV), A2 = sum(lam psi dV), psi = T - T_s, with A1 including the discrete conduction terms of the applied source; beta, A1, A2 are logged too. </p>
+dV), A2 = sum(lam psi dV), psi = T - T_s, with A1 including the discrete conduction terms of the applied source; beta, A1, A2 are logged too. Under AMR the sums run over level 0, whose covered cells hold the fold of the fine state: exact for the momentum, mass and volume sums, second order for the temperature. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02326">2326</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__body__forces_8fpp_8f90_source.html#l02335">2335</a> of file <a class="el" href="m__body__forces_8fpp_8f90_source.html">m_body_forces.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -238,8 +238,8 @@ The step</h2>
 <div class="line">  batched advance          RHS + RK per batch, registers captured in the RHS                [PH_RHS, PH_RK, PH_SWAP]</div>
 <div class="line">  reflux                   level-1 faces as one wave, then one batched apply                [PH_REFLUX]</div>
 </div><!-- fragment --><p>and after the stage loop:</p>
-<div class="fragment"><div class="line">s_amr_subcycle_fine        (subcycled only) level 1 takes two dt/2 steps with time-interpolated ghosts,</div>
-<div class="line">                           level 2 two steps per level-1 step; then the registers correct the coarse state</div>
+<div class="fragment"><div class="line">s_amr_subcycle_fine        (subcycled only) each level takes amr_ref_ratio steps of its parent dt/ratio with time-interpolated ghosts,</div>
+<div class="line">                           recursively per level; then the registers correct the coarse state</div>
 <div class="line">s_amr_step_fold            restrict each level into its parent, bottom-up, and reflux level&gt;=2 into its parent  [PH_RESTR]</div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Regrid</h2>
@@ -264,7 +264,7 @@ Invariants and traps</h2>
 <li><span class="tt">amr_buf</span> sets the tag padding and also enters the box-merge distance; changing it changes the box topology.</li>
 <li>The rank-to-GPU map is <span class="tt">mod(local_rank, ndevices)</span>; <span class="tt">rocm-smi</span> numbering need not match.</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-24</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

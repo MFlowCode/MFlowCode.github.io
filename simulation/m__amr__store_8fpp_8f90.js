@@ -3,7 +3,7 @@ var m__amr__store_8fpp_8f90 =
     [ "f_fits", "m__amr__store_8fpp_8f90.html#a912c68306812ba0a7af5a3eee3ada6d0", null ],
     [ "m_amr_store::s_amr_alloc_pool", "namespacem__amr__store.html#a3ffcecda90678c3984ec6a8e159a29c8", null ],
     [ "m_amr_store::s_amr_alloc_slot", "namespacem__amr__store.html#a8c0df7a3b5a4e1cb9aed5d84015b8841", null ],
-    [ "m_amr_store::s_amr_bat_member_prim", "namespacem__amr__store.html#a7f9af124ebbd8d270bc0e704c1680599", null ],
+    [ "m_amr_store::s_amr_bat_member_prim", "namespacem__amr__store.html#ad163e996fae344b22e160b7cc6ec3fc6", null ],
     [ "m_amr_store::s_amr_br_load", "namespacem__amr__store.html#afd3fc334fe80ead9b56e1b06613539d7", null ],
     [ "m_amr_store::s_amr_br_load_batch", "namespacem__amr__store.html#a514a5867fd647628fdfd56c9572b513b", null ],
     [ "m_amr_store::s_amr_br_load_faces", "namespacem__amr__store.html#aae77eaf7c800c60ffe2aaa2396aa0881", null ],

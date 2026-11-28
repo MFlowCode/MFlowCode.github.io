@@ -1,5 +1,11 @@
 var NAVTREEINDEX9 =
 {
+"structm__derived__types_1_1vec3__dt.html#ace4febb4f02a613da59014c8269567c4":[1,0,13,11,2],
+"structm__derived__types_1_1vec3__dt.html#ace4febb4f02a613da59014c8269567c4":[2,0,2,11,2],
+"structm__derived__types_1_1vector__field.html":[1,0,13,10],
+"structm__derived__types_1_1vector__field.html":[2,0,2,10],
+"structm__derived__types_1_1vector__field.html#a0d280a8c838b68b70c4aca281de74141":[1,0,13,10,0],
+"structm__derived__types_1_1vector__field.html#a0d280a8c838b68b70c4aca281de74141":[2,0,2,10,0],
 "structm__nvtx_1_1nvtxeventattributes.html":[1,0,24,0],
 "structm__nvtx_1_1nvtxeventattributes.html":[2,0,3,0],
 "structm__nvtx_1_1nvtxeventattributes.html#a28114f0de57d3cd7d1dd54b7a9a6cb99":[1,0,24,0,8],

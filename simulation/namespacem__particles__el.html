@@ -189,6 +189,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a28dfe8dfcea850b76777da8e7eb60b67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enforce boundary conditions on Lagrangian particles. Phases: (1) GPU-&gt;host transfer, (2) MPI particle exchange with neighbors, (3) per-particle BC (clamp at walls, remove outside the domain) and compaction on the host, (4) host-&gt;GPU transfer, (5) re-smear onto Eulerian grid.  <br /></td></tr>
 <tr class="memitem:a18d1f74fbf75d9e8500915ec5bce5309" id="r_a18d1f74fbf75d9e8500915ec5bce5309"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a18d1f74fbf75d9e8500915ec5bce5309">s_copy_particle_time_level</a> (dest, src)</td></tr>
 <tr class="memdesc:a18d1f74fbf75d9e8500915ec5bce5309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy time level src into dest (1: committed u^n, 2: stage value).  <br /></td></tr>
+<tr class="memitem:aa7965d0e50f35900c4391b7569dad9f2" id="r_aa7965d0e50f35900c4391b7569dad9f2"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aa7965d0e50f35900c4391b7569dad9f2">s_lag_particle_bbox_local</a> (pmin, pmax)</td></tr>
+<tr class="memdesc:aa7965d0e50f35900c4391b7569dad9f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rank-local bounding box of the committed particle positions; pmin &gt; pmax when the rank holds none.  <br /></td></tr>
 <tr class="memitem:a63af860dd6cdaf9615eb35ff339e2fa3" id="r_a63af860dd6cdaf9615eb35ff339e2fa3"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a63af860dd6cdaf9615eb35ff339e2fa3">s_compute_particle_gradients</a> (ql, qr, dir)</td></tr>
 <tr class="memdesc:a63af860dd6cdaf9615eb35ff339e2fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store the particle field gradients along dir (pressure, velocity, and density with added mass) from this sweep's reconstructed face states. Called inside the RHS direction loop, so the face states need no extra copy.  <br /></td></tr>
 <tr class="memitem:a75b96eea7a14697ecc4231cf1a2769aa" id="r_a75b96eea7a14697ecc4231cf1a2769aa"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a75b96eea7a14697ecc4231cf1a2769aa">s_gradient_field</a> (vl_field, vr_field, dq, dir, fbeg, fend)</td></tr>
@@ -313,7 +315,7 @@ Variables</h2></td></tr>
 
 <p>Array length for n particles: headroom for arrivals from neighbor ranks, capped at the global count. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03224">3224</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03278">3278</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -455,7 +457,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate the per-particle arrays (host and device) with room for n particles. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03233">3233</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03287">3287</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -508,7 +510,7 @@ Here is the caller graph for this function:</div>
 
 <p>Append a halo copy of particle k whose position along dir is flip*x + offset and velocity along dir is flip*u: a periodic image for flip = 1, a mirror image about the plane at offset/2 for flip = -1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03051">3051</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03105">3105</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -544,7 +546,7 @@ Here is the caller graph for this function:</div>
 
 <p>Four-way coupling: store copies of the particles within one cell of this rank's faces after the owned particles (host data). Neighbor ranks send theirs the same way as particles changing rank; across a periodic direction this rank spans alone, the copies are shifted by the domain length, and at a reflective boundary they are mirrored about it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03010">3010</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03064">3064</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -580,7 +582,7 @@ Here is the caller graph for this function:</div>
 
 <p>Abort if a contact could reach past the one-cell halo: the largest particle diameter must fit in every cell at a rank face. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03070">3070</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03124">3124</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -614,7 +616,7 @@ Here is the caller graph for this function:</div>
 
 <p>Barycentric Lagrange interpolation weights at every cell in each direction, computed once. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02788">2788</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02842">2842</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -649,7 +651,7 @@ Here is the caller graph for this function:</div>
 
 <p>Store the particle field gradients along dir (pressure, velocity, and density with added mass) from this sweep's reconstructed face states. Called inside the RHS direction loop, so the face states need no extra copy. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02699">2699</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02753">2753</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -757,7 +759,7 @@ Here is the call graph for this function:</div>
 
 <p>Copy particle src's state into slot dest, to compact the particle arrays after removals. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03184">3184</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03238">3238</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -826,7 +828,7 @@ Here is the caller graph for this function:</div>
 
 <p>Deallocate the per-particle arrays (host and device). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03908">3908</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03962">3962</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -888,7 +890,7 @@ Here is the caller graph for this function:</div>
 
 <p>Deallocate the particle arrays. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l04649">4649</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l04703">4703</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1024,7 +1026,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cell-centered derivative along dir of the sum of components fbeg:fend: the difference of the right and left reconstructed face states over the cell width. The face states are stored in (x, y, z) order for every sweep direction, so dq shares their (i, j, k) indexing. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02722">2722</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02776">2776</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1058,7 +1060,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reallocate the per-particle arrays with room for n particles, keeping the state of the owned and halo particles. Host data: the caller updates the device. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l04543">4543</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l04597">4597</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1113,6 +1115,36 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__particles__el_a75f9452fd94e8265a9c8074f4f783304_icgraph.svg" width="543" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa7965d0e50f35900c4391b7569dad9f2" name="aa7965d0e50f35900c4391b7569dad9f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7965d0e50f35900c4391b7569dad9f2">&#9670;&#160;</a></span>s_lag_particle_bbox_local()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_particles_el::s_lag_particle_bbox_local </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>pmin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>pmax</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rank-local bounding box of the committed particle positions; pmin &gt; pmax when the rank holds none. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02698">2698</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__particles__el_aa7965d0e50f35900c4391b7569dad9f2_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1194,7 +1226,7 @@ Here is the caller graph for this function:</div>
 
 <p>Send the particles on the send list to the neighbor ranks and store the n_recv particles received from them after the first n_stored (host data). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02986">2986</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03040">3040</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1237,7 +1269,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pack particle k into MPI send slot q, in the field order of s_unpack_lag_particle. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03092">3092</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03146">3146</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1346,7 +1378,7 @@ Here is the caller graph for this function:</div>
 
 <p>Copy the particle state and projected volume fraction to the host before a save, and abort if any particle position or velocity is NaN. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l02947">2947</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03001">3001</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1384,7 +1416,7 @@ Here is the caller graph for this function:</div>
 
 <p>Unpack particle k from MPI receive slot q, in the field order of s_pack_lag_particle. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03138">3138</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__particles__EL_8fpp_8f90_source.html#l03192">3192</a> of file <a class="el" href="m__particles__EL_8fpp_8f90_source.html">m_particles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

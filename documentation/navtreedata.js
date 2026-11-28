@@ -546,309 +546,304 @@ var NAVTREE =
         ] ],
         [ "Burning Carbon Cylinder and Sphere Against a 1D Radial Reference", "examples.html#autotoc_md394", null ],
         [ "Smooth 1D waves: order of accuracy from exact cell averages", "examples.html#autotoc_md395", null ],
-        [ "2D Shear-Thinning Lid-Driven Cavity", "examples.html#autotoc_md396", [
-          [ "Regime and parameters", "examples.html#autotoc_md397", null ],
-          [ "Governing physics", "examples.html#autotoc_md398", null ],
-          [ "How to run", "examples.html#autotoc_md399", null ],
-          [ "References", "examples.html#autotoc_md400", null ]
+        [ "2D IB Accuracy Limits: Wall-Temperature Order Study", "examples.html#autotoc_md396", [
+          [ "Results", "examples.html#autotoc_md397", null ],
+          [ "Run", "examples.html#autotoc_md398", null ],
+          [ "Limits", "examples.html#autotoc_md399", null ]
         ] ],
-        [ "Automatic <span class=\"tt\">ib_neighborhood_radius</span> when ranks are not cubes", "examples.html#autotoc_md401", [
-          [ "The case", "examples.html#autotoc_md402", null ],
-          [ "Running it", "examples.html#autotoc_md403", null ],
-          [ "It is not only this case", "examples.html#autotoc_md404", null ],
-          [ "Scope", "examples.html#autotoc_md405", null ]
+        [ "2D Shear-Thinning Lid-Driven Cavity", "examples.html#autotoc_md400", [
+          [ "Regime and parameters", "examples.html#autotoc_md401", null ],
+          [ "Governing physics", "examples.html#autotoc_md402", null ],
+          [ "How to run", "examples.html#autotoc_md403", null ],
+          [ "References", "examples.html#autotoc_md404", null ]
         ] ],
-        [ "2D IBM-Walled Power-Law Poiseuille Channel", "examples.html#autotoc_md406", [
-          [ "Geometry and parameters", "examples.html#autotoc_md407", null ],
-          [ "Analytic solution", "examples.html#autotoc_md408", null ],
-          [ "How to run", "examples.html#autotoc_md409", null ],
-          [ "Validation results", "examples.html#autotoc_md410", null ],
-          [ "References", "examples.html#autotoc_md411", null ]
+        [ "Automatic <span class=\"tt\">ib_neighborhood_radius</span> when ranks are not cubes", "examples.html#autotoc_md405", [
+          [ "The case", "examples.html#autotoc_md406", null ],
+          [ "Running it", "examples.html#autotoc_md407", null ],
+          [ "It is not only this case", "examples.html#autotoc_md408", null ],
+          [ "Scope", "examples.html#autotoc_md409", null ]
         ] ],
-        [ "1D Chapman-Jouguet Detonation Against the Equilibrium CJ Solution", "examples.html#autotoc_md412", null ],
-        [ "2D axisymmetric focused transducer", "examples.html#autotoc_md413", [
-          [ "Run", "examples.html#autotoc_md414", null ]
+        [ "2D IBM-Walled Power-Law Poiseuille Channel", "examples.html#autotoc_md410", [
+          [ "Geometry and parameters", "examples.html#autotoc_md411", null ],
+          [ "Analytic solution", "examples.html#autotoc_md412", null ],
+          [ "How to run", "examples.html#autotoc_md413", null ],
+          [ "Validation results", "examples.html#autotoc_md414", null ],
+          [ "References", "examples.html#autotoc_md415", null ]
         ] ],
-        [ "2D Riemann Test (2D)", "examples.html#autotoc_md415", [
-          [ "Density Initial and Final Conditions", "examples.html#autotoc_md416", null ]
+        [ "1D Chapman-Jouguet Detonation Against the Equilibrium CJ Solution", "examples.html#autotoc_md416", null ],
+        [ "2D axisymmetric focused transducer", "examples.html#autotoc_md417", [
+          [ "Run", "examples.html#autotoc_md418", null ]
         ] ],
-        [ "1D Multi-Component Reactive Shock Tube", "examples.html#autotoc_md417", [
-          [ "Initial Condition", "examples.html#autotoc_md418", null ],
-          [ "Results", "examples.html#autotoc_md419", null ],
-          [ "Comparison with the reference", "examples.html#autotoc_md420", null ]
+        [ "2D Riemann Test (2D)", "examples.html#autotoc_md419", [
+          [ "Density Initial and Final Conditions", "examples.html#autotoc_md420", null ]
         ] ],
-        [ "Richtmyer-Meshkov Instability (2D)", "examples.html#autotoc_md421", null ],
-        [ "Lax shock tube problem (1D)", "examples.html#autotoc_md424", [
-          [ "Initial Condition", "examples.html#autotoc_md425", null ],
-          [ "Result", "examples.html#autotoc_md426", null ]
+        [ "1D Multi-Component Reactive Shock Tube", "examples.html#autotoc_md421", [
+          [ "Initial Condition", "examples.html#autotoc_md422", null ],
+          [ "Results", "examples.html#autotoc_md423", null ],
+          [ "Comparison with the reference", "examples.html#autotoc_md424", null ]
         ] ],
-        [ "2D Circular Blast with Two AMR Levels", "examples.html#autotoc_md427", null ],
-        [ "Azimuthal Fourier conduction convergence (3D cylindrical)", "examples.html#autotoc_md428", [
-          [ "Exact solution", "examples.html#autotoc_md429", null ],
-          [ "Running", "examples.html#autotoc_md430", null ],
-          [ "Observed results", "examples.html#autotoc_md431", null ]
+        [ "Richtmyer-Meshkov Instability (2D)", "examples.html#autotoc_md425", null ],
+        [ "Lax shock tube problem (1D)", "examples.html#autotoc_md428", [
+          [ "Initial Condition", "examples.html#autotoc_md429", null ],
+          [ "Result", "examples.html#autotoc_md430", null ]
         ] ],
-        [ "Premixed H2/Air Flame and a Vortex Ring (3D)", "examples.html#autotoc_md432", null ],
-        [ "2D Inviscid Flow Around a Fixed Slip Cylinder: Mass Budget and Exact Vortex", "examples.html#autotoc_md433", [
-          [ "Run", "examples.html#autotoc_md434", null ],
-          [ "Results", "examples.html#autotoc_md435", null ]
+        [ "2D Circular Blast with Two AMR Levels", "examples.html#autotoc_md431", null ],
+        [ "Azimuthal Fourier conduction convergence (3D cylindrical)", "examples.html#autotoc_md432", [
+          [ "Exact solution", "examples.html#autotoc_md433", null ],
+          [ "Running", "examples.html#autotoc_md434", null ],
+          [ "Observed results", "examples.html#autotoc_md435", null ]
         ] ],
-        [ "2D Lumped Cylinder Cooling in a Gas Stream", "examples.html#autotoc_md436", [
-          [ "What it shows", "examples.html#autotoc_md437", null ],
-          [ "Setup", "examples.html#autotoc_md438", null ],
-          [ "Run", "examples.html#autotoc_md439", null ],
-          [ "Limitations", "examples.html#autotoc_md440", null ],
-          [ "Cooling in a cross flow, against the time constant of the fixed-wall Nusselt number", "examples.html#autotoc_md441", null ]
+        [ "Premixed H2/Air Flame and a Vortex Ring (3D)", "examples.html#autotoc_md436", null ],
+        [ "2D Inviscid Flow Around a Fixed Slip Cylinder: Mass Budget and Exact Vortex", "examples.html#autotoc_md437", [
+          [ "Run", "examples.html#autotoc_md438", null ],
+          [ "Results", "examples.html#autotoc_md439", null ]
         ] ],
-        [ "1D Multi-Component Inert Shock Tube", "examples.html#autotoc_md442", [
-          [ "Initial Condition", "examples.html#autotoc_md443", null ],
-          [ "Results", "examples.html#autotoc_md444", null ]
+        [ "2D Lumped Cylinder Cooling in a Gas Stream", "examples.html#autotoc_md440", [
+          [ "What it shows", "examples.html#autotoc_md441", null ],
+          [ "Setup", "examples.html#autotoc_md442", null ],
+          [ "Run", "examples.html#autotoc_md443", null ],
+          [ "Limitations", "examples.html#autotoc_md444", null ],
+          [ "Cooling in a cross flow, against the time constant of the fixed-wall Nusselt number", "examples.html#autotoc_md445", null ]
         ] ],
-        [ "Bow-Shock Stand-Off of a Cylinder and a Sphere, Mach 1.5-3", "examples.html#autotoc_md445", [
-          [ "Run", "examples.html#autotoc_md446", null ],
-          [ "Results", "examples.html#autotoc_md447", null ],
-          [ "Limits", "examples.html#autotoc_md448", null ]
+        [ "1D Multi-Component Inert Shock Tube", "examples.html#autotoc_md446", [
+          [ "Initial Condition", "examples.html#autotoc_md447", null ],
+          [ "Results", "examples.html#autotoc_md448", null ]
         ] ],
-        [ "2D Power-Law (Shear-Thinning) Poiseuille Channel", "examples.html#autotoc_md449", [
-          [ "Regime and parameters", "examples.html#autotoc_md450", null ],
-          [ "Governing physics and analytic solution", "examples.html#autotoc_md451", null ],
-          [ "How to run", "examples.html#autotoc_md452", null ],
-          [ "Validation result", "examples.html#autotoc_md453", null ],
-          [ "References", "examples.html#autotoc_md454", null ]
+        [ "Bow-Shock Stand-Off of a Cylinder and a Sphere, Mach 1.5-3", "examples.html#autotoc_md449", [
+          [ "Run", "examples.html#autotoc_md450", null ],
+          [ "Results", "examples.html#autotoc_md451", null ],
+          [ "Limits", "examples.html#autotoc_md452", null ]
         ] ],
-        [ "2D Moving Immersed Boundary: Gas-Mass Budget and Galilean Twin", "examples.html#autotoc_md455", [
-          [ "Run", "examples.html#autotoc_md456", null ],
-          [ "Results", "examples.html#autotoc_md457", null ],
-          [ "Limits", "examples.html#autotoc_md458", null ]
+        [ "2D Power-Law (Shear-Thinning) Poiseuille Channel", "examples.html#autotoc_md453", [
+          [ "Regime and parameters", "examples.html#autotoc_md454", null ],
+          [ "Governing physics and analytic solution", "examples.html#autotoc_md455", null ],
+          [ "How to run", "examples.html#autotoc_md456", null ],
+          [ "Validation result", "examples.html#autotoc_md457", null ],
+          [ "References", "examples.html#autotoc_md458", null ]
         ] ],
-        [ "3D Soft-Sphere Collision of a Heavy Sphere with a Wall", "examples.html#autotoc_md459", [
+        [ "2D Moving Immersed Boundary: Gas-Mass Budget and Galilean Twin", "examples.html#autotoc_md459", [
           [ "Run", "examples.html#autotoc_md460", null ],
-          [ "Limits", "examples.html#autotoc_md461", null ]
+          [ "Results", "examples.html#autotoc_md461", null ],
+          [ "Limits", "examples.html#autotoc_md462", null ]
         ] ],
-        [ "IBM Bow Shock (3D)", "examples.html#autotoc_md462", [
-          [ "Final Condition", "examples.html#autotoc_md463", null ]
+        [ "3D Soft-Sphere Collision of a Heavy Sphere with a Wall", "examples.html#autotoc_md463", [
+          [ "Run", "examples.html#autotoc_md464", null ],
+          [ "Limits", "examples.html#autotoc_md465", null ]
         ] ],
-        [ "Rayleigh-Taylor Instability (3D)", "examples.html#autotoc_md464", [
-          [ "Final Condition and Linear Theory", "examples.html#autotoc_md465", null ]
+        [ "IBM Bow Shock (3D)", "examples.html#autotoc_md466", [
+          [ "Final Condition", "examples.html#autotoc_md467", null ]
         ] ],
-        [ "Shu-Osher problem (1D)", "examples.html#autotoc_md466", [
-          [ "Initial Condition", "examples.html#autotoc_md467", null ],
-          [ "Result", "examples.html#autotoc_md468", null ]
+        [ "Rayleigh-Taylor Instability (3D)", "examples.html#autotoc_md468", [
+          [ "Final Condition and Linear Theory", "examples.html#autotoc_md469", null ]
         ] ],
-        [ "Perfectly Stirred Reactor", "examples.html#autotoc_md469", [
-          [ "Validation", "examples.html#autotoc_md470", null ]
+        [ "Shu-Osher problem (1D)", "examples.html#autotoc_md470", [
+          [ "Initial Condition", "examples.html#autotoc_md471", null ],
+          [ "Result", "examples.html#autotoc_md472", null ]
         ] ],
-        [ "Isentropic vortex through AMR blocks", "examples.html#autotoc_md471", null ],
-        [ "2D Shock–Particle Curtain Interaction", "examples.html#autotoc_md472", [
-          [ "Result", "examples.html#autotoc_md473", null ]
+        [ "Perfectly Stirred Reactor", "examples.html#autotoc_md473", [
+          [ "Validation", "examples.html#autotoc_md474", null ]
+        ] ],
+        [ "Isentropic vortex through AMR blocks", "examples.html#autotoc_md475", null ],
+        [ "2D Shock–Particle Curtain Interaction", "examples.html#autotoc_md476", [
+          [ "Result", "examples.html#autotoc_md477", null ]
         ] ]
       ] ]
     ] ],
     [ "Performance", "expectedPerformance.html", [
-      [ "Performance", "expectedPerformance.html#autotoc_md474", [
-        [ "Achieving Maximum Performance", "expectedPerformance.html#autotoc_md476", [
-          [ "Case Optimization (Recommended)", "expectedPerformance.html#autotoc_md477", [
-            [ "When to use case optimization", "expectedPerformance.html#autotoc_md478", null ]
+      [ "Performance", "expectedPerformance.html#autotoc_md478", [
+        [ "Achieving Maximum Performance", "expectedPerformance.html#autotoc_md480", [
+          [ "Case Optimization (Recommended)", "expectedPerformance.html#autotoc_md481", [
+            [ "When to use case optimization", "expectedPerformance.html#autotoc_md482", null ]
           ] ],
-          [ "Other Optimization Flags", "expectedPerformance.html#autotoc_md479", null ],
-          [ "Profiling for Optimization", "expectedPerformance.html#autotoc_md480", null ],
-          [ "Performance Checklist", "expectedPerformance.html#autotoc_md481", null ]
+          [ "Other Optimization Flags", "expectedPerformance.html#autotoc_md483", null ],
+          [ "Profiling for Optimization", "expectedPerformance.html#autotoc_md484", null ],
+          [ "Performance Checklist", "expectedPerformance.html#autotoc_md485", null ]
         ] ],
-        [ "Benchmark Results", "expectedPerformance.html#autotoc_md483", [
-          [ "Figure of merit: Grind time performance", "expectedPerformance.html#autotoc_md484", null ]
+        [ "Benchmark Results", "expectedPerformance.html#autotoc_md487", [
+          [ "Figure of merit: Grind time performance", "expectedPerformance.html#autotoc_md488", null ]
         ] ],
-        [ "Weak scaling", "expectedPerformance.html#autotoc_md485", [
-          [ "GPU weak scaling", "expectedPerformance.html#autotoc_md486", null ],
-          [ "NVIDIA V100 GPU (historical)", "expectedPerformance.html#autotoc_md487", null ],
-          [ "IBM Power9 CPU (historical)", "expectedPerformance.html#autotoc_md488", null ]
+        [ "Weak scaling", "expectedPerformance.html#autotoc_md489", [
+          [ "GPU weak scaling", "expectedPerformance.html#autotoc_md490", null ],
+          [ "NVIDIA V100 GPU (historical)", "expectedPerformance.html#autotoc_md491", null ],
+          [ "IBM Power9 CPU (historical)", "expectedPerformance.html#autotoc_md492", null ]
         ] ],
-        [ "Strong scaling", "expectedPerformance.html#autotoc_md489", [
-          [ "NVIDIA V100 GPU", "expectedPerformance.html#autotoc_md490", [
-            [ "16M Grid Points", "expectedPerformance.html#autotoc_md491", null ],
-            [ "64M Grid Points", "expectedPerformance.html#autotoc_md492", null ]
+        [ "Strong scaling", "expectedPerformance.html#autotoc_md493", [
+          [ "NVIDIA V100 GPU", "expectedPerformance.html#autotoc_md494", [
+            [ "16M Grid Points", "expectedPerformance.html#autotoc_md495", null ],
+            [ "64M Grid Points", "expectedPerformance.html#autotoc_md496", null ]
           ] ],
-          [ "IBM Power9 CPU", "expectedPerformance.html#autotoc_md493", null ]
+          [ "IBM Power9 CPU", "expectedPerformance.html#autotoc_md497", null ]
         ] ]
       ] ]
     ] ],
     [ "Getting Started", "getting-started.html", [
-      [ "Getting Started", "getting-started.html#autotoc_md494", [
-        [ "Fetching MFC", "getting-started.html#autotoc_md495", null ],
-        [ "Install via Homebrew (macOS)", "getting-started.html#autotoc_md496", null ],
-        [ "Build Environment", "getting-started.html#autotoc_md497", null ],
-        [ "Building MFC", "getting-started.html#autotoc_md498", null ],
-        [ "Using Containers", "getting-started.html#autotoc_md499", null ],
-        [ "Running the Test Suite", "getting-started.html#autotoc_md500", null ],
-        [ "Running an Example Case", "getting-started.html#autotoc_md501", null ],
-        [ "Units and Dimensions", "getting-started.html#autotoc_md502", null ],
-        [ "Visualizing Results", "getting-started.html#autotoc_md503", null ],
-        [ "Helpful Tools", "getting-started.html#autotoc_md504", [
-          [ "Parameter Lookup", "getting-started.html#autotoc_md505", null ],
-          [ "Creating a New Case", "getting-started.html#autotoc_md506", null ],
-          [ "Shell Completion", "getting-started.html#autotoc_md507", null ]
+      [ "Getting Started", "getting-started.html#autotoc_md498", [
+        [ "Fetching MFC", "getting-started.html#autotoc_md499", null ],
+        [ "Install via Homebrew (macOS)", "getting-started.html#autotoc_md500", null ],
+        [ "Build Environment", "getting-started.html#autotoc_md501", null ],
+        [ "Building MFC", "getting-started.html#autotoc_md502", null ],
+        [ "Using Containers", "getting-started.html#autotoc_md503", null ],
+        [ "Running the Test Suite", "getting-started.html#autotoc_md504", null ],
+        [ "Running an Example Case", "getting-started.html#autotoc_md505", null ],
+        [ "Units and Dimensions", "getting-started.html#autotoc_md506", null ],
+        [ "Visualizing Results", "getting-started.html#autotoc_md507", null ],
+        [ "Helpful Tools", "getting-started.html#autotoc_md508", [
+          [ "Parameter Lookup", "getting-started.html#autotoc_md509", null ],
+          [ "Creating a New Case", "getting-started.html#autotoc_md510", null ],
+          [ "Shell Completion", "getting-started.html#autotoc_md511", null ]
         ] ]
       ] ]
     ] ],
     [ "GPU Parallelization", "gpuParallelization.html", [
-      [ "GPU Parallelization", "gpuParallelization.html#autotoc_md508", [
-        [ "Macro API Documentation", "gpuParallelization.html#autotoc_md510", [
-          [ "Data Type Meanings", "gpuParallelization.html#autotoc_md511", null ],
-          [ "Data Flow", "gpuParallelization.html#autotoc_md512", null ],
-          [ "Computation Macros", "gpuParallelization.html#autotoc_md514", null ],
-          [ "Data Control Macros", "gpuParallelization.html#autotoc_md516", null ],
-          [ "Synchronization Macros", "gpuParallelization.html#autotoc_md518", null ],
-          [ "Miscellaneous Macros", "gpuParallelization.html#autotoc_md520", null ]
+      [ "GPU Parallelization", "gpuParallelization.html#autotoc_md512", [
+        [ "Macro API Documentation", "gpuParallelization.html#autotoc_md514", [
+          [ "Data Type Meanings", "gpuParallelization.html#autotoc_md515", null ],
+          [ "Data Flow", "gpuParallelization.html#autotoc_md516", null ],
+          [ "Computation Macros", "gpuParallelization.html#autotoc_md518", null ],
+          [ "Data Control Macros", "gpuParallelization.html#autotoc_md520", null ],
+          [ "Synchronization Macros", "gpuParallelization.html#autotoc_md522", null ],
+          [ "Miscellaneous Macros", "gpuParallelization.html#autotoc_md524", null ]
         ] ],
-        [ "Writing GPU_ROUTINE Device Helpers", "gpuParallelization.html#autotoc_md522", null ],
-        [ "Module boundaries and NVHPC inlining", "gpuParallelization.html#autotoc_md523", null ]
+        [ "Writing GPU_ROUTINE Device Helpers", "gpuParallelization.html#autotoc_md526", null ],
+        [ "Module boundaries and NVHPC inlining", "gpuParallelization.html#autotoc_md527", null ]
       ] ],
-      [ "Debugging Tools and Tips for GPUs", "gpuParallelization.html#autotoc_md525", [
-        [ "Compiler agnostic tools", "gpuParallelization.html#autotoc_md526", null ],
-        [ "OpenMP tools", "gpuParallelization.html#autotoc_md527", null ],
-        [ "Cray Compiler Tools", "gpuParallelization.html#autotoc_md528", [
-          [ "Cray General Options", "gpuParallelization.html#autotoc_md529", null ],
-          [ "Cray OpenACC Options", "gpuParallelization.html#autotoc_md530", null ]
+      [ "Debugging Tools and Tips for GPUs", "gpuParallelization.html#autotoc_md529", [
+        [ "Compiler agnostic tools", "gpuParallelization.html#autotoc_md530", null ],
+        [ "OpenMP tools", "gpuParallelization.html#autotoc_md531", null ],
+        [ "Cray Compiler Tools", "gpuParallelization.html#autotoc_md532", [
+          [ "Cray General Options", "gpuParallelization.html#autotoc_md533", null ],
+          [ "Cray OpenACC Options", "gpuParallelization.html#autotoc_md534", null ]
         ] ],
-        [ "NVHPC Compiler Options", "gpuParallelization.html#autotoc_md531", [
-          [ "NVHPC General Options", "gpuParallelization.html#autotoc_md532", null ],
-          [ "NVHPC OpenACC Options", "gpuParallelization.html#autotoc_md533", null ],
-          [ "NVHPC OpenMP Options", "gpuParallelization.html#autotoc_md534", null ]
+        [ "NVHPC Compiler Options", "gpuParallelization.html#autotoc_md535", [
+          [ "NVHPC General Options", "gpuParallelization.html#autotoc_md536", null ],
+          [ "NVHPC OpenACC Options", "gpuParallelization.html#autotoc_md537", null ],
+          [ "NVHPC OpenMP Options", "gpuParallelization.html#autotoc_md538", null ]
         ] ],
-        [ "AMD flang (amdflang) Known Issues", "gpuParallelization.html#autotoc_md535", [
-          [ "Whole-image device codegen instability (worked around in the build)", "gpuParallelization.html#autotoc_md536", null ],
-          [ "Contended atomics and launch cost (measured on MI300A, AFAR 24.3)", "gpuParallelization.html#autotoc_md537", null ],
-          [ "Target regions inside Fortran BLOCK constructs are silently dropped", "gpuParallelization.html#autotoc_md538", null ]
+        [ "AMD flang (amdflang) Known Issues", "gpuParallelization.html#autotoc_md539", [
+          [ "Whole-image device codegen instability (worked around in the build)", "gpuParallelization.html#autotoc_md540", null ],
+          [ "Contended atomics and launch cost (measured on MI300A, AFAR 24.3)", "gpuParallelization.html#autotoc_md541", null ],
+          [ "Target regions inside Fortran BLOCK constructs are silently dropped", "gpuParallelization.html#autotoc_md542", null ]
         ] ],
         [ "Silent-Failure Traps", "gpuParallelization.html#silent-failure-traps", null ],
-        [ "Compiler Documentation", "gpuParallelization.html#autotoc_md540", null ]
-      ] ]
-    ] ],
-    [ "Accuracy Limits of the Ghost-Cell Immersed Boundary", "ib_accuracy_limits.html", [
-      [ "Accuracy limits of the ghost-cell immersed boundary", "ib_accuracy_limits.html#autotoc_md541", [
-        [ "Purpose", "ib_accuracy_limits.html#autotoc_md542", null ],
-        [ "Measured orders", "ib_accuracy_limits.html#autotoc_md543", null ],
-        [ "What to set", "ib_accuracy_limits.html#autotoc_md544", null ],
-        [ "What does not help", "ib_accuracy_limits.html#autotoc_md545", null ],
-        [ "Known limitations of the measurements", "ib_accuracy_limits.html#autotoc_md546", null ],
-        [ "Reproduce", "ib_accuracy_limits.html#autotoc_md547", null ]
+        [ "Compiler Documentation", "gpuParallelization.html#autotoc_md544", null ]
       ] ]
     ] ],
     [ "Immersed Boundaries", "ibm.html", [
-      [ "Immersed Boundaries", "ibm.html#autotoc_md548", [
-        [ "Motion", "ibm.html#autotoc_md549", null ],
-        [ "Wall treatment", "ibm.html#autotoc_md550", null ],
-        [ "Heat transfer and chemistry", "ibm.html#autotoc_md551", null ],
-        [ "Output and restart", "ibm.html#autotoc_md552", null ]
+      [ "Immersed Boundaries", "ibm.html#autotoc_md552", [
+        [ "Motion", "ibm.html#autotoc_md553", null ],
+        [ "Wall treatment", "ibm.html#autotoc_md554", null ],
+        [ "Heat transfer and chemistry", "ibm.html#autotoc_md555", null ],
+        [ "Output and restart", "ibm.html#autotoc_md556", null ]
       ] ]
     ] ],
     [ "Papers", "papers.html", [
-      [ "Papers", "papers.html#autotoc_md553", null ]
+      [ "Papers", "papers.html#autotoc_md557", null ]
     ] ],
     [ "Case Parameters", "parameters.html", [
-      [ "Case Parameters", "parameters.html#autotoc_md554", [
-        [ "Overview", "parameters.html#autotoc_md555", null ],
-        [ "Parameter Families", "parameters.html#autotoc_md556", null ],
+      [ "Case Parameters", "parameters.html#autotoc_md558", [
+        [ "Overview", "parameters.html#autotoc_md559", null ],
+        [ "Parameter Families", "parameters.html#autotoc_md560", null ],
         [ "patch_icpp", "parameters.html#patch_icpp", [
-          [ "Patterns", "parameters.html#autotoc_md558", null ]
-        ] ],
-        [ "fluid_pp", "parameters.html#fluid_pp", [
-          [ "Patterns", "parameters.html#autotoc_md560", null ]
-        ] ],
-        [ "probe", "parameters.html#probe", [
           [ "Patterns", "parameters.html#autotoc_md562", null ]
         ] ],
-        [ "patch_bc", "parameters.html#patch_bc", [
+        [ "fluid_pp", "parameters.html#fluid_pp", [
           [ "Patterns", "parameters.html#autotoc_md564", null ]
         ] ],
-        [ "acoustic", "parameters.html#acoustic", [
+        [ "probe", "parameters.html#probe", [
           [ "Patterns", "parameters.html#autotoc_md566", null ]
         ] ],
-        [ "chem_wrt_Y", "parameters.html#chem_wrt_Y", [
+        [ "patch_bc", "parameters.html#patch_bc", [
           [ "Patterns", "parameters.html#autotoc_md568", null ]
         ] ],
-        [ "simplex_params", "parameters.html#simplex_params", [
+        [ "acoustic", "parameters.html#acoustic", [
           [ "Patterns", "parameters.html#autotoc_md570", null ]
         ] ],
-        [ "patch_ib", "parameters.html#patch_ib", [
+        [ "chem_wrt_Y", "parameters.html#chem_wrt_Y", [
           [ "Patterns", "parameters.html#autotoc_md572", null ]
         ] ],
-        [ "synth_amp_shell", "parameters.html#synth_amp_shell", [
+        [ "simplex_params", "parameters.html#simplex_params", [
           [ "Patterns", "parameters.html#autotoc_md574", null ]
         ] ],
-        [ "synth_k_shell", "parameters.html#synth_k_shell", [
+        [ "patch_ib", "parameters.html#patch_ib", [
           [ "Patterns", "parameters.html#autotoc_md576", null ]
         ] ],
-        [ "synth_n_waves_per_shell", "parameters.html#synth_n_waves_per_shell", [
+        [ "synth_amp_shell", "parameters.html#synth_amp_shell", [
           [ "Patterns", "parameters.html#autotoc_md578", null ]
         ] ],
-        [ "bc_x", "parameters.html#bc_x", [
+        [ "synth_k_shell", "parameters.html#synth_k_shell", [
           [ "Patterns", "parameters.html#autotoc_md580", null ]
         ] ],
-        [ "bc_y", "parameters.html#bc_y", [
+        [ "synth_n_waves_per_shell", "parameters.html#synth_n_waves_per_shell", [
           [ "Patterns", "parameters.html#autotoc_md582", null ]
         ] ],
-        [ "bc_z", "parameters.html#bc_z", [
+        [ "bc_x", "parameters.html#bc_x", [
           [ "Patterns", "parameters.html#autotoc_md584", null ]
         ] ],
-        [ "particle_params", "parameters.html#particle_params", [
+        [ "bc_y", "parameters.html#bc_y", [
           [ "Patterns", "parameters.html#autotoc_md586", null ]
         ] ],
-        [ "synth_L", "parameters.html#synth_L", [
+        [ "bc_z", "parameters.html#bc_z", [
           [ "Patterns", "parameters.html#autotoc_md588", null ]
         ] ],
-        [ "turb_pos", "parameters.html#turb_pos", [
+        [ "particle_params", "parameters.html#particle_params", [
           [ "Patterns", "parameters.html#autotoc_md590", null ]
         ] ],
-        [ "spatial_bf", "parameters.html#spatial_bf", [
+        [ "synth_L", "parameters.html#synth_L", [
           [ "Patterns", "parameters.html#autotoc_md592", null ]
+        ] ],
+        [ "turb_pos", "parameters.html#turb_pos", [
+          [ "Patterns", "parameters.html#autotoc_md594", null ]
+        ] ],
+        [ "spatial_bf", "parameters.html#spatial_bf", [
+          [ "Patterns", "parameters.html#autotoc_md596", null ]
         ] ],
         [ "bub_pp", "parameters.html#bub_pp", null ],
         [ "lag_params", "parameters.html#lag_params", null ],
         [ "particle_cloud", "parameters.html#particle_cloud", null ],
         [ "alpha_rho_e_wrt", "parameters.html#alpha_rho_e_wrt", [
-          [ "Patterns", "parameters.html#autotoc_md597", null ]
-        ] ],
-        [ "alpha_rho_wrt", "parameters.html#alpha_rho_wrt", [
-          [ "Patterns", "parameters.html#autotoc_md599", null ]
-        ] ],
-        [ "alpha_wrt", "parameters.html#alpha_wrt", [
           [ "Patterns", "parameters.html#autotoc_md601", null ]
         ] ],
-        [ "fluid_rho", "parameters.html#fluid_rho", [
+        [ "alpha_rho_wrt", "parameters.html#alpha_rho_wrt", [
           [ "Patterns", "parameters.html#autotoc_md603", null ]
         ] ],
-        [ "schlieren_alpha", "parameters.html#schlieren_alpha", [
+        [ "alpha_wrt", "parameters.html#alpha_wrt", [
           [ "Patterns", "parameters.html#autotoc_md605", null ]
+        ] ],
+        [ "fluid_rho", "parameters.html#fluid_rho", [
+          [ "Patterns", "parameters.html#autotoc_md607", null ]
+        ] ],
+        [ "schlieren_alpha", "parameters.html#schlieren_alpha", [
+          [ "Patterns", "parameters.html#autotoc_md609", null ]
         ] ],
         [ "chem_params", "parameters.html#chem_params", null ],
         [ "stl_models", "parameters.html#stl_models", [
-          [ "Patterns", "parameters.html#autotoc_md608", null ]
+          [ "Patterns", "parameters.html#autotoc_md612", null ]
         ] ],
         [ "rburn", "parameters.html#rburn", null ],
         [ "ib_airfoil", "parameters.html#ib_airfoil", null ],
         [ "amr_block_beg", "parameters.html#amr_block_beg", [
-          [ "Patterns", "parameters.html#autotoc_md612", null ]
-        ] ],
-        [ "amr_block_end", "parameters.html#amr_block_end", [
-          [ "Patterns", "parameters.html#autotoc_md614", null ]
-        ] ],
-        [ "flux_wrt", "parameters.html#flux_wrt", [
           [ "Patterns", "parameters.html#autotoc_md616", null ]
         ] ],
-        [ "mean_dpdx", "parameters.html#mean_dpdx", [
+        [ "amr_block_end", "parameters.html#amr_block_end", [
           [ "Patterns", "parameters.html#autotoc_md618", null ]
         ] ],
-        [ "mean_mflux", "parameters.html#mean_mflux", [
+        [ "flux_wrt", "parameters.html#flux_wrt", [
           [ "Patterns", "parameters.html#autotoc_md620", null ]
         ] ],
-        [ "mom_wrt", "parameters.html#mom_wrt", [
+        [ "mean_dpdx", "parameters.html#mean_dpdx", [
           [ "Patterns", "parameters.html#autotoc_md622", null ]
         ] ],
-        [ "omega_wrt", "parameters.html#omega_wrt", [
+        [ "mean_mflux", "parameters.html#mean_mflux", [
           [ "Patterns", "parameters.html#autotoc_md624", null ]
         ] ],
-        [ "vel_wrt", "parameters.html#vel_wrt", [
+        [ "mom_wrt", "parameters.html#mom_wrt", [
           [ "Patterns", "parameters.html#autotoc_md626", null ]
+        ] ],
+        [ "omega_wrt", "parameters.html#omega_wrt", [
+          [ "Patterns", "parameters.html#autotoc_md628", null ]
+        ] ],
+        [ "vel_wrt", "parameters.html#vel_wrt", [
+          [ "Patterns", "parameters.html#autotoc_md630", null ]
         ] ],
         [ "x_domain", "parameters.html#x_domain", null ],
         [ "x_output", "parameters.html#x_output", null ],
@@ -858,552 +853,207 @@ var NAVTREE =
         [ "z_output", "parameters.html#z_output", null ],
         [ "particle_pp", "parameters.html#particle_pp", null ],
         [ "general", "parameters.html#general", null ],
-        [ "CLI Reference", "parameters.html#autotoc_md636", null ]
+        [ "CLI Reference", "parameters.html#autotoc_md640", null ]
       ] ]
     ] ],
     [ "Physics Constraints", "physics_constraints.html", [
-      [ "Physics Constraints Reference", "physics_constraints.html#autotoc_md637", [
-        [ "Thermodynamic Constraints", "physics_constraints.html#autotoc_md639", [
-          [ "Stiffened EOS Positivity", "physics_constraints.html#autotoc_md640", null ],
-          [ "Initial States Inside a State-Dependent Equation of State", "physics_constraints.html#autotoc_md641", null ],
-          [ "Equation of State Selector", "physics_constraints.html#autotoc_md642", null ],
-          [ "EOS Parameter Sanity (Transformed Gamma)", "physics_constraints.html#autotoc_md643", null ],
-          [ "Patch Initial Condition Constraints", "physics_constraints.html#autotoc_md644", null ]
+      [ "Physics Constraints Reference", "physics_constraints.html#autotoc_md641", [
+        [ "Thermodynamic Constraints", "physics_constraints.html#autotoc_md643", [
+          [ "Stiffened EOS Positivity", "physics_constraints.html#autotoc_md644", null ],
+          [ "Initial States Inside a State-Dependent Equation of State", "physics_constraints.html#autotoc_md645", null ],
+          [ "Equation of State Selector", "physics_constraints.html#autotoc_md646", null ],
+          [ "EOS Parameter Sanity (Transformed Gamma)", "physics_constraints.html#autotoc_md647", null ],
+          [ "Patch Initial Condition Constraints", "physics_constraints.html#autotoc_md648", null ]
         ] ],
-        [ "Mixture Constraints", "physics_constraints.html#autotoc_md646", [
-          [ "Volume Fraction Sum", "physics_constraints.html#autotoc_md647", null ],
-          [ "Alpha-Rho Consistency", "physics_constraints.html#autotoc_md648", null ]
+        [ "Mixture Constraints", "physics_constraints.html#autotoc_md650", [
+          [ "Volume Fraction Sum", "physics_constraints.html#autotoc_md651", null ],
+          [ "Alpha-Rho Consistency", "physics_constraints.html#autotoc_md652", null ]
         ] ],
-        [ "Domain and Geometry", "physics_constraints.html#autotoc_md650", [
-          [ "Domain Bounds", "physics_constraints.html#autotoc_md651", null ],
-          [ "Dimensionality", "physics_constraints.html#autotoc_md652", null ],
-          [ "Domain Extents Specified", "physics_constraints.html#autotoc_md653", null ],
-          [ "Patch Within Domain", "physics_constraints.html#autotoc_md654", null ]
+        [ "Domain and Geometry", "physics_constraints.html#autotoc_md654", [
+          [ "Domain Bounds", "physics_constraints.html#autotoc_md655", null ],
+          [ "Dimensionality", "physics_constraints.html#autotoc_md656", null ],
+          [ "Domain Extents Specified", "physics_constraints.html#autotoc_md657", null ],
+          [ "Patch Within Domain", "physics_constraints.html#autotoc_md658", null ]
         ] ],
-        [ "Velocity and Dimensional Consistency", "physics_constraints.html#autotoc_md656", [
-          [ "Velocity Components in Inactive Dimensions", "physics_constraints.html#autotoc_md657", null ]
+        [ "Velocity and Dimensional Consistency", "physics_constraints.html#autotoc_md660", [
+          [ "Velocity Components in Inactive Dimensions", "physics_constraints.html#autotoc_md661", null ]
         ] ],
-        [ "Model Equations", "physics_constraints.html#autotoc_md659", [
-          [ "Model Equation Selection", "physics_constraints.html#autotoc_md660", null ]
+        [ "Model Equations", "physics_constraints.html#autotoc_md663", [
+          [ "Model Equation Selection", "physics_constraints.html#autotoc_md664", null ]
         ] ],
-        [ "Boundary Conditions", "physics_constraints.html#autotoc_md662", [
-          [ "Inflow Ramp", "physics_constraints.html#autotoc_md663", null ],
-          [ "Boundary Condition Compatibility", "physics_constraints.html#autotoc_md664", null ]
+        [ "Boundary Conditions", "physics_constraints.html#autotoc_md666", [
+          [ "Inflow Ramp", "physics_constraints.html#autotoc_md667", null ],
+          [ "Boundary Condition Compatibility", "physics_constraints.html#autotoc_md668", null ]
         ] ],
-        [ "Bubble Physics", "physics_constraints.html#autotoc_md666", [
-          [ "Euler-Euler Bubble Model", "physics_constraints.html#autotoc_md667", null ],
-          [ "Bubble Simulation Constraints", "physics_constraints.html#autotoc_md668", null ],
-          [ "Euler-Lagrange Bubble Model", "physics_constraints.html#autotoc_md669", null ]
+        [ "Bubble Physics", "physics_constraints.html#autotoc_md670", [
+          [ "Euler-Euler Bubble Model", "physics_constraints.html#autotoc_md671", null ],
+          [ "Bubble Simulation Constraints", "physics_constraints.html#autotoc_md672", null ],
+          [ "Euler-Lagrange Bubble Model", "physics_constraints.html#autotoc_md673", null ]
         ] ],
-        [ "Feature Compatibility", "physics_constraints.html#autotoc_md671", [
-          [ "Magnetohydrodynamics (MHD)", "physics_constraints.html#autotoc_md672", null ],
-          [ "Surface Tension", "physics_constraints.html#autotoc_md673", null ],
-          [ "Hypoelasticity", "physics_constraints.html#autotoc_md674", null ],
-          [ "Phase Change", "physics_constraints.html#autotoc_md675", null ],
-          [ "Alternative Sound Speed", "physics_constraints.html#autotoc_md676", null ],
-          [ "Iterative Generalized Riemann (IGR)", "physics_constraints.html#autotoc_md677", null ],
-          [ "Non-Newtonian (Herschel-Bulkley) Viscosity", "physics_constraints.html#autotoc_md678", null ],
-          [ "Mean Pressure Gradient Forcing", "physics_constraints.html#autotoc_md679", null ],
-          [ "Mean Gas Temperature Source", "physics_constraints.html#autotoc_md680", null ],
-          [ "Synthetic Turbulence Forcing", "physics_constraints.html#autotoc_md681", null ]
+        [ "Feature Compatibility", "physics_constraints.html#autotoc_md675", [
+          [ "Magnetohydrodynamics (MHD)", "physics_constraints.html#autotoc_md676", null ],
+          [ "Surface Tension", "physics_constraints.html#autotoc_md677", null ],
+          [ "Hypoelasticity", "physics_constraints.html#autotoc_md678", null ],
+          [ "Phase Change", "physics_constraints.html#autotoc_md679", null ],
+          [ "Alternative Sound Speed", "physics_constraints.html#autotoc_md680", null ],
+          [ "Iterative Generalized Riemann (IGR)", "physics_constraints.html#autotoc_md681", null ],
+          [ "Non-Newtonian (Herschel-Bulkley) Viscosity", "physics_constraints.html#autotoc_md682", null ],
+          [ "Mean Pressure Gradient Forcing", "physics_constraints.html#autotoc_md683", null ],
+          [ "Mean Gas Temperature Source", "physics_constraints.html#autotoc_md684", null ],
+          [ "Synthetic Turbulence Forcing", "physics_constraints.html#autotoc_md685", null ]
         ] ],
-        [ "Numerical Schemes", "physics_constraints.html#autotoc_md683", [
-          [ "WENO Reconstruction", "physics_constraints.html#autotoc_md684", null ],
-          [ "Volume-Fraction Clipping (mpp_lim)", "physics_constraints.html#autotoc_md685", null ],
-          [ "MUSCL Reconstruction", "physics_constraints.html#autotoc_md686", null ],
-          [ "Time Stepping", "physics_constraints.html#autotoc_md687", null ],
-          [ "Viscosity", "physics_constraints.html#autotoc_md688", null ],
-          [ "Fourier Heat Conduction", "physics_constraints.html#autotoc_md689", null ]
+        [ "Numerical Schemes", "physics_constraints.html#autotoc_md687", [
+          [ "WENO Reconstruction", "physics_constraints.html#autotoc_md688", null ],
+          [ "Volume-Fraction Clipping (mpp_lim)", "physics_constraints.html#autotoc_md689", null ],
+          [ "MUSCL Reconstruction", "physics_constraints.html#autotoc_md690", null ],
+          [ "Time Stepping", "physics_constraints.html#autotoc_md691", null ],
+          [ "Viscosity", "physics_constraints.html#autotoc_md692", null ],
+          [ "Fourier Heat Conduction", "physics_constraints.html#autotoc_md693", null ]
         ] ],
-        [ "Acoustic Sources", "physics_constraints.html#autotoc_md691", [
-          [ "Acoustic Sources", "physics_constraints.html#autotoc_md692", null ]
+        [ "Acoustic Sources", "physics_constraints.html#autotoc_md695", [
+          [ "Acoustic Sources", "physics_constraints.html#autotoc_md696", null ]
         ] ],
-        [ "Post-Processing", "physics_constraints.html#autotoc_md694", [
-          [ "Vorticity Output", "physics_constraints.html#autotoc_md695", null ],
-          [ "FFT Output", "physics_constraints.html#autotoc_md696", null ]
+        [ "Post-Processing", "physics_constraints.html#autotoc_md698", [
+          [ "Vorticity Output", "physics_constraints.html#autotoc_md699", null ],
+          [ "FFT Output", "physics_constraints.html#autotoc_md700", null ]
         ] ],
-        [ "Adaptive Mesh Refinement", "physics_constraints.html#autotoc_md698", [
-          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md699", null ]
+        [ "Adaptive Mesh Refinement", "physics_constraints.html#autotoc_md702", [
+          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md703", null ]
         ] ],
-        [ "Combustion", "physics_constraints.html#autotoc_md701", [
-          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md702", null ]
+        [ "Combustion", "physics_constraints.html#autotoc_md705", [
+          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md706", null ]
         ] ],
-        [ "IC Extrusion", "physics_constraints.html#autotoc_md704", [
-          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md705", null ]
+        [ "IC Extrusion", "physics_constraints.html#autotoc_md708", [
+          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md709", null ]
         ] ],
-        [ "Particle Physics", "physics_constraints.html#autotoc_md707", [
-          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md708", null ]
+        [ "Particle Physics", "physics_constraints.html#autotoc_md711", [
+          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md712", null ]
         ] ]
       ] ]
     ] ],
     [ "Running", "running.html", [
-      [ "Running", "running.html#autotoc_md715", [
-        [ "Using the Homebrew package (macOS)", "running.html#autotoc_md716", null ],
-        [ "Interactive Execution", "running.html#autotoc_md718", null ],
-        [ "Running on GPUs", "running.html#autotoc_md720", [
-          [ "Building with GPU Support", "running.html#autotoc_md721", null ],
-          [ "Running on GPUs", "running.html#autotoc_md722", null ],
-          [ "Supported Compilers", "running.html#autotoc_md723", null ],
-          [ "Environment Setup", "running.html#autotoc_md724", null ],
-          [ "Verifying GPU Detection", "running.html#autotoc_md725", null ],
-          [ "GPU Profiling", "running.html#autotoc_md726", [
-            [ "NVIDIA GPUs", "running.html#autotoc_md727", null ],
-            [ "AMD GPUs", "running.html#autotoc_md728", null ]
+      [ "Running", "running.html#autotoc_md719", [
+        [ "Using the Homebrew package (macOS)", "running.html#autotoc_md720", null ],
+        [ "Interactive Execution", "running.html#autotoc_md722", null ],
+        [ "Running on GPUs", "running.html#autotoc_md724", [
+          [ "Building with GPU Support", "running.html#autotoc_md725", null ],
+          [ "Running on GPUs", "running.html#autotoc_md726", null ],
+          [ "Supported Compilers", "running.html#autotoc_md727", null ],
+          [ "Environment Setup", "running.html#autotoc_md728", null ],
+          [ "Verifying GPU Detection", "running.html#autotoc_md729", null ],
+          [ "GPU Profiling", "running.html#autotoc_md730", [
+            [ "NVIDIA GPUs", "running.html#autotoc_md731", null ],
+            [ "AMD GPUs", "running.html#autotoc_md732", null ]
           ] ]
         ] ],
-        [ "Batch Execution", "running.html#autotoc_md730", [
-          [ "Basic Usage", "running.html#autotoc_md731", null ],
-          [ "Batch Options", "running.html#autotoc_md732", null ],
-          [ "Examples", "running.html#autotoc_md733", null ],
-          [ "Computer Templates", "running.html#autotoc_md734", null ],
-          [ "Scheduler Notes", "running.html#autotoc_md735", null ]
+        [ "Batch Execution", "running.html#autotoc_md734", [
+          [ "Basic Usage", "running.html#autotoc_md735", null ],
+          [ "Batch Options", "running.html#autotoc_md736", null ],
+          [ "Examples", "running.html#autotoc_md737", null ],
+          [ "Computer Templates", "running.html#autotoc_md738", null ],
+          [ "Scheduler Notes", "running.html#autotoc_md739", null ]
         ] ],
-        [ "Restarting Cases", "running.html#autotoc_md737", null ],
-        [ "Example Runs", "running.html#autotoc_md739", null ]
+        [ "Restarting Cases", "running.html#autotoc_md741", null ],
+        [ "Example Runs", "running.html#autotoc_md743", null ]
       ] ]
     ] ],
     [ "Testing", "testing.html", null ],
     [ "Thermochemistry implementation", "thermochemistry.html", [
-      [ "Mechanism generation", "thermochemistry.html#autotoc_md743", null ],
-      [ "Surface chemistry", "thermochemistry.html#autotoc_md744", null ],
-      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md745", null ],
-      [ "Validation", "thermochemistry.html#autotoc_md746", null ]
+      [ "Mechanism generation", "thermochemistry.html#autotoc_md747", null ],
+      [ "Surface chemistry", "thermochemistry.html#autotoc_md748", null ],
+      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md749", null ],
+      [ "Validation", "thermochemistry.html#autotoc_md750", null ]
     ] ],
     [ "Troubleshooting Guide", "troubleshooting.html", [
-      [ "Troubleshooting Guide", "troubleshooting.html#autotoc_md747", [
-        [ "Quick Reference", "troubleshooting.html#autotoc_md748", [
-          [ "Debugging Flags", "troubleshooting.html#autotoc_md749", null ],
-          [ "Profiling Flags", "troubleshooting.html#autotoc_md750", null ],
-          [ "Useful Commands", "troubleshooting.html#autotoc_md751", null ]
+      [ "Troubleshooting Guide", "troubleshooting.html#autotoc_md751", [
+        [ "Quick Reference", "troubleshooting.html#autotoc_md752", [
+          [ "Debugging Flags", "troubleshooting.html#autotoc_md753", null ],
+          [ "Profiling Flags", "troubleshooting.html#autotoc_md754", null ],
+          [ "Useful Commands", "troubleshooting.html#autotoc_md755", null ]
         ] ],
-        [ "Debugging Workflow", "troubleshooting.html#autotoc_md753", [
-          [ "Build Fails?", "troubleshooting.html#autotoc_md754", null ],
-          [ "Run Fails?", "troubleshooting.html#autotoc_md755", null ],
-          [ "Test Fails?", "troubleshooting.html#autotoc_md756", null ]
+        [ "Debugging Workflow", "troubleshooting.html#autotoc_md757", [
+          [ "Build Fails?", "troubleshooting.html#autotoc_md758", null ],
+          [ "Run Fails?", "troubleshooting.html#autotoc_md759", null ],
+          [ "Test Fails?", "troubleshooting.html#autotoc_md760", null ]
         ] ],
-        [ "Build Debugging", "troubleshooting.html#autotoc_md758", [
-          [ "Verbosity Levels", "troubleshooting.html#autotoc_md759", null ],
-          [ "Debug Builds", "troubleshooting.html#autotoc_md760", null ],
-          [ "Code Coverage", "troubleshooting.html#autotoc_md761", null ],
-          [ "Isolating Issues", "troubleshooting.html#autotoc_md762", null ],
-          [ "Stale Remembered Configuration", "troubleshooting.html#autotoc_md763", null ],
-          [ "Clean Rebuild", "troubleshooting.html#autotoc_md764", null ]
+        [ "Build Debugging", "troubleshooting.html#autotoc_md762", [
+          [ "Verbosity Levels", "troubleshooting.html#autotoc_md763", null ],
+          [ "Debug Builds", "troubleshooting.html#autotoc_md764", null ],
+          [ "Code Coverage", "troubleshooting.html#autotoc_md765", null ],
+          [ "Isolating Issues", "troubleshooting.html#autotoc_md766", null ],
+          [ "Stale Remembered Configuration", "troubleshooting.html#autotoc_md767", null ],
+          [ "Clean Rebuild", "troubleshooting.html#autotoc_md768", null ]
         ] ],
-        [ "Runtime Debugging", "troubleshooting.html#autotoc_md766", [
-          [ "Case Validation", "troubleshooting.html#autotoc_md767", null ],
-          [ "Verbose Runs", "troubleshooting.html#autotoc_md768", null ],
-          [ "Debug Log", "troubleshooting.html#autotoc_md769", null ],
-          [ "Running with Fewer Ranks", "troubleshooting.html#autotoc_md770", null ]
+        [ "Runtime Debugging", "troubleshooting.html#autotoc_md770", [
+          [ "Case Validation", "troubleshooting.html#autotoc_md771", null ],
+          [ "Verbose Runs", "troubleshooting.html#autotoc_md772", null ],
+          [ "Debug Log", "troubleshooting.html#autotoc_md773", null ],
+          [ "Running with Fewer Ranks", "troubleshooting.html#autotoc_md774", null ]
         ] ],
-        [ "Test Debugging", "troubleshooting.html#autotoc_md772", [
-          [ "Running Specific Tests", "troubleshooting.html#autotoc_md773", null ],
-          [ "Serial Test Execution", "troubleshooting.html#autotoc_md774", null ],
-          [ "Test Output Location", "troubleshooting.html#autotoc_md775", null ],
-          [ "Regenerating Golden Files", "troubleshooting.html#autotoc_md776", null ],
-          [ "Understanding Test Failures", "troubleshooting.html#autotoc_md777", null ]
+        [ "Test Debugging", "troubleshooting.html#autotoc_md776", [
+          [ "Running Specific Tests", "troubleshooting.html#autotoc_md777", null ],
+          [ "Serial Test Execution", "troubleshooting.html#autotoc_md778", null ],
+          [ "Test Output Location", "troubleshooting.html#autotoc_md779", null ],
+          [ "Regenerating Golden Files", "troubleshooting.html#autotoc_md780", null ],
+          [ "Understanding Test Failures", "troubleshooting.html#autotoc_md781", null ]
         ] ],
-        [ "Performance Profiling", "troubleshooting.html#autotoc_md779", [
-          [ "NVIDIA GPU Profiling", "troubleshooting.html#autotoc_md780", null ],
-          [ "AMD GPU Profiling", "troubleshooting.html#autotoc_md781", null ],
-          [ "Performance vs Correctness", "troubleshooting.html#autotoc_md782", null ]
+        [ "Performance Profiling", "troubleshooting.html#autotoc_md783", [
+          [ "NVIDIA GPU Profiling", "troubleshooting.html#autotoc_md784", null ],
+          [ "AMD GPU Profiling", "troubleshooting.html#autotoc_md785", null ],
+          [ "Performance vs Correctness", "troubleshooting.html#autotoc_md786", null ]
         ] ],
-        [ "Common Build Errors", "troubleshooting.html#autotoc_md784", [
-          [ "\"CMake could not find MPI\"", "troubleshooting.html#autotoc_md785", null ],
-          [ "\"CMake could not find a Fortran compiler\"", "troubleshooting.html#autotoc_md786", null ],
-          [ "\"Fypp preprocessing failed\"", "troubleshooting.html#autotoc_md787", null ],
-          [ "Build fails with GPU/OpenACC errors", "troubleshooting.html#autotoc_md788", null ],
-          [ "NVHPC 26.5 GPU build is rejected", "troubleshooting.html#autotoc_md789", null ],
-          [ "NVHPC GPU link fails with \"multiple definition\" errors", "troubleshooting.html#autotoc_md790", null ],
-          [ "<span class=\"tt\">--no-gpu</span> build still uses NVHPC", "troubleshooting.html#autotoc_md791", null ],
-          [ "\"Module not found\" on HPC", "troubleshooting.html#autotoc_md792", null ]
+        [ "Common Build Errors", "troubleshooting.html#autotoc_md788", [
+          [ "\"CMake could not find MPI\"", "troubleshooting.html#autotoc_md789", null ],
+          [ "\"CMake could not find a Fortran compiler\"", "troubleshooting.html#autotoc_md790", null ],
+          [ "\"Fypp preprocessing failed\"", "troubleshooting.html#autotoc_md791", null ],
+          [ "Build fails with GPU/OpenACC errors", "troubleshooting.html#autotoc_md792", null ],
+          [ "NVHPC 26.5 GPU build is rejected", "troubleshooting.html#autotoc_md793", null ],
+          [ "NVHPC GPU link fails with \"multiple definition\" errors", "troubleshooting.html#autotoc_md794", null ],
+          [ "<span class=\"tt\">--no-gpu</span> build still uses NVHPC", "troubleshooting.html#autotoc_md795", null ],
+          [ "\"Module not found\" on HPC", "troubleshooting.html#autotoc_md796", null ]
         ] ],
-        [ "Common Runtime Errors", "troubleshooting.html#autotoc_md794", [
-          [ "\"Case parameter constraint violations\"", "troubleshooting.html#autotoc_md795", null ],
-          [ "\"NaN detected\"", "troubleshooting.html#autotoc_md796", null ],
-          [ "GPU not detected", "troubleshooting.html#autotoc_md797", null ],
-          [ "MPI errors or hangs", "troubleshooting.html#autotoc_md798", null ],
-          [ "hcoll initialisation error at start-up with NVHPC's Open MPI", "troubleshooting.html#autotoc_md799", null ]
+        [ "Common Runtime Errors", "troubleshooting.html#autotoc_md798", [
+          [ "\"Case parameter constraint violations\"", "troubleshooting.html#autotoc_md799", null ],
+          [ "\"NaN detected\"", "troubleshooting.html#autotoc_md800", null ],
+          [ "GPU not detected", "troubleshooting.html#autotoc_md801", null ],
+          [ "MPI errors or hangs", "troubleshooting.html#autotoc_md802", null ],
+          [ "hcoll initialisation error at start-up with NVHPC's Open MPI", "troubleshooting.html#autotoc_md803", null ]
         ] ],
-        [ "Visualization Issues", "troubleshooting.html#autotoc_md801", [
-          [ "\"No 'binary/' or 'silo_hdf5/' directory found\"", "troubleshooting.html#autotoc_md802", null ],
-          [ "\"Variable 'X' not found\"", "troubleshooting.html#autotoc_md803", null ],
-          [ "\"h5py is required to read Silo-HDF5 files\"", "troubleshooting.html#autotoc_md804", null ],
-          [ "Visualization looks wrong or has artifacts", "troubleshooting.html#autotoc_md805", null ]
+        [ "Visualization Issues", "troubleshooting.html#autotoc_md805", [
+          [ "\"No 'binary/' or 'silo_hdf5/' directory found\"", "troubleshooting.html#autotoc_md806", null ],
+          [ "\"Variable 'X' not found\"", "troubleshooting.html#autotoc_md807", null ],
+          [ "\"h5py is required to read Silo-HDF5 files\"", "troubleshooting.html#autotoc_md808", null ],
+          [ "Visualization looks wrong or has artifacts", "troubleshooting.html#autotoc_md809", null ]
         ] ],
-        [ "Getting Help", "troubleshooting.html#autotoc_md807", null ]
+        [ "Getting Help", "troubleshooting.html#autotoc_md811", null ]
       ] ]
     ] ],
-    [ "Validation", "validation.html", [
-      [ "Validation", "validation.html#autotoc_md808", [
-        [ "Moving-body kinematics", "validation.html#sec-validation-moving-kinematics", [
-          [ "Constant acceleration", "validation.html#sec-validation-moving-kinematics-accel", null ],
-          [ "Sphere-wall collision", "validation.html#sec-validation-moving-kinematics-collision", null ],
-          [ "Reproduce", "validation.html#sec-validation-moving-kinematics-run", null ]
-        ] ],
-        [ "Thermally developed channel", "validation.html#sec-validation-mean-forcing-channel", [
-          [ "Reproduce", "validation.html#sec-validation-mean-forcing-channel-run", null ]
-        ] ],
-        [ "Circular cylinder drag and Nusselt number", "validation.html#sec-validation-cyl-drag-nu", null ],
-        [ "Periodic particle arrays", "validation.html#sec-validation-particle-array", null ],
-        [ "Shock through a dense particle curtain", "validation.html#sec-validation-shock-curtain", null ],
-        [ "Accuracy limits of the ghost-cell immersed boundary", "validation.html#sec-validation-ib-limits", null ],
-        [ "Slip immersed walls", "validation.html#sec-validation-slip-walls", null ],
-        [ "Species diffusion, conduction and the transport time step", "validation.html#sec-validation-species-transport", null ],
-        [ "Solid-wall thermal models", "validation.html#sec-validation-wall-thermal", null ],
-        [ "Moving-body gas-mass budget and Galilean twin", "validation.html#sec-validation-moving-body-budget", null ],
-        [ "Sphere drag and Nusselt number", "validation.html#sec-validation-sphere-drag-nu", null ],
-        [ "Bow-shock stand-off", "validation.html#sec-validation-standoff", null ],
-        [ "Two-fluid shock tube, interface advection and phase-change equilibrium", "validation.html#sec-validation-multiphase-riemann", null ],
-        [ "Bubble dynamics", "validation.html#sec-validation-bubbles", null ],
-        [ "Surface tension", "validation.html#sec-validation-surface-tension", null ],
-        [ "Interface instabilities", "validation.html#sec-validation-interface-instabilities", null ],
-        [ "Acoustic sources", "validation.html#sec-validation-acoustics", null ],
-        [ "Ideal MHD", "validation.html#sec-validation-mhd", null ],
-        [ "Elastic waves", "validation.html#sec-validation-elastic-waves", null ],
-        [ "Cylindrical coordinates and stretched grids", "validation.html#sec-validation-coordinates", null ],
-        [ "Shock tubes", "validation.html#sec-validation-shock-tubes", null ],
-        [ "Smooth-flow order of accuracy", "validation.html#sec-validation-vortex-order", null ],
-        [ "Circular blast wave", "validation.html#sec-validation-blast", null ],
-        [ "Adaptive mesh refinement", "validation.html#sec-validation-amr", null ],
-        [ "Other families", "validation.html#autotoc_md809", null ],
-        [ "Adding a section", "validation.html#autotoc_md810", null ],
-        [ "Keeping the goldens current", "validation.html#autotoc_md811", null ]
-      ] ]
-    ] ],
-    [ "Validation: Acoustic Sources", "validation_acoustics.html", [
-      [ "Acoustic sources: planar pulses and a focused transducer", "validation_acoustics.html#autotoc_md812", [
-        [ "Source model", "validation_acoustics.html#autotoc_md813", null ],
-        [ "Planar Gaussian and sine pulses", "validation_acoustics.html#sec-validation-acoustics-planar", null ],
-        [ "Focused transducer", "validation_acoustics.html#autotoc_md814", null ],
-        [ "Reproduce", "validation_acoustics.html#sec-validation-acoustics-run", null ]
-      ] ]
-    ] ],
-    [ "Adaptive mesh refinement", "validation_amr.html", [
-      [ "AMR validation", "validation_amr.html#autotoc_md815", [
-        [ "Sod shock tube against the exact Riemann solution", "validation_amr.html#sec-validation-amr-sod", null ],
-        [ "Conservation in a periodic box", "validation_amr.html#sec-validation-amr-conservation", [
-          [ "Reproduce", "validation_amr.html#sec-validation-amr-run", null ]
-        ] ],
-        [ "Smooth flow across block seams", "validation_amr.html#sec-validation-amr-vortex", [
-          [ "Reproduce", "validation_amr.html#sec-validation-amr-vortex-run", null ]
-        ] ],
-        [ "Sedov-Taylor blast", "validation_amr.html#sec-validation-amr-sedov", [
-          [ "Reproduce", "validation_amr.html#sec-validation-amr-sedov-run", null ]
-        ] ],
-        [ "Cylinder wake", "validation_amr.html#sec-validation-amr-wake", [
-          [ "Reproduce", "validation_amr.html#sec-validation-amr-wake-run", null ]
-        ] ]
-      ] ]
-    ] ],
-    [ "Validation: Circular Blast Wave", "validation_blast.html", [
-      [ "Circular blast wave against a radial reference, uniform and adaptive grids", "validation_blast.html#autotoc_md816", [
-        [ "Purpose", "validation_blast.html#autotoc_md817", null ],
-        [ "Setup", "validation_blast.html#autotoc_md818", null ],
-        [ "Results", "validation_blast.html#autotoc_md819", null ],
-        [ "Assessment", "validation_blast.html#autotoc_md820", null ],
-        [ "Known limitations", "validation_blast.html#autotoc_md821", null ],
-        [ "Reproduce", "validation_blast.html#autotoc_md822", null ]
-      ] ]
-    ] ],
-    [ "Validation: Bubble Dynamics", "validation_bubbles.html", [
-      [ "Bubble dynamics: Keller-Miksis collapse in a uniform bubbly liquid", "validation_bubbles.html#autotoc_md823", [
-        [ "Purpose", "validation_bubbles.html#autotoc_md824", null ],
-        [ "Setup", "validation_bubbles.html#autotoc_md825", null ],
-        [ "Results", "validation_bubbles.html#autotoc_md826", null ],
-        [ "Assessment", "validation_bubbles.html#autotoc_md827", null ],
-        [ "Known limitations", "validation_bubbles.html#autotoc_md828", null ],
-        [ "Reproduce", "validation_bubbles.html#autotoc_md829", null ]
-      ] ]
-    ] ],
-    [ "Burning carbon body", "validation_burning_body.html", [
-      [ "Burning carbon body validation", "validation_burning_body.html#autotoc_md830", [
-        [ "Setup", "validation_burning_body.html#sec-validation-burning-body-setup", [
-          [ "Cylinder", "validation_burning_body.html#autotoc_md831", null ],
-          [ "Sphere", "validation_burning_body.html#autotoc_md832", null ]
-        ] ],
-        [ "Known limitations", "validation_burning_body.html#sec-validation-burning-body-limits", null ]
-      ] ]
-    ] ],
-    [ "Validation: Cylindrical Coordinates and Stretched Grids", "validation_coordinates.html", [
-      [ "Coordinates and grids: axisymmetric focusing, the cylindrical viscous operator and a stretched 1D grid", "validation_coordinates.html#autotoc_md833", [
-        [ "Axisymmetric focused transducer", "validation_coordinates.html#sec-validation-coordinates-focus", null ],
-        [ "Cylindrical viscous operator", "validation_coordinates.html#sec-validation-coordinates-viscous", null ],
-        [ "Stretched grid", "validation_coordinates.html#sec-validation-coordinates-stretched", null ],
-        [ "Reproduce", "validation_coordinates.html#sec-validation-coordinates-run", null ]
-      ] ]
-    ] ],
-    [ "Validation: Circular Cylinder Drag and Nusselt Number", "validation_cyl_drag_nu.html", [
-      [ "Circular cylinder, Re 20-100: drag, wake, shedding and heat transfer", "validation_cyl_drag_nu.html#autotoc_md834", [
-        [ "Purpose", "validation_cyl_drag_nu.html#autotoc_md835", null ],
-        [ "Setup", "validation_cyl_drag_nu.html#autotoc_md836", null ],
-        [ "Reference data", "validation_cyl_drag_nu.html#autotoc_md837", null ],
-        [ "Quantities", "validation_cyl_drag_nu.html#autotoc_md838", null ],
-        [ "Results", "validation_cyl_drag_nu.html#autotoc_md839", null ],
-        [ "Assessment", "validation_cyl_drag_nu.html#autotoc_md840", null ],
-        [ "Known limitations", "validation_cyl_drag_nu.html#autotoc_md841", null ],
-        [ "Reproduce", "validation_cyl_drag_nu.html#autotoc_md842", null ]
-      ] ]
-    ] ],
-    [ "Detonation", "validation_detonation.html", [
-      [ "Detonation validation", "validation_detonation.html#autotoc_md843", [
-        [ "One-dimensional CJ wave", "validation_detonation.html#sec-validation-detonation-cj", null ],
-        [ "H2/air at 1 atm", "validation_detonation.html#sec-validation-detonation-h2air", null ],
-        [ "Two-dimensional cell width", "validation_detonation.html#sec-validation-detonation-cells", null ],
-        [ "Known limitations", "validation_detonation.html#sec-validation-detonation-limits", null ]
-      ] ]
-    ] ],
-    [ "Validation: Hypoelastic Wave Speeds", "validation_elastic_waves.html", [
-      [ "Hypoelastic solids: longitudinal and shear Riemann problems", "validation_elastic_waves.html#autotoc_md844", [
-        [ "Longitudinal waves", "validation_elastic_waves.html#sec-validation-elastic-longitudinal", null ],
-        [ "Shear waves", "validation_elastic_waves.html#sec-validation-elastic-shear", null ],
-        [ "Reproduce", "validation_elastic_waves.html#sec-validation-elastic-run", null ]
-      ] ]
-    ] ],
-    [ "Flame-vortex interaction", "validation_flame_vortex.html", [
-      [ "Flame-vortex interaction validation", "validation_flame_vortex.html#autotoc_md845", [
-        [ "Setup", "validation_flame_vortex.html#sec-validation-flame-vortex-setup", null ],
-        [ "2D vortex pair", "validation_flame_vortex.html#sec-validation-flame-vortex-2d", null ],
-        [ "3D vortex ring", "validation_flame_vortex.html#sec-validation-flame-vortex-3d", null ],
-        [ "Known limitations", "validation_flame_vortex.html#sec-validation-flame-vortex-limits", null ]
-      ] ]
-    ] ],
-    [ "Gas-phase chemistry", "validation_gas_chemistry.html", [
-      [ "Gas-phase chemistry validation", "validation_gas_chemistry.html#autotoc_md846", [
-        [ "Constant-volume ignition", "validation_gas_chemistry.html#sec-validation-gas-chemistry-ignition", null ],
-        [ "One-dimensional premixed flame speed", "validation_gas_chemistry.html#sec-validation-gas-chemistry-flame", null ],
-        [ "Reactive shock tube", "validation_gas_chemistry.html#sec-validation-gas-chemistry-shocktube", [
-          [ "Reproduce", "validation_gas_chemistry.html#sec-validation-gas-chemistry-run", null ]
-        ] ]
-      ] ]
-    ] ],
-    [ "Validation: Interface Instabilities", "validation_interface_instabilities.html", [
-      [ "Interface instabilities: viscous Rayleigh-Taylor growth rate", "validation_interface_instabilities.html#autotoc_md847", [
-        [ "Purpose", "validation_interface_instabilities.html#autotoc_md848", null ],
-        [ "Setup", "validation_interface_instabilities.html#autotoc_md849", null ],
-        [ "Results", "validation_interface_instabilities.html#autotoc_md850", null ],
-        [ "Assessment", "validation_interface_instabilities.html#autotoc_md851", null ],
-        [ "Known limitations", "validation_interface_instabilities.html#autotoc_md852", null ],
-        [ "Reproduce", "validation_interface_instabilities.html#autotoc_md853", null ]
-      ] ]
-    ] ],
-    [ "Validation: Ideal MHD", "validation_mhd.html", [
-      [ "Ideal MHD: Alfven wave, Brio-Wu shock tube, Orszag-Tang divergence error", "validation_mhd.html#autotoc_md854", [
-        [ "Circularly polarized Alfven wave", "validation_mhd.html#sec-validation-mhd-alfven", null ],
-        [ "Brio-Wu shock tube", "validation_mhd.html#sec-validation-mhd-briowu", null ],
-        [ "Orszag-Tang vortex: divergence error", "validation_mhd.html#sec-validation-mhd-orszag-tang", null ],
-        [ "Reproduce", "validation_mhd.html#sec-validation-mhd-run", null ]
-      ] ]
-    ] ],
-    [ "Validation: Moving-Body Mass Budget and Galilean Twin", "validation_moving_body_budget.html", [
-      [ "Moving immersed boundary: gas mass created at the surface, and the heat and force of a body against its Galilean twin", "validation_moving_body_budget.html#autotoc_md855", [
-        [ "Purpose", "validation_moving_body_budget.html#autotoc_md856", null ],
-        [ "Setup", "validation_moving_body_budget.html#autotoc_md857", null ],
-        [ "Reference data", "validation_moving_body_budget.html#autotoc_md858", null ],
-        [ "Quantities", "validation_moving_body_budget.html#autotoc_md859", null ],
-        [ "Results", "validation_moving_body_budget.html#autotoc_md860", null ],
-        [ "Assessment", "validation_moving_body_budget.html#autotoc_md861", null ],
-        [ "Known limitations", "validation_moving_body_budget.html#autotoc_md862", null ],
-        [ "Reproduce", "validation_moving_body_budget.html#autotoc_md863", null ]
-      ] ]
-    ] ],
-    [ "Validation: Two-Fluid Shock Tube, Interface Advection and Phase-Change Equilibrium", "validation_multiphase_riemann.html", [
-      [ "Two-fluid flows: shock tube, interface advection, phase-change equilibrium", "validation_multiphase_riemann.html#autotoc_md864", [
-        [ "Water-air shock tube", "validation_multiphase_riemann.html#sec-validation-mp-riemann", null ],
-        [ "Interface advection", "validation_multiphase_riemann.html#sec-validation-mp-advection", null ],
-        [ "Phase-change equilibrium", "validation_multiphase_riemann.html#sec-validation-mp-phase-change", null ],
-        [ "Reproduce", "validation_multiphase_riemann.html#sec-validation-mp-run", null ]
-      ] ]
-    ] ],
-    [ "Validation: Periodic Particle Arrays", "validation_particle_array.html", [
-      [ "Periodic arrays of fixed particles: drag, heat transfer and the reacting-array budget", "validation_particle_array.html#autotoc_md865", [
-        [ "Purpose", "validation_particle_array.html#autotoc_md866", null ],
-        [ "Setup", "validation_particle_array.html#autotoc_md867", null ],
-        [ "Reference data", "validation_particle_array.html#autotoc_md868", null ],
-        [ "Quantities", "validation_particle_array.html#autotoc_md869", null ],
-        [ "Results", "validation_particle_array.html#autotoc_md870", [
-          [ "Nusselt number", "validation_particle_array.html#autotoc_md871", null ],
-          [ "Burning array (not repeated on <span class=\"tt\">master</span>)", "validation_particle_array.html#autotoc_md872", null ]
-        ] ],
-        [ "Assessment", "validation_particle_array.html#autotoc_md873", null ],
-        [ "Known limitations", "validation_particle_array.html#autotoc_md874", null ],
-        [ "Reproduce", "validation_particle_array.html#autotoc_md875", null ]
-      ] ]
-    ] ],
-    [ "Validation: Positivity of Face States at a Near-Vacuum Collapse", "validation_positivity.html", [
-      [ "Positivity at a near-vacuum collapse: the Zhang-Shu face bound (<span class=\"tt\">face_bound = 2</span>)", "validation_positivity.html#autotoc_md876", [
-        [ "Purpose", "validation_positivity.html#autotoc_md877", null ],
-        [ "Mechanism", "validation_positivity.html#autotoc_md878", null ],
-        [ "The bounds", "validation_positivity.html#autotoc_md879", null ],
-        [ "Replica tests of the design (1D, 400 cells unless stated)", "validation_positivity.html#autotoc_md880", null ],
-        [ "MFC: the blast and the 2D collapse", "validation_positivity.html#autotoc_md881", null ],
-        [ "Order of accuracy", "validation_positivity.html#autotoc_md882", null ],
-        [ "Limits", "validation_positivity.html#autotoc_md883", null ]
-      ] ]
-    ] ],
-    [ "Validation: Shock-Particle Interaction and Dense Curtains", "validation_shock_curtain.html", [
-      [ "Shock-particle interaction: unsteady drag of a sphere and a shock through a dense curtain", "validation_shock_curtain.html#autotoc_md884", [
-        [ "Purpose", "validation_shock_curtain.html#autotoc_md885", null ],
-        [ "Setup", "validation_shock_curtain.html#autotoc_md886", null ],
-        [ "Reference data", "validation_shock_curtain.html#autotoc_md887", null ],
-        [ "Quantities", "validation_shock_curtain.html#autotoc_md888", null ],
-        [ "Results", "validation_shock_curtain.html#autotoc_md889", null ],
-        [ "Assessment", "validation_shock_curtain.html#autotoc_md890", null ],
-        [ "Known limitations", "validation_shock_curtain.html#autotoc_md891", null ],
-        [ "Reproduce", "validation_shock_curtain.html#autotoc_md892", null ]
-      ] ]
-    ] ],
-    [ "Validation: Shock Tubes and the Shu-Osher Problem", "validation_shock_tubes.html", [
-      [ "1D Riemann problems against the exact solution, and the Shu-Osher problem", "validation_shock_tubes.html#autotoc_md893", [
-        [ "Purpose", "validation_shock_tubes.html#autotoc_md894", null ],
-        [ "Setup", "validation_shock_tubes.html#autotoc_md895", null ],
-        [ "Results", "validation_shock_tubes.html#autotoc_md896", [
-          [ "Grid convergence (WENO5-M, HLLC)", "validation_shock_tubes.html#autotoc_md897", null ],
-          [ "Reconstruction and Riemann solver (Sod)", "validation_shock_tubes.html#autotoc_md898", null ],
-          [ "The examples as shipped", "validation_shock_tubes.html#autotoc_md899", null ],
-          [ "CPU and GPU", "validation_shock_tubes.html#autotoc_md900", null ]
-        ] ],
-        [ "Shu-Osher problem", "validation_shock_tubes.html#autotoc_md901", null ],
-        [ "Assessment", "validation_shock_tubes.html#autotoc_md902", null ],
-        [ "Known limitations", "validation_shock_tubes.html#autotoc_md903", null ],
-        [ "Reproduce", "validation_shock_tubes.html#autotoc_md904", null ]
-      ] ]
-    ] ],
-    [ "Validation: Slip Immersed Walls", "validation_slip_walls.html", [
-      [ "Slip immersed walls: mass conservation, curvature pressure and the CCST ghost state", "validation_slip_walls.html#autotoc_md905", [
-        [ "Purpose", "validation_slip_walls.html#autotoc_md906", null ],
-        [ "Setup", "validation_slip_walls.html#autotoc_md907", null ],
-        [ "Reference data", "validation_slip_walls.html#autotoc_md908", null ],
-        [ "Quantities", "validation_slip_walls.html#autotoc_md909", null ],
-        [ "Results", "validation_slip_walls.html#autotoc_md910", null ],
-        [ "Assessment", "validation_slip_walls.html#autotoc_md911", null ],
-        [ "Known limitations", "validation_slip_walls.html#autotoc_md912", null ],
-        [ "Reproduce", "validation_slip_walls.html#autotoc_md913", null ]
-      ] ]
-    ] ],
-    [ "Validation: Species Diffusion, Heat Conduction and the Transport Time Step", "validation_species_transport.html", [
-      [ "1D species diffusion, conduction and <span class=\"tt\">chem_params%transport_dt</span>", "validation_species_transport.html#autotoc_md914", [
-        [ "Purpose", "validation_species_transport.html#autotoc_md915", null ],
-        [ "Setup", "validation_species_transport.html#autotoc_md916", null ],
-        [ "Reference data", "validation_species_transport.html#autotoc_md917", null ],
-        [ "Quantities", "validation_species_transport.html#autotoc_md918", null ],
-        [ "Results", "validation_species_transport.html#autotoc_md919", null ],
-        [ "Assessment", "validation_species_transport.html#autotoc_md920", null ],
-        [ "Known limitations", "validation_species_transport.html#autotoc_md921", null ],
-        [ "Reproduce", "validation_species_transport.html#autotoc_md922", null ]
-      ] ]
-    ] ],
-    [ "Validation: Sphere Drag and Nusselt Number", "validation_sphere_drag_nu.html", [
-      [ "Sphere at Mach 0.2, Re 20 and 100: drag, wake and heat transfer", "validation_sphere_drag_nu.html#autotoc_md923", [
-        [ "Purpose", "validation_sphere_drag_nu.html#autotoc_md924", null ],
-        [ "Setup", "validation_sphere_drag_nu.html#autotoc_md925", null ],
-        [ "Reference data", "validation_sphere_drag_nu.html#autotoc_md926", null ],
-        [ "Quantities", "validation_sphere_drag_nu.html#autotoc_md927", null ],
-        [ "Results", "validation_sphere_drag_nu.html#autotoc_md928", null ],
-        [ "Assessment", "validation_sphere_drag_nu.html#autotoc_md929", null ],
-        [ "Known limitations", "validation_sphere_drag_nu.html#autotoc_md930", null ],
-        [ "Reproduce", "validation_sphere_drag_nu.html#autotoc_md931", null ]
-      ] ]
-    ] ],
-    [ "Validation: Bow-Shock Stand-Off of a Cylinder and a Sphere", "validation_standoff.html", [
-      [ "Supersonic bluff bodies: bow-shock stand-off at Mach 1.5-3 (documented over-prediction)", "validation_standoff.html#autotoc_md932", [
-        [ "Purpose", "validation_standoff.html#autotoc_md933", null ],
-        [ "Setup", "validation_standoff.html#autotoc_md934", null ],
-        [ "Reference data", "validation_standoff.html#autotoc_md935", null ],
-        [ "Quantities", "validation_standoff.html#autotoc_md936", null ],
-        [ "Results", "validation_standoff.html#autotoc_md937", null ],
-        [ "Assessment", "validation_standoff.html#autotoc_md938", null ],
-        [ "Known limitations", "validation_standoff.html#autotoc_md939", null ],
-        [ "Reproduce", "validation_standoff.html#autotoc_md940", null ]
-      ] ]
-    ] ],
-    [ "Validation: Surface Tension", "validation_surface_tension.html", [
-      [ "Surface tension: Laplace pressure jump of a static drop", "validation_surface_tension.html#autotoc_md941", [
-        [ "Purpose", "validation_surface_tension.html#autotoc_md942", null ],
-        [ "Setup", "validation_surface_tension.html#autotoc_md943", null ],
-        [ "Results", "validation_surface_tension.html#autotoc_md944", null ],
-        [ "Assessment", "validation_surface_tension.html#autotoc_md945", null ],
-        [ "Known limitations", "validation_surface_tension.html#autotoc_md946", null ],
-        [ "Reproduce", "validation_surface_tension.html#autotoc_md947", null ]
-      ] ]
-    ] ],
-    [ "Isothermal Conduction Annulus: Image-Point Interpolation", "validation_tsc_annulus.html", [
-      [ "Isothermal Conduction Annulus: Image-Point Interpolation", "validation_tsc_annulus.html#autotoc_md948", [
-        [ "Purpose", "validation_tsc_annulus.html#autotoc_md949", null ],
-        [ "Setup", "validation_tsc_annulus.html#autotoc_md950", null ],
-        [ "Reference", "validation_tsc_annulus.html#autotoc_md951", null ],
-        [ "Quantities", "validation_tsc_annulus.html#autotoc_md952", null ],
-        [ "Results", "validation_tsc_annulus.html#autotoc_md953", null ],
-        [ "Assessment", "validation_tsc_annulus.html#autotoc_md954", null ],
-        [ "Known limitations", "validation_tsc_annulus.html#autotoc_md955", null ],
-        [ "Reproduce", "validation_tsc_annulus.html#autotoc_md956", null ]
-      ] ]
-    ] ],
-    [ "Validation: Isentropic Vortex Order of Accuracy and Taylor-Green Decay", "validation_vortex_order.html", [
-      [ "Smooth-flow accuracy: the translating isentropic vortex and the viscous Taylor-Green vortex", "validation_vortex_order.html#autotoc_md957", [
-        [ "Purpose", "validation_vortex_order.html#autotoc_md958", null ],
-        [ "Isentropic vortex", "validation_vortex_order.html#autotoc_md959", [
-          [ "Why the vortex is second order", "validation_vortex_order.html#autotoc_md960", null ],
-          [ "1D smooth waves: which flows reach the design order", "validation_vortex_order.html#autotoc_md961", null ]
-        ] ],
-        [ "2D Taylor-Green vortex", "validation_vortex_order.html#autotoc_md962", null ],
-        [ "Assessment", "validation_vortex_order.html#autotoc_md963", null ],
-        [ "Known limitations", "validation_vortex_order.html#autotoc_md964", null ],
-        [ "Reproduce", "validation_vortex_order.html#autotoc_md965", null ]
-      ] ]
-    ] ],
-    [ "Wall-Normal Ghost Velocity at Viscous Walls", "validation_wall_order_couette.html", [
-      [ "Wall-Normal Ghost Velocity at Viscous Walls", "validation_wall_order_couette.html#autotoc_md966", [
-        [ "Setup", "validation_wall_order_couette.html#autotoc_md967", null ],
-        [ "Reference data", "validation_wall_order_couette.html#autotoc_md968", null ],
-        [ "Quantities", "validation_wall_order_couette.html#autotoc_md969", null ],
-        [ "Results", "validation_wall_order_couette.html#autotoc_md970", [
-          [ "Flat channel, Mach 0.05", "validation_wall_order_couette.html#autotoc_md971", null ],
-          [ "Taylor-Couette annulus, Mach 0.05", "validation_wall_order_couette.html#autotoc_md972", null ],
-          [ "Order 2 wall shear: options, Mach number and compressibility", "validation_wall_order_couette.html#autotoc_md973", null ],
-          [ "Rotating inner wall with the optional wall treatments, Mach 0.01", "validation_wall_order_couette.html#autotoc_md974", null ]
-        ] ],
-        [ "Assessment", "validation_wall_order_couette.html#autotoc_md975", null ],
-        [ "Known limitations and open issues", "validation_wall_order_couette.html#autotoc_md976", null ],
-        [ "Reproduce", "validation_wall_order_couette.html#autotoc_md977", null ]
-      ] ]
-    ] ],
-    [ "Validation: Solid-Wall Thermal Models", "validation_wall_thermal.html", [
-      [ "Lumped cooling of a cylinder, and a cold wall in hot gas", "validation_wall_thermal.html#autotoc_md978", [
-        [ "Purpose", "validation_wall_thermal.html#autotoc_md979", null ],
-        [ "Setup", "validation_wall_thermal.html#autotoc_md980", null ],
-        [ "Reference data", "validation_wall_thermal.html#autotoc_md981", null ],
-        [ "Quantities", "validation_wall_thermal.html#autotoc_md982", null ],
-        [ "Results", "validation_wall_thermal.html#autotoc_md983", null ],
-        [ "Assessment", "validation_wall_thermal.html#autotoc_md984", null ],
-        [ "Known limitations", "validation_wall_thermal.html#autotoc_md985", null ],
-        [ "Reproduce", "validation_wall_thermal.html#autotoc_md986", null ]
-      ] ]
-    ] ],
+    [ "Validation", "validation.html", "validation" ],
     [ "Flow visualization", "visualization.html", [
-      [ "Flow visualization", "visualization.html#autotoc_md987", [
-        [ "Quick visualization with <span class=\"tt\">./mfc.sh viz</span>", "visualization.html#autotoc_md989", [
-          [ "Basic usage", "visualization.html#autotoc_md990", null ],
-          [ "Exploring available data", "visualization.html#autotoc_md991", null ],
-          [ "Timestep selection", "visualization.html#autotoc_md992", null ],
-          [ "Rendering options", "visualization.html#autotoc_md993", null ],
-          [ "3D slicing", "visualization.html#autotoc_md994", null ],
-          [ "Video generation", "visualization.html#autotoc_md995", null ],
-          [ "Tiled 1D rendering", "visualization.html#autotoc_md996", null ],
-          [ "Interactive mode", "visualization.html#autotoc_md997", null ],
-          [ "Terminal UI (TUI)", "visualization.html#autotoc_md998", null ],
-          [ "Plot styling", "visualization.html#autotoc_md999", null ],
-          [ "Format selection", "visualization.html#autotoc_md1000", null ],
-          [ "Complete option reference", "visualization.html#autotoc_md1001", null ]
+      [ "Flow visualization", "visualization.html#autotoc_md991", [
+        [ "Quick visualization with <span class=\"tt\">./mfc.sh viz</span>", "visualization.html#autotoc_md993", [
+          [ "Basic usage", "visualization.html#autotoc_md994", null ],
+          [ "Exploring available data", "visualization.html#autotoc_md995", null ],
+          [ "Timestep selection", "visualization.html#autotoc_md996", null ],
+          [ "Rendering options", "visualization.html#autotoc_md997", null ],
+          [ "3D slicing", "visualization.html#autotoc_md998", null ],
+          [ "Video generation", "visualization.html#autotoc_md999", null ],
+          [ "Tiled 1D rendering", "visualization.html#autotoc_md1000", null ],
+          [ "Interactive mode", "visualization.html#autotoc_md1001", null ],
+          [ "Terminal UI (TUI)", "visualization.html#autotoc_md1002", null ],
+          [ "Plot styling", "visualization.html#autotoc_md1003", null ],
+          [ "Format selection", "visualization.html#autotoc_md1004", null ],
+          [ "Complete option reference", "visualization.html#autotoc_md1005", null ]
         ] ],
-        [ "Visualizing with ParaView", "visualization.html#autotoc_md1003", [
-          [ "Visualizing data in cylindrical coordinates", "visualization.html#autotoc_md1004", null ]
+        [ "Visualizing with ParaView", "visualization.html#autotoc_md1007", [
+          [ "Visualizing data in cylindrical coordinates", "visualization.html#autotoc_md1008", null ]
         ] ],
-        [ "Visualizing with VisIt", "visualization.html#autotoc_md1005", null ],
-        [ "Serial data output", "visualization.html#autotoc_md1006", null ],
-        [ "Remote Visualization on PACE Phoenix", "visualization.html#autotoc_md1007", [
-          [ "Step 1: Setting up your Environment", "visualization.html#autotoc_md1008", null ],
-          [ "Step 2: Customizing the script", "visualization.html#autotoc_md1009", null ],
-          [ "Step 3: Running pace-paraview-server", "visualization.html#autotoc_md1010", null ]
+        [ "Visualizing with VisIt", "visualization.html#autotoc_md1009", null ],
+        [ "Serial data output", "visualization.html#autotoc_md1010", null ],
+        [ "Remote Visualization on PACE Phoenix", "visualization.html#autotoc_md1011", [
+          [ "Step 1: Setting up your Environment", "visualization.html#autotoc_md1012", null ],
+          [ "Step 2: Customizing the script", "visualization.html#autotoc_md1013", null ],
+          [ "Step 3: Running pace-paraview-server", "visualization.html#autotoc_md1014", null ]
         ] ]
       ] ]
     ] ],

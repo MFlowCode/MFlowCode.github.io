@@ -180,7 +180,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a184678f3bde755f6f1b38bb083681a53" id="r_a184678f3bde755f6f1b38bb083681a53"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a184678f3bde755f6f1b38bb083681a53">s_perform_soft_sphere_collision</a> (pos_1, vel_1, radius_1, mass_1, pos_2, vel_2, radius_2, mass_2, inv_mass_t, force_1, angular_vel_1, angular_vel_2, torque_1, torque_2)</td></tr>
 <tr class="memdesc:a184678f3bde755f6f1b38bb083681a53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear spring-dashpot with Coulomb friction (Cundall &amp; Strack, Geotechnique 29(1), 1979) between two overlapping spheres or circles. Body 2 receives -force_1. Rotation and torques are included only when they are passed.  <br /></td></tr>
 <tr class="memitem:a8d6858c8e1c75b3f4d28a9a2ddbb4ef8" id="r_a8d6858c8e1c75b3f4d28a9a2ddbb4ef8"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8d6858c8e1c75b3f4d28a9a2ddbb4ef8">s_soft_sphere_wall_force</a> (pos, vel, radius, mass, inv_mass_t, wall_overlaps, force, angular_vel, torque)</td></tr>
-<tr class="memdesc:a8d6858c8e1c75b3f4d28a9a2ddbb4ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soft-sphere contact between one sphere or circle and every domain wall it overlaps.  <br /></td></tr>
+<tr class="memdesc:a8d6858c8e1c75b3f4d28a9a2ddbb4ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soft-sphere contact between one sphere or circle and every domain wall it overlaps. A reflective face acts as the mirror-image body, whose contact gives the same normal force and no tangential slip, so it is a frictionless wall.  <br /></td></tr>
 <tr class="memitem:a12529992083ba196683a2ca71ce8da50" id="r_a12529992083ba196683a2ca71ce8da50"><td class="memItemLeft">pure integer(kind=8) function&#160;</td><td class="memItemRight"><a class="el" href="#a12529992083ba196683a2ca71ce8da50">f_pair_bit_index</a> (a, b, num_bodies)</td></tr>
 <tr class="memdesc:a12529992083ba196683a2ca71ce8da50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangular index (0-based) of the unordered pair a &lt; b, both in 1 to num_bodies.  <br /></td></tr>
 <tr class="memitem:a8dac6fb2b3da2ea0e6d3df93df7c9e94" id="r_a8dac6fb2b3da2ea0e6d3df93df7c9e94"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8dac6fb2b3da2ea0e6d3df93df7c9e94">s_detect_ib_collisions</a> (gps, ib_markers, num_gps, num_considered_collisions)</td></tr>
@@ -189,8 +189,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a847d6d17bb00c9078f23285071db1533"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the bits the last s_detect_ib_collisions set (every set bit belongs to a recorded pair, so whole words can be zeroed).  <br /></td></tr>
 <tr class="memitem:aebdb5eb128ce1ee1f4c8408c5e23bb34" id="r_aebdb5eb128ce1ee1f4c8408c5e23bb34"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aebdb5eb128ce1ee1f4c8408c5e23bb34">s_detect_el_collisions</a> (num_particles, num_halo, positions, radii, num_considered_collisions)</td></tr>
 <tr class="memdesc:aebdb5eb128ce1ee1f4c8408c5e23bb34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Naive O(N^2) search pairing each owned EL particle i with every later owned particle or halo copy j; appends every overlapping pair to collision_lookup. Returns the full count, which exceeds the lookup size when pairs were dropped.  <br /></td></tr>
-<tr class="memitem:a83d00dc2ceed62b00e15df8bc6b2d993" id="r_a83d00dc2ceed62b00e15df8bc6b2d993"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a83d00dc2ceed62b00e15df8bc6b2d993">s_detect_wall_overlaps</a> (centroid, radius, wall_overlaps)</td></tr>
-<tr class="memdesc:a83d00dc2ceed62b00e15df8bc6b2d993"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance a sphere or circle extends past each slip or no-slip domain wall (1/2: x beg/end, 3/4: y, 5/6: z); 0 if none.  <br /></td></tr>
+<tr class="memitem:aa0d1f5852a2c6b0d5cd3e3ef9913b60a" id="r_aa0d1f5852a2c6b0d5cd3e3ef9913b60a"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aa0d1f5852a2c6b0d5cd3e3ef9913b60a">s_detect_wall_overlaps</a> (centroid, radius, reflective_walls, wall_overlaps)</td></tr>
+<tr class="memdesc:aa0d1f5852a2c6b0d5cd3e3ef9913b60a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance a sphere or circle extends past each slip or no-slip domain wall, and each reflective face when reflective_walls (1/2: x beg/end, 3/4: y, 5/6: z); 0 if none. ib_bc_* are the global faces, so interior rank faces are never walls.  <br /></td></tr>
 <tr class="memitem:a6f78efa6a42123b9b5122de43e21733a" id="r_a6f78efa6a42123b9b5122de43e21733a"><td class="memItemLeft">logical function, public&#160;</td><td class="memItemRight"><a class="el" href="#a6f78efa6a42123b9b5122de43e21733a">f_neighborhood_ranks_own_location</a> (location)</td></tr>
 <tr class="memdesc:a6f78efa6a42123b9b5122de43e21733a"><td class="mdescLeft">&#160;</td><td class="mdescRight">function checks if this local MPI processor owns this specific collision  <br /></td></tr>
 <tr class="memitem:a6da9569c8e2a07f8609c8a706bbf1849" id="r_a6da9569c8e2a07f8609c8a706bbf1849"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a6da9569c8e2a07f8609c8a706bbf1849">s_finalize_collisions_module</a> ()</td></tr>
@@ -254,7 +254,7 @@ Here is the caller graph for this function:</div>
 
 <p>function checks if this local MPI processor owns this specific collision </p>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01896">1896</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01924">1924</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -284,7 +284,7 @@ Here is the caller graph for this function:</div>
 
 <p>Triangular index (0-based) of the unordered pair a &lt; b, both in 1 to num_bodies. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01486">1486</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01497">1497</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -419,7 +419,7 @@ Here is the call graph for this function:</div>
 
 <p>Clear the bits the last s_detect_ib_collisions set (every set bit belongs to a recorded pair, so whole words can be zeroed). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01682">1682</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01693">1693</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -475,7 +475,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01730">1730</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01741">1741</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -515,7 +515,7 @@ Here is the caller graph for this function:</div>
 
 <p>Uses ghost-point information to find IB pairs that may be colliding, effectively an optimized nearest-neighbor search: every ghost point with another patch's marker within 2 cells gives a candidate pair. Both patches record it: the rank that owns the contact point may hold interior ghost points of only one of them, so one-sided detection can leave that rank blind to a contact within a cell of its boundary. The many duplicate candidates are dropped on the GPU: each candidate is mapped to its sorted neighborhood pair (a, b) and claims that pair's bit in pair_bits with an atomic OR, and only the thread that flips the bit appends the pair. Bits are cleared by s_clear_pair_bits after the forces. A pair's periodic image is taken from the claiming candidate; two different images of one pair would need a domain about two particles across. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01518">1518</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01529">1529</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -529,8 +529,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a83d00dc2ceed62b00e15df8bc6b2d993" name="a83d00dc2ceed62b00e15df8bc6b2d993"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83d00dc2ceed62b00e15df8bc6b2d993">&#9670;&#160;</a></span>s_detect_wall_overlaps()</h2>
+<a id="aa0d1f5852a2c6b0d5cd3e3ef9913b60a" name="aa0d1f5852a2c6b0d5cd3e3ef9913b60a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0d1f5852a2c6b0d5cd3e3ef9913b60a">&#9670;&#160;</a></span>s_detect_wall_overlaps()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -548,18 +548,23 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>reflective_walls</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(6), intent(out)</td>          <td class="paramname"><span class="paramname"><em>wall_overlaps</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Distance a sphere or circle extends past each slip or no-slip domain wall (1/2: x beg/end, 3/4: y, 5/6: z); 0 if none. </p>
+<p>Distance a sphere or circle extends past each slip or no-slip domain wall, and each reflective face when reflective_walls (1/2: x beg/end, 3/4: y, 5/6: z); 0 if none. ib_bc_* are the global faces, so interior rank faces are never walls. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01825">1825</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01837">1837</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__collisions_a83d00dc2ceed62b00e15df8bc6b2d993_icgraph.svg" width="384" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__collisions_aa0d1f5852a2c6b0d5cd3e3ef9913b60a_icgraph.svg" width="384" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -576,7 +581,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01993">1993</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l02021">2021</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -768,7 +773,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01322">1322</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01323">1323</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -893,7 +898,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Soft-sphere contact between one sphere or circle and every domain wall it overlaps. </p>
+<p>Soft-sphere contact between one sphere or circle and every domain wall it overlaps. A reflective face acts as the mirror-image body, whose contact gives the same normal force and no tangential slip, so it is a frictionless wall. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">inv_mass_t</td><td>inverse effective tangential mass, for the friction stick limit </td></tr>
@@ -901,7 +906,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01400">1400</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__collisions_8fpp_8f90_source.html#l01402">1402</a> of file <a class="el" href="m__collisions_8fpp_8f90_source.html">m_collisions.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

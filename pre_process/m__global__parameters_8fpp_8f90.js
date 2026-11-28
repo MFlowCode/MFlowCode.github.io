@@ -22,7 +22,7 @@ var m__global__parameters_8fpp_8f90 =
     [ "m_global_parameters::gam_m", "namespacem__global__parameters.html#a412b521f53489c6e3924ac69de0495ac", null ],
     [ "m_global_parameters::gam_v", "namespacem__global__parameters.html#a84d496370176c91afe6e78c7695fc7ad", null ],
     [ "m_global_parameters::grid_geometry", "namespacem__global__parameters.html#a0f2d413d9739928f8e1a98f0a5783ab9", null ],
-    [ "m_global_parameters::ib_airfoil_grids", "namespacem__global__parameters.html#a841493b7fdae45d19e91f355f7d0b70a", null ],
+    [ "m_global_parameters::ib_airfoil_grids", "namespacem__global__parameters.html#ae653054cb7cedd87b02167c5ca537de9", null ],
     [ "m_global_parameters::ib_bc_x", "namespacem__global__parameters.html#a2bfbeeeb77d384a09fefe56e18dbcf4d", null ],
     [ "m_global_parameters::ib_bc_y", "namespacem__global__parameters.html#a246e07bb93c4b02b6a6bf0e628cfc0b4", null ],
     [ "m_global_parameters::ib_bc_z", "namespacem__global__parameters.html#a009e29c1972b4e5adcf5954496be29e5", null ],
