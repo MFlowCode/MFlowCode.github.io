@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Detonation</title>
-<meta name="description" content="Detonation — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Detonation - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,10 @@ $(function(){initNavTree('validation_detonation.html','',''); });
   <div class="headertitle"><div class="title">Detonation </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md844"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md852"></a>
 Detonation validation</h1>
 <p><b>Status:</b> 1D Chapman-Jouguet front speed and post-detonation state: validated for 2H2 + O2 + 7Ar. 2D cell width: partially validated (the cell width is not unique and depends on the perturbation seed). H2/air: open discrepancy (resolved waves decouple). <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a. <b>Examples:</b> <span class="tt">examples/1D_cj_detonation</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<p>A reacting-Euler detonation couples shock capturing with the stiff split reaction integrator. The 1D check compares the front speed and the expansion behind it with the equilibrium Chapman-Jouguet (CJ) solution and the Taylor-Zeldovich (TZ) similarity solution for a closed end Taylor <a class="el" href="citelist.html#CITEREF_taylor1950">[92]</a>, computed from the mechanism file MFC uses (<span class="tt">h2o2.yaml</span>), so it tests the solver and not the mechanism. Tables marked "earlier" were measured on a pre-merge build with the settings listed and were not repeated.</p>
+<p>A reacting-Euler detonation couples shock capturing with the stiff split reaction integrator. The 1D check compares the front speed and the expansion behind it with the equilibrium Chapman-Jouguet (CJ) solution and the Taylor-Zeldovich (TZ) similarity solution for a closed end <a class="el" href="citelist.html#CITEREF_taylor1950">[101]</a>. Both solutions are computed from the mechanism file MFC uses (<span class="tt">h2o2.yaml</span>), so that the check tests the solver and not the mechanism. Tables marked "earlier" were measured on a pre-merge build with the settings listed and were not repeated.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-detonation-cj"></a>
 One-dimensional CJ wave</h2>
 <table class="markdownTable">
@@ -179,7 +181,7 @@ One-dimensional CJ wave</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft"><span class="tt">check_cj.py</span>: shock position (rightmost crossing of \(p_1 + (p_{CJ} - p_1)/2\)), least-squares slope over the second half of the run (D), mean local speed over the last 5 saves (D_end), mean peak pressure within 20 \(\Delta_i\) of the shock over \(p_{vN}\), mean plateau pressure  </td></tr>
 </table>
-<p>Measured with <span class="tt">--ic tz</span> on <span class="tt">master</span> at 0cdfdf02a (NVHPC 25.11, one NVIDIA A100, double precision). D is the least-squares slope of the shock position over the second half of the run; "earlier" is the pre-merge study (same case on a different build, tube lengths and cells per \(\Delta_i\) as here).</p>
+<p>The table below was measured with <span class="tt">--ic tz</span> on <span class="tt">master</span> at 0cdfdf02a (NVHPC 25.11, one NVIDIA A100, double precision). D is the least-squares slope of the shock position over the second half of the run. The "earlier" column is the pre-merge study (same case on a different build, tube lengths and cells per \(\Delta_i\) as here).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Tube  </th><th class="markdownTableHeadRight">cells per \(\Delta_i\)  </th><th class="markdownTableHeadRight">cells  </th><th class="markdownTableHeadRight">D / \(D_{CJ}\) - 1  </th><th class="markdownTableHeadRight">D_end / \(D_{CJ}\) - 1  </th><th class="markdownTableHeadRight">local sd  </th><th class="markdownTableHeadRight">\(p_{max}/p_{vN}\)  </th><th class="markdownTableHeadRight">plateau \(p\)  </th><th class="markdownTableHeadLeft">earlier (D, D_end, plateau)  </th></tr>
@@ -192,13 +194,13 @@ One-dimensional CJ wave</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">10 cm  </td><td class="markdownTableBodyRight">5  </td><td class="markdownTableBodyRight">6552  </td><td class="markdownTableBodyRight">-1.52 %  </td><td class="markdownTableBodyRight">-1.14 %  </td><td class="markdownTableBodyRight">0.30 %  </td><td class="markdownTableBodyRight">0.965  </td><td class="markdownTableBodyRight">-0.31 %  </td><td class="markdownTableBodyLeft">-1.51 %, -1.15 %, -0.25 %  </td></tr>
 </table>
-<p>The grids agree to 0.02 % in the front speed at the same time and the shortfall shrinks with distance (the 10 cm tubes end at 52 us, the 50 cm tubes at 264 us), so it is the approach to CJ and not discretization error. The plateau pressure is within 0.3 % and the front peak pressure reaches 0.92 to 0.99 of the vN value at 2.5 to 5 cells per \(\Delta_i\). NVHPC 25.11 on an A100 and on the CPU agree to the digits shown (10 cm, 2.5 cells per \(\Delta_i\)); all runs are double precision.</p>
+<p>The grids agree to 0.02 % in the front speed at the same time and the shortfall shrinks with distance (the 10 cm tubes end at 52 us, the 50 cm tubes at 264 us). The shortfall is therefore the approach to CJ and not discretization error. The plateau pressure is within 0.3 % and the front peak pressure reaches 0.92 to 0.99 of the vN value at 2.5 to 5 cells per \(\Delta_i\). NVHPC 25.11 on an A100 and on the CPU agree to the digits shown (10 cm, 2.5 cells per \(\Delta_i\)). All runs are double precision.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-detonation-h2air"></a>
 H2/air at 1 atm</h2>
-<p>Measured earlier on a pre-merge build with <span class="tt">h2o2.yaml</span> (stoichiometric H2/air, 300 K, 100 kPa, \(D_{CJ}\) = 1976.04 m/s, \(\Delta_i\) = 0.2305 mm, a 2 \(\Delta_i\) vN slab on the TZ start), not repeated here. At 2.5 and 5 cells per \(\Delta_i\) the front speed is within 0.6 % of \(D_{CJ}\) (plateau pressure within 0.5 %) but the wave is held together by numerical radical diffusion: the first post-shock cell already reacts. At 10, 20 and 40 cells per \(\Delta_i\) the wave decouples into an inert shock within 3 to 14 us (open discrepancy). The cause is open. The constant-volume ignition delay behind a frozen shock lengthens sharply with a small speed deficit in this mechanism (2.6 times at 0.95 \(D_{CJ}\) and 18.7 times at 0.9 \(D_{CJ}\), against 1.5 and 2.5 times for 2H2 + O2 + 7Ar), so a resolved wave with a slight deficit decouples; whether the 1D H2/air wave is stable at CJ in this model is not settled here. A more dissipative reconstruction (first order or WENO3) keeps the 10 cells per \(\Delta_i\) wave coupled to 37 us, and the default WENO5-M with <span class="tt">mp_weno</span> decouples at 13 to 14 us.</p>
+<p>These results were measured earlier on a pre-merge build with <span class="tt">h2o2.yaml</span> (stoichiometric H2/air, 300 K, 100 kPa, \(D_{CJ}\) = 1976.04 m/s, \(\Delta_i\) = 0.2305 mm, a 2 \(\Delta_i\) vN slab on the TZ start) and are not repeated here. For 2.5 and 5 cells per \(\Delta_i\), the front speed is within 0.6 % of \(D_{CJ}\) (plateau pressure within 0.5 %), although the wave is held together by numerical radical diffusion. The first post-shock cell already reacts. For 10, 20 and 40 cells per \(\Delta_i\), the wave decouples into an inert shock within 3 to 14 us (open discrepancy). The cause is open. In this mechanism, the constant-volume ignition delay behind a frozen shock lengthens sharply with a small speed deficit (2.6 times at 0.95 \(D_{CJ}\) and 18.7 times at 0.9 \(D_{CJ}\), compared with 1.5 and 2.5 times for 2H2 + O2 + 7Ar). A resolved wave with a slight deficit therefore decouples. Whether the 1D H2/air wave is stable at CJ in this model is not settled here. A more dissipative reconstruction (first order or WENO3) keeps the 10 cells per \(\Delta_i\) wave coupled to 37 us, and the default WENO5-M with <span class="tt">mp_weno</span> decouples at 13 to 14 us.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-detonation-cells"></a>
 Two-dimensional cell width</h2>
-<p>Measured earlier on a pre-merge build, not repeated (7.5 cells per \(\Delta_i\) in a 34.65 mm periodic channel to 15 cm took about 3 hours on 16 GPU devices; <span class="tt">examples/2D_detonation_cell</span> runs the same mixture at 6.67 kPa from a driver and is not compared with the measured cell width). Mixture: 2H2 + O2 + 7Ar at 40 kPa ( \(D_{CJ}\) = 1667.30 m/s, \(\Delta_i\) = 0.2103 mm; <span class="tt">cj_ref.py --p1 4e4</span>), the TZ start with a transverse velocity perturbation of 60 m/s on the vN slab, a numerical soot foil from the running maximum of pressure, and the cell width taken from the dominant transverse mode of the foil. The measured cell width at 40 kPa is 6.3 mm (the detonation database of Kaneshige and Shepherd <a class="el" href="citelist.html#CITEREF_kaneshigeshepherd1997">[38]</a>).</p>
+<p>These results were measured earlier on a pre-merge build and are not repeated. A run at 7.5 cells per \(\Delta_i\) in a 34.65 mm periodic channel to 15 cm took about 3 hours on 16 GPU devices. <span class="tt">examples/2D_detonation_cell</span> runs the same mixture at 6.67 kPa from a driver and is not compared with the measured cell width. Mixture: 2H2 + O2 + 7Ar at 40 kPa ( \(D_{CJ}\) = 1667.30 m/s, \(\Delta_i\) = 0.2103 mm; <span class="tt">cj_ref.py --p1 4e4</span>). The runs use the TZ start with a transverse velocity perturbation of 60 m/s on the vN slab. The cell width is taken from the dominant transverse mode of a numerical soot foil, which is built from the running maximum of pressure. The measured cell width at 40 kPa is 6.3 mm (the detonation database of Kaneshige and Shepherd <a class="el" href="citelist.html#CITEREF_kaneshigeshepherd1997">[42]</a>).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Grid  </th><th class="markdownTableHeadLeft">seed (modes in the channel)  </th><th class="markdownTableHeadLeft">cells after 15 cm  </th><th class="markdownTableHeadRight">cell width  </th></tr>
@@ -209,17 +211,17 @@ Two-dimensional cell width</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">5 cells per \(\Delta_i\)  </td><td class="markdownTableBodyLeft">3 and 9  </td><td class="markdownTableBodyLeft">7 to 9, weakening after 14 cm  </td><td class="markdownTableBodyRight">3.9 to 5.0 mm  </td></tr>
 </table>
-<p>The 2D front runs 4 to 8 % below \(D_{CJ}\) at 4 to 15 cm and 2 % below at 20 to 32 cm, the same deficit as the 1D runs of this mixture. Status: partially validated. MFC forms regular, strong, self-sustained cellular detonations, but the cell width in this periodic channel is not unique (each seed keeps its own mode over 15 cm, bracketing the measured value), so it is not a single predicted value. A unique width would need a much longer and wider channel or a random multi-mode seed.</p>
+<p>The 2D front runs 4 to 8 % below \(D_{CJ}\) at 4 to 15 cm and 2 % below at 20 to 32 cm. The 1D runs of this mixture have the same deficit. Status: partially validated. Although MFC forms regular, strong, self-sustained cellular detonations, the cell width in this periodic channel is not unique (each seed keeps its own mode over 15 cm, bracketing the measured value) and is therefore not a single predicted value. A unique width would need a much longer and wider channel or a random multi-mode seed.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-detonation-limits"></a>
 Known limitations</h2>
 <ul>
-<li>The reference uses the same mechanism file as MFC, so the check is of the solver. The CJ solution of <span class="tt">cj_ref.py</span> agrees with an independent equilibrium code (the Shock and Detonation Toolbox) to 1.2e-6 relative in speed at 40 kPa (1667.298 and 1667.300 m/s) and reproduces its published H2/air value with the Mevel mechanism to 5e-6 (earlier; not repeated here).</li>
-<li>The front approaches \(D_{CJ}\) slowly: the recombination tail behind the front is long (the H2O mass fraction reaches 99 % of its equilibrium value 7 mm, about 92 \(\Delta_i\), behind the shock). A 10 cm tube therefore ends 1.1 to 1.2 % below \(D_{CJ}\); this is the approach to CJ, not discretization error, since the grids agree.</li>
-<li>The start needs a vN slab thick enough to ignite before the rarefaction from its rear reaches the shock; with 1 \(\Delta_i\) the 10 cells per \(\Delta_i\) run fails, and an overdriven slab (5 \(\Delta_i\) in H2/air) overshoots \(D_{CJ}\) by 27 %. This is a property of the start.</li>
-<li>A resolved ZND profile cannot be prescribed through a case file (an initial condition is at most 10 constant patches, <span class="tt">num_patches_max</span>); the TZ start uses 10.</li>
-<li>The cell-width runs of the earlier study are not repeated: they need tens of millions of cell-steps (multi-node, hours).</li>
+<li>The reference uses the same mechanism file as MFC, which makes this a check of the solver. For 40 kPa, the CJ solution of <span class="tt">cj_ref.py</span> agrees with an independent equilibrium code (the Shock and Detonation Toolbox) to 1.2e-6 relative in speed (1667.298 and 1667.300 m/s). The solution also reproduces that code's published H2/air value with the Mevel mechanism to 5e-6 (earlier; not repeated here).</li>
+<li>The front approaches \(D_{CJ}\) slowly. The recombination tail behind the front is long (the H2O mass fraction reaches 99 % of its equilibrium value 7 mm, about 92 \(\Delta_i\), behind the shock). A 10 cm tube therefore ends 1.1 to 1.2 % below \(D_{CJ}\), which is the approach to CJ and not discretization error since the grids agree.</li>
+<li>The start needs a vN slab thick enough to ignite before the rarefaction from its rear arrives at the shock. For a 1 \(\Delta_i\) slab, the 10 cells per \(\Delta_i\) run fails, and an overdriven slab (5 \(\Delta_i\) in H2/air) overshoots \(D_{CJ}\) by 27 %. This is a property of the start.</li>
+<li>A resolved ZND profile cannot be prescribed through a case file (an initial condition is at most 10 constant patches, <span class="tt">num_patches_max</span>). The TZ start uses 10.</li>
+<li>The cell-width runs of the earlier study, which need tens of millions of cell-steps (multi-node, hours), are not repeated.</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-23</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

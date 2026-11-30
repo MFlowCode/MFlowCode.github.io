@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Periodic Particle Arrays</title>
-<meta name="description" content="Periodic Particle Arrays — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Periodic Particle Arrays - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,13 +159,13 @@ $(function(){initNavTree('validation_particle_array.html','',''); });
   <div class="headertitle"><div class="title">Periodic Particle Arrays </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md866"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md874"></a>
 Periodic arrays of fixed particles: drag, heat transfer and the reacting-array budget</h1>
 <p><b>Status:</b> partially validated. <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a. <b>Example:</b> <span class="tt">examples/2D_ibm_periodic_array</span>. <b>Last run:</b> 2026-11-23.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md867"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md875"></a>
 Purpose</h2>
-<p>Particle-resolved training and closure data for gas-solid flow come from periodic boxes holding many particles, driven at a fixed bulk flow, with a force and a heat flux recorded for every particle. This checks that configuration: the global momentum balance of the periodic box, the mean drag of random sphere arrays against the Tenneti, Garg and Subramaniam correlation Tenneti et al. <a class="el" href="citelist.html#CITEREF_tenneti2011">[94]</a>, the spread of the per-particle force, and the Nusselt number against Gunn <a class="el" href="citelist.html#CITEREF_gunn1978">[29]</a>. It also records what is known of the burning-array mass budget.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md868"></a>
+<p>Particle-resolved training and closure data for gas-solid flow come from periodic boxes holding many particles, driven at a fixed bulk flow, while a force and a heat flux are recorded for every particle. For that configuration, this page checks the global momentum balance of the periodic box and the mean drag of random sphere arrays compared with the Tenneti, Garg and Subramaniam correlation <a class="el" href="citelist.html#CITEREF_tenneti2011">[103]</a>. The checks also cover the spread of the per-particle force and the Nusselt number compared with Gunn <a class="el" href="citelist.html#CITEREF_gunn1978">[32]</a>. The page also records what is known of the burning-array mass budget.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md876"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -185,15 +187,15 @@ Setup</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Hardware  </td><td class="markdownTableBodyLeft">NVIDIA A100 80GB, NVHPC 25.11, double precision  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md869"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md877"></a>
 Reference data</h2>
 <ul>
-<li>Tenneti, Garg and Subramaniam Tenneti et al. <a class="el" href="citelist.html#CITEREF_tenneti2011">[94]</a>, Eq. 43: the total force per particle over \(F_\mathrm{St} = 3\pi\mu D(1-\phi)W\), fit range \(0.1 \le \phi \le 0.5\), \(\mathrm{Re}_m \le 300\). The immersed-boundary force has no mean-pressure-gradient part, so the total force is the recorded force over \((1-\phi)\) (their Eqs. 33 and 38). The authors report an average deviation of 2.5 % of the fit from their data.</li>
-<li>Gunn <a class="el" href="citelist.html#CITEREF_gunn1978">[29]</a> for the particle Nusselt number of a fixed bed, with \(\epsilon = 1-\phi\) and \(\mathrm{Re} = \mathrm{Re}_m\); and Sun, Tenneti and Subramaniam Sun et al. <a class="el" href="citelist.html#CITEREF_sun2015">[88]</a> for the thermally developed state (<span class="tt">mean_temp_wall</span>).</li>
+<li>Tenneti, Garg and Subramaniam <a class="el" href="citelist.html#CITEREF_tenneti2011">[103]</a>, Eq. 43: the total force per particle over \(F_\mathrm{St} = 3\pi\mu D(1-\phi)W\), fit range \(0.1 \le \phi \le 0.5\), \(\mathrm{Re}_m \le 300\). The immersed-boundary force has no mean-pressure-gradient part, which makes the total force the recorded force over \((1-\phi)\) (their Eqs. 33 and 38). The authors report an average deviation of 2.5 % of the fit from their data.</li>
+<li>Gunn <a class="el" href="citelist.html#CITEREF_gunn1978">[32]</a> for the particle Nusselt number of a fixed bed, with \(\epsilon = 1-\phi\) and \(\mathrm{Re} = \mathrm{Re}_m\). Sun, Tenneti and Subramaniam <a class="el" href="citelist.html#CITEREF_sun2015">[97]</a> for the thermally developed state (<span class="tt">mean_temp_wall</span>).</li>
 <li>Exact: the momentum balance of a periodic box, \(\sum_i F_{x,i} = -\partial_x \bar p\, V_f\) at steady state.</li>
-<li>No reference exists for the 2D cylinder array: its checks are the balance and the spread.</li>
+<li>No reference exists for the 2D cylinder array, whose checks are the balance and the spread.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md870"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md878"></a>
 Quantities</h2>
 <p>All from <span class="tt">check_array.py</span> on the run directory (<span class="tt">D/ib_forces.dat</span>, <span class="tt">D/ib_heat.dat</span>, <span class="tt">mean_dpdx.dat</span>; no field output).</p>
 <ul>
@@ -203,10 +205,10 @@ Quantities</h2>
 <li><b>spread</b>: standard deviation over the mean of the time-averaged streamwise force of the bodies.</li>
 <li><b>Nu</b> (<span class="tt">--nu</span>, runs with <span class="tt">--thermostat</span>): the heat the bodies give the gas over \(N \pi D^2 k_f (T_s - T_m)\), \(k_f\) at the film temperature, \(T_m\) = <span class="tt">mean_temp</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md871"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md879"></a>
 Results</h2>
 <p>2D, 12 cylinders at \(\phi\) = 0.2, \(\mathrm{Re}_m\) = 20, 14 cells/D (the CI-sized case run to \(tW/D\) = 43): Q/Q* = 1.000000, balance 1.0000, Cd 9.58, spread 0.44 (bodies between 0.40 and 1.72 of the mean).</p>
-<p>3D, 20 spheres at \(\phi\) = 0.2, mean drag (error against Tenneti Eq. 43 at the realized \(\mathrm{Re}_m\)):</p>
+<p>3D, 20 spheres at \(\phi\) = 0.2, mean drag (error relative to Tenneti Eq. 43 at the realized \(\mathrm{Re}_m\)):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">Re_m  </th><th class="markdownTableHeadRight">seed  </th><th class="markdownTableHeadRight">cells/D  </th><th class="markdownTableHeadRight">F/F_St  </th><th class="markdownTableHeadRight">Tenneti  </th><th class="markdownTableHeadRight">error  </th><th class="markdownTableHeadRight">balance  </th><th class="markdownTableHeadRight">spread  </th></tr>
@@ -221,10 +223,10 @@ Results</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyRight">1  </td><td class="markdownTableBodyRight">24  </td><td class="markdownTableBodyRight">13.894  </td><td class="markdownTableBodyRight">12.606  </td><td class="markdownTableBodyRight">+10.2 %  </td><td class="markdownTableBodyRight">1.0000  </td><td class="markdownTableBodyRight">0.25  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md872"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md880"></a>
 Nusselt number</h3>
-<p>Thermally developed state (<span class="tt">--thermostat</span>: <span class="tt">mean_temp_wall</span> at the body temperature, mixing-cup temperature held at 300 K), 20 spheres at \(\phi\) = 0.2, \(\mathrm{Re}_m\) = 20, 16 cells/D, Mach 0.1, \(tW/D\) = 8, last 30 %, bodies at 290 K and 310 K (seed 1). Gunn gives 5.995 and the Sun et al. correlation 3.39 on the same (surface-area) basis, from the equation as fitted to their data (a mixing-cup Nusselt number per cross-section perimeter, times \(\pi/4\)).</p>
-<p>The thermostat removes the viscous dissipation from the energy equation (<span class="tt">mean_temp_wall</span> with <span class="tt">viscous</span>, Patankar et al. <a class="el" href="citelist.html#CITEREF_patankar1977">[67]</a>); the first columns are with it removed (A100, NVHPC 25.11, one rank, last 40 %), the last column is before (last 30 %).</p>
+<p>Thermally developed state (<span class="tt">--thermostat</span>: <span class="tt">mean_temp_wall</span> at the body temperature, mixing-cup temperature held at 300 K), 20 spheres at \(\phi\) = 0.2, \(\mathrm{Re}_m\) = 20, 16 cells/D, Mach 0.1, \(tW/D\) = 8, last 30 %, bodies at 290 K and 310 K (seed 1). Gunn gives 5.995 and the Sun et al. correlation 3.39 on the same (surface-area) basis, where the latter value comes from the equation as fitted to their data (a mixing-cup Nusselt number per cross-section perimeter, times \(\pi/4\)).</p>
+<p>The thermostat removes the viscous dissipation from the energy equation (<span class="tt">mean_temp_wall</span> with <span class="tt">viscous</span>, Patankar et al. <a class="el" href="citelist.html#CITEREF_patankar1977">[72]</a>). The first columns are with it removed (A100, NVHPC 25.11, one rank, last 40 %), and the last column is before the removal (last 30 %).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">bodies  </th><th class="markdownTableHeadRight">Nu  </th><th class="markdownTableHeadRight">Gunn  </th><th class="markdownTableHeadRight">difference  </th><th class="markdownTableHeadRight">F/F_St  </th><th class="markdownTableHeadRight">Nu before the removal  </th></tr>
@@ -235,34 +237,34 @@ Nusselt number</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">mean of the pair  </td><td class="markdownTableBodyRight">5.91  </td><td class="markdownTableBodyRight">5.996  </td><td class="markdownTableBodyRight">-1.4 %  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">5.84  </td></tr>
 </table>
-<p>The hot and cold runs disagree by 7 % (28 % before the removal, which was mostly viscous heating), so the pair mean is the quotable number: 1.4 % below Gunn and 1.7 times the Sun et al. value. The drag does not depend on the temperature difference (7.36 and 7.43).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md873"></a>
+<p>The hot and cold runs disagree by 7 % (28 % before the removal, which was mostly viscous heating). The quotable number is therefore the pair mean, which is 1.4 % below Gunn and 1.7 times the Sun et al. value. The drag does not depend on the temperature difference (7.36 and 7.43).</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md881"></a>
 Burning array (not repeated on <span class="tt">master</span>)</h3>
-<p>A reacting array (carbon spheres in hot air, the Bradley-Chelliah surface mechanism of <span class="tt">examples/2D_ibm_reacting_surface</span>, lumped solid wall <span class="tt">thermal_bc = 3</span>, <span class="tt">mean_temp</span> thermostat) was run in earlier development builds, not on <span class="tt">master</span>, and is not part of the example or the suite (11-species chemistry is too heavy for the suite). The measurements are quoted with their settings: 64 spheres at \(\phi\) = 0.10 in a cube of 6.96 D, 2000 K and 10 atm air, Re_m 100 held by <span class="tt">mean_mflux</span>, 24 cells/D, <span class="tt">ib_ip_interp = 2</span>, one realization, two flow-throughs.</p>
+<p>A reacting array (carbon spheres in hot air, the Bradley-Chelliah surface mechanism of <span class="tt">examples/2D_ibm_reacting_surface</span>, lumped solid wall <span class="tt">thermal_bc = 3</span>, <span class="tt">mean_temp</span> thermostat) was run in earlier development builds, not on <span class="tt">master</span>. This array is not part of the example or the suite (11-species chemistry is too heavy for the suite). The quoted measurements use these settings: 64 spheres at \(\phi\) = 0.10 in a cube of 6.96 D, 2000 K and 10 atm air, Re_m 100 held by <span class="tt">mean_mflux</span>, 24 cells/D, <span class="tt">ib_ip_interp = 2</span>, one realization, two flow-throughs.</p>
 <ul>
 <li>The per-particle gasification rate agreed with a single-film (kinetic plus diffusion) estimate to +2 % at 24 and 32 cells/D and was 8 % low at 12 cells/D.</li>
-<li>The gas of the closed box gained 9.5 % more mass than the surface chemistry gasified at 24 cells/D, falling with resolution (28, 23, 9.5 and 5.2 % at 12, 16, 24 and 32 cells/D): a resolution error of the ghost-cell wall, which the opt-in <span class="tt">ib_flux_wall</span> closes (the face carbon equals the face mass flux to round-off).</li>
-<li>Drag was +7.6 % above Tenneti and the Nusselt number (conductive, mixing-cup temperature) +6 % above Gunn, within the scatter of the non-reacting arrays above.</li>
+<li>The gas of the closed box gained 9.5 % more mass than the surface chemistry gasified at 24 cells/D. This excess, a resolution error of the ghost-cell wall, decreases with resolution (28, 23, 9.5 and 5.2 % at 12, 16, 24 and 32 cells/D). The opt-in <span class="tt">ib_flux_wall</span> closes the error (the face carbon equals the face mass flux to round-off).</li>
+<li>Drag (+7.6 % above Tenneti) and the Nusselt number (conductive, mixing-cup temperature; +6 % above Gunn) were within the scatter of the non-reacting arrays above.</li>
 </ul>
 <p>The single-body closed-box budget is reproducible on <span class="tt">master</span> with <span class="tt">examples/2D_ibm_wall_mass_budget</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md874"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md882"></a>
 Assessment</h2>
 <ul>
-<li>The momentum balance closes to 1e-4 in every run and the controller holds the flux exactly: the periodic box, the force record and the controller agree.</li>
-<li>At \(\mathrm{Re}_m\) = 20 the mean drag of two 20-sphere realizations is 2 % below Tenneti (the realizations differ by 4 %, the size of the scatter between realizations of such small boxes). At \(\mathrm{Re}_m\) = 100 it is 11 to 14 % above at 16 cells/D.</li>
-<li>Status is partially validated: boxes of 20 spheres, two realizations and at most two grids are not enough to separate the correlation's own 2.5 % deviation, the realization scatter and the grid error.</li>
+<li>The periodic box, the force record and the controller agree, with the momentum balance closing to 1e-4 in every run and the controller holding the flux exactly.</li>
+<li>For \(\mathrm{Re}_m\) = 20, the mean drag of two 20-sphere realizations is 2 % below Tenneti (the realizations differ by 4 %, the size of the scatter between realizations of such small boxes). For \(\mathrm{Re}_m\) = 100 it is 11 to 14 % above at 16 cells/D.</li>
+<li>Status is partially validated. Boxes of 20 spheres, two realizations and at most two grids are not enough to separate the correlation's own 2.5 % deviation, the realization scatter and the grid error.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md875"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md883"></a>
 Known limitations</h2>
 <ul>
-<li>The Re 100 excess is a grid effect in part: it changes little from 16 to 24 cells/D (+10.7 % to +10.2 % for seed 1), so the 20-sphere boxes here do not show the 7 to 8 % grid error of the reference. Tenneti et al. report that their own drag converges from below with resolution and that 20 cells/D is about 7 to 8 % low at \(\phi\) = 0.2 (their Fig. 3, read from the plot), so the correlation itself may sit below a converged solution; this is an argument about the reference, not a measurement of MFC.</li>
-<li>The boxes hold 20 spheres in a 3.74 D cube; the literature arrays hold 80 or more. Realization scatter is large (4 % at Re 20 here).</li>
-<li>Not run: 3D arrays above 1 M cells and the 80-particle boxes (0.8 to 5.8 M cells); the pre-merge drag, Mach and per-particle force tables of those runs are not repeated here.</li>
-<li><b>Nusselt number, open.</b> The hot and cold bodies of the thermostat pair differ by 7 % (6.11 and 5.71 against 5.995 for Gunn). Against the Sun et al. correlation the pair mean is 1.7 times higher (earlier runs: 1.7 to 1.9), which is not explained (the methods, constant against variable properties and the Mach number differ). Treat the Nusselt numbers as plus or minus 15 %. At Mach 0.3 (Brinkman number 0.77) the hot run used to cool its core to 1 K and abort at \(tW/D\) = 8.3 (<a href="https://github.com/MFlowCode/MFC/issues/2418">#2418</a>); with the dissipation removed it completes \(tW/D\) = 12 with the fluid between 253 K and 322 K. The cell-centre dissipation takes out about 85 % of the pump work at 16 cells/D, so the rest still biases high-Mach runs: use Mach 0.1 for a Nusselt number.</li>
+<li>The Re 100 excess is a grid effect in part: it changes little from 16 to 24 cells/D (+10.7 % to +10.2 % for seed 1), so the 20-sphere boxes here do not show the 7 to 8 % grid error of the reference. Tenneti et al. report that their own drag converges from below with resolution and that 20 cells/D is about 7 to 8 % low at \(\phi\) = 0.2 (their Fig. 3, read from the plot). The correlation itself may therefore be below a converged solution. This is an argument about the reference, not a measurement of MFC.</li>
+<li>The boxes hold 20 spheres in a 3.74 D cube. The literature arrays hold 80 or more. Realization scatter is large (4 % at Re 20 here).</li>
+<li>Not run: 3D arrays above 1 M cells and the 80-particle boxes (0.8 to 5.8 M cells). The pre-merge drag, Mach and per-particle force tables of those runs are not repeated here.</li>
+<li><b>Nusselt number, open.</b> The hot and cold bodies of the thermostat pair differ by 7 % (6.11 and 5.71, compared with 5.995 for Gunn). The pair mean is 1.7 times higher than the Sun et al. correlation (earlier runs: 1.7 to 1.9), which is not explained (the methods, constant versus variable properties and the Mach number differ). Treat the Nusselt numbers as plus or minus 15 %. For Mach 0.3 (Brinkman number 0.77), the hot run used to cool its core to 1 K and abort at \(tW/D\) = 8.3 (<a href="https://github.com/MFlowCode/MFC/issues/2418">#2418</a>). When the dissipation is removed, the run completes \(tW/D\) = 12 with the fluid between 253 K and 322 K. The cell-centre dissipation takes out about 85 % of the pump work at 16 cells/D, which leaves a remainder that still biases high-Mach runs. Use Mach 0.1 for a Nusselt number.</li>
 <li>A closed periodic box with isothermal bodies gains mass slowly (documented in <a class="el" href="ib_accuracy_limits.html" title="Accuracy Limits of the Ghost-Cell Immersed Boundary">Accuracy Limits of the Ghost-Cell Immersed Boundary</a> and the mass-budget example <span class="tt">examples/2D_ibm_wall_mass_budget</span>).</li>
-<li>A body force on moving particles is not a mean pressure gradient: with <span class="tt">mean_dpdx</span> the force is not applied inside the bodies, so use the controller for fixed or moving arrays alike.</li>
+<li>A body force on moving particles is not a mean pressure gradient. Use the controller for fixed or moving arrays alike, since the force is not applied inside the bodies with <span class="tt">mean_dpdx</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md876"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md884"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_ibm_periodic_array/case.py -n 1 --gpu -- --tstar 40 --stride 20 --wall_order 1 --visc_compact 0</div>
 <div class="line">python3 examples/2D_ibm_periodic_array/check_array.py examples/2D_ibm_periodic_array</div>

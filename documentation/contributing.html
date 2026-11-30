@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Contributing</title>
-<meta name="description" content="Contributing — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Contributing - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,10 @@ $(function(){initNavTree('contributing.html','',''); });
   <div class="headertitle"><div class="title">Contributing </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 Contributing to MFC</h1>
 <p>We welcome contributions of all kinds: bug fixes, new features, documentation, tests, and issue triage. This guide covers everything you need to get started and get your changes merged.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Getting Set Up</h2>
 <ol type="1">
 <li><b>Fork and clone</b> <div class="fragment"><div class="line">git clone https://github.com/&lt;your-user&gt;/MFC.git</div>
@@ -172,19 +174,19 @@ Getting Set Up</h2>
 <li><b>Run the test suite</b> to verify your environment: <div class="fragment"><div class="line">./mfc.sh test -j $(nproc)</div>
 </div><!-- fragment --></li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Architecture Overview</h2>
 <p>Understanding MFC's structure helps you know where to make changes and what they affect.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Three-Phase Pipeline</h3>
-<p>MFC runs simulations in three phases, each a separate Fortran executable:</p>
+<p>MFC runs simulations in three phases that are separate Fortran executables:</p>
 <ol type="1">
-<li><b>pre_process</b> — Reads case parameters, generates initial conditions (patch geometries, flow states), writes binary grid and flow data to disk.</li>
-<li><b>simulation</b> — Reads the initial state, advances the solution in time via TVD Runge-Kutta integration, writes solution snapshots at specified intervals.</li>
-<li><b>post_process</b> — Reads simulation snapshots, computes derived quantities (vorticity, Schlieren, sound speed, etc.), writes Silo (HDF5-backed) or binary output for visualization.</li>
+<li><b>pre_process</b> - Reads case parameters and generates initial conditions (patch geometries, flow states) before writing binary grid and flow data to disk.</li>
+<li><b>simulation</b> - Reads the initial state and advances the solution in time via TVD Runge-Kutta integration while writing solution snapshots at specified intervals.</li>
+<li><b>post_process</b> - Reads simulation snapshots and computes derived quantities (vorticity, Schlieren, sound speed, etc.) before writing Silo (HDF5-backed) or binary output for visualization.</li>
 </ol>
 <p>All three share code in <span class="tt">src/common/</span>. Only <span class="tt">simulation</span> is GPU-accelerated.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Directory Layout</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -196,7 +198,7 @@ Directory Layout</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">src/post_process/</span>  </td><td class="markdownTableBodyNone">Derived variable computation and formatted output  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">src/common/</span>  </td><td class="markdownTableBodyNone">Derived types, global parameters, MPI, precision, I/O — shared by all three executables  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">src/common/</span>  </td><td class="markdownTableBodyNone">Derived types, global parameters, MPI, precision, I/O - shared by all three executables  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">toolchain/</span>  </td><td class="markdownTableBodyNone">Python CLI, parameter system, case validation, build orchestration  </td></tr>
 <tr class="markdownTableRowEven">
@@ -206,43 +208,43 @@ Directory Layout</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">docs/</span>  </td><td class="markdownTableBodyNone">Doxygen documentation source  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Simulation Data Flow</h3>
 <p>Each time step, <span class="tt">simulation</span> computes the right-hand side through this pipeline:</p>
 <div class="fragment"><div class="line">q_cons_vf (conservative variables: density, momentum, energy, volume fractions)</div>
-<div class="line">    → convert to primitive (density, velocity, pressure)</div>
-<div class="line">    → fill halo/ghost cells (MPI exchange + boundary conditions)</div>
-<div class="line">    → WENO or MUSCL reconstruction (left/right states at cell faces)</div>
-<div class="line">    → Riemann solve (numerical fluxes)</div>
-<div class="line">    → flux divergence + source terms (viscous, surface tension, body forces)</div>
-<div class="line">    → RHS assembly</div>
-<div class="line">    → Runge-Kutta update → q_cons_vf (next stage/step)</div>
+<div class="line">    -&gt; convert to primitive (density, velocity, pressure)</div>
+<div class="line">    -&gt; fill halo/ghost cells (MPI exchange + boundary conditions)</div>
+<div class="line">    -&gt; WENO or MUSCL reconstruction (left/right states at cell faces)</div>
+<div class="line">    -&gt; Riemann solve (numerical fluxes)</div>
+<div class="line">    -&gt; flux divergence + source terms (viscous, surface tension, body forces)</div>
+<div class="line">    -&gt; RHS assembly</div>
+<div class="line">    -&gt; Runge-Kutta update -&gt; q_cons_vf (next stage/step)</div>
 </div><!-- fragment --><p>Key data structures (defined in <span class="tt">src/common/m_derived_types.fpp</span>):</p><ul>
-<li><span class="tt">scalar_field</span> — wraps a 3D <span class="tt">real(stp)</span> array (<span class="tt">%sf(i,j,k)</span>)</li>
-<li><span class="tt">vector_field</span> — array of <span class="tt">scalar_field</span> (<span class="tt">%vf(1:sys_size)</span>)</li>
-<li><span class="tt">q_cons_vf</span> / <span class="tt">q_prim_vf</span> — conservative and primitive state vectors</li>
+<li><span class="tt">scalar_field</span> - wraps a 3D <span class="tt">real(stp)</span> array (<span class="tt">%sf(i,j,k)</span>)</li>
+<li><span class="tt">vector_field</span> - array of <span class="tt">scalar_field</span> (<span class="tt">%vf(1:sys_size)</span>)</li>
+<li><span class="tt">q_cons_vf</span> / <span class="tt">q_prim_vf</span> - conservative and primitive state vectors</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Build Toolchain</h3>
-<p><span class="tt">./mfc.sh</span> is a shell wrapper that invokes the Python toolchain (<span class="tt">toolchain/main.py</span>), which orchestrates:</p>
+<p><span class="tt">./mfc.sh</span> is a shell wrapper that invokes the Python toolchain (<span class="tt">toolchain/main.py</span>) to orchestrate:</p>
 <ol type="1">
 <li><b>CMake</b> configures the build (compiler detection, dependencies, GPU backend)</li>
 <li><b>Fypp</b> preprocesses <span class="tt">.fpp</span> files into <span class="tt">.f90</span> (expands GPU macros, code generation)</li>
 <li><b>Fortran compiler</b> builds three executables from the generated <span class="tt">.f90</span> files</li>
 </ol>
 <p>See <a class="el" href="parameters.html" title="Case Parameters">Case Parameters</a> for the full list of simulation parameters. See <a class="el" href="case_constraints.html" title="Case Creator Guide">Case Creator Guide</a> for feature compatibility and example configurations.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 How the Build Fits Together</h3>
-<p>The build pipeline has four layers. Each layer has a single responsibility; the handoff between them is narrow.</p>
+<p>The build pipeline has four layers with a single responsibility each and narrow handoffs between them.</p>
 <div class="fragment"><div class="line">mfc.sh (env bootstrap: CMake, Python venv)</div>
-<div class="line">  └─ toolchain/main.py → toolchain/mfc/build.py (config slugs, case.fpp, cmake invocation)</div>
-<div class="line">       └─ CMakeLists.txt + cmake/{GPU,Fypp,ParamsCodegen,MFCTargets}.cmake</div>
-<div class="line">            └─ toolchain/mfc/params/generators/cmake_gen.py (writes 18 generated .fpp includes)</div>
-</div><!-- fragment --><p><b><span class="tt">mfc.sh</span> → <span class="tt">build.py</span>.</b> <span class="tt">mfc.sh</span> is a thin shell wrapper that bootstraps CMake and the Python virtual environment, then runs <span class="tt">toolchain/main.py</span>, which dispatches to <span class="tt">build.py</span> (HPC modules are loaded separately, via <span class="tt">source ./mfc.sh load</span>). <span class="tt">build.py</span> calls <span class="tt">get_slug</span> to compute a variant identifier (<span class="tt">&lt;prefix&gt;-&lt;10-hex&gt;</span>, e.g. <span class="tt">gpu-acc-chem-f93aa400b9</span>). The prefix names the build flags (GPU backend, precision, debug, MPI, chemistry, ...); the hash covers the full configuration plus the case's generated <span class="tt">case.fpp</span>, so <span class="tt">--case-optimization</span> builds get per-case slugs. Staging and install trees are namespaced by slug under <span class="tt">build/staging/</span> and <span class="tt">build/install/</span>, so multiple variants coexist without interfering. Before configuring, <span class="tt">build.py</span> writes the case-specific <span class="tt">case.fpp</span> and <span class="tt">thermochem.fpp</span> (and the Cantera <span class="tt">m_thermochem.fpp</span>) into the staging tree.</p>
-<p><b>CMake layer.</b> <span class="tt">cmake/Fypp.cmake</span> defines <span class="tt">HANDLE_SOURCES</span>, which sets up one <span class="tt">add_custom_command</span> per <span class="tt">.fpp</span> file to run Fypp at build time. <span class="tt">cmake/ParamsCodegen.cmake</span> registers a single ninja-tracked <span class="tt">add_custom_command</span> (DEPENDS all <span class="tt">params/*.py</span>) that invokes <span class="tt">cmake_gen.py</span> and writes the 18 generated includes under <span class="tt">build/staging/&lt;slug&gt;/include/&lt;target&gt;/</span>. There is no configure-time generation: all 18 files are build outputs, so changing any <span class="tt">params/*.py</span> triggers only a targeted rebuild, not a full reconfigure.</p>
-<p><b>Fypp and per-target stubs.</b> Fypp resolves <span class="tt">#:include</span> at parse time, so every <span class="tt">.fpp</span> file sees exactly the include path for the target being compiled. <span class="tt">src/common/</span> is compiled once per executable, and that include path is how common modules pick up the per-target generated files. Do not gate code on the executable: the per-executable preprocessor guards (<span class="tt">MFC_PRE_PROCESS</span>, <span class="tt">MFC_SIMULATION</span>, <span class="tt">MFC_POST_PROCESS</span>) are not allowed and the source lint rejects them. Stage-varying behaviour is passed in as an argument or an initialization policy, and stage-only code lives in that stage's directory.</p>
+<div class="line">  `- toolchain/main.py -&gt; toolchain/mfc/build.py (config slugs, case.fpp, cmake invocation)</div>
+<div class="line">       `- CMakeLists.txt + cmake/{GPU,Fypp,ParamsCodegen,MFCTargets}.cmake</div>
+<div class="line">            `- toolchain/mfc/params/generators/cmake_gen.py (writes 18 generated .fpp includes)</div>
+</div><!-- fragment --><p><b><span class="tt">mfc.sh</span> -&gt; <span class="tt">build.py</span>.</b> <span class="tt">mfc.sh</span> is a thin shell wrapper that bootstraps CMake and the Python virtual environment before it runs <span class="tt">toolchain/main.py</span>, which dispatches to <span class="tt">build.py</span>. HPC modules are loaded separately via <span class="tt">source ./mfc.sh load</span>. To compute a variant identifier (<span class="tt">&lt;prefix&gt;-&lt;10-hex&gt;</span>, e.g. <span class="tt">gpu-acc-chem-f93aa400b9</span>), <span class="tt">build.py</span> calls <span class="tt">get_slug</span>. The prefix names the build flags (GPU backend, precision, debug, MPI, chemistry, ...). Because the hash covers the full configuration plus the case's generated <span class="tt">case.fpp</span>, <span class="tt">--case-optimization</span> builds get per-case slugs. Staging and install trees are namespaced by slug under <span class="tt">build/staging/</span> and <span class="tt">build/install/</span> so that multiple variants coexist without interfering. Before configuring, <span class="tt">build.py</span> writes the case-specific <span class="tt">case.fpp</span> and <span class="tt">thermochem.fpp</span> (and the Cantera <span class="tt">m_thermochem.fpp</span>) into the staging tree.</p>
+<p><b>CMake layer.</b> <span class="tt">cmake/Fypp.cmake</span> defines <span class="tt">HANDLE_SOURCES</span>, which sets up one <span class="tt">add_custom_command</span> per <span class="tt">.fpp</span> file to run Fypp at build time. <span class="tt">cmake/ParamsCodegen.cmake</span> registers a single ninja-tracked <span class="tt">add_custom_command</span> (DEPENDS all <span class="tt">params/*.py</span>) that invokes <span class="tt">cmake_gen.py</span> and writes the 18 generated includes under <span class="tt">build/staging/&lt;slug&gt;/include/&lt;target&gt;/</span>. There is no configure-time generation. Because all 18 files are build outputs, a change to any <span class="tt">params/*.py</span> triggers only a targeted rebuild instead of a full reconfigure.</p>
+<p><b>Fypp and per-target stubs.</b> Because Fypp resolves <span class="tt">#:include</span> at parse time, every <span class="tt">.fpp</span> file sees exactly the include path for the target being compiled. Common modules in <span class="tt">src/common/</span>, which is compiled once per executable, pick up the per-target generated files through that include path. Do not gate code on the executable. The per-executable preprocessor guards (<span class="tt">MFC_PRE_PROCESS</span>, <span class="tt">MFC_SIMULATION</span>, <span class="tt">MFC_POST_PROCESS</span>) are not allowed and are rejected by the source lint. Stage-varying behaviour is passed in as an argument or an initialization policy, and stage-only code lives in that stage's directory.</p>
 <p>For which files are manual vs. generated and what each contains, see the "How to Add a New Simulation Parameter" section below.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Development Workflow</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -262,17 +264,17 @@ Development Workflow</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Open a PR  </td><td class="markdownTableBodyNone">From your fork to <span class="tt">MFlowCode/MFC:master</span>. Every push triggers CI &ndash; bundle changes to avoid flooding the queue  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Commit Messages</h3>
 <ul>
 <li>Start with a concise (50 chars or fewer) summary in imperative mood: <span class="tt">Fix out-of-bounds in EOS module</span></li>
 <li>Add a blank line, then a detailed explanation if needed</li>
 <li>Reference related issues: <span class="tt">Fixes #123</span> or <span class="tt">Part of #456</span></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Coding Standards</h2>
 <p>MFC is written in modern Fortran 2008+ with <a href="https://github.com/aradi/fypp">Fypp</a> metaprogramming. The standards below are split into <b>hard rules</b> (enforced in CI and review) and <b>soft guidelines</b> (goals for new code).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
 Hard Rules</h3>
 <p>These are enforced. CI and reviewers will flag violations.</p>
 <table class="markdownTable">
@@ -287,7 +289,7 @@ Hard Rules</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Modules  </td><td class="markdownTableBodyNone"><span class="tt">m_&lt;feature&gt;</span> (e.g. <span class="tt">m_riemann_solvers</span>)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Public subroutines  </td><td class="markdownTableBodyNone"><span class="tt">s_&lt;verb&gt;_&lt;noun&gt;</span> (e.g. <span class="tt">s_compute_flux</span>)  </td></tr>
+<td class="markdownTableBodyNone">Public subroutines  </td><td class="markdownTableBodyNone"><span class="tt">s_&lt;verb&gt;_&lt;noun&gt;</span> (e.g. <span class="tt">s_compute_rhs</span>)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Public functions  </td><td class="markdownTableBodyNone"><span class="tt">f_&lt;verb&gt;_&lt;noun&gt;</span> (e.g. <span class="tt">f_create_bbox</span>)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -301,40 +303,40 @@ Hard Rules</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Compiler support  </td><td class="markdownTableBodyNone">Code must compile with GNU gfortran, NVIDIA nvfortran, Cray ftn, Intel ifx, and AMD flang  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Soft Guidelines</h3>
 <p>Aim for these in new and modified code. Existing code may not meet all of them.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Element  </th><th class="markdownTableHeadNone">Guideline  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Routine size  </td><td class="markdownTableBodyNone">Prefer subroutine ≤ 500 lines, helper ≤ 150, function ≤ 100, file ≤ 1000  </td></tr>
+<td class="markdownTableBodyNone">Routine size  </td><td class="markdownTableBodyNone">Prefer subroutine &lt;= 500 lines, helper &lt;= 150, function &lt;= 100, file &lt;= 1000  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Arguments  </td><td class="markdownTableBodyNone">Prefer ≤ 6; consider a derived-type params struct for more  </td></tr>
+<td class="markdownTableBodyNone">Arguments  </td><td class="markdownTableBodyNone">Prefer &lt;= 6; consider a derived-type params struct for more  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">DRY  </td><td class="markdownTableBodyNone">Avoid duplicating logic; factor shared code into helpers  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 Common Pitfalls</h2>
 <p>This section documents domain-specific issues that frequently appear in MFC contributions. Reviewers check contributions against this section.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 Array Bounds and Indexing</h3>
 <ul>
 <li>MFC uses <b>non-unity lower bounds</b> (e.g., <span class="tt">idwbuff(1)%beg:idwbuff(1)%end</span> with negative ghost-cell indices). Always verify loop bounds match array declarations.</li>
 <li><b>Riemann solver indexing:</b> Left states at <span class="tt">j</span>, right states at <span class="tt">j+1</span>. Off-by-one here corrupts fluxes.</li>
 <li><b>Grid extents:</b> <span class="tt">m</span>, <span class="tt">n</span>, <span class="tt">p</span> are cell counts in x, y, z (1D sets <span class="tt">n = p = 0</span>, 2D sets <span class="tt">p = 0</span>). The interior is <span class="tt">0:m</span>, the ghost region <span class="tt">-buff_size:m+buff_size</span>, and cell boundaries run <span class="tt">x_cb(-1-buff_size:m+buff_size)</span>. Bounds are carried in <span class="tt">idwint(1:3)</span> (interior) and <span class="tt">idwbuff(1:3)</span> (with ghosts).</li>
 <li><b><span class="tt">buff_size</span> is not a single formula.</b> It is set per reconstruction scheme in <span class="tt">s_configure_coordinate_bounds</span> (<span class="tt">src/common/m_helper_basic.fpp</span>) and floored higher for Lagrange bubbles and immersed boundaries. Read that routine rather than assuming a value.</li>
-<li><b>Never hard-code an equation index.</b> They live in the <span class="tt">eqn_idx</span> struct (<span class="tt">eqn_idx_info</span> in <span class="tt">src/common/m_derived_types.fpp</span>, populated by <span class="tt">s_initialize_eqn_idx</span> in <span class="tt">src/common/m_global_parameters_common.fpp</span>): <span class="tt">%cont</span>, <span class="tt">%mom</span>, <span class="tt">%E</span>, <span class="tt">%adv</span>, plus the optional ranges <span class="tt">%bub</span>, <span class="tt">%stress</span>, <span class="tt">%species</span>, and <span class="tt">%B</span>. Index positions depend on <span class="tt">model_eqns</span> and on which features are enabled, so changing either moves every index.</li>
+<li><b>Never hard-code an equation index.</b> They live in the <span class="tt">eqn_idx</span> struct (<span class="tt">eqn_idx_info</span> in <span class="tt">src/common/m_derived_types.fpp</span>, populated by <span class="tt">s_initialize_eqn_idx</span> in <span class="tt">src/common/m_global_parameters_common.fpp</span>): <span class="tt">%cont</span>, <span class="tt">%mom</span>, <span class="tt">%E</span>, <span class="tt">%adv</span>, plus the optional ranges <span class="tt">%bub</span>, <span class="tt">%stress</span>, <span class="tt">%species</span>, and <span class="tt">%B</span>. Because index positions depend on <span class="tt">model_eqns</span> and on which features are enabled, changing either moves every index.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Precision and Type Safety</h3>
 <ul>
 <li><b><span class="tt">stp</span> vs <span class="tt">wp</span> mixing:</b> In mixed-precision mode, <span class="tt">stp</span> (storage) may be half-precision while <span class="tt">wp</span> (working) is double. Conversions between them must be intentional, especially in MPI pack/unpack and RHS accumulation.</li>
 <li><b>No double-precision intrinsics:</b> <span class="tt">dsqrt</span>, <span class="tt">dexp</span>, <span class="tt">dlog</span>, <span class="tt">dble</span>, <span class="tt">dabs</span>, <span class="tt">real(8)</span>, <span class="tt">real(4)</span>, <span class="tt">double precision</span>, and <span class="tt">d</span>-exponent literals (<span class="tt">1.d0</span>) are forbidden. Use generic intrinsics with <span class="tt">wp</span> kind.</li>
 <li><b>MPI type matching:</b> <span class="tt">mpi_p</span> must match <span class="tt">wp</span>; <span class="tt">mpi_io_p</span> must match <span class="tt">stp</span>. Mismatches corrupt communicated data.</li>
-<li><b>Scalars into device routines that loop:</b> a <span class="tt">GPU_ROUTINE</span> containing any <span class="tt">GPU_LOOP</span> (itself or through what it calls) must be called with scalars, never an array element (<span class="tt">q%sf(j,k,l)</span>, <span class="tt">alpha(i)</span>). Copy the element to a local first and receive results into a local. Cray OpenACC 19 to 21 miscompiles the pair silently at every routine level, OpenMP offload does not (<a href="https://github.com/MFlowCode/MFC/issues/1815">#1815</a>); the linter enforces it inside kernels and device routines.</li>
+<li><b>Scalars into device routines that loop:</b> a <span class="tt">GPU_ROUTINE</span> containing any <span class="tt">GPU_LOOP</span> (itself or through what it calls) must be called with scalars and never with an array element (<span class="tt">q%sf(j,k,l)</span>, <span class="tt">alpha(i)</span>). Copy the element to a local first and receive results into a local. Cray OpenACC 19 to 21 silently miscompiles the pair at every routine level, whereas OpenMP offload does not (<a href="https://github.com/MFlowCode/MFC/issues/1815">#1815</a>). The linter enforces this rule inside kernels and device routines.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Memory and Allocation</h3>
 <ul>
 <li><b>ALLOCATE/DEALLOCATE pairing:</b> Every <span class="tt">@:ALLOCATE()</span> must have a matching <span class="tt">@:DEALLOCATE()</span>. Missing deallocations leak GPU memory.</li>
@@ -342,7 +344,7 @@ Memory and Allocation</h3>
 <li><b>Conditional allocation:</b> If an array is allocated inside an <span class="tt">if</span> block, its deallocation must follow the same condition.</li>
 <li><b>Out-of-bounds access:</b> Fortran is permissive with assumed-shape arrays. Check that index arithmetic stays within declared bounds.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 MPI Correctness</h3>
 <ul>
 <li><b>Halo exchange:</b> Pack/unpack offset calculations (<span class="tt">pack_offset</span>, <span class="tt">unpack_offset</span>) must be correct for both interior and periodic boundaries. Off-by-one causes data corruption.</li>
@@ -351,16 +353,16 @@ MPI Correctness</h3>
 <li><b>Deadlocks:</b> Mismatched send/recv counts or tags across MPI ranks.</li>
 <li><b>All sweep directions:</b> A change to pack/unpack logic in one direction usually needs the same change in the others.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Physics and Model Consistency</h3>
 <ul>
-<li><b>Pressure formula</b> must match <span class="tt">model_eqns</span> value. Model 2/3 (multi-fluid), MHD, and hypoelastic each use different EOS formulations. Wrong formula = wrong physics.</li>
+<li><b>Pressure formula</b> must match <span class="tt">model_eqns</span> value. Model 2/3 (multi-fluid), MHD, and hypoelastic each use different EOS formulations. A wrong formula gives wrong physics.</li>
 <li><b>Conservative-primitive conversion:</b> Density recovery, kinetic energy, and pressure each have model-specific paths. Verify the correct branch is taken.</li>
 <li><b>Volume fractions</b> must sum to 1. <span class="tt">alpha_rho_K</span> must be non-negative. Species mass fractions should be clipped to [0,1].</li>
 <li><b>Boundary conditions:</b> Periodic BCs must match at both ends (<span class="tt">bc_x%beg</span> and <span class="tt">bc_x%end</span>). Cylindrical coordinates have special requirements (<span class="tt">bc_y%beg = -14</span> for axis in 3D).</li>
 <li><b>Parameter constraints:</b> New parameters or physics features must be validated in <span class="tt">toolchain/mfc/case_validator.py</span>. New features should add corresponding validation.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 Python Toolchain</h3>
 <ul>
 <li>New parameters in <span class="tt">toolchain/mfc/params/definitions.py</span> must have correct types, constraints, and tags.</li>
@@ -368,45 +370,45 @@ Python Toolchain</h3>
 <li>CLI schema in <span class="tt">toolchain/mfc/cli/commands.py</span> must match argument parsing.</li>
 <li>Check subprocess calls for shell injection risks and missing error handling.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Parameter Plumbing</h3>
 <ul>
-<li><b>A new derived-type parameter is not auto-broadcast.</b> <span class="tt">generated_bcast.fpp</span> covers registered scalars, <span class="tt">FORTRAN_ARRAY_DIMS</span> arrays, and the derived types that have a hand-written <span class="tt">_emit_&lt;name&gt;</span> in <span class="tt">toolchain/mfc/params/generators/fortran_gen.py</span> (<span class="tt">fluid_pp</span>, <span class="tt">bub_pp</span>, <span class="tt">lag_params</span>, <span class="tt">chem_params</span>, <span class="tt">rburn</span>). A new one needs its own emitter plus a call site in each target branch that reads it, and, if it is read on device, an explicit <span class="tt">$:GPU_UPDATE(device='[name]')</span> in both the target's <span class="tt">m_global_parameters.fpp</span> and <span class="tt">src/simulation/m_start_up.fpp</span> — <span class="tt">GPU_DECLARE</span> alone does not make it device-resident. Regrouping existing scalars into a derived type silently drops their broadcast, leaving every non-root rank holding the <span class="tt">dflt_real</span> sentinel. Single-rank golden files cannot catch this, so pair such a change with a <span class="tt">ppn=2</span> test and confirm it fails without the emitter. Conversely, never hand-write an <span class="tt">MPI_BCAST</span> of a registry scalar in <span class="tt">m_mpi_proxy.fpp</span>; the source lint rejects it.</li>
-<li><b>A <span class="tt">patch_ib</span> member that immersed-boundary ghost-point code reads must also be set for particle-cloud IBs in <span class="tt">s_assign_particle_cloud_ib_defaults</span></b> (<span class="tt">src/simulation/m_start_up.fpp</span>). Pre-process writes only position, kinematics and radius to the IB state file; simulation builds every other property there, writing into a reused <span class="tt">patch_ib</span> slot. Anything it leaves unset keeps whatever that slot held, which may be a namelist patch's value or uninitialized memory, and shows up only where that memory is not already zero-filled. A platform-only NaN is the signature of this class: a garbage <span class="tt">v_blow</span> once failed an AMD lane with <span class="tt">ICFL is NaN</span> while every NVIDIA lane and all local runs passed.</li>
-<li><b>Runtime checks go where they run.</b> Shared constraints belong in <span class="tt">src/common/m_checker_common.fpp</span>, simulation-only ones in <span class="tt">src/simulation/m_checker.fpp</span>, and pre- and post-process ones in their own <span class="tt">m_checker.fpp</span>. Those two <span class="tt">s_check_inputs</span> are currently empty; that is still the correct home for their checks, not <span class="tt">m_checker_common</span>. Fortran checkers hold only checks that need runtime state (compiler, MPI decomposition, Cantera); a <span class="tt">@:PROHIBIT</span> comparing only input parameters belongs in <span class="tt">toolchain/mfc/case_validator.py</span>. The source lint rejects any <span class="tt">@:PROHIBIT</span> in <span class="tt">m_checker*.fpp</span> unless its subroutine is in <span class="tt">RUNTIME_CHECKER_SUBROUTINES</span> (<span class="tt">lint_source.py</span>) or it is preceded by <span class="tt">! lint: runtime-check &lt;reason&gt;</span>.</li>
-<li><b>Analytic initial conditions are compiled into the binary</b> and their expressions are AST-validated when the case's Fypp include is generated, before compilation, so syntax errors and unknown variables surface immediately and by name. Each IC variable maps to an <span class="tt">eqn_idx</span> expression in <span class="tt">QPVF_IDX_VARS</span> (<span class="tt">toolchain/mfc/case.py</span>); adding a patch-settable conserved variable means updating that map and the Fortran <span class="tt">eqn_idx</span> builder together, because a mismatch is a silent wrong index.</li>
-<li><b>Under <span class="tt">--case-optimization</span> the baked-in constants are dropped from the namelist</b>, so changing one requires a rebuild rather than a case-file edit.</li>
-<li><b>A Fypp variable that the generated <span class="tt">case.fpp</span> sets also needs a default in <span class="tt">cmake/Fypp.cmake</span>.</b> <span class="tt">./mfc.sh</span> writes a per-case <span class="tt">case.fpp</span> whose <span class="tt">#:set</span> lines define those variables, so every <span class="tt">./mfc.sh build</span> sees them. The checked-in fallback <span class="tt">src/common/include/case.fpp</span> defines none of them, and that is what the documentation build and any bare CMake build use — the <span class="tt">-D &lt;name&gt;=False</span> list in <span class="tt">cmake/Fypp.cmake</span> is the only thing keeping those builds alive. A new <span class="tt">#:set</span> without a matching <span class="tt">-D</span> therefore preprocesses fine everywhere a developer looks and fails only in the documentation lane, with a bare <span class="tt">name ... is not defined</span> from the file that reads it.</li>
+<li><b>A new derived-type parameter is not auto-broadcast.</b> <span class="tt">generated_bcast.fpp</span> covers registered scalars, <span class="tt">FORTRAN_ARRAY_DIMS</span> arrays, and the derived types that have a hand-written <span class="tt">_emit_&lt;name&gt;</span> in <span class="tt">toolchain/mfc/params/generators/fortran_gen.py</span> (<span class="tt">fluid_pp</span>, <span class="tt">bub_pp</span>, <span class="tt">lag_params</span>, <span class="tt">chem_params</span>, <span class="tt">rburn</span>). A new one needs its own emitter plus a call site in each target branch that reads it. If it is read on device, it also needs an explicit <span class="tt">$:GPU_UPDATE(device='[name]')</span> in both the target's <span class="tt">m_global_parameters.fpp</span> and <span class="tt">src/simulation/m_start_up.fpp</span>. <span class="tt">GPU_DECLARE</span> alone does not make it device-resident. Regrouping existing scalars into a derived type silently drops their broadcast, which leaves every non-root rank holding the <span class="tt">dflt_real</span> sentinel. Because single-rank golden files cannot catch this, pair such a change with a <span class="tt">ppn=2</span> test and confirm that the test fails without the emitter. Conversely, never hand-write an <span class="tt">MPI_BCAST</span> of a registry scalar in <span class="tt">m_mpi_proxy.fpp</span>. The source lint rejects it.</li>
+<li><b>A <span class="tt">patch_ib</span> member that immersed-boundary ghost-point code reads must also be set for particle-cloud IBs in <span class="tt">s_assign_particle_cloud_ib_defaults</span></b> (<span class="tt">src/simulation/m_start_up.fpp</span>). Pre-process writes only position, kinematics and radius to the IB state file. Simulation builds every other property there, writing into a reused <span class="tt">patch_ib</span> slot. Anything it leaves unset keeps whatever that slot held, which may be a namelist patch's value or uninitialized memory. Such an omission shows up only where that memory is not already zero-filled. A platform-only NaN is the signature of this class, as when a garbage <span class="tt">v_blow</span> once failed an AMD lane with <span class="tt">ICFL is NaN</span> while every NVIDIA lane and all local runs passed.</li>
+<li><b>Runtime checks go where they run.</b> Shared constraints belong in <span class="tt">src/common/m_checker_common.fpp</span>, simulation-only ones in <span class="tt">src/simulation/m_checker.fpp</span>, and pre- and post-process ones in their own <span class="tt">m_checker.fpp</span>. Although those two <span class="tt">s_check_inputs</span> are currently empty, their checks still belong there and not in <span class="tt">m_checker_common</span>. Fortran checkers hold only checks that need runtime state (compiler, MPI decomposition, Cantera), whereas a <span class="tt">@:PROHIBIT</span> comparing only input parameters belongs in <span class="tt">toolchain/mfc/case_validator.py</span>. The source lint rejects any <span class="tt">@:PROHIBIT</span> in <span class="tt">m_checker*.fpp</span> unless its subroutine is in <span class="tt">RUNTIME_CHECKER_SUBROUTINES</span> (<span class="tt">lint_source.py</span>) or it is preceded by <span class="tt">! lint: runtime-check &lt;reason&gt;</span>.</li>
+<li><b>Analytic initial conditions are compiled into the binary.</b> Their expressions are AST-validated before compilation, when the case's Fypp include is generated, so that syntax errors and unknown variables surface immediately and by name. Each IC variable maps to an <span class="tt">eqn_idx</span> expression in <span class="tt">QPVF_IDX_VARS</span> (<span class="tt">toolchain/mfc/case.py</span>). Adding a patch-settable conserved variable requires updating that map and the Fortran <span class="tt">eqn_idx</span> builder together because a mismatch is a silent wrong index.</li>
+<li><b>Under <span class="tt">--case-optimization</span> the baked-in constants are dropped from the namelist.</b> Thus, changing one requires a rebuild instead of a case-file edit.</li>
+<li><b>A Fypp variable that the generated <span class="tt">case.fpp</span> sets also needs a default in <span class="tt">cmake/Fypp.cmake</span>.</b> Because <span class="tt">./mfc.sh</span> writes a per-case <span class="tt">case.fpp</span> whose <span class="tt">#:set</span> lines define those variables, every <span class="tt">./mfc.sh build</span> sees them. The documentation build and any bare CMake build use the checked-in fallback <span class="tt">src/common/include/case.fpp</span>, which defines none of them. The <span class="tt">-D &lt;name&gt;=False</span> list in <span class="tt">cmake/Fypp.cmake</span> is the only thing keeping those builds alive. As a result, a new <span class="tt">#:set</span> without a matching <span class="tt">-D</span> preprocesses fine everywhere a developer looks but fails only in the documentation lane, with a bare <span class="tt">name ... is not defined</span> from the file that reads it.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Compiler Portability</h3>
 <ul>
 <li>Any compiler-specific code (<span class="tt">#ifdef __INTEL_COMPILER</span> etc.) must have fallbacks for all supported compilers. CI tests GPU offload with nvfortran and Cray ftn (OpenACC and OpenMP) and AMD flang (OpenMP).</li>
 <li>Fypp macros must expand correctly for both GPU and CPU builds (macros are <span class="tt">#ifdef</span>'d out for non-GPU).</li>
 <li>No hardcoded GPU architectures without CMake detection.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 Architecture Notes</h3>
 <ul>
-<li><b><span class="tt">src/common/</span> affects all three executables</b> (pre_process, simulation, post_process). Changes here have wide blast radius.</li>
-<li>No new global state; private helpers stay inside their defining module.</li>
+<li><b><span class="tt">src/common/</span> affects all three executables</b> (pre_process, simulation, post_process). Changes here have wide effects.</li>
+<li>No new global state. Private helpers stay inside their defining module.</li>
 <li>Flag modifications to public subroutine signatures, parameter defaults, or output formats.</li>
 <li>Avoid unnecessary host/device transfers in hot loops, redundant allocations, and algorithmic inefficiency.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 Fypp and GPU</h2>
 <p>MFC uses <a href="https://github.com/aradi/fypp">Fypp</a> macros (in <span class="tt">src/common/include/</span>) to generate accelerator-specific Fortran for OpenACC and OpenMP backends. Only <span class="tt">simulation</span> (plus its <span class="tt">common</span> dependencies) is GPU-accelerated.</p>
 <ul>
 <li><b>Raw OpenACC/OpenMP pragmas are not allowed.</b> Use the project's Fypp GPU macros instead.</li>
-<li>Add <span class="tt">collapse=n</span> when safe, declare loop-local variables with <span class="tt">private='[...]'</span>.</li>
+<li>Add <span class="tt">collapse=n</span> when safe. Declare loop-local variables with <span class="tt">private='[...]'</span>.</li>
 <li>Avoid <span class="tt">stop</span>/<span class="tt">error stop</span> inside device code.</li>
 <li>Keep macros simple and readable.</li>
 </ul>
 <p>See <a class="el" href="gpuParallelization.html" title="GPU Parallelization">GPU Parallelization</a> for the full GPU macro API reference, including all parameters, restrictions, examples, and debugging tools.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 How-To Guides</h2>
 <p>Step-by-step recipes for common development tasks.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 How to Add a New Simulation Parameter</h3>
 <p>Adding a parameter touches both the Python toolchain and Fortran source. Follow these steps in order. See <a class="el" href="parameters.html" title="Case Parameters">Case Parameters</a> for the full list of existing parameters and <a class="el" href="case_constraints.html" title="Case Creator Guide">Case Creator Guide</a> for feature compatibility.</p>
 <p><b>Step 1: Register in Python</b> (<span class="tt">toolchain/mfc/params/definitions.py</span>)</p>
@@ -418,8 +420,8 @@ How to Add a New Simulation Parameter</h3>
 <li><b>name</b>: parameter name (must match the Fortran namelist variable)</li>
 <li><b>type</b>: <span class="tt">INT</span>, <span class="tt">REAL</span>, <span class="tt">LOG</span>, <span class="tt">STR</span>, or <span class="tt">A_REAL</span> (analytic expression)</li>
 <li><b>tags</b>: set of feature tags for grouping (e.g. <span class="tt">{"bubbles"}</span>, <span class="tt">{"mhd"}</span>)</li>
-<li><b>desc</b>: human-readable description (optional; otherwise looked up in <span class="tt">DESCRIPTIONS</span>/<span class="tt">PATTERNS</span> in <span class="tt">toolchain/mfc/params/descriptions.py</span>)</li>
-<li><b>math</b>: LaTeX math symbol in Doxygen format (optional; shown in the Symbol column of <a class="el" href="parameters.html" title="Case Parameters">Case Parameters</a>)</li>
+<li><b>desc</b>: human-readable description (optional, looked up in <span class="tt">DESCRIPTIONS</span>/<span class="tt">PATTERNS</span> in <span class="tt">toolchain/mfc/params/descriptions.py</span> if omitted)</li>
+<li><b>math</b>: LaTeX math symbol in Doxygen format (optional, shown in the Symbol column of <a class="el" href="parameters.html" title="Case Parameters">Case Parameters</a>)</li>
 </ul>
 <p>For indexed families like <span class="tt">fluid_pp</span>, put the symbol next to its attribute name using tuples:</p>
 <div class="fragment"><div class="line"><span class="keywordflow">for</span> f <span class="keywordflow">in</span> range(1, NF + 1):</div>
@@ -454,22 +456,22 @@ How to Add a New Simulation Parameter</h3>
 <div class="fragment"><div class="line"><span class="keyword">def </span>check_my_feature(self):</div>
 <div class="line">    self.prohibit(self.get(<span class="stringliteral">&quot;my_param&quot;</span>, 0) &gt; 0 <span class="keywordflow">and</span> self.get(<span class="stringliteral">&quot;other_param&quot;</span>, <span class="stringliteral">&quot;F&quot;</span>) != <span class="stringliteral">&quot;T&quot;</span>,</div>
 <div class="line">                  <span class="stringliteral">&quot;my_param requires other_param = T&quot;</span>)</div>
-</div><!-- fragment --><p>Call it from the matching <span class="tt">validate_*</span> method (<span class="tt">validate_common</span>, <span class="tt">validate_simulation</span>, ...); an uncalled check never runs.</p>
+</div><!-- fragment --><p>Call it from the matching <span class="tt">validate_*</span> method (<span class="tt">validate_common</span>, <span class="tt">validate_simulation</span>, ...). An uncalled check never runs.</p>
 <p>If your check enforces a physics constraint, also add a <span class="tt">PHYSICS_DOCS</span> entry (see <a class="el" href="#how-to-document-physics-constraints" title="How to Document Physics Constraints">How to Document Physics Constraints</a> below).</p>
 <p><b>Step 5: Fortran declaration and namelist binding (auto-generated)</b></p>
-<p>Scalar declarations, GPU declare lines, Doxygen descriptions, and namelist bindings are auto-generated at build time (ninja-tracked custom command) from the registry and the <span class="tt">_nv()</span>/<span class="tt">_decl()</span> target sets in <span class="tt">toolchain/mfc/params/definitions.py</span> (arrays and structs via <span class="tt">FORTRAN_ARRAY_DIMS</span> and <span class="tt">TYPED_DECLS</span>). For a plain scalar registered with <span class="tt">_r()</span> / <span class="tt">_nv()</span> above, no manual Fortran edit is needed — the next build regenerates the include in <span class="tt">m_global_parameters_common.fpp</span> (compiled per target) automatically: the generation command is ninja-tracked against every file under <span class="tt">toolchain/mfc/params/</span>.</p>
+<p>Scalar declarations, GPU declare lines, Doxygen descriptions, and namelist bindings are auto-generated at build time (ninja-tracked custom command) from the registry and the <span class="tt">_nv()</span>/<span class="tt">_decl()</span> target sets in <span class="tt">toolchain/mfc/params/definitions.py</span> (arrays and structs via <span class="tt">FORTRAN_ARRAY_DIMS</span> and <span class="tt">TYPED_DECLS</span>). For a plain scalar registered with <span class="tt">_r()</span> / <span class="tt">_nv()</span> above, the next build automatically regenerates the include in <span class="tt">m_global_parameters_common.fpp</span> (compiled per target) without any manual Fortran edit. The generation command is ninja-tracked against every file under <span class="tt">toolchain/mfc/params/</span>.</p>
 <p>Still manual (not auto-generated):</p>
 <ul>
 <li><span class="tt">TYPE</span> member definitions inside derived types in <span class="tt">src/common/m_derived_types.fpp</span></li>
 <li>Default-value assignments in <span class="tt">s_assign_default_values_to_user_inputs</span></li>
 <li>Multi-variable declaration lines (<span class="tt">bc_x/y/z</span>, <span class="tt">x/y/z_domain</span>, <span class="tt">x/y/z_output</span>)</li>
-<li>MPI broadcast residue in <span class="tt">src/*/m_mpi_proxy.fpp</span> (computed/non-namelist variables such as <span class="tt">m_glb</span>/<span class="tt">n_glb</span>/<span class="tt">p_glb</span>, <span class="tt">cfl_dt</span>, <span class="tt">bc_io</span>, and complex struct-member array loops; namelist-registry scalars are broadcast via the auto-generated <span class="tt">generated_bcast.fpp</span> include)</li>
+<li>MPI broadcast residue in <span class="tt">src/*/m_mpi_proxy.fpp</span> (computed/non-namelist variables such as <span class="tt">m_glb</span>/<span class="tt">n_glb</span>/<span class="tt">p_glb</span>, <span class="tt">cfl_dt</span>, <span class="tt">bc_io</span>, and complex struct-member array loops). Namelist-registry scalars are broadcast via the auto-generated <span class="tt">generated_bcast.fpp</span> include.</li>
 <li><span class="tt">CASE_OPT_EXTRA_LINES</span> in <span class="tt">toolchain/mfc/params/generators/fortran_gen.py</span> for case-optimization constants</li>
 </ul>
-<p>Editing any existing file under <span class="tt">toolchain/mfc/params/</span> (tables or generators) triggers regeneration on the next build automatically. Only <em>adding a new file</em> there requires one reconfigure — the dependency list is globbed at configure time.</p>
+<p>Editing any existing file under <span class="tt">toolchain/mfc/params/</span> (tables or generators) triggers regeneration on the next build automatically. Only <em>adding a new file</em> there requires one reconfigure. The dependency list is globbed at configure time.</p>
 <p><b>Step 6: Use in Fortran code</b></p>
 <p>Reference <span class="tt">my_param</span> anywhere in the target's modules. It is available as a global after the namelist is read at startup.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 How to Write a GPU Parallel Loop</h3>
 <p>All GPU loops use Fypp macros. See <a class="el" href="gpuParallelization.html" title="GPU Parallelization">GPU Parallelization</a> for the full API.</p>
 <p><b>Simple parallel loop</b> (3D with collapse):</p>
@@ -527,7 +529,7 @@ How to Write a GPU Parallel Loop</h3>
 <li>Declare all loop-local temporaries in <span class="tt">private='[...]'</span></li>
 <li>Never use <span class="tt">stop</span> or <span class="tt">error stop</span> inside a GPU loop</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 How to Allocate and Manage GPU Arrays</h3>
 <p>The full lifecycle of a GPU-resident array:</p>
 <p><b>Step 1: Declare</b> with GPU directive for module-level variables:</p>
@@ -543,9 +545,9 @@ How to Allocate and Manage GPU Arrays</h3>
 <p><b>Step 4: Deallocate</b> in your finalization subroutine, mirroring every allocation:</p>
 <div class="fragment"><div class="line">@:<span class="keyword">DEALLOCATE</span>(my_array)</div>
 </div><!-- fragment --><p>If an array is allocated inside an <span class="tt">if</span> block, its deallocation must follow the same condition.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 How to Add an Equation of State</h3>
-<p>The equation-of-state operators live in <span class="tt">src/common/m_eos.fpp</span>, together with the mixture closure rules that combine them (<span class="tt">s_compute_mixture_coefficients</span>, <span class="tt">s_compute_speed_of_sound</span> and their <span class="tt">_dt</span>/<span class="tt">_avg</span> variants). The closure rules are not themselves equations of state, but they must stay in the same file as the phase chain they call: on NVHPC that call only inlines within one file, and separating them costs about a quarter of the grind time with no effect on the other backends. See the module-boundary section of <a class="el" href="gpuParallelization.html" title="GPU Parallelization">GPU Parallelization</a> before moving anything out of <span class="tt">m_eos.fpp</span>. Adding a second EOS means supplying these, not grepping for <span class="tt">gammas</span>:</p>
+<p>The equation-of-state operators live in <span class="tt">src/common/m_eos.fpp</span>, together with the mixture closure rules that combine them (<span class="tt">s_compute_mixture_coefficients</span>, <span class="tt">s_compute_speed_of_sound</span> and their <span class="tt">_dt</span>/<span class="tt">_avg</span> variants). Although the closure rules are not themselves equations of state, they must stay in the same file as the phase chain that they call. On NVHPC that call only inlines within one file. Separating them costs about a quarter of the grind time while having no effect on the other backends. See the module-boundary section of <a class="el" href="gpuParallelization.html" title="GPU Parallelization">GPU Parallelization</a> before moving anything out of <span class="tt">m_eos.fpp</span>. Adding a second EOS means supplying the following operators instead of grepping for <span class="tt">gammas</span>:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Operator  </th><th class="markdownTableHeadNone">Gives  </th></tr>
@@ -566,19 +568,19 @@ How to Add an Equation of State</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">f_sg_thermal</span>  </td><td class="markdownTableBodyNone">the thermal law \(p + B = (n-1)c_v\rho T\)  </td></tr>
 </table>
-<p>The first six are <em>mechanical</em> - they need only \(p, \rho, e, c\). The last two are <em>caloric</em> and additionally need \(c_v\) and \(q&#39;_v\). An EOS that supplies only the mechanical set cannot support phase change (<span class="tt">m_phase_change</span> also needs entropy and enthalpy) or reactive burn, so those features must be prohibited for it in <span class="tt">case_validator.py</span>.</p>
-<p>The coefficients arrive in two parameterizations of the same EOS: <span class="tt">gammas</span>/<span class="tt">pi_infs</span> are the stored forms the user supplies (see <a class="el" href="equations.html#sec-stored-forms" title="Stored Parameter Conventions">Stored Parameter Conventions</a>), and <span class="tt">isentrope_n</span>/<span class="tt">isentrope_B</span> are the same EOS as \(p + B = \textrm{const}\,\rho^n\), derived once at start-up. Convert with the <span class="tt">f_isentrope_*</span> operators rather than open-coding either relation.</p>
-<p>Both are resolved once in <span class="tt">s_initialize_eos_module</span>. A state-dependent family skips this and computes its coefficients per cell from <span class="tt">s_reference_curve</span> instead.</p>
-<p><b>Adding a family</b> - a new state-dependent parameter set alongside Mie-Gruneisen, JWL and Vinet - starts at <span class="tt">toolchain/mfc/params/eos_families.py</span>: one <span class="tt">EosFamily</span> entry.</p>
+<p>The first six are <em>mechanical</em> and need only \(p, \rho, e, c\), whereas the last two are <em>caloric</em> and additionally need \(c_v\) and \(q&#39;_v\). Because an EOS that supplies only the mechanical set cannot support phase change (<span class="tt">m_phase_change</span> also needs entropy and enthalpy) or reactive burn, those features must be prohibited for it in <span class="tt">case_validator.py</span>.</p>
+<p>The coefficients arrive in two parameterizations of the same EOS. <span class="tt">gammas</span>/<span class="tt">pi_infs</span> are the stored forms the user supplies (see <a class="el" href="equations.html#sec-stored-forms" title="Stored Parameter Conventions">Stored Parameter Conventions</a>), and <span class="tt">isentrope_n</span>/<span class="tt">isentrope_B</span> are the same EOS as \(p + B = \textrm{const}\,\rho^n\), derived once at start-up. Convert with the <span class="tt">f_isentrope_*</span> operators instead of open-coding either relation.</p>
+<p>Both parameterizations are resolved once in <span class="tt">s_initialize_eos_module</span>. A state-dependent family skips this and computes its coefficients per cell from <span class="tt">s_reference_curve</span> instead.</p>
+<p><b>Adding a family</b> (a new state-dependent parameter set alongside Mie-Gruneisen, JWL and Vinet) starts with one <span class="tt">EosFamily</span> entry in <span class="tt">toolchain/mfc/params/eos_families.py</span>.</p>
 <p>From that entry, these are generated and need no hand edit: the Fortran <span class="tt">eos_*</span> constants, the <span class="tt">physical_parameters</span> parameter registration in <span class="tt">definitions.py</span>, the validator's per-family required/optional parameter sets and its initial-state coefficient call, both the <span class="tt">f_is_state_dependent</span> and <span class="tt">f_has_isentropic_reference</span> family tests, both layers of <span class="tt">s_initialize_eos_module</span>, and the <span class="tt">any_state_dependent_eos</span> case-optimization flag.</p>
-<p>Three things stay hand-written alongside the entry, each checked against the registry by a test that fails on disagreement: the <span class="tt">case</span> body in <span class="tt">s_reference_curve</span> (the per-family mathematics), the mirror function in <span class="tt">toolchain/mfc/eos.py</span>, and the family's fields on <span class="tt">physical_parameters</span> in <span class="tt">src/common/m_derived_types.fpp</span>. Those four edits are the whole job in the normal case.</p>
-<p>Two further edits are possible and are guarded by the compiler rather than by a test - they fail loudly at build with a clear error, not silently at runtime:</p>
+<p>The three things that stay hand-written alongside the entry are the <span class="tt">case</span> body in <span class="tt">s_reference_curve</span> (the per-family mathematics), the mirror function in <span class="tt">toolchain/mfc/eos.py</span>, and the family's fields on <span class="tt">physical_parameters</span> in <span class="tt">src/common/m_derived_types.fpp</span>. A test checks each of them against the registry and fails on disagreement. Those four edits are the whole job in the normal case.</p>
+<p>Two further possible edits are guarded by the compiler instead of a test. A missing edit fails loudly at build with a clear error instead of silently at runtime:</p>
 <ul>
-<li><span class="tt">m_eos.fpp</span>'s <span class="tt">use m_constants, only: ...</span> list must name the new <span class="tt">eos_&lt;suffix&gt;</span> constant. The generated family predicates reference it, so omitting it fails to compile.</li>
+<li><span class="tt">m_eos.fpp</span>'s <span class="tt">use m_constants, only: ...</span> list must name the new <span class="tt">eos_&lt;suffix&gt;</span> constant. Because the generated family predicates reference it, omitting it fails to compile.</li>
 <li>the <span class="tt">eos_coefficients</span> type in <span class="tt">src/common/m_derived_types.fpp</span> needs a new field only if the family stores a coefficient the existing ones do not provide. The generated assignment in <span class="tt">s_initialize_eos_module</span> fails to compile if the field is missing.</li>
 </ul>
-<p>One caveat: <span class="tt">f_has_isentropic_reference</span>'s <span class="tt">gruneisen_a == 0._wp</span> conjunct is a runtime test, not a family property, and stays hand-written in <span class="tt">m_eos.fpp</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
+<p>One caveat: the <span class="tt">gruneisen_a == 0._wp</span> conjunct of <span class="tt">f_has_isentropic_reference</span> is a runtime test, not a family property, and stays hand-written in <span class="tt">m_eos.fpp</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 How to Add a Test Case</h3>
 <p><b>Step 1: Choose how to define it</b></p>
 <ul>
@@ -599,15 +601,15 @@ How to Add a Test Case</h3>
 How to Add a Validation Family</h3>
 <p>Each family of checks has one page; nothing about it is repeated elsewhere.</p>
 <ol type="1">
-<li>Create <span class="tt">docs/documentation/validation_&lt;family&gt;.md</span> starting with its <span class="tt">@page</span> line (id <span class="tt">validation_&lt;family&gt;</span>, then the title), then a <span class="tt">**Status:**</span> line within its first 12 lines giving a status word from <a class="el" href="validation.html" title="Validation">Validation</a>, the code version and the examples. Follow it with one setup table per check, the reference and how it was obtained, a results table with signed errors, the limits, and a Reproduce section. Cite with <span class="tt">\cite</span> keys from <span class="tt">docs/references.bib</span>.</li>
+<li>Create <span class="tt">docs/documentation/validation_&lt;family&gt;.md</span> starting with its <span class="tt">@page</span> line (id <span class="tt">validation_&lt;family&gt;</span>, then the title). Next, add a <span class="tt">**Status:**</span> line within its first 12 lines giving a status word from <a class="el" href="validation.html" title="Validation">Validation</a>, the code version and the examples. Follow it with one setup table per check, the reference and how it was obtained, a results table with signed errors, the limits, and a Reproduce section. Cite with <span class="tt">\cite</span> keys from <span class="tt">docs/references.bib</span>.</li>
 <li>Put the example, its checker script and a README under <span class="tt">examples/&lt;name&gt;/</span>, and keep a small version as a registered test (see How to Add a Test Case).</li>
 <li>Add one <span class="tt">@subpage</span> line with the page id to the group page it belongs to (<span class="tt">docs/documentation/validation_group_*.md</span>). Do not list it on the <a class="el" href="validation.html" title="Validation">Validation</a> page or describe it in the group page.</li>
 </ol>
 <p><span class="tt">python3 toolchain/mfc/lint_docs.py</span> (run by <span class="tt">./mfc.sh precheck</span>) fails if a validation page is in no group or in more than one, if a group page is missing from the Validation page, or if a page has no <span class="tt">**Status:**</span> line near the top.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 How to Create a New Fortran Module</h3>
 <p><b>Step 1: Create the file</b></p>
-<p>Name it <span class="tt">src/&lt;target&gt;/m_&lt;feature&gt;.fpp</span>. CMake auto-discovers <span class="tt">.fpp</span> files — no build system changes needed.</p>
+<p>Name it <span class="tt">src/&lt;target&gt;/m_&lt;feature&gt;.fpp</span>. CMake auto-discovers <span class="tt">.fpp</span> files without any build system changes.</p>
 <p><b>Step 2: Use this boilerplate:</b></p>
 <div class="fragment"><div class="line"><span class="comment">!&gt; @file m_my_feature.fpp</span></div>
 <div class="line"><span class="comment">!! @brief Description of the module</span></div>
@@ -658,7 +660,7 @@ How to Create a New Fortran Module</h3>
 <li>Every <span class="tt">@:ALLOCATE</span> has a matching <span class="tt">@:DEALLOCATE</span></li>
 <li>Every argument has explicit <span class="tt">intent</span></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Working with the Precision System</h3>
 <p>MFC supports double (default), single, and mixed precision. The types are defined in <span class="tt">src/common/m_precision_select.f90</span>:</p>
 <table class="markdownTable">
@@ -680,16 +682,16 @@ Working with the Precision System</h3>
 <li><b>Forbidden</b> double-precision intrinsics: <span class="tt">dsqrt</span>, <span class="tt">dexp</span>, <span class="tt">dlog</span>, <span class="tt">dble</span>, <span class="tt">dabs</span>, <span class="tt">real(8)</span>, <span class="tt">real(4)</span>, <span class="tt">double precision</span>, <span class="tt">1.d0</span>-style literals</li>
 <li>Conversions between <span class="tt">stp</span> and <span class="tt">wp</span> must be intentional, especially in MPI pack/unpack</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 How to Extend MPI Halo Exchange</h3>
 <p>Halo exchange is <span class="tt">s_mpi_sendrecv_variables_buffers</span> in <span class="tt">src/common/m_mpi_common.fpp</span>.</p>
 <p>To add new data to the halo exchange:</p>
 <p><b>Step 1: Update buffer sizing</b> (<span class="tt">src/common/m_mpi_common.fpp</span>)</p>
-<p><span class="tt">v_size</span> determines how many variables are packed per cell. It is set in two places that must agree: once at initialization (sizes <span class="tt">halo_size</span> and the buffers) and per call in <span class="tt">s_mpi_sendrecv_variables_buffers</span>, together with <span class="tt">buffer_counts</span>. Add a branch to both:</p>
+<p><span class="tt">v_size</span> determines how many variables are packed per cell and is set in two places that must agree, namely at initialization (sizes <span class="tt">halo_size</span> and the buffers) and per call in <span class="tt">s_mpi_sendrecv_variables_buffers</span>, together with <span class="tt">buffer_counts</span>. Add a branch to both:</p>
 <div class="fragment"><div class="line">v_size = sys_size + my_extra_fields   <span class="comment">! init</span></div>
 <div class="line">v_size = nvar + my_extra_fields       ! per call, <span class="keywordflow">then</span> recompute buffer_counts</div>
 </div><!-- fragment --><p><b>Step 2: Add pack loop</b> (same subroutine)</p>
-<p>Pack each cell's variables contiguously; extra fields go after the <span class="tt">nVar</span> state variables (x-direction shown):</p>
+<p>Pack each cell's variables contiguously, with extra fields after the <span class="tt">nVar</span> state variables (x-direction shown):</p>
 <div class="fragment"><div class="line">$:gpu_parallel_loop(collapse=3, <span class="keywordtype">private</span>=<span class="stringliteral">&#39;[r]&#39;</span>)</div>
 <div class="line"><span class="keywordflow">do</span> l = 0, p</div>
 <div class="line">    <span class="keywordflow">do</span> k = 0, n</div>
@@ -702,16 +704,16 @@ How to Extend MPI Halo Exchange</h3>
 <div class="line">$:end_gpu_parallel_loop()</div>
 </div><!-- fragment --><p><b>Step 3: GPU data coherence</b></p>
 <p>For non-RDMA MPI, add host/device transfers around the MPI call:</p>
-<div class="fragment"><div class="line">$:gpu_update(host=<span class="stringliteral">&#39;[buff_send]&#39;</span>)       <span class="comment">! GPU → CPU before send</span></div>
+<div class="fragment"><div class="line">$:gpu_update(host=<span class="stringliteral">&#39;[buff_send]&#39;</span>)       <span class="comment">! GPU -&gt; CPU before send</span></div>
 <div class="line"><span class="keyword">call </span>mpi_sendrecv(buff_send, ..., buff_recv, ..., ierr)</div>
-<div class="line">$:gpu_update(device=<span class="stringliteral">&#39;[buff_recv]&#39;</span>)     ! cpu → gpu after receive</div>
+<div class="line">$:gpu_update(device=<span class="stringliteral">&#39;[buff_recv]&#39;</span>)     ! cpu -&gt; gpu after receive</div>
 </div><!-- fragment --><p><b>Step 4: Add unpack loop</b> mirroring the pack loop with <span class="tt">unpack_offset</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 How to Add a Post-Processing Output Variable</h3>
 <p>Post-processing derived variables live in <span class="tt">src/post_process/m_derived_variables.fpp</span>.</p>
-<p><b>Step 1: Register the switch.</b> Add a <span class="tt">my_var_wrt</span> logical for post_process in <span class="tt">definitions.py</span> (<span class="tt">_r</span> plus <span class="tt">_nv(_POST, ...)</span>; see the parameter guide above), and count it in <span class="tt">s_initialize_data_output_module</span> (<span class="tt">m_data_output.fpp</span>) so the database holds the right number of variables:</p>
+<p><b>Step 1: Register the switch.</b> Add a <span class="tt">my_var_wrt</span> logical for post_process in <span class="tt">definitions.py</span> (<span class="tt">_r</span> plus <span class="tt">_nv(_POST, ...)</span>, as in the parameter guide above). Count it in <span class="tt">s_initialize_data_output_module</span> (<span class="tt">m_data_output.fpp</span>) so that the database holds the right number of variables:</p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (my_var_wrt) out%dbvars = out%dbvars + 1</div>
-</div><!-- fragment --><p>Derived variables are written through the shared <span class="tt">out%q_sf</span> buffer, so no per-variable allocation is needed.</p>
+</div><!-- fragment --><p>Because derived variables are written through the shared <span class="tt">out%q_sf</span> buffer, no per-variable allocation is needed.</p>
 <p><b>Step 2: Create derivation subroutine:</b></p>
 <div class="fragment"><div class="line"><span class="keyword">subroutine </span>s_derive_my_variable(q_prim_vf, q_sf)</div>
 <div class="line">    <span class="keywordtype">type</span>(scalar_field), <span class="keywordtype">dimension(sys_size)</span>, <span class="keywordtype">intent(in)</span> :: q_prim_vf</div>
@@ -735,16 +737,16 @@ How to Add a Post-Processing Output Variable</h3>
 <div class="line">    <span class="keyword">write</span> (varname, <span class="stringliteral">&#39;(A)&#39;</span>) <span class="stringliteral">&#39;my_variable&#39;</span></div>
 <div class="line">    <span class="keyword">call </span>s_write_field(varname, t_step)</div>
 <div class="line"><span class="keyword">end </span>if</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md128"></a>
 Modifying <span class="tt">src/common/</span></h3>
-<p>Code in <span class="tt">src/common/</span> is compiled into all three executables (pre_process, simulation, post_process). Changes here have wide blast radius.</p>
+<p>Code in <span class="tt">src/common/</span> is compiled into all three executables (pre_process, simulation, post_process). Changes here have wide effects.</p>
 <p>Checklist:</p><ul>
 <li>Test all three targets: <span class="tt">./mfc.sh test -a</span> (post_process runs only with <span class="tt">-a</span>)</li>
 <li>GPU macros in common code need no guard: only <span class="tt">simulation</span> is built with offload flags</li>
 <li>Check that new <span class="tt">use</span> statements don't create circular dependencies</li>
 <li>New modules need <span class="tt">implicit none</span> and explicit <span class="tt">intent</span> on all arguments</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 Debugging</h3>
 <p>See <a class="el" href="troubleshooting.html" title="Troubleshooting Guide">Troubleshooting Guide</a> for debugging workflows, profiling tools, GPU diagnostic environment variables, common build/runtime errors, and fixes.</p>
 <h3 class="doxsection"><a class="anchor" id="how-to-document-physics-constraints"></a>
@@ -761,7 +763,7 @@ How to Document Physics Constraints</h3>
 <div class="line">        <span class="stringliteral">&quot;exceptions&quot;</span>: [<span class="stringliteral">&quot;IBM cases&quot;</span>],                <span class="comment"># Optional: when constraint doesn&#39;t apply</span></div>
 <div class="line">    },</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>The <a class="el" href="physics_constraints.html" title="Physics Constraints">Physics Constraints</a> page is <b>auto-generated</b> — run <span class="tt">./mfc.sh generate</span> to rebuild it. The generator merges your <span class="tt">PHYSICS_DOCS</span> entry with the AST-extracted <span class="tt">prohibit()</span>/<span class="tt">warn()</span> calls, so stage, severity, and parameter information appear automatically.</p>
+</div><!-- fragment --><p>The <a class="el" href="physics_constraints.html" title="Physics Constraints">Physics Constraints</a> page is <b>auto-generated</b>. Run <span class="tt">./mfc.sh generate</span> to rebuild it. The generator merges your <span class="tt">PHYSICS_DOCS</span> entry with the AST-extracted <span class="tt">prohibit()</span>/<span class="tt">warn()</span> calls so that stage, severity, and parameter information appear automatically.</p>
 <p><b>Fields:</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -780,46 +782,46 @@ How to Document Physics Constraints</h3>
 <td class="markdownTableBodyNone"><span class="tt">exceptions</span>  </td><td class="markdownTableBodyNone">No  </td><td class="markdownTableBodyNone">List of cases where the constraint doesn't apply  </td></tr>
 </table>
 <p><b>Categories</b> in use (a new one is allowed): Thermodynamic Constraints, Mixture Constraints, Domain and Geometry, Velocity and Dimensional Consistency, Model Equations, Boundary Conditions, Bubble Physics, Feature Compatibility, Numerical Schemes, Acoustic Sources, Post-Processing, Combustion, IC Extrusion.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Testing</h2>
 <p>MFC has 500+ regression tests. See <a class="el" href="testing.html" title="Testing">Testing</a> for the full guide.</p>
 <ul>
 <li><b>Add tests</b> for any new feature or bug fix</li>
 <li>Use <span class="tt">./mfc.sh test --generate</span> to create golden files for new cases</li>
-<li>Keep tests fast: use small grids and short runtimes</li>
+<li>Keep tests fast by using small grids and short runtimes</li>
 <li>Test with <span class="tt">-a</span> to include post-processing validation</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 CI Pipeline</h2>
 <p>Every push to a PR triggers CI. Understanding the pipeline helps you fix failures quickly.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md132"></a>
 Lint Gate (runs first, blocks the build and test jobs)</h3>
-<p>All six checks must pass before any builds start. <span class="tt">./mfc.sh precheck</span> runs them locally, plus example-case validation, but skips the slow rendering and Fortran-compile unit tests in the toolchain lint:</p>
+<p>All six checks must pass before any builds start. <span class="tt">./mfc.sh precheck</span> runs the following checks locally with example-case validation but skips the slow rendering and Fortran-compile unit tests in the toolchain lint:</p>
 <ol type="1">
-<li><b>Formatting</b> — <span class="tt">./mfc.sh format</span> must leave no diff</li>
-<li><b>Spelling</b> — <span class="tt">./mfc.sh spelling</span></li>
-<li><b>Toolchain lint</b> — <span class="tt">./mfc.sh lint</span> (ruff + Python unit tests)</li>
-<li><b>Source lint</b> — <span class="tt">toolchain/mfc/lint_source.py</span>, including:<ul>
+<li><b>Formatting</b> - <span class="tt">./mfc.sh format</span> must leave no diff</li>
+<li><b>Spelling</b> - <span class="tt">./mfc.sh spelling</span></li>
+<li><b>Toolchain lint</b> - <span class="tt">./mfc.sh lint</span> (ruff + Python unit tests)</li>
+<li><b>Source lint</b> - <span class="tt">toolchain/mfc/lint_source.py</span>, including:<ul>
 <li>Raw <span class="tt">!$acc</span> or <span class="tt">!$omp</span> directives (must use Fypp GPU macros)</li>
 <li>Double-precision intrinsics (<span class="tt">dsqrt</span>, <span class="tt">dexp</span>, <span class="tt">dble</span>, etc.)</li>
 </ul>
 </li>
-<li><b>Doc references</b> — validates documentation cross-references</li>
-<li><b>Parameter docs</b> — <span class="tt">toolchain/mfc/lint_param_docs.py</span></li>
+<li><b>Doc references</b> - validates documentation cross-references</li>
+<li><b>Parameter docs</b> - <span class="tt">toolchain/mfc/lint_param_docs.py</span></li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 Build and Test Matrix</h3>
 <p>After the lint gate passes:</p>
 <ul>
 <li><b>GitHub-hosted:</b> Ubuntu and macOS, GNU and Intel (Ubuntu only), MPI, <span class="tt">reldebug</span> and no-debug, plus one single-precision lane</li>
 <li><b>NVHPC containers:</b> CPU build and test, GPU build only. PRs build the oldest and newest version in the matrix (currently 25.5 and 26.3); pushes to master build every version from 25.5 to 26.3</li>
-<li><b>HPC runners:</b> Frontier (GPU only: Cray ftn OpenACC/OpenMP, AMD flang OpenMP) and Phoenix (NVHPC GPU with OpenACC and OpenMP). Each lane builds once and runs the suite as two concurrent shards (<span class="tt">.github/scripts/cluster-lane.sh</span>). What runs depends on the event (<span class="tt">.github/scripts/cluster-mode.sh</span>): draft PRs and pushes to master run nothing on the clusters; a ready PR runs a smoke pass (Frontier Cray OpenACC and Phoenix NVHPC OpenMP each build, then run up to 120 of the tests the change selects), or nothing if no cluster job reads what it changed; a ready PR that carries the <span class="tt">ci:clusters</span> label, touches GPU macros, MPI, the build system or the cluster CI scripts, or adds or changes a line with a <span class="tt">GPU_*</span> macro, a manual run, and the 6-hourly scheduled run on master (skipped once the commit has passed, or failed twice) run every lane, the whole suite, case-optimization and the benchmarks. Frontier is non-blocking. While a cluster fails in the scheduled master run, an issue titled "Phoenix CI failing on master" or "Frontier CI failing on master" lists the failed and no-result (cancelled or timed out) jobs and the merges since the last green run, and closes on the next green run. When a lane that passed in its last scheduled run fails with more than one merge since, the Cluster Bisect workflow first reruns the failed tests on the red commit; if they fail again it rebuilds the lane on the commits in between and comments the first bad commit on the issue, and if they pass it says the failure did not reproduce</li>
+<li><b>HPC runners:</b> Frontier (GPU only: Cray ftn OpenACC/OpenMP, AMD flang OpenMP) and Phoenix (NVHPC GPU with OpenACC and OpenMP). Each lane builds once and runs the suite as two concurrent shards (<span class="tt">.github/scripts/cluster-lane.sh</span>). What runs depends on the event (<span class="tt">.github/scripts/cluster-mode.sh</span>). Draft PRs and pushes to master run nothing on the clusters. A ready PR runs a smoke pass in which Frontier Cray OpenACC and Phoenix NVHPC OpenMP each build and then run up to 120 of the tests the change selects, or nothing if no cluster job reads what it changed. A ready PR runs every lane, the whole suite, case-optimization and the benchmarks if it carries the <span class="tt">ci:clusters</span> label, touches GPU macros, MPI, the build system or the cluster CI scripts, or adds or changes a line with a <span class="tt">GPU_*</span> macro. A manual run and the 6-hourly scheduled run on master do the same. The scheduled run is skipped once the commit has passed, or failed twice. Frontier is non-blocking. While a cluster fails in the scheduled master run, an issue titled "Phoenix CI failing on master" or "Frontier CI failing on master" lists the failed and no-result (cancelled or timed out) jobs and the merges since the last green run. The issue closes on the next green run. When a lane that passed in its last scheduled run fails with more than one merge since, the Cluster Bisect workflow first reruns the failed tests on the red commit. If they fail again, it rebuilds the lane on the commits in between and comments the first bad commit on the issue. If they pass, it says that the failure did not reproduce</li>
 <li><b>Retries:</b> Tests get up to 3 attempts before failing</li>
-<li><b>Benchmark comment:</b> when a PR's benchmarks finish, one comment on the PR (updated in place) lists each case's grind time against master and marks a change beyond the lane's usual run-to-run noise</li>
-<li><b>Weekly runs on master:</b> weak and strong scaling on Frontier (<span class="tt">scaling.yml</span>; an issue opens when efficiency or grind time leaves the tolerances in <span class="tt">.github/scripts/scaling-check.py</span>), and the suite with the compilers' runtime checks on (<span class="tt">checks.yml</span>: AMD flang on Frontier, NVHPC on a hosted runner; each keeps an issue listing the tests that trap)</li>
-<li><b>Cleanliness check:</b> Compiler warnings are compared against master and reported, not enforced</li>
+<li><b>Benchmark comment:</b> when a PR's benchmarks finish, one comment on the PR (updated in place) compares each case's grind time with master and marks a change beyond the lane's usual run-to-run noise</li>
+<li><b>Weekly runs on master:</b> weak and strong scaling on Frontier (<span class="tt">scaling.yml</span>), and the suite with the compilers' runtime checks on (<span class="tt">checks.yml</span>). For scaling, an issue opens when efficiency or grind time leaves the tolerances in <span class="tt">.github/scripts/scaling-check.py</span>. The runtime checks use AMD flang on Frontier and NVHPC on a hosted runner. Each keeps an issue listing the tests that trap</li>
+<li><b>Cleanliness check:</b> Compiler warnings are compared with master and reported but not enforced</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md134"></a>
 Common CI Failures</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -834,28 +836,28 @@ Common CI Failures</h3>
 <td class="markdownTableBodyNone">Golden file mismatch  </td><td class="markdownTableBodyNone">If intentional: <span class="tt">./mfc.sh test --generate --only &lt;UUID&gt;</span>  </td></tr>
 </table>
 <p>See <a class="el" href="troubleshooting.html" title="Troubleshooting Guide">Troubleshooting Guide</a> for detailed debugging workflows.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 Documentation</h2>
 <ul>
 <li>Add or update <b>Doxygen docstrings</b> in source files for new public routines</li>
 <li>Update <b>markdown docs</b> under <span class="tt">docs/</span> if user-facing behavior changes</li>
 <li>Provide a minimal <b>example case</b> in <span class="tt">examples/</span> for new features when practical</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md139"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 Submitting a Pull Request</h2>
 <ol type="1">
 <li><b>PRs come from your fork.</b> Do not create branches on <span class="tt">MFlowCode/MFC</span> directly. Push to your fork and open a PR from there against <span class="tt">MFlowCode/MFC:master</span>.</li>
 <li><b>One PR = one logical change.</b> Split large changes into focused PRs.</li>
 <li><b>Fill out the PR template.</b></li>
 <li><b>Link issues</b> with <span class="tt">Fixes #&lt;id&gt;</span> or <span class="tt">Part of #&lt;id&gt;</span>.</li>
-<li><b>Ensure CI passes</b> before requesting review. Run <span class="tt">./mfc.sh test</span> locally first. Run <span class="tt">./mfc.sh format</span>; the pre-commit hook runs <span class="tt">./mfc.sh precheck</span> and blocks the commit if a check fails.</li>
+<li><b>Ensure CI passes</b> before requesting review. Run <span class="tt">./mfc.sh test</span> locally first. Run <span class="tt">./mfc.sh format</span>. The pre-commit hook runs <span class="tt">./mfc.sh precheck</span> and blocks the commit if a check fails.</li>
 <li><b>Describe your testing</b>: what you ran, which compilers/platforms you used.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md140"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Code Review and Merge</h2>
 <ul>
 <li>Respond to reviewer comments promptly</li>
-<li>Push focused updates; each push re-runs CI, so batch your fixes</li>
+<li>Push focused updates. Because each push re-runs CI, batch your fixes</li>
 <li>A maintainer will merge your PR once all reviews are approved and CI is green</li>
 </ul>
 <p>If your PR is large or architectural, consider opening an issue first to discuss the approach.</p>

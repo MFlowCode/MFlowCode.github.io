@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake</title>
-<meta name="description" content="Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,10 @@ $(function(){initNavTree('validation_amr.html','',''); });
   <div class="headertitle"><div class="title">Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md816"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md824"></a>
 AMR validation</h1>
 <p><b>Status:</b> validated (each check below states its own status). <b>Examples:</b> <span class="tt">examples/1D_amr_sod</span>, <span class="tt">examples/2D_amr_conservation</span>, <span class="tt">examples/2D_amr_isentropic_vortex</span>, <span class="tt">examples/3D_amr_sedov</span>, <span class="tt">examples/2D_amr_cylinder_wake</span>.</p>
-<p>AMR (<a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>) must give the uniform fine-grid answer where the blocks cover the flow, keep the uniform grid's order of accuracy through coarse/fine seams, and must not create or destroy mass, momentum or energy at coarse/fine faces, in regrids or in subcycling. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
+<p>AMR (<a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>) must give the uniform fine-grid answer where the blocks cover the flow and keep the uniform grid's order of accuracy through coarse/fine seams. Furthermore, no mass, momentum or energy may be created or destroyed at coarse/fine faces, in regrids or in subcycling. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
 <p>The Sod and conservation checks read the fine data from the serial restart files (level 0 in <span class="tt">q_cons_vf*.dat</span>, the blocks in <span class="tt">amr_fine.dat</span>, via <span class="tt">mfc.viz.read_amr_restart</span>).</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-amr-sod"></a>
 Sod shock tube against the exact Riemann solution</h2>
@@ -177,35 +179,35 @@ Sod shock tube against the exact Riemann solution</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Compared  </td><td class="markdownTableBodyLeft">AMR on base N; uniform N; uniform at the finest AMR spacing (2N, 4N); N = 100, 200, 400  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">exact Riemann solution (pressure function and Newton iteration, Toro <a class="el" href="citelist.html#CITEREF_toro09">[99]</a> ch. 4), computed in <span class="tt">check_sod.py</span>: \(p^*\) = 0.30313, \(u^*\) = 0.92745, contact at 0.68549, shock at 0.85043  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">exact Riemann solution (pressure function and Newton iteration, Toro <a class="el" href="citelist.html#CITEREF_toro09">[108]</a> ch. 4), computed in <span class="tt">check_sod.py</span>: \(p^*\) = 0.30313, \(u^*\) = 0.92745, contact at 0.68549, shock at 0.85043  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">on the composite grid (finest level covering each point): \(L_1 = \sum_i \vert\rho_i - \bar\rho_i^{exact}\vert\,\Delta x_i\) with the exact cell average, and the contact and shock positions (where \(\rho\) crosses the middle of its exact jump), by <span class="tt">check_sod.py</span>  </td></tr>
 </table>
-<p>L1 density error, and in brackets (AMR − uniform fine)/uniform fine:</p>
+<p>L1 density error, and in brackets (AMR - uniform fine)/uniform fine:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">N  </th><th class="markdownTableHeadRight">uniform N  </th><th class="markdownTableHeadRight">1 level  </th><th class="markdownTableHeadRight">1 level, subcycled  </th><th class="markdownTableHeadRight">uniform 2N  </th><th class="markdownTableHeadRight">2 levels  </th><th class="markdownTableHeadRight">2 levels, subcycled  </th><th class="markdownTableHeadRight">uniform 4N  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyRight">3.42e-3  </td><td class="markdownTableBodyRight">1.89e-3 (+0.0 %)  </td><td class="markdownTableBodyRight">1.90e-3 (+0.1 %)  </td><td class="markdownTableBodyRight">1.89e-3  </td><td class="markdownTableBodyRight">9.82e-4 (+4.9 %)  </td><td class="markdownTableBodyRight">9.87e-4 (+5.3 %)  </td><td class="markdownTableBodyRight">9.37e-4  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyRight">1.89e-3  </td><td class="markdownTableBodyRight">9.35e-4 (−0.2 %)  </td><td class="markdownTableBodyRight">9.36e-4 (−0.1 %)  </td><td class="markdownTableBodyRight">9.37e-4  </td><td class="markdownTableBodyRight">4.87e-4 (+8.2 %)  </td><td class="markdownTableBodyRight">4.90e-4 (+9.0 %)  </td><td class="markdownTableBodyRight">4.50e-4  </td></tr>
+<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyRight">1.89e-3  </td><td class="markdownTableBodyRight">9.35e-4 (-0.2 %)  </td><td class="markdownTableBodyRight">9.36e-4 (-0.1 %)  </td><td class="markdownTableBodyRight">9.37e-4  </td><td class="markdownTableBodyRight">4.87e-4 (+8.2 %)  </td><td class="markdownTableBodyRight">4.90e-4 (+9.0 %)  </td><td class="markdownTableBodyRight">4.50e-4  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyRight">9.37e-4  </td><td class="markdownTableBodyRight">4.43e-4 (−1.6 %)  </td><td class="markdownTableBodyRight">4.43e-4 (−1.6 %)  </td><td class="markdownTableBodyRight">4.50e-4  </td><td class="markdownTableBodyRight">2.70e-4 (+2.9 %)  </td><td class="markdownTableBodyRight">2.71e-4 (+3.4 %)  </td><td class="markdownTableBodyRight">2.62e-4  </td></tr>
+<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyRight">9.37e-4  </td><td class="markdownTableBodyRight">4.43e-4 (-1.6 %)  </td><td class="markdownTableBodyRight">4.43e-4 (-1.6 %)  </td><td class="markdownTableBodyRight">4.50e-4  </td><td class="markdownTableBodyRight">2.70e-4 (+2.9 %)  </td><td class="markdownTableBodyRight">2.71e-4 (+3.4 %)  </td><td class="markdownTableBodyRight">2.62e-4  </td></tr>
 </table>
-<p>Contact and shock position errors (x − x_exact), lock-step; the subcycled runs agree to 2e-6 except the N = 100 two-level contact (−4.03e-4):</p>
+<p>Contact and shock position errors (x - x_exact), lock-step; the subcycled runs agree to 2e-6 except the N = 100 two-level contact (-4.03e-4):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">N  </th><th class="markdownTableHeadLeft">uniform N: contact, shock  </th><th class="markdownTableHeadLeft">1 level  </th><th class="markdownTableHeadLeft">uniform 2N  </th><th class="markdownTableHeadLeft">2 levels  </th><th class="markdownTableHeadLeft">uniform 4N  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyLeft">−2.17e-3, +1.25e-3  </td><td class="markdownTableBodyLeft">−9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">−9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">−3.42e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">−4.31e-4, +3.55e-4  </td></tr>
+<td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyLeft">-2.17e-3, +1.25e-3  </td><td class="markdownTableBodyLeft">-9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">-9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">-3.42e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">-4.31e-4, +3.55e-4  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyLeft">−9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">−4.29e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">−4.31e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">−2.84e-4, +2.33e-4  </td><td class="markdownTableBodyLeft">−2.83e-4, +2.33e-4  </td></tr>
+<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyLeft">-9.49e-4, +6.87e-4  </td><td class="markdownTableBodyLeft">-4.29e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">-4.31e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">-2.84e-4, +2.33e-4  </td><td class="markdownTableBodyLeft">-2.83e-4, +2.33e-4  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyLeft">−4.31e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">−2.85e-4, +2.34e-4  </td><td class="markdownTableBodyLeft">−2.83e-4, +2.33e-4  </td><td class="markdownTableBodyLeft">−1.76e-4, +1.24e-4  </td><td class="markdownTableBodyLeft">−1.75e-4, +1.26e-4  </td></tr>
+<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyLeft">-4.31e-4, +3.55e-4  </td><td class="markdownTableBodyLeft">-2.85e-4, +2.34e-4  </td><td class="markdownTableBodyLeft">-2.83e-4, +2.33e-4  </td><td class="markdownTableBodyLeft">-1.76e-4, +1.24e-4  </td><td class="markdownTableBodyLeft">-1.75e-4, +1.26e-4  </td></tr>
 </table>
-<p>With one level the error is the uniform 2N error within 1.6 %, with two levels within 9 % of the uniform 4N error, on 40 to 48 % of its cells; the AMR error halves per doubling of N, as the uniform one does. The positions match the uniform fine grid to a fraction of a finest cell. Subcycling changes the L1 error by at most 0.7 %.</p>
-<p>Found by this check, two levels with <span class="tt">amr_buf = 4</span>: the toolchain used to derive <span class="tt">amr_snap = 2</span> (regrid hysteresis) for every case, and with two levels the shock then ran ahead of the exact one by +3.8e-3, +3.3e-3 and +3.4e-3 at N = 100, 200, 400. That is a shock-speed error near 1 % that does not converge: L1 was 3.7 times the uniform 4N error at N = 200 and 5.9 times at N = 400. A level-2 box is clipped to its parent inset by <span class="tt">amr_cpat_mar</span> = 3 coarse cells, so at <span class="tt">amr_buf = 4</span> a box held by the snap let the shock reach the level-2 edge. With <span class="tt">amr_snap = 0</span> the same run matches the uniform fine grid (L1 4.87e-4, shock +2.32e-4 at N = 200). <span class="tt">amr_snap</span> is now derived only for one-level runs (#2474). Reproduce: <span class="tt">case.py -N 200 --levels 2 --buf 4</span>.</p>
-<p>Limits: 1D, one problem, the linear ghost fill only (<span class="tt">amr_prolong = 2</span> is not run), one rank, <span class="tt">amr_tag_eps</span> and <span class="tt">amr_regrid_int</span> fixed. The rarefaction is not refined, so the two-level error contains the base grid's rarefaction error; that is part of the 8-9 % at N = 200. Only density is compared.</p>
+<p>With one level the error is the uniform 2N error within 1.6 %, with two levels within 9 % of the uniform 4N error, on 40 to 48 % of its cells. Like the uniform error, the AMR error halves for each doubling of N. The positions match the uniform fine grid to a fraction of a finest cell. Subcycling changes the L1 error by at most 0.7 %.</p>
+<p>The toolchain used to derive <span class="tt">amr_snap = 2</span> (regrid hysteresis) for every case. For two levels with <span class="tt">amr_buf = 4</span>, this check found that the shock then ran ahead of the exact one by +3.8e-3, +3.3e-3 and +3.4e-3 at N = 100, 200, 400, respectively. These offsets correspond to a shock-speed error near 1 % that does not converge. The L1 error was 3.7 times the uniform 4N error at N = 200 and 5.9 times at N = 400. Since a level-2 box is clipped to its parent inset by <span class="tt">amr_cpat_mar</span> = 3 coarse cells, a box held by the snap let the shock reach the level-2 edge for <span class="tt">amr_buf = 4</span>. For <span class="tt">amr_snap = 0</span>, the same run matches the uniform fine grid (L1 4.87e-4, shock +2.32e-4 at N = 200). <span class="tt">amr_snap</span> is now derived only for one-level runs (#2474). Reproduce: <span class="tt">case.py -N 200 --levels 2 --buf 4</span>.</p>
+<p>Limits: 1D, one problem, the linear ghost fill only (<span class="tt">amr_prolong = 2</span> is not run), one rank, <span class="tt">amr_tag_eps</span> and <span class="tt">amr_regrid_int</span> fixed. Since the rarefaction is not refined, the two-level error contains the base grid's rarefaction error, which is part of the 8-9 % at N = 200. Only density is compared.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-amr-conservation"></a>
 Conservation in a periodic box</h2>
 <p><b>Status:</b> validated. <b>Example:</b> <span class="tt">examples/2D_amr_conservation</span>.</p>
@@ -215,7 +217,7 @@ Conservation in a periodic box</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Problem  </td><td class="markdownTableBodyLeft">periodic unit square; a square of \(\rho = p = 2\) (edges on base faces, side 1/8) in \(\rho = p = 1\), uniform velocity (0.5, 0.25), \(\gamma\) = 1.4, t = 0.4: the contact advects, the pressure jump sends shocks across block edges and the periodic boundaries  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">5-equation model, mapped WENO5, HLLC, SSP-RK3, CFL 0.3, 64² base  </td></tr>
+<td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">5-equation model, mapped WENO5, HLLC, SSP-RK3, CFL 0.3, 64^2 base  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">AMR  </td><td class="markdownTableBodyLeft">2 levels at 2:1, lock-step (684 steps, regrid every 8) and subcycled (172 steps, regrid every 2), <span class="tt">amr_tag_eps = 0.02</span>, <span class="tt">amr_buf = 4</span>, up to 52544 refined cells  </td></tr>
 <tr class="markdownTableRowEven">
@@ -223,33 +225,33 @@ Conservation in a periodic box</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">\((S(t) - S(0))/S(0)\) for mass, both momenta and energy at four saves, summed exactly (<span class="tt">math.fsum</span>) over level 0; and the gap to the totals over the leaf cells of every level, by <span class="tt">check_conservation.py</span>  </td></tr>
 </table>
-<p>Level 0 equals the composite grid because at the end of every step <span class="tt">s_amr_step_fold</span> (<span class="tt">m_amr_stage.fpp</span>, called at the end of <span class="tt">s_tvd_rk</span> in <span class="tt">m_time_steppers.fpp</span>) restricts the fine solution bottom-up into the covered cells; the checker confirms it at every save.</p>
+<p>Level 0 equals the composite grid because <span class="tt">s_amr_step_fold</span> (<span class="tt">m_amr_stage.fpp</span>, called at the end of <span class="tt">s_tvd_rk</span> in <span class="tt">m_time_steppers.fpp</span>) restricts the fine solution bottom-up into the covered cells at the end of every step. The checker confirms this equality at every save.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">Mode  </th><th class="markdownTableHeadRight">mass  </th><th class="markdownTableHeadRight">x-momentum  </th><th class="markdownTableHeadRight">y-momentum  </th><th class="markdownTableHeadRight">energy  </th><th class="markdownTableHeadRight">level 0 − composite  </th></tr>
+<th class="markdownTableHeadLeft">Mode  </th><th class="markdownTableHeadRight">mass  </th><th class="markdownTableHeadRight">x-momentum  </th><th class="markdownTableHeadRight">y-momentum  </th><th class="markdownTableHeadRight">energy  </th><th class="markdownTableHeadRight">level 0 - composite  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">lock-step  </td><td class="markdownTableBodyRight">−6.6e-16  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">−1.6e-16  </td><td class="markdownTableBodyRight">≤ 4.4e-16  </td></tr>
+<td class="markdownTableBodyLeft">lock-step  </td><td class="markdownTableBodyRight">-6.6e-16  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">-1.6e-16  </td><td class="markdownTableBodyRight">&lt;= 4.4e-16  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">subcycled  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">+2.2e-16  </td><td class="markdownTableBodyRight">+1.6e-16  </td><td class="markdownTableBodyRight">≤ 2.2e-16  </td></tr>
+<td class="markdownTableBodyLeft">subcycled  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">0  </td><td class="markdownTableBodyRight">+2.2e-16  </td><td class="markdownTableBodyRight">+1.6e-16  </td><td class="markdownTableBodyRight">&lt;= 2.2e-16  </td></tr>
 </table>
-<p>The largest drift over the four saves is given; all are one to three units in the last place of the totals.</p>
-<p>Limits: 2D, one rank, one fluid, inviscid, ratio 2, two levels, linear ghost fill, periodic boundaries only; tagging skips the global boundary cells, so no block spans the periodic seam. Viscous, chemistry, multi-fluid, multi-rank and immersed-boundary conservation are not covered here.</p>
+<p>The largest drifts over the four saves, which the table gives, are all one to three units in the last place of the totals.</p>
+<p>Limits: 2D, one rank, one fluid, inviscid, ratio 2, two levels, linear ghost fill, periodic boundaries only. No block spans the periodic seam because tagging skips the global boundary cells. Viscous, chemistry, multi-fluid, multi-rank and immersed-boundary conservation are not covered here.</p>
 <h3 class="doxsection"><a class="anchor" id="sec-validation-amr-run"></a>
 Reproduce</h3>
 <div class="fragment"><div class="line">./mfc.sh run examples/1D_amr_sod/case.py -t pre_process simulation -n 1 -- -N 200 --levels 2</div>
 <div class="line">python3 examples/1D_amr_sod/check_sod.py examples/1D_amr_sod</div>
 <div class="line">./mfc.sh run examples/2D_amr_conservation/case.py -t pre_process simulation -n 1 -- --subcycle</div>
 <div class="line">python3 examples/2D_amr_conservation/check_conservation.py examples/2D_amr_conservation</div>
-</div><!-- fragment --><p>The checkers import <span class="tt">mfc.viz</span>, so run them in MFC's Python environment (<span class="tt">source build/venv/bin/activate</span> after any <span class="tt">./mfc.sh</span> command). <span class="tt">case.py -N &lt;N&gt; --levels 0</span> and <span class="tt">--fine</span> give the uniform grids; <span class="tt">--subcycle</span> the subcycled AMR runs. Each run needs its own directory (copy <span class="tt">case.py</span>), since the checker reads the restart files of the case directory. The suite runs <span class="tt">AMR -&gt; 1D -&gt; Example -&gt; Sod two levels</span> (995DE2F6) and <span class="tt">AMR -&gt; 2D -&gt; Example -&gt; conservation subcycle</span> (2352E14C).</p>
+</div><!-- fragment --><p>Since the checkers import <span class="tt">mfc.viz</span>, run them in MFC's Python environment (<span class="tt">source build/venv/bin/activate</span> after any <span class="tt">./mfc.sh</span> command). <span class="tt">case.py -N &lt;N&gt; --levels 0</span> and <span class="tt">--fine</span> give the uniform grids, and <span class="tt">--subcycle</span> gives the subcycled AMR runs. Each run needs its own directory (copy <span class="tt">case.py</span>), since the checker reads the restart files of the case directory. The suite runs <span class="tt">AMR -&gt; 1D -&gt; Example -&gt; Sod two levels</span> (995DE2F6) and <span class="tt">AMR -&gt; 2D -&gt; Example -&gt; conservation subcycle</span> (2352E14C).</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-amr-vortex"></a>
 Smooth flow across block seams</h2>
 <p><b>Status:</b> validated (second order in L1 for every block layout and fill, after #2482). <b>Example:</b> <span class="tt">examples/2D_amr_isentropic_vortex</span>.</p>
-<p>A smooth flow carried through coarse/fine seams has an exact solution only when nothing at the seams disturbs it, so the error at the end shows what the ghost fill, refluxing and restriction leave behind.</p>
+<p>A smooth flow carried through coarse/fine seams has an exact solution only when nothing at the seams disturbs it. As a result, the error at the end shows what the ghost fill, refluxing and restriction leave behind.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Flow  </td><td class="markdownTableBodyLeft">isentropic vortex Shu <a class="el" href="citelist.html#CITEREF_shu1998">[83]</a>, \(\epsilon = 5\), \(\gamma = 1.4\), \(\rho_\infty = p_\infty = 1\), carried by \(u = 1\) from \(x = -3\) to \(x = 3\) ( \(t = 6\)) on a periodic \([-10, 10]^2\)  </td></tr>
+<td class="markdownTableBodyLeft">Flow  </td><td class="markdownTableBodyLeft">isentropic vortex Shu <a class="el" href="citelist.html#CITEREF_shu1998">[91]</a>, \(\epsilon = 5\), \(\gamma = 1.4\), \(\rho_\infty = p_\infty = 1\), carried by \(u = 1\) from \(x = -3\) to \(x = 3\) ( \(t = 6\)) on a periodic \([-10, 10]^2\)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Grids  </td><td class="markdownTableBodyLeft">base N = 128, 256, 512, 1024; one 2:1 level. Static: one block over \([-1.25, 1.25] \times [-2.5, 2.5]\) (3.1 % of the domain), which the vortex enters, crosses and leaves. Regrid: density-jump tags ( \(\epsilon_\text{tag} = 0.006\,\Delta x\), down to \(r \approx 2.5\)), <span class="tt">amr_buf = 3</span>, regrid every 10 steps (6.5-9 % of the domain refined)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -263,7 +265,7 @@ Smooth flow across block seams</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">L1 (area mean) and Linf of \(\rho\) on the composite grid (fine cells where a block covers, level 0 elsewhere) from <span class="tt">restart_data/lustre_&lt;step&gt;.dat</span> and <span class="tt">lustre_amr_&lt;step&gt;.dat</span>, by <span class="tt">check_vortex.py</span>  </td></tr>
 </table>
-<p>L1 density error and observed order (512 → 1024):</p>
+<p>L1 density error and observed order (512 -&gt; 1024):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Run  </th><th class="markdownTableHeadRight">N = 128  </th><th class="markdownTableHeadRight">256  </th><th class="markdownTableHeadRight">512  </th><th class="markdownTableHeadRight">1024  </th><th class="markdownTableHeadRight">order  </th></tr>
@@ -291,11 +293,11 @@ Smooth flow across block seams</h2>
 <p>Linf density error:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">Run  </th><th class="markdownTableHeadRight">N = 256  </th><th class="markdownTableHeadRight">512  </th><th class="markdownTableHeadRight">1024  </th><th class="markdownTableHeadRight">order 512 → 1024  </th><th class="markdownTableHeadLeft">on a seam at 1024  </th></tr>
+<th class="markdownTableHeadLeft">Run  </th><th class="markdownTableHeadRight">N = 256  </th><th class="markdownTableHeadRight">512  </th><th class="markdownTableHeadRight">1024  </th><th class="markdownTableHeadRight">order 512 -&gt; 1024  </th><th class="markdownTableHeadLeft">on a seam at 1024  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">uniform N  </td><td class="markdownTableBodyRight">8.26e-4  </td><td class="markdownTableBodyRight">2.08e-4  </td><td class="markdownTableBodyRight">5.21e-5  </td><td class="markdownTableBodyRight">2.00  </td><td class="markdownTableBodyLeft">–  </td></tr>
+<td class="markdownTableBodyLeft">uniform N  </td><td class="markdownTableBodyRight">8.26e-4  </td><td class="markdownTableBodyRight">2.08e-4  </td><td class="markdownTableBodyRight">5.21e-5  </td><td class="markdownTableBodyRight">2.00  </td><td class="markdownTableBodyLeft">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">uniform 2N  </td><td class="markdownTableBodyRight">2.08e-4  </td><td class="markdownTableBodyRight">5.21e-5  </td><td class="markdownTableBodyRight">1.30e-5  </td><td class="markdownTableBodyRight">2.00  </td><td class="markdownTableBodyLeft">–  </td></tr>
+<td class="markdownTableBodyLeft">uniform 2N  </td><td class="markdownTableBodyRight">2.08e-4  </td><td class="markdownTableBodyRight">5.21e-5  </td><td class="markdownTableBodyRight">1.30e-5  </td><td class="markdownTableBodyRight">2.00  </td><td class="markdownTableBodyLeft">-  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">static, lock-step, linear  </td><td class="markdownTableBodyRight">1.16e-3  </td><td class="markdownTableBodyRight">2.34e-4  </td><td class="markdownTableBodyRight">7.24e-5  </td><td class="markdownTableBodyRight">1.69  </td><td class="markdownTableBodyLeft">yes  </td></tr>
 <tr class="markdownTableRowEven">
@@ -314,41 +316,41 @@ Smooth flow across block seams</h2>
 <td class="markdownTableBodyLeft">regrid, subcycled, quartic  </td><td class="markdownTableBodyRight">1.60e-4  </td><td class="markdownTableBodyRight">4.02e-5  </td><td class="markdownTableBodyRight">1.70e-5  </td><td class="markdownTableBodyRight">1.24  </td><td class="markdownTableBodyLeft">yes  </td></tr>
 </table>
 <ul>
-<li><b>The uniform scheme is second order here</b>, in L1 and Linf, also from exact cell averages. The likely cause (not verified) is that MFC reconstructs primitive variables from cell averages of the conserved ones, which is second order when density, velocity and pressure all vary; the 1D tests of the fifth-order rate advect a density wave at constant velocity and pressure. The AMR rates are to be read against 2, not 5.</li>
-<li><b>Blocks that follow the vortex:</b> L1 converges at 1.94-1.98 with either fill, 1.3 (quartic) to 1.6 (linear, subcycled) times the uniform 2N error. Linf converges more slowly at N = 1024 (1.1-1.6) and its largest value sits on a seam, 1.3-2.9 times the uniform 2N value.</li>
-<li><b>Static block:</b> at t = 6 the vortex has crossed the block and sits on level 0, so the error is a level-0 error: L1 1.5-1.6 times and Linf 1.07-1.4 times the uniform N value, both converging (L1 at 2.0). Lock-step and subcycled agree to two digits.</li>
-<li><b>Found by this check (#2473, fixed in #2482):</b> the volume fractions were refluxed on their flux alone, without the \(\alpha\,\nabla\cdot u\) source that pairs with it, so a coarse cell beside a block face lost its uniform \(\alpha\) where the velocity varies along the face. The static block then left a density error in the vortex core that did not converge (Linf 1.9e-3 at N = 1024, quartic; L1 at first order). Mass, momentum and energy were conserved throughout.</li>
+<li><b>The uniform scheme is second order here</b> in L1 and Linf, also from exact cell averages. The likely cause (not verified) is that MFC reconstructs primitive variables from cell averages of the conserved ones, a reconstruction that is second order when density, velocity and pressure all vary. The 1D tests of the fifth-order rate advect a density wave at constant velocity and pressure. The reference order for the AMR rates is 2, not 5.</li>
+<li><b>Blocks that follow the vortex:</b> For either fill, L1 converges at 1.94-1.98 with an error 1.3 (quartic) to 1.6 (linear, subcycled) times the uniform 2N error. Linf converges more slowly at N = 1024 (1.1-1.6), and its largest value sits on a seam and is 1.3-2.9 times the uniform 2N value.</li>
+<li><b>Static block:</b> Since the vortex has crossed the block and sits on level 0 at t = 6, the error is a level-0 error. The L1 and Linf errors, which both converge (L1 at 2.0), are 1.5-1.6 and 1.07-1.4 times the uniform N values, respectively. Lock-step and subcycled agree to two digits.</li>
+<li><b>Found by this check (#2473, fixed in #2482):</b> The volume fractions were refluxed on their flux alone, without the \(\alpha\,\nabla\cdot u\) source that pairs with it. As a result, a coarse cell next to a block face lost its uniform \(\alpha\) where the velocity varies along the face. The static block then left a density error in the vortex core that did not converge (Linf 1.9e-3 at N = 1024, quartic; L1 at first order). Mass, momentum and energy were conserved throughout.</li>
 </ul>
-<p>Limits: one vortex strength, one flow direction (aligned with the grid), one refinement ratio and one level. Linf on the composite grid compares cells of two sizes. The tag threshold scales with \(\Delta x\) so the refined region is about the same at every N, but its edges move by a cell between resolutions, which adds noise to the seam Linf rates.</p>
+<p>Limits: one vortex strength, one flow direction (aligned with the grid), one refinement ratio and one level. Linf on the composite grid compares cells of two sizes. The tag threshold scales with \(\Delta x\) so that the refined region is about the same at every N. However, its edges move by a cell between resolutions, which adds noise to the seam Linf rates.</p>
 <h3 class="doxsection"><a class="anchor" id="sec-validation-amr-vortex-run"></a>
 Reproduce</h3>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_amr_isentropic_vortex/case.py -t pre_process simulation -n 1 -- --N 512 --mode static --prolong 2</div>
 <div class="line">./mfc.sh run examples/2D_amr_isentropic_vortex/case.py -t pre_process simulation -n 1 -- --N 512 --mode regrid --prolong 2 --subcycle</div>
 <div class="line">./mfc.sh run examples/2D_amr_isentropic_vortex/case.py -t pre_process simulation -n 1 -- --N 512 --mode uniform --fine</div>
 <div class="line">python3 examples/2D_amr_isentropic_vortex/check_vortex.py &lt;run directories, increasing N&gt;</div>
-</div><!-- fragment --><p>Each run writes next to <span class="tt">case.py</span>, so copy the directory per run. Measured on one MI250X GCD per run (amdflang, OpenMP offload, double); the 40 runs take 3.6 minutes of one node (8 at a time), the largest (uniform 2048², 4608 steps) 140 s. The suite runs 40 steps at N = 64 as <span class="tt">AMR -&gt; 2D -&gt; Example -&gt; isentropic vortex static block</span> (C409AA2D) and <span class="tt">... regrid subcycle</span> (D209FD0C, linear fill) as regression guards only: they start from the hardcoded vortex <span class="tt">hcid</span> 283 ( \(\epsilon = 3.5\), a different profile from Shu's) so that the default build runs them, and its fine blocks start from interpolation rather than their own cell averages. Goldens: MI250X GPU build (amdflang, double, Frontier); the Cray CPU build passes them at the default tolerance.</p>
+</div><!-- fragment --><p>Copy the directory for each run because each run writes next to <span class="tt">case.py</span>. The 40 runs, each on one MI250X GCD (amdflang, OpenMP offload, double), take 3.6 minutes of one node (8 at a time). The largest run (uniform 2048^2, 4608 steps) takes 140 s. The suite runs 40 steps at N = 64 as <span class="tt">AMR -&gt; 2D -&gt; Example -&gt; isentropic vortex static block</span> (C409AA2D) and <span class="tt">... regrid subcycle</span> (D209FD0C, linear fill) as regression guards only. These tests start from the hardcoded vortex <span class="tt">hcid</span> 283 ( \(\epsilon = 3.5\), a different profile from Shu's) so that the default build runs them. For this vortex, the fine blocks start from interpolation instead of their own cell averages. Goldens: MI250X GPU build (amdflang, double, Frontier). The Cray CPU build passes them at the default tolerance.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-amr-sedov"></a>
 Sedov-Taylor blast</h2>
-<p><b>Status:</b> validated (shock radius; AMR equals the uniform fine grid). <b>Example:</b> <span class="tt">examples/3D_amr_sedov</span>. The AMR runs are with #2482; it moves the radius by at most 0.05 percentage points (192³ base) and leaves the 96³ base unchanged.</p>
-<p>The blocks follow a strong spherical shock through regrids. The self-similar solution gives the shock radius exactly, and an AMR run should match a uniform run at its fine resolution.</p>
+<p><b>Status:</b> validated (shock radius; AMR equals the uniform fine grid). <b>Example:</b> <span class="tt">examples/3D_amr_sedov</span>. The AMR runs include #2482, which moves the radius by at most 0.05 percentage points (192^3 base) and leaves the 96^3 base unchanged.</p>
+<p>Through regrids, the blocks follow a strong spherical shock whose radius the self-similar solution gives exactly. An AMR run should match a uniform run at its fine resolution.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Blast  </td><td class="markdownTableBodyLeft">energy \(E = 1\) in a sphere of radius 0.04 at the center of \([-0.6, 0.6]^3\); \(\rho_0 = 1\), \(p_0 = 10^{-3}\), \(\gamma = 1.4\), extrapolation boundaries; to \(t = 0.16\) ( \(R = 0.50\), shock Mach number about 33)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Grids  </td><td class="markdownTableBodyLeft">base 96³ and 192³; one 2:1 level, absolute density-jump tags (<span class="tt">amr_tag_abs</span>, 0.1), <span class="tt">amr_buf = 4</span>, regrid every 4 steps, lock-step and subcycled; uniform 96³, 192³ and 384³  </td></tr>
+<td class="markdownTableBodyLeft">Grids  </td><td class="markdownTableBodyLeft">base 96^3 and 192^3; one 2:1 level, absolute density-jump tags (<span class="tt">amr_tag_abs</span>, 0.1), <span class="tt">amr_buf = 4</span>, regrid every 4 steps, lock-step and subcycled; uniform 96^3, 192^3 and 384^3  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">MUSCL-2 (minmod), HLLC, SSP-RK3, CFL 0.3 (adaptive)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">\(R = \xi_0 (E t^2/\rho_0)^{1/5}\) Taylor <a class="el" href="citelist.html#CITEREF_taylorblast1950">[93]</a> Sedov <a class="el" href="citelist.html#CITEREF_sedov1959">[80]</a> with \(\xi_0 = 1.0328\) for \(\gamma = 1.4\), from the energy integral of the similarity equations (<span class="tt">check_sedov.py</span> integrates them; \(\gamma = 5/3\) gives 1.1517); post-shock density \((\gamma + 1)/(\gamma - 1) = 6\)  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">\(R = \xi_0 (E t^2/\rho_0)^{1/5}\) Taylor <a class="el" href="citelist.html#CITEREF_taylorblast1950">[102]</a> Sedov <a class="el" href="citelist.html#CITEREF_sedov1959">[87]</a> with \(\xi_0 = 1.0328\) for \(\gamma = 1.4\), from the energy integral of the similarity equations (<span class="tt">check_sedov.py</span> integrates them; \(\gamma = 5/3\) gives 1.1517); post-shock density \((\gamma + 1)/(\gamma - 1) = 6\)  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">per save, on the composite grid: \(E\) from the data (total energy above the ambient), the shell-averaged density in shells one finest cell thick, \(R\) at the outermost half-jump between \(\rho_0\) and the peak, by <span class="tt">check_sedov.py</span>  </td></tr>
 </table>
-<p>Shock radius error (R − R_exact)/R_exact, with \(E\) measured in each run (0.9908 at 96³ and 192³ fine cells, 0.9954 at 384³):</p>
+<p>Shock radius error (R - R_exact)/R_exact, with \(E\) measured in each run (0.9908 at 96^3 and 192^3 fine cells, 0.9954 at 384^3):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadRight">t  </th><th class="markdownTableHeadRight">R exact  </th><th class="markdownTableHeadRight">uniform 96³  </th><th class="markdownTableHeadRight">AMR 96³ lock-step  </th><th class="markdownTableHeadRight">AMR 96³ subcycled  </th><th class="markdownTableHeadRight">uniform 192³  </th><th class="markdownTableHeadRight">AMR 192³ lock-step  </th><th class="markdownTableHeadRight">AMR 192³ subcycled  </th><th class="markdownTableHeadRight">uniform 384³  </th></tr>
+<th class="markdownTableHeadRight">t  </th><th class="markdownTableHeadRight">R exact  </th><th class="markdownTableHeadRight">uniform 96^3  </th><th class="markdownTableHeadRight">AMR 96^3 lock-step  </th><th class="markdownTableHeadRight">AMR 96^3 subcycled  </th><th class="markdownTableHeadRight">uniform 192^3  </th><th class="markdownTableHeadRight">AMR 192^3 lock-step  </th><th class="markdownTableHeadRight">AMR 192^3 subcycled  </th><th class="markdownTableHeadRight">uniform 384^3  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">0.02  </td><td class="markdownTableBodyRight">0.216  </td><td class="markdownTableBodyRight">+5.60 %  </td><td class="markdownTableBodyRight">+2.57 %  </td><td class="markdownTableBodyRight">+2.57 %  </td><td class="markdownTableBodyRight">+2.58 %  </td><td class="markdownTableBodyRight">+1.36 %  </td><td class="markdownTableBodyRight">+1.35 %  </td><td class="markdownTableBodyRight">+1.38 %  </td></tr>
 <tr class="markdownTableRowEven">
@@ -360,29 +362,29 @@ Sedov-Taylor blast</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">0.16  </td><td class="markdownTableBodyRight">0.495  </td><td class="markdownTableBodyRight">+2.50 %  </td><td class="markdownTableBodyRight">+1.27 %  </td><td class="markdownTableBodyRight">+1.27 %  </td><td class="markdownTableBodyRight">+1.26 %  </td><td class="markdownTableBodyRight">+0.74 %  </td><td class="markdownTableBodyRight">+0.74 %  </td><td class="markdownTableBodyRight">+0.73 %  </td></tr>
 </table>
-<p>Peak shell-averaged density over \(\rho_0\) at t = 0.16: 3.25 (uniform 96³), 3.97 (AMR 96³, both; uniform 192³), 4.56 (AMR 192³, both; uniform 384³), against 6.</p>
+<p>The peak shell-averaged density over \(\rho_0\) at t = 0.16 is 3.25 (uniform 96^3), 3.97 (AMR 96^3, both; uniform 192^3) and 4.56 (AMR 192^3, both; uniform 384^3), against 6.</p>
 <ul>
-<li>AMR matches the uniform grid at its fine resolution: on a 96³ base the radius is within 0.07 percentage points of uniform 192³ and the peak density within 0.5 % at every save (lock-step and subcycled); on a 192³ base within 0.03 percentage points of uniform 384³ (lock-step and subcycled; 0.01 at t = 0.16) and the peak density within 0.2 %.</li>
-<li>The radius error falls with the fine cell size, from +2.50 % (96³) to +1.26 % (192³) and +0.73 % (384³) at t = 0.16 (first order, as expected for a captured shock). It is positive: the half-jump of a shock smeared over 2-3 cells lies ahead of the discontinuity.</li>
-<li>The post-shock density is resolution-limited: the peak of the shell average is 66-76 % of the strong-shock value at these grids.</li>
+<li>AMR matches the uniform grid at its fine resolution. For a 96^3 base, the radius is within 0.07 percentage points of uniform 192^3 and the peak density within 0.5 % at every save (lock-step and subcycled). For a 192^3 base, the radius is within 0.03 percentage points of uniform 384^3 (lock-step and subcycled; 0.01 at t = 0.16) and the peak density within 0.2 %.</li>
+<li>As expected for a captured shock, the radius error decreases at first order with the fine cell size. The errors at t = 0.16 are +2.50 % (96^3), +1.26 % (192^3) and +0.73 % (384^3). The error is positive, with the half-jump of a shock smeared over 2-3 cells lying ahead of the discontinuity.</li>
+<li>The post-shock density is resolution-limited. The peak of the shell average is 66-76 % of the strong-shock value at these grids.</li>
 </ul>
 <p>Limits:</p><ul>
-<li><b>Early times.</b> The energy sits in a finite sphere (0.04, 3-13 cells) with a staircase surface, which shifts the virtual origin; the first save (t = 0.02, R = 5.4 r0) carries that and the startup transient. The patch stair-step loses 0.9 % of the energy at 96³/192³ and 0.5 % at 384³; the reference uses the measured energy.</li>
-<li><b>Counter-pressure.</b> \(p_0 = 10^{-3}\) leaves the shock at Mach 33 at the end ( \(\dot R = 0.4 R/t\) against \(c_0 = \sqrt{\gamma p_0/\rho_0}\)); the strong-shock solution ignores \(p_0\) (an effect of order \(1/M^2\), about 0.1 %, not separated from the discretization error here).</li>
-<li><b>Scheme.</b> On a uniform 256³ octant (no AMR), WENO5 with <span class="tt">mp_weno = T</span> goes NaN at t = 0.0024, at the collapsing centre in the reflective corner: WENO5 has no positivity safeguard there (#2502, as in #2469). With <span class="tt">face_bound = 1</span> or <span class="tt">2</span> (see <a class="el" href="validation__positivity_8md.html" title="/home/runner/work/MFC/MFC/docs/documentation/validation_positivity.md">Positivity</a>) the same run reaches t = 0.02. The check uses MUSCL with minmod. An octant with symmetry walls cannot be refined at the walls (a block must lie <span class="tt">buff_size</span> cells inside the domain), so the whole sphere is simulated.</li>
+<li><b>Early times.</b> The energy sits in a finite sphere (0.04, 3-13 cells) with a staircase surface, which shifts the virtual origin. The first save (t = 0.02, R = 5.4 r0) includes this shift and the startup transient. The patch stair-step loses 0.9 % of the energy at 96^3/192^3 and 0.5 % at 384^3. The reference uses the measured energy.</li>
+<li><b>Counter-pressure.</b> For \(p_0 = 10^{-3}\), the shock is at Mach 33 at the end (the ratio of \(\dot R = 0.4 R/t\) to \(c_0 = \sqrt{\gamma p_0/\rho_0}\)). The effect of ignoring \(p_0\) in the strong-shock solution, of order \(1/M^2\) (about 0.1 %), is not separated from the discretization error here.</li>
+<li><b>Scheme.</b> For a uniform \(256^3\) octant (no AMR), WENO5 with <span class="tt">mp_weno = T</span> goes NaN at t = 0.0024 at the collapsing centre in the reflective corner. WENO5 has no positivity safeguard there (#2502, as in #2469). For <span class="tt">face_bound = 1</span> or <span class="tt">2</span> (see <a class="el" href="validation_positivity.html" title="Positivity of Face States at a Near-Vacuum Collapse">Positivity</a>), the same run advances to t = 0.02. The check uses MUSCL with minmod. The whole sphere is simulated because an octant with symmetry walls cannot be refined at the walls (a block must lie <span class="tt">buff_size</span> cells inside the domain).</li>
 <li>Save times come from <span class="tt">run_time.inf</span>, which has four significant digits (0.04 % in R).</li>
-<li>Only the radius and the peak density are checked; the interior profiles are not compared.</li>
+<li>Only the radius and the peak density are checked. The interior profiles are not compared.</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="sec-validation-amr-sedov-run"></a>
 Reproduce</h3>
 <div class="fragment"><div class="line">./mfc.sh run examples/3D_amr_sedov/case.py -t pre_process simulation -n 1 -- --N 96 --mode amr --subcycle</div>
 <div class="line">./mfc.sh run examples/3D_amr_sedov/case.py -t pre_process simulation -n 1 -- --N 96 --mode uniform --fine</div>
 <div class="line">python3 examples/3D_amr_sedov/check_sedov.py &lt;run directories&gt;</div>
-</div><!-- fragment --><p>Measured on MI250X GCDs (amdflang, OpenMP offload, double): one GCD per run, 3-4 minutes for the 96³ AMR runs, 21 (subcycled) and 25 (lock-step) minutes for the 192³ AMR runs, 2.4 minutes for uniform 192³; the uniform 384³ run on 8 GCDs in 6.4 minutes. The full check took 32 minutes of one node (the 384³ run first, then the rest side by side). The suite runs the 32³ base, subcycled, to t = 0.005 as <span class="tt">AMR -&gt; 3D -&gt; Example -&gt; Sedov regrid subcycle</span> (163DBF54), golden from the AMD CPU build (amdflang); the MI250X GPU build passes it at the default tolerance.</p>
+</div><!-- fragment --><p>Measured on MI250X GCDs (amdflang, OpenMP offload, double) with one GCD per run, the 96^3 AMR runs took 3-4 minutes. The 192^3 AMR runs took 21 (subcycled) and 25 (lock-step) minutes, and the uniform 192^3 run took 2.4 minutes. The uniform 384^3 run on 8 GCDs took 6.4 minutes. The full check took 32 minutes of one node (the 384^3 run first, then the rest side by side). The suite runs the subcycled 32^3 base to t = 0.005 as <span class="tt">AMR -&gt; 3D -&gt; Example -&gt; Sedov regrid subcycle</span> (163DBF54). The MI250X GPU build passes its golden file, which comes from the AMD CPU build (amdflang), at the default tolerance.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-amr-wake"></a>
 Cylinder wake</h2>
-<p><b>Status:</b> validated (Re 100; AMR against the uniform grid it replaces, and both against published values). <b>Example:</b> <span class="tt">examples/2D_amr_cylinder_wake</span>. Measured on <span class="tt">master</span> at 5838b641c; with #2482 the lock-step and subcycled runs on the 24 D x 16 D domain give the same Cd and St to four digits.</p>
-<p>A static AMR block over a body and its near wake must give the drag and shedding frequency of a uniform grid at the block's resolution. Under lock-step AMR the immersed-boundary force sums each face on the finest level covering it, so Cd is a fine-grid quantity; the lift history gives St.</p>
+<p><b>Status:</b> validated (Re 100; AMR compared with the uniform grid it replaces, and both with published values). <b>Example:</b> <span class="tt">examples/2D_amr_cylinder_wake</span>. Measured on <span class="tt">master</span> at 5838b641c. When #2482 is included, the lock-step and subcycled runs on the 24 D x 16 D domain give the same Cd and St to four digits.</p>
+<p>A static AMR block over a body and its near wake must give the drag and shedding frequency of a uniform grid at the block's resolution. Under lock-step AMR, the immersed-boundary force sums each face on the finest level covering it, which makes Cd a fine-grid quantity. The lift history gives St.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
@@ -397,7 +399,7 @@ Cylinder wake</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">WENO5-M with <span class="tt">mp_weno</span>, HLLC, SSP-RK3, <span class="tt">weno_Re_flux</span>, <span class="tt">fd_order = 2</span>, fixed \(\Delta t\) at CFL 0.38 on the finest cells (level-0 cells when subcycled), to t = 650 (130 D/U)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">Henderson <a class="el" href="citelist.html#CITEREF_henderson1995">[33]</a> (Cd 1.35), Park et al. <a class="el" href="citelist.html#CITEREF_park1998">[65]</a> (Cd 1.33, St 0.165), Williamson's fit Williamson <a class="el" href="citelist.html#CITEREF_williamson1989">[105]</a> (St 0.1643); all incompressible and unconfined  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">Henderson <a class="el" href="citelist.html#CITEREF_henderson1995">[36]</a> (Cd 1.35), Park et al. <a class="el" href="citelist.html#CITEREF_park1998">[70]</a> (Cd 1.33, St 0.165), Williamson's fit <a class="el" href="citelist.html#CITEREF_williamson1989">[115]</a> (St 0.1643); all incompressible and unconfined  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft"><span class="tt">D/ib_forces.dat</span> by <span class="tt">check_wake.py</span>: mean Cd and St = D/(U T), T the mean spacing of the upward zero crossings of Cl, over the whole periods in t = 400-650 (8 periods); an FFT of the window agrees to 0.2 %  </td></tr>
 </table>
@@ -407,24 +409,24 @@ Cylinder wake</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">uniform 32 cells/D  </td><td class="markdownTableBodyRight">1.3687  </td><td class="markdownTableBodyRight">+1.38 %  </td><td class="markdownTableBodyRight">+2.91 %  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">0.1674  </td><td class="markdownTableBodyRight">+1.86 %  </td><td class="markdownTableBodyRight">+1.45 %  </td><td class="markdownTableBodyRight"></td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">uniform 16 cells/D  </td><td class="markdownTableBodyRight">1.3672  </td><td class="markdownTableBodyRight">+1.27 %  </td><td class="markdownTableBodyRight">+2.79 %  </td><td class="markdownTableBodyRight">−0.11 %  </td><td class="markdownTableBodyRight">0.1647  </td><td class="markdownTableBodyRight">+0.23 %  </td><td class="markdownTableBodyRight">−0.17 %  </td><td class="markdownTableBodyRight">−1.60 %  </td></tr>
+<td class="markdownTableBodyLeft">uniform 16 cells/D  </td><td class="markdownTableBodyRight">1.3672  </td><td class="markdownTableBodyRight">+1.27 %  </td><td class="markdownTableBodyRight">+2.79 %  </td><td class="markdownTableBodyRight">-0.11 %  </td><td class="markdownTableBodyRight">0.1647  </td><td class="markdownTableBodyRight">+0.23 %  </td><td class="markdownTableBodyRight">-0.17 %  </td><td class="markdownTableBodyRight">-1.60 %  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">AMR, lock-step  </td><td class="markdownTableBodyRight">1.3682  </td><td class="markdownTableBodyRight">+1.35 %  </td><td class="markdownTableBodyRight">+2.87 %  </td><td class="markdownTableBodyRight">−0.03 %  </td><td class="markdownTableBodyRight">0.1673  </td><td class="markdownTableBodyRight">+1.83 %  </td><td class="markdownTableBodyRight">+1.42 %  </td><td class="markdownTableBodyRight">−0.03 %  </td></tr>
+<td class="markdownTableBodyLeft">AMR, lock-step  </td><td class="markdownTableBodyRight">1.3682  </td><td class="markdownTableBodyRight">+1.35 %  </td><td class="markdownTableBodyRight">+2.87 %  </td><td class="markdownTableBodyRight">-0.03 %  </td><td class="markdownTableBodyRight">0.1673  </td><td class="markdownTableBodyRight">+1.83 %  </td><td class="markdownTableBodyRight">+1.42 %  </td><td class="markdownTableBodyRight">-0.03 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">AMR, subcycled  </td><td class="markdownTableBodyRight">(1.6970)  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">(+24 %)  </td><td class="markdownTableBodyRight">0.1673  </td><td class="markdownTableBodyRight">+1.83 %  </td><td class="markdownTableBodyRight">+1.42 %  </td><td class="markdownTableBodyRight">−0.03 %  </td></tr>
+<td class="markdownTableBodyLeft">AMR, subcycled  </td><td class="markdownTableBodyRight">(1.6970)  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">(+24 %)  </td><td class="markdownTableBodyRight">0.1673  </td><td class="markdownTableBodyRight">+1.83 %  </td><td class="markdownTableBodyRight">+1.42 %  </td><td class="markdownTableBodyRight">-0.03 %  </td></tr>
 </table>
 <ul>
-<li>Lock-step AMR reproduces the uniform fine grid to 0.03 % in Cd and St, and its Cl amplitude to 0.7 % (0.292 against 0.294).</li>
-<li>The subcycled run sheds at the same frequency, but its force is summed on coarse faces only (as documented), and its Cd is 24 % high: not a drag measurement.</li>
-<li>On a 24 D x 16 D domain (6.25 % blockage, inflow 6 D upstream) every grid gave Cd and St 3-4 % higher (32 cells/D: 1.4187, 0.1730); AMR still matched the uniform fine grid (−0.31 %, −0.17 %). The domain, not the resolution, sets most of the remaining error.</li>
-<li>The remaining +1.4 % in Cd and +1.9 % in St against the incompressible references is of the size expected from the 3.1 % blockage and M = 0.2 (Prandtl-Glauert factor 1.02 on the pressure loads); neither was separated.</li>
+<li>Lock-step AMR reproduces the uniform fine grid to 0.03 % in Cd and St and its Cl amplitude to 0.7 % (0.292 versus 0.294).</li>
+<li>The subcycled run sheds at the same frequency, though its force is summed on coarse faces only (as documented). Its Cd, which is 24 % high, is not a drag measurement.</li>
+<li>For a 24 D x 16 D domain (6.25 % blockage, inflow 6 D upstream), every grid gave Cd and St 3-4 % higher (32 cells/D: 1.4187, 0.1730). AMR still matched the uniform fine grid (-0.31 %, -0.17 %). The domain, not the resolution, sets most of the remaining error.</li>
+<li>The remaining differences from the incompressible references, +1.4 % in Cd and +1.9 % in St, are of the size expected from the 3.1 % blockage and M = 0.2 (Prandtl-Glauert factor 1.02 on the pressure loads). Neither effect was separated.</li>
 <li>Cost on one MI250X GCD: <a class="el" href="amr.html" title="Adaptive Mesh Refinement">When AMR pays</a>.</li>
 </ul>
 <p>Limits:</p><ul>
-<li>One Reynolds number and one block; the block's downstream extent (6 D) and the 16 cells/D base were not varied.</li>
-<li>The mean Cd rises by about 0.6 % through the window (uniform 32: 1.365 at t = 400-450, 1.373 at 600-650) while the Cl amplitude is steady; probably the far-field pressure creep of the extrapolated outflow seen in <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>, not verified.</li>
-<li>Cl amplitude 0.29 against 0.33 (Park), as in the uniform-grid cylinder check.</li>
-<li>Not in the test suite: a run is 130 D/U long (the uniform fine run took 42 min on one GCD). <span class="tt">2D_amr_cylinder_wake</span> is on the example skip list; the AMR immersed-boundary path is covered by <span class="tt">amr_golden_tests</span>.</li>
+<li>One Reynolds number and one block. The block's downstream extent (6 D) and the 16 cells/D base were not varied.</li>
+<li>The mean Cd rises by about 0.6 % through the window (uniform 32: 1.365 at t = 400-450, 1.373 at 600-650) while the Cl amplitude is steady. The probable cause is the far-field pressure creep of the extrapolated outflow seen in <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a> (not verified).</li>
+<li>As in the uniform-grid cylinder check, the Cl amplitude is 0.29, whereas that of Park is 0.33.</li>
+<li>This case, whose runs are 130 D/U long (the uniform fine run took 42 min on one GCD), is not in the test suite. <span class="tt">2D_amr_cylinder_wake</span> is on the example skip list. The AMR immersed-boundary path is covered by <span class="tt">amr_golden_tests</span>.</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="sec-validation-amr-wake-run"></a>
 Reproduce</h3>

@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Physics Constraints</title>
-<meta name="description" content="Physics Constraints — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Physics Constraints - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,7 +159,7 @@ $(function(){initNavTree('physics_constraints.html','',''); });
   <div class="headertitle"><div class="title">Physics Constraints </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md641"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md653"></a>
 Physics Constraints Reference</h1>
 <blockquote class="doxtable">
 <p>Auto-generated from <span class="tt">PHYSICS_DOCS</span> in <span class="tt">case_validator.py</span> and AST-extracted validation rules. Do not edit by hand. </p>
@@ -165,9 +167,9 @@ Physics Constraints Reference</h1>
 <p>This document catalogs the physics constraints enforced by MFC's case parameter validator. Constraints are organized by physical category with mathematical justifications.</p>
 <p>For parameter syntax and allowed values, see <a class="el" href="case.html" title="Case Files">Case Files</a> and the <a class="el" href="parameters.html" title="Case Parameters">Case Parameters</a> reference. For feature compatibility and working examples, see <a class="el" href="case_constraints.html" title="Case Creator Guide">Case Creator Guide</a>.</p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md643"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md655"></a>
 Thermodynamic Constraints</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md644"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md656"></a>
 Stiffened EOS Positivity</h3>
 <p class="formulaDsp">
 \[\Gamma &gt; 0, \quad \Pi_\infty \geq 0, \quad c_v \geq 0\]
@@ -182,8 +184,8 @@ Stiffened EOS Positivity</h3>
 <li><span class="tt">model_eqns</span> = 1 does not support <code class="f90l">fluid_pp(i)%</code><code class="f90r">gamma</code></li>
 <li><span class="tt">model_eqns</span> = 1 does not support <code class="f90l">fluid_pp(i)%</code><code class="f90r">pi_inf</code></li>
 </ul>
-<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[104]</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md645"></a>
+<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[114]</a></p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md657"></a>
 Initial States Inside a State-Dependent Equation of State</h3>
 <p class="formulaDsp">
 \[\rho e = \Gamma p + \Pi(\rho) &gt; 0, \quad \Gamma c^2 = \frac{(\Gamma + 1) p + \Pi}{\rho} - \Pi&#39; - p\,\Gamma&#39; &gt; 0\]
@@ -192,11 +194,11 @@ Initial States Inside a State-Dependent Equation of State</h3>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li><span class="tt">patch_icpp(j)</span> starts fluid i outside its equation of state: rho = ar / a (err)</li>
-<li><span class="tt">patch_icpp(j)</span> starts fluid i outside its equation of state: rho = ar / a, <span class="tt">p</span> = <span class="tt">p</span> gives rho e = <span class="tt">rho_e</span> and Gamma c^2 = c2; both must be positive</li>
+<li><span class="tt">patch_icpp(j)</span> starts fluid i outside its equation of state: rho = ... (err)</li>
+<li><span class="tt">patch_icpp(j)</span> starts fluid i outside its equation of state: rho = ..., <span class="tt">p</span> = ... gives rho e = ... and Gamma c^2 = ...; both must be positive</li>
 </ul>
 <p><b>References:</b></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md646"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md658"></a>
 Equation of State Selector</h3>
 <p class="formulaDsp">
 \[\rho e = \Gamma\,p + \Pi(\rho), \quad \Gamma = 1/\Gamma_G, \quad \Pi(\rho) = \rho\, e_{\mathrm{ref}}(\rho) - p_{\mathrm{ref}}(\rho)/\Gamma_G\]
@@ -205,11 +207,20 @@ Equation of State Selector</h3>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">prefix_</code>* are only read when <code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> = '{v: <span class="tt">n</span> for <span class="tt">n</span>, v in <span class="tt">eos_names</span>.items()}[value]'</li>
-<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> must be one of ', '.join((repr(<span class="tt">n</span>) for <span class="tt">n</span> in <span class="tt">eos_names</span>))</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">bubbles_euler</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">bubbles_lagrange</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">particles_lagrange</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">igr</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">relativity</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with <span class="tt">mhd</span> = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with chemistry = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with relax = T</li>
+<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with ib = T</li>
+<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">prefix_</code>* are only read when <code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> = '...'</li>
+<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> must be one of ...</li>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> = '<span class="tt">ideal_gas</span>' has no stiffness; do not set <code class="f90l">fluid_pp(i)%</code><code class="f90r">pi_inf</code></li>
-<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> = 'name' requires <code class="f90l">fluid_pp(i)%</code><code class="f90r">prefix_</code>{', '.join(keys)}</li>
-<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">k</code> is not read with eos = 'name'; the reference curve replaces it</li>
+<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">eos</code> = '...' requires <code class="f90l">fluid_pp(i)%</code><code class="f90r">prefix_</code>{...}</li>
+<li><code class="f90l">fluid_pp(i)%</code><code class="f90r">k</code> is not read with eos = '...'; the reference curve replaces it</li>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">mg_rho0</code>, <span class="tt">mg_c0</span> and <span class="tt">mg_gruneisen</span> must be positive</li>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">mg_s</code> must be &gt;= 1 (<span class="tt">u_s</span> = c0 + s <span class="tt">u_p</span>; s &lt; 1 gives no shock)</li>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">jwl_a</code>, <span class="tt">jwl_omega</span> and <span class="tt">jwl_rho0</span> must be positive</li>
@@ -222,10 +233,9 @@ Equation of State Selector</h3>
 <li>a state-dependent eos (<span class="tt">state_dependent_names</span>) requires <span class="tt">riemann_solver</span> = 1, 2 or 5</li>
 <li>a state-dependent eos (<span class="tt">state_dependent_names</span>) requires <span class="tt">wave_speeds</span> = 1 (the PVRS estimate is stiffened-gas only)</li>
 <li><code class="f90l">patch_icpp(j)%</code><code class="f90r">hcid</code> = 202/203 read <code class="f90l">fluid_pp(1)%</code><code class="f90r">gamma</code>, which a state-dependent eos does not set</li>
-<li>a state-dependent eos (<span class="tt">state_dependent_names</span>) is not supported with flag = T</li>
 </ul>
-<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[104]</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md647"></a>
+<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[114]</a></p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md659"></a>
 EOS Parameter Sanity (Transformed Gamma)</h3>
 <p class="formulaDsp">
 \[\Gamma = \frac{1}{\gamma - 1}\]
@@ -237,8 +247,8 @@ EOS Parameter Sanity (Transformed Gamma)</h3>
 <li>\(\triangle\) <code class="f90l">fluid_pp(i)%</code><code class="f90r">gamma</code> implies physical gamma (unusually high). MFC uses the transformed parameter Gamma = 1/(gamma-1)</li>
 <li>\(\triangle\) <code class="f90l">fluid_pp(i)%</code><code class="f90r">gamma</code> implies physical gamma (very close to 1). Did you enter the physical gamma instead of 1/(gamma-1)?</li>
 </ul>
-<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[104]</a>, Allaire et al. <a class="el" href="citelist.html#CITEREF_allaire02">[1]</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md648"></a>
+<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[114]</a>, Allaire et al. <a class="el" href="citelist.html#CITEREF_allaire02">[1]</a></p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md660"></a>
 Patch Initial Condition Constraints</h3>
 <p class="formulaDsp">
 \[p &gt; 0, \quad \alpha_i \rho_i \geq 0, \quad 0 \leq \alpha_i \leq 1\]
@@ -258,9 +268,9 @@ Patch Initial Condition Constraints</h3>
 <li><code class="f90l">patch_icpp(i)%</code><code class="f90r">r0</code> must be positive</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md650"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md662"></a>
 Mixture Constraints</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md651"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md663"></a>
 Volume Fraction Sum</h3>
 <p class="formulaDsp">
 \[\sum_{i=1}^{N_f} \alpha_i = 1\]
@@ -269,7 +279,7 @@ Volume Fraction Sum</h3>
 <p><b>Stage:</b> pre_process | <b>Severity:</b> warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: volume fractions sum to <span class="tt">alpha_sum</span>, expected 1.0</li>
+<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: volume fractions sum to ..., expected 1.0</li>
 </ul>
 <p><b>Exceptions</b> (constraint does not apply):</p>
 <ul>
@@ -279,7 +289,7 @@ Volume Fraction Sum</h3>
 <li>Alter patches and hard-coded IC patches (values computed at runtime)</li>
 <li>Analytical expressions (cannot validate statically)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md652"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md664"></a>
 Alpha-Rho Consistency</h3>
 <p class="formulaDsp">
 \[\alpha_j = 0 \Rightarrow \alpha_j \rho_j = 0, \quad \alpha_j &gt; 0 \Rightarrow \alpha_j \rho_j &gt; 0\]
@@ -288,13 +298,13 @@ Alpha-Rho Consistency</h3>
 <p><b>Stage:</b> pre_process | <b>Severity:</b> warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: <span class="tt">alpha(j)</span> = 0 but <span class="tt">alpha_rho(j)</span> = <span class="tt">alpha_rho</span> (density in absent phase)</li>
-<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: <span class="tt">alpha(j)</span> = <span class="tt">alpha</span> but <span class="tt">alpha_rho(j)</span> = 0 (present phase has zero density)</li>
+<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: <span class="tt">alpha(j)</span> = 0 but <span class="tt">alpha_rho(j)</span> = ... (density in absent phase)</li>
+<li>\(\triangle\) <span class="tt">patch_icpp(i)</span>: <span class="tt">alpha(j)</span> is nonzero but <span class="tt">alpha_rho(j)</span> = 0 (present phase has zero density)</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md654"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md666"></a>
 Domain and Geometry</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md655"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md667"></a>
 Domain Bounds</h3>
 <p class="formulaDsp">
 \[x_{\mathrm{end}} &gt; x_{\mathrm{beg}}, \quad y_{\mathrm{end}} &gt; y_{\mathrm{beg}}, \quad z_{\mathrm{end}} &gt; z_{\mathrm{beg}}\]
@@ -307,7 +317,7 @@ Domain Bounds</h3>
 <li><code class="f90l">y_domain%</code><code class="f90r">end</code> (<span class="tt">y_end</span>) must be greater than <code class="f90l">y_domain%</code><code class="f90r">beg</code> (<span class="tt">y_beg</span>)</li>
 <li><code class="f90l">z_domain%</code><code class="f90r">end</code> (<span class="tt">z_end</span>) must be greater than <code class="f90l">z_domain%</code><code class="f90r">beg</code> (<span class="tt">z_beg</span>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md656"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md668"></a>
 Dimensionality</h3>
 <p class="formulaDsp">
 \[m &gt; 0, \quad n \geq 0, \quad p \geq 0\]
@@ -323,7 +333,7 @@ Dimensionality</h3>
 <li><span class="tt">p</span> must be odd for cylindrical coordinates</li>
 <li><span class="tt">p</span> must be 0 if <span class="tt">n</span> = 0</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md657"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md669"></a>
 Domain Extents Specified</h3>
 <p class="formulaDsp">
 \[m &gt; 0 \Rightarrow x_{\mathrm{beg}}, x_{\mathrm{end}} \ \mathrm{set}\]
@@ -339,7 +349,7 @@ Domain Extents Specified</h3>
 <li><code class="f90l">z_domain%</code><code class="f90r">beg</code> must be set when <span class="tt">p</span> &gt; 0</li>
 <li><code class="f90l">z_domain%</code><code class="f90r">end</code> must be set when <span class="tt">p</span> &gt; 0</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md658"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md670"></a>
 Patch Within Domain</h3>
 <p>For patches with centroid + length geometry, the bounding box must not be entirely outside the computational domain. Skipped when grid stretching is active.</p>
 <p><b>Stage:</b> pre_process | <b>Severity:</b> error</p>
@@ -350,9 +360,9 @@ Patch Within Domain</h3>
 <li><span class="tt">patch_icpp(i)</span>: z-extent [<span class="tt">patch_z_lo</span>, <span class="tt">patch_z_hi</span>] is entirely outside domain [<span class="tt">z_beg</span>, <span class="tt">z_end</span>]</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md660"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md672"></a>
 Velocity and Dimensional Consistency</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md661"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md673"></a>
 Velocity Components in Inactive Dimensions</h3>
 <p class="formulaDsp">
 \[n = 0 \Rightarrow v_2 = 0, \quad p = 0 \Rightarrow v_3 = 0\]
@@ -369,9 +379,9 @@ Velocity Components in Inactive Dimensions</h3>
 <li>MHD simulations (transverse velocity couples to magnetic field in 1D)</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md663"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md675"></a>
 Model Equations</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md664"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md676"></a>
 Model Equation Selection</h3>
 <p>Model 1: gamma-law single-fluid. Model 2: five-equation (Allaire). Model 3: six-equation (Saurel). Model 4: four-equation (single-component with bubbles).</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -386,11 +396,11 @@ Model Equation Selection</h3>
 <li><span class="tt">num_fluids</span> = 1 does not support <span class="tt">mpp_lim</span></li>
 <li>6-equation model (<span class="tt">model_eqns</span> = 3) does not support cylindrical coordinates (<span class="tt">cyl_coord</span> = T and <span class="tt">p</span> != 0)</li>
 </ul>
-<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[104]</a>, Allaire et al. <a class="el" href="citelist.html#CITEREF_allaire02">[1]</a>, Saurel et al. <a class="el" href="citelist.html#CITEREF_saurel09">[77]</a></p>
+<p><b>References:</b> Wilfong et al. <a class="el" href="citelist.html#CITEREF_wilfong26">[114]</a>, Allaire et al. <a class="el" href="citelist.html#CITEREF_allaire02">[1]</a>, Saurel et al. <a class="el" href="citelist.html#CITEREF_saurel09">[83]</a></p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md666"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md678"></a>
 Boundary Conditions</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md667"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md679"></a>
 Inflow Ramp</h3>
 <p class="formulaDsp">
 \[f(t) = f_0 + (1 - f_0)\left[1 + \tanh\left(6 (t - t_0)/\tau - 3\right)\right]/2\]
@@ -399,11 +409,17 @@ Inflow Ramp</h3>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li><code class="f90l">bc_d%</code><code class="f90r">vel_in_ramp</code> must be &gt;= 0</li>
-<li><code class="f90l">bc_d%</code><code class="f90r">vel_in_ramp</code> requires <code class="f90l">bc_d%</code><code class="f90r">grcbc_in</code> or a Dirichlet (-17) boundary or patch normal to d</li>
-<li><code class="f90l">bc_d%</code><code class="f90r">vel_in_frac0</code> must lie in [0, 1]</li>
+<li><code class="f90l">bc_x%</code><code class="f90r">vel_in_ramp</code> must be &gt;= 0</li>
+<li><code class="f90l">bc_x%</code><code class="f90r">vel_in_ramp</code> requires <code class="f90l">bc_x%</code><code class="f90r">grcbc_in</code> or a Dirichlet (-17) boundary or patch normal to x</li>
+<li><code class="f90l">bc_x%</code><code class="f90r">vel_in_frac0</code> must lie in [0, 1]</li>
+<li><code class="f90l">bc_y%</code><code class="f90r">vel_in_ramp</code> must be &gt;= 0</li>
+<li><code class="f90l">bc_y%</code><code class="f90r">vel_in_ramp</code> requires <code class="f90l">bc_y%</code><code class="f90r">grcbc_in</code> or a Dirichlet (-17) boundary or patch normal to y</li>
+<li><code class="f90l">bc_y%</code><code class="f90r">vel_in_frac0</code> must lie in [0, 1]</li>
+<li><code class="f90l">bc_z%</code><code class="f90r">vel_in_ramp</code> must be &gt;= 0</li>
+<li><code class="f90l">bc_z%</code><code class="f90r">vel_in_ramp</code> requires <code class="f90l">bc_z%</code><code class="f90r">grcbc_in</code> or a Dirichlet (-17) boundary or patch normal to z</li>
+<li><code class="f90l">bc_z%</code><code class="f90r">vel_in_frac0</code> must lie in [0, 1]</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md668"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md680"></a>
 Boundary Condition Compatibility</h3>
 <p>Periodicity must match on both ends. Valid BC values range from -1 to -17. Cylindrical coordinates have specific BC requirements at the axis.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -424,9 +440,9 @@ Boundary Condition Compatibility</h3>
 <li><code class="f90l">bc_z%</code><code class="f90r">end</code> must be -1 (periodic) or -2 (reflective) for 3D cylindrical coordinates</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md670"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md682"></a>
 Bubble Physics</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md671"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md683"></a>
 Euler-Euler Bubble Model</h3>
 <p class="formulaDsp">
 \[\Gamma_l\,p_l = \frac{1}{1-\alpha}\left(E - \tfrac{1}{2}\rho|\mathbf{u}|^2\right) - \Pi_{\infty,l}\]
@@ -443,7 +459,7 @@ Euler-Euler Bubble Model</h3>
 <li>Bubble models untested with pi-gamma model (<span class="tt">model_eqns</span> = 1)</li>
 <li>Bubble models untested in cylindrical coordinates</li>
 <li>The Ensemble-Averaged Bubble Model is derived for a single carrier liquid; <span class="tt">num_fluids</span> must be &lt;= 2</li>
-<li>\(\triangle\) <code class="f90l">patch_icpp(i)%</code><code class="f90r">alpha(void_idx)</code> = <span class="tt">alpha</span> is not a dilute void fraction; the Ensemble-Averaged Bubble Model is an O(<span class="tt">alpha</span>) expansion and is not recommended above DILUTE_VOID_FRACTION_MAX</li>
+<li>\(\triangle\) <code class="f90l">patch_icpp(i)%</code><code class="f90r">alpha(void_idx)</code> = ... is not a dilute void fraction; the Ensemble-Averaged Bubble Model is an O(<span class="tt">alpha</span>) expansion and is not recommended above DILUTE_VOID_FRACTION_MAX</li>
 <li><code class="f90l">bub_pp%</code><code class="f90r">R0ref</code> (reference bubble radius) must be positive</li>
 <li><code class="f90l">bub_pp%</code><code class="f90r">p0ref</code> (reference pressure) must be positive</li>
 <li><code class="f90l">bub_pp%</code><code class="f90r">rho0ref</code> (reference density) must be positive</li>
@@ -453,8 +469,8 @@ Euler-Euler Bubble Model</h3>
 <li><code class="f90l">bub_pp%</code><code class="f90r">mu_v</code> (vapor viscosity) must be non-negative</li>
 <li><code class="f90l">bub_pp%</code><code class="f90r">ss</code> (surface tension) must be non-negative</li>
 </ul>
-<p><b>References:</b> Bryngelson et al. <a class="el" href="citelist.html#CITEREF_bryngelson21">[10]</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md672"></a>
+<p><b>References:</b> Bryngelson et al. <a class="el" href="citelist.html#CITEREF_bryngelson21">[11]</a></p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md684"></a>
 Bubble Simulation Constraints</h3>
 <p>Requires HLLC Riemann solver and arithmetic average. Five-equation model does not support Gilmore bubble_model.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
@@ -465,9 +481,9 @@ Bubble Simulation Constraints</h3>
 <li>Bubble modeling requires arithmetic average (<span class="tt">avg_state</span> = 2)</li>
 <li>The 5-equation bubbly flow model does not support <span class="tt">bubble_model</span> = 1 (Gilmore)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md673"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md685"></a>
 Euler-Lagrange Bubble Model</h3>
-<p>2D/3D only. Requires polytropic = F and thermal = 3. Not compatible with model_eqns = 3. cluster_type = 1 requires fd_order = 2 or 4. coupling in {one_way, two_way}. Kahan summation not compatible with &ndash;mixed precision.</p>
+<p>2D/3D only. Requires polytropic = F and thermal = 3. Not compatible with model_eqns = 3. cluster_type = 1 requires fd_order = 2 or 4. coupling in {one_way, two_way}. Kahan summation not compatible with <span class="tt">--mixed</span> precision.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
@@ -484,13 +500,13 @@ Euler-Lagrange Bubble Model</h3>
 <li><code class="f90l">lag_params%</code><code class="f90r">charNz</code> must be positive for 2D <span class="tt">bubbles_lagrange</span></li>
 <li><code class="f90l">lag_params%</code><code class="f90r">charwidth</code> must be positive for 2D <span class="tt">bubbles_lagrange</span></li>
 <li>Non-zero <code class="f90l">lag_params%</code><code class="f90r">vel_model</code> requires <span class="tt">fd_order</span> to be set</li>
-<li><code class="f90l">lag_params%</code><code class="f90r">kahan_summation</code> = T is not compatible with &ndash;mixed precision</li>
+<li><code class="f90l">lag_params%</code><code class="f90r">kahan_summation</code> = T is not compatible with <span class="tt">--mixed</span> precision</li>
 <li><span class="tt">bubbles_lagrange</span> restarts require <span class="tt">parallel_io</span> = T</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md675"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md687"></a>
 Feature Compatibility</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md676"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md688"></a>
 Magnetohydrodynamics (MHD)</h3>
 <p>Requires model_eqns = 2, num_fluids = 1, HLL or HLLD Riemann solver. No relativity with HLLD. The relativistic enthalpy h = 1 + (Gamma + 1)p/rho carries no stiffness, so relativity requires pi_inf = 0.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -505,7 +521,7 @@ Magnetohydrodynamics (MHD)</h3>
 <li><span class="tt">Bx0</span> must be set in 1D MHD simulations</li>
 <li><span class="tt">Bx0</span> must not be set in 2D/3D MHD simulations</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md677"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md689"></a>
 Surface Tension</h3>
 <p>Requires model_eqns 2 or 3, num_fluids = 2.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -518,7 +534,7 @@ Surface Tension</h3>
 <li>The surface tension model requires <span class="tt">num_fluids</span> = 2</li>
 <li>The surface tension model requires the HLLC Riemann solver (<span class="tt">riemann_solver</span> = 2): only it adds the capillary stress flux</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md678"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md690"></a>
 Hypoelasticity</h3>
 <p>Requires model_eqns = 2, HLL/HLLC/HLLD Riemann solver.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -547,7 +563,7 @@ Hypoelasticity</h3>
 <li>ADC_kappa must be positive</li>
 <li>Automatic CFL time stepping uses the acoustic sound speed only and does not bound the elastic characteristic speed; set <span class="tt">dt</span> explicitly for hypoelastic runs</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md679"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md691"></a>
 Phase Change</h3>
 <p>Model 2: relax_model 5 or 6. Model 3: relax_model 1, 4, 5, or 6.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -560,7 +576,7 @@ Phase Change</h3>
 <li><span class="tt">ptgalpha_eps</span> must be positive</li>
 <li><span class="tt">ptgalpha_eps</span> must be less than 1</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md680"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md692"></a>
 Alternative Sound Speed</h3>
 <p>Requires model_eqns = 2, exactly two fluid components, HLL/HLLC/HLLD solver. Incompatible with bubbles.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
@@ -575,7 +591,7 @@ Alternative Sound Speed</h3>
 <li><span class="tt">alt_soundspeed</span> with HLL is not currently supported for 3D cylindrical geometry</li>
 <li><span class="tt">alt_soundspeed</span> with HLLD requires <span class="tt">hypoelasticity</span> = T</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md681"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md693"></a>
 Iterative Generalized Riemann (IGR)</h3>
 <p>Requires model_eqns = 2 and a 2D or 3D case. Incompatible with characteristic BCs, bubbles, MHD, and elastic models.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -586,7 +602,7 @@ Iterative Generalized Riemann (IGR)</h3>
 <li><span class="tt">igr</span> does not support <code class="f90l">fluid_pp(i)%</code><code class="f90r">qv</code> (heat of formation); it is discarded</li>
 <li><span class="tt">igr_order</span> must be 3 or 5</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md682"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md694"></a>
 Non-Newtonian (Herschel-Bulkley) Viscosity</h3>
 <p class="formulaDsp">
 \[\tau = (\tau_0 + K \dot{\gamma}^n) \hat{e}, \quad \mu_{\rm eff} \in [\mu_{\min}, \mu_{\max}]\]
@@ -614,8 +630,8 @@ Non-Newtonian (Herschel-Bulkley) Viscosity</h3>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">mu_bulk</code> (non-Newtonian bulk viscosity) is not yet supported</li>
 <li><code class="f90l">fluid_pp(i)%</code><code class="f90r">Re(2)</code> (bulk viscosity) is not supported for non-Newtonian fluids</li>
 </ul>
-<p><b>References:</b> C. <a class="el" href="citelist.html#CITEREF_papanastasiou87">[64]</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md683"></a>
+<p><b>References:</b> Papanastasiou <a class="el" href="citelist.html#CITEREF_papanastasiou87">[69]</a></p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md695"></a>
 Mean Pressure Gradient Forcing</h3>
 <p class="formulaDsp">
 \[f_i^{n+1} = f_i^n + \frac{G}{\Delta t}\left(Q_i^\ast - 2Q_i^n + Q_i^{n-1}\right)\]
@@ -628,7 +644,7 @@ Mean Pressure Gradient Forcing</h3>
 <li><span class="tt">mean_dpdx(i)</span>/<span class="tt">mean_mflux(i)</span> require periodic <span class="tt">bc_d</span> (-1) on both ends</li>
 <li><span class="tt">mean_dpdx</span>/<span class="tt">mean_mflux</span> require Cartesian coordinates</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md684"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md696"></a>
 Mean Gas Temperature Source</h3>
 <p class="formulaDsp">
 \[\dot q^{n+1} = \dot q^n + \frac{G\,\overline{\rho c_v}}{\Delta t}\left(T_b^\ast - 2T_b^n + T_b^{n-1}\right)\]
@@ -647,24 +663,24 @@ Mean Gas Temperature Source</h3>
 <li><span class="tt">mean_temp_wall</span> requires <span class="tt">mean_mflux(1)</span> &gt; 0: the mixing-cup temperature needs a held streamwise flow</li>
 <li><span class="tt">mean_temp_wall</span> does not support <span class="tt">non_newtonian</span> fluids</li>
 <li><span class="tt">mean_temp_wall</span> does not support <span class="tt">igr</span> (the <span class="tt">viscous</span> dissipation is not removed there)</li>
-<li><span class="tt">mean_temp_wall</span> requires <code class="f90l">bc_d%</code><code class="f90r">side</code> to be isothermal at <span class="tt">mean_temp_wall</span> (<span class="tt">t_wall</span> K): set <code class="f90l">bc_d%</code><code class="f90r">isothermal_tag</code> and <code class="f90l">bc_d%</code><code class="f90r">Twall_tag</code></li>
-<li><span class="tt">mean_temp_wall</span> requires <span class="tt">patch_ib(i)</span> to be isothermal at <span class="tt">mean_temp_wall</span> (<span class="tt">t_wall</span> K): <span class="tt">thermal_bc</span> = 1 and Twall</li>
+<li><span class="tt">mean_temp_wall</span> requires <code class="f90l">bc_d%</code><code class="f90r">side</code> to be isothermal at <span class="tt">mean_temp_wall</span> (... K): set <code class="f90l">bc_d%</code><code class="f90r">isothermal_tag</code> and <code class="f90l">bc_d%</code><code class="f90r">Twall_tag</code></li>
+<li><span class="tt">mean_temp_wall</span> requires <span class="tt">patch_ib(i)</span> to be isothermal at <span class="tt">mean_temp_wall</span> (... K): <span class="tt">thermal_bc</span> = 1 and Twall</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md685"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md697"></a>
 Synthetic Turbulence Forcing</h3>
 <p>num_turbulent_sources must be &gt; 0 and &lt;= num_turb_sources_max. Each active forcing zone i needs turb_pos(i,d) set and synth_L(i,d) &gt; 0 for every active dimension d (d = 1..num_dims); components beyond num_dims are unused and not required.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
 <li><span class="tt">num_turbulent_sources</span> must be &gt; 0 when <span class="tt">synthetic_turbulence</span> is enabled</li>
-<li><span class="tt">num_turbulent_sources</span> must be &lt;= <span class="tt">num_turb_sources_max</span> (<span class="tt">num_turb_sources_max</span> in <span class="tt">m_constants</span>.fpp)</li>
+<li><span class="tt">num_turbulent_sources</span> must be &lt;= <span class="tt">num_turb_sources_max</span> (<span class="tt">num_turb_sources_max</span> in m_constants.fpp)</li>
 <li><span class="tt">turb_pos(i,d)</span> must be specified for all <span class="tt">num_dims</span> when <span class="tt">synthetic_turbulence</span> is enabled</li>
 <li><span class="tt">synth_L(i,d)</span> must be positive for all <span class="tt">num_dims</span> when <span class="tt">synthetic_turbulence</span> is enabled</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md687"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md699"></a>
 Numerical Schemes</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md688"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md700"></a>
 WENO Reconstruction</h3>
 <p>weno_order must be 1, 3, 5, or 7. Grid must have enough cells. Only one of mapped_weno, wenoz, teno can be active.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -674,7 +690,7 @@ WENO Reconstruction</h3>
 <li><span class="tt">recon_type</span> = 1 (WENO) is not compatible with <span class="tt">muscl_lim</span></li>
 <li><span class="tt">weno_order</span> must be 1, 3, 5, or 7</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md689"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md701"></a>
 Volume-Fraction Clipping (mpp_lim)</h3>
 <p class="formulaDsp">
 \[\alpha_i \leftarrow \min(\max(\alpha_i, 0), 1) \Big/ \textstyle\sum_j \min(\max(\alpha_j, 0), 1)\]
@@ -683,9 +699,9 @@ Volume-Fraction Clipping (mpp_lim)</h3>
 <p><b>Stage:</b> simulation | <b>Severity:</b> warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li>\(\triangle\) <span class="tt">mpp_lim</span> clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see <span class="tt">mpp_lim</span> in <a class="el" href="case_8md.html">docs/documentation/case.md</a>)</li>
+<li>\(\triangle\) <span class="tt">mpp_lim</span> clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see <span class="tt">mpp_lim</span> in <a class="el" href="case.html" title="Case Files">Case Files</a>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md690"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md702"></a>
 MUSCL Reconstruction</h3>
 <p>muscl_order must be 1 or 2. Second order requires muscl_lim in {0,1,2,3,4,5}.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -701,10 +717,10 @@ MUSCL Reconstruction</h3>
 <li><span class="tt">recon_type</span> = 2 (MUSCL) is not compatible with <span class="tt">wenoz_q</span></li>
 <li><span class="tt">recon_type</span> = 2 (MUSCL) is not compatible with <span class="tt">teno_CT</span></li>
 <li><span class="tt">recon_type</span> = 2 (MUSCL) is not compatible with <span class="tt">weno_eps</span></li>
-<li><span class="tt">recon_type</span> = 2 (MUSCL) requires <span class="tt">weno_order</span> unset or 0, but got <span class="tt">weno_order</span></li>
+<li><span class="tt">recon_type</span> = 2 (MUSCL) requires <span class="tt">weno_order</span> unset or 0</li>
 <li><span class="tt">muscl_order</span> must be 1 or 2</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md691"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md703"></a>
 Time Stepping</h3>
 <p>time_stepper in {1,2,3}. Fixed dt must be positive. CFL-based modes require cfl_target in (0,1].</p>
 <p><b>Stage:</b> simulation, post_process | <b>Severity:</b> error</p>
@@ -724,7 +740,7 @@ Time Stepping</h3>
 <li><span class="tt">t_step_save</span> must be &lt;= (<span class="tt">t_step_stop</span> - <span class="tt">t_step_start</span>)</li>
 <li><span class="tt">dt</span> must be set when using fixed time stepping (<span class="tt">t_step_start</span>/<span class="tt">t_step_stop</span>)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md692"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md704"></a>
 Viscosity</h3>
 <p class="formulaDsp">
 \[\mathrm{Re}_1 &gt; 0, \quad \mathrm{Re}_2 &gt; 0\]
@@ -743,12 +759,12 @@ Viscosity</h3>
 <li><span class="tt">weno_Re_flux_compact</span> requires <span class="tt">weno_Re_flux</span></li>
 <li><span class="tt">weno_Re_flux_compact</span> requires Cartesian coordinates</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md693"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md705"></a>
 Fourier Heat Conduction</h3>
 <p class="formulaDsp">
 \[k_i \geq 0, \quad k = \sum_i \alpha_i k_i\]
 </p>
-<p>fluid_pp(i)k_therm must be non-negative and, when positive, requires fluid_pp(i)cv &gt; 0 (the thermal-equilibrium mixture temperature is undefined without it). Only the stiffened-gas and ideal-gas equations of state are supported, and only model_eqns = 2 (5-equation) or 3 (6-equation): the mixture conductivity is weighted by the volume fractions those models carry, which model_eqns = 1 does not have. Not supported with igr or chemistry (which carries its own mixture-averaged conduction).</p>
+<p>fluid_pp(i)%k_therm must be non-negative and, when positive, requires fluid_pp(i)%cv &gt; 0 (the thermal-equilibrium mixture temperature is undefined without it). Only the stiffened-gas and ideal-gas equations of state are supported, and only model_eqns = 2 (5-equation) or 3 (6-equation): the mixture conductivity is weighted by the volume fractions those models carry, which model_eqns = 1 does not have. Not supported with igr or chemistry (which carries its own mixture-averaged conduction).</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
@@ -760,9 +776,9 @@ Fourier Heat Conduction</h3>
 <li>heat conduction is not supported with chemistry: the reacting path already carries mixture-averaged conduction through <code class="f90l">chem_params%</code><code class="f90r">diffusion</code></li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md695"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md707"></a>
 Acoustic Sources</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md696"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md708"></a>
 Acoustic Sources</h3>
 <p>Dimension-specific support types. Pulse type in {1,2,3,4}. Non-planar sources require foc_length and aperture.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
@@ -817,9 +833,9 @@ Acoustic Sources</h3>
 <li><code class="f90l">acoustic(j)%</code><code class="f90r">element_polygon_ratio</code> must be positive for support = 11</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md698"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md710"></a>
 Post-Processing</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md699"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md711"></a>
 Vorticity Output</h3>
 <p>omega_wrt requires at least 2D (n &gt; 0). 3D components require p &gt; 0. Requires fd_order.</p>
 <p><b>Stage:</b> post_process | <b>Severity:</b> error</p>
@@ -829,7 +845,7 @@ Vorticity Output</h3>
 <li><span class="tt">omega_wrt(1)</span> and <span class="tt">omega_wrt(2)</span> require <span class="tt">p</span> &gt; 0 (3D)</li>
 <li><span class="tt">fd_order</span> must be set for <span class="tt">omega_wrt</span></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md700"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md712"></a>
 FFT Output</h3>
 <p>Requires 3D with all periodic boundaries. Global dimensions must be even. Incompatible with cylindrical coordinates.</p>
 <p><b>Stage:</b> post_process | <b>Severity:</b> error</p>
@@ -841,27 +857,34 @@ FFT Output</h3>
 <li>FFT WRT requires global dimensions divisible by 2</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md702"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md714"></a>
 Adaptive Mesh Refinement</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md703"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md715"></a>
 Adaptive Mesh Refinement (AMR)</h3>
-<p>Block-structured AMR (Experimental) adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; amr_prolong = 2 needs amr_ref_ratio = 2; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension needs amr_max_level = 1; Euler-Euler bubbles need one fluid and polytropic bubbles. Incompatible with QBMM, cylindrical coordinates, stretched grids, 2D/3D MHD, Riemann-extrapolation and CBC boundaries. Operator-split reaction and burn substeps also run on each block. No immersed body may have a reacting surface, thermal_bc = 2 or 3, or a thermal layer; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr_8md.html">docs/documentation/amr.md</a>.</p>
+<p>Block-structured AMR adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; amr_prolong = 2 needs amr_ref_ratio = 2; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension needs amr_max_level = 1; Euler-Euler bubbles need one fluid and polytropic bubbles. Incompatible with QBMM, cylindrical coordinates, stretched grids, 2D/3D MHD, Riemann-extrapolation and CBC boundaries. Operator-split reaction and burn substeps also run on each block. No immersed body may have a reacting surface, thermal_bc = 2 or 3, or a thermal layer; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error + warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
+<li>amr is incompatible with qbmm = T</li>
+<li>amr is incompatible with <code class="f90l">bc_x%</code><code class="f90r">beg</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr is incompatible with <code class="f90l">bc_x%</code><code class="f90r">end</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr is incompatible with <code class="f90l">bc_y%</code><code class="f90r">beg</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr is incompatible with <code class="f90l">bc_y%</code><code class="f90r">end</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr is incompatible with <code class="f90l">bc_z%</code><code class="f90r">beg</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr is incompatible with <code class="f90l">bc_z%</code><code class="f90r">end</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
+<li>amr with ib does not support <span class="tt">ib_surface_wrt</span> (not yet validated)</li>
+<li>amr with ib does not support <span class="tt">ib_heat_wrt</span> (not yet validated)</li>
 <li><span class="tt">amr_device_pack</span> requires amr = T</li>
 <li><span class="tt">amr_regrid_int</span> requires amr = T</li>
 <li>amr requires Cartesian coordinates (<span class="tt">cyl_coord</span> = F)</li>
 <li>amr requires a uniform grid (no stretching)</li>
-<li>amr is incompatible with k = T</li>
 <li>amr with <span class="tt">surface_tension</span> supports one refined level (<span class="tt">amr_max_level</span> = 1)</li>
 <li>amr with <span class="tt">bubbles_euler</span> does not support <span class="tt">adap_dt</span> (it advances the bubbles on level 0 only)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">polytropic</span> = T (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">num_fluids</span> = 1 (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">amr_prolong</span> = 1 (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> does not support ib (not yet validated)</li>
-<li>amr is incompatible with <code class="f90l">bc_d%</code><code class="f90r">e</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
-<li>amr has not been validated with ', '.join(unvetted) = T (see the grid-swap contract in <span class="tt">amr_implementation</span>.md)</li>
+<li>amr has not been validated with ... = T (see the grid-swap contract in <a class="el" href="amr_implementation.html" title="AMR Implementation Reference">AMR Implementation Reference</a>)</li>
 <li><span class="tt">amr_max_blocks</span> must be &gt;= 1</li>
 <li><span class="tt">amr_max_grid_size</span> must be &gt;= 0 (0 derives the block size cap from the decomposition)</li>
 <li><span class="tt">amr_max_grid_size</span> must be &gt;= 2 coarse cells when set (a block must admit a refinement stencil)</li>
@@ -886,7 +909,6 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li>amr with a moving immersed body or dynamic regrid needs a geometry with a block containment bounding box</li>
 <li>amr with ib supports <span class="tt">patch_ib</span> <span class="tt">thermal_bc</span> = 0 or 1 (no <span class="tt">thermal_bc</span> = 2 or 3)</li>
 <li>amr with ib does not support <span class="tt">patch_ib</span> <span class="tt">thermal_layer</span> (not yet validated)</li>
-<li>amr with ib does not support wrt (not yet validated)</li>
 <li>multi-level AMR (<span class="tt">amr_max_level</span> &gt; 1) with a moving immersed body requires <span class="tt">amr_regrid_int</span> &gt; 0</li>
 <li>static multi-level AMR (<span class="tt">amr_regrid_int</span> = 0) with ib supports up to <span class="tt">amr_max_level</span> = 2 (deeper blocks are fixed insets that do not track the bodies); use <span class="tt">amr_regrid_int</span> &gt; 0</li>
 <li><span class="tt">amr_regrid_int</span> must be &gt;= 0</li>
@@ -896,7 +918,7 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li><span class="tt">amr_tag_var</span> = 6 (temperature) and 7 (species mass fraction) require chemistry = T</li>
 <li><span class="tt">amr_tag_species</span> must be &gt;= 1 (and &lt;= the mechanism's species count, checked at run time)</li>
 <li><span class="tt">amr_tag_var</span> = 4 (pressure) uses the five-equation mixture pressure: it requires <span class="tt">model_eqns</span> = 2 without chemistry, <span class="tt">mhd</span>, <span class="tt">bubbles_euler</span> or <span class="tt">hypoelasticity</span></li>
-<li><span class="tt">amr_tag_var</span> = <span class="tt">amr_tag_var</span> (velocity magnitude, species mass fraction) requires <span class="tt">amr_tag_abs</span> = T: a relative jump is undefined where the variable vanishes</li>
+<li><span class="tt">amr_tag_var</span> = ... (velocity magnitude, species mass fraction) requires <span class="tt">amr_tag_abs</span> = T: a relative jump is undefined where the variable vanishes</li>
 <li><span class="tt">amr_buf</span> must be &gt;= 1 when <span class="tt">amr_regrid_int</span> &gt; 0</li>
 <li><span class="tt">amr_snap</span> must be &gt;= 0</li>
 <li><span class="tt">amr_snap</span> must leave two cells of <span class="tt">amr_buf</span> (<span class="tt">amr_snap</span> &lt;= <span class="tt">amr_buf</span> - 2): with one refined level a snapped box keeps at least that much tag padding on every face</li>
@@ -904,11 +926,11 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li>\(\triangle\) <span class="tt">amr_buf</span> &lt; <span class="tt">amr_regrid_int</span>: at CFL near 1 a feature can outrun the tag buffer between regrids</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md705"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md717"></a>
 Combustion</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md706"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md718"></a>
 Condensed-Phase Reactive Burn</h3>
-<p>Programmed pressure-driven burn converting a reactant fluid to a product fluid on the multi-fluid model. Requires model_eqns = 2 or 3 and num_fluids = 2 (reactant, product) sharing the stiffened-gas EOS (equal gamma, pi_inf) with qv_reactant &gt; qv_product. rburnk (&gt; 0), rburnpign (&gt; 0), rburnpref (&gt; 0), and rburnn (&gt;= 0) must all be set. rburnta (activation temperature [K]) is optional and must be &gt;= 0; &gt;0 adds an Arrhenius exp(-rburnta/T) factor and requires fluid_pp(1)cv &gt; 0.</p>
+<p>Programmed pressure-driven burn converting a reactant fluid to a product fluid on the multi-fluid model. Requires model_eqns = 2 or 3 and num_fluids = 2 (reactant, product) sharing the stiffened-gas EOS (equal gamma, pi_inf) with qv_reactant &gt; qv_product. rburn%k (&gt; 0), rburn%pign (&gt; 0), rburn%pref (&gt; 0), and rburn%n (&gt;= 0) must all be set. rburn%ta (activation temperature [K]) is optional and must be &gt;= 0; &gt;0 adds an Arrhenius exp(-rburn%ta/T) factor and requires fluid_pp(1)%cv &gt; 0.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
@@ -926,58 +948,68 @@ Condensed-Phase Reactive Burn</h3>
 <li><span class="tt">reactive_burn</span> with <code class="f90l">rburn%</code><code class="f90r">ta</code> &gt; 0 requires <code class="f90l">fluid_pp(1)%</code><code class="f90r">cv</code> &gt; 0 (the reactant temperature needs a physical heat capacity; cv = 0 silently disables the Arrhenius factor)</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md708"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md720"></a>
 IC Extrusion</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md709"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md721"></a>
 IC Extrusion File Parameters</h3>
 <p>Extrusion hcids (170, 270, 271, 272, 370, 371) read initial condition data from files. Both files_dir and file_extension must be set.</p>
 <p><b>Stage:</b> pre_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li><code class="f90l">patch_icpp(i)%</code><code class="f90r">hcid</code>=hcid requires <span class="tt">files_dir</span> to be set</li>
-<li><code class="f90l">patch_icpp(i)%</code><code class="f90r">hcid</code>=hcid requires <span class="tt">file_extension</span> to be set</li>
+<li><code class="f90l">patch_icpp(i)%</code><code class="f90r">hcid</code>=... requires <span class="tt">files_dir</span> to be set</li>
+<li><code class="f90l">patch_icpp(i)%</code><code class="f90r">hcid</code>=... requires <span class="tt">file_extension</span> to be set</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md711"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md723"></a>
 Particle Physics</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md712"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md724"></a>
 Euler-Lagrange Particle Model</h3>
 <p>2D/3D only, 5-equation model, stiffened-gas EOS; not with bubbles_lagrange, bubbles_euler, ib, igr, cyl_coord, body forces, or bubble-only lag_*_wrt outputs. two_way and four_way coupling need pressure_gradient_force = T; four_way needs vel_model = 2 and collision_model &gt; 0; collision_model needs ib or four_way particles; added_mass_force needs coupling = two_way or four_way; qs_fluct_force needs qs_force &gt; 0; lag_voidfrac_wrt needs particles_lagrange; rho0ref_particle &gt; 0. lag_db_wrt needs parallel_io = T. coupling in {one_way, two_way, four_way}, qs_force in {0..3}, added_mass_force in {0, 1}, even interpolation_order &gt; 0, fd_order = 2 or 4 (centered gradient stencil and halo width), interpolation_order/2 &lt;= 4 (&lt;= 2 + fd_order/2 with the pressure-gradient or added-mass force), charwidth &gt; 0 in 2D, 0 &lt; valmaxvoid &lt; 1. Inviscid, non-chemistry QS drag needs mu_ref(l) &gt; 0 per fluid; suth(l) is optional but positive if given.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
+<li><span class="tt">particles_lagrange</span> is not supported with <span class="tt">bubbles_euler</span> = T</li>
+<li><span class="tt">particles_lagrange</span> is not supported with ib = T</li>
+<li><span class="tt">lag_rvel_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_r0_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_rmax_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_rmin_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_dphidt_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_pres_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_mv_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_mg_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_betaT_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
+<li><span class="tt">lag_betaC_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
 <li><span class="tt">lag_voidfrac_wrt</span> requires <span class="tt">particles_lagrange</span> (it writes the particle volume fraction)</li>
 <li><span class="tt">collision_model</span> requires ib = T or <code class="f90l">particle_params%</code><code class="f90r">coupling</code> = <span class="tt">four_way</span></li>
 <li><span class="tt">particles_lagrange</span> and <span class="tt">bubbles_lagrange</span> cannot both be enabled</li>
 <li><span class="tt">particles_lagrange</span> requires at least 2D (<span class="tt">n</span> &gt; 0)</li>
 <li><span class="tt">particles_lagrange</span> is not compatible with <span class="tt">igr</span></li>
 <li><span class="tt">particles_lagrange</span> does not support <span class="tt">cyl_coord</span> yet: the axisymmetric projection and source terms are not implemented</li>
-<li><span class="tt">ppadded_mass_force</span> requires coupling = <span class="tt">two_way</span>: the fluid acceleration it uses is only computed with two-way coupling</li>
-<li><span class="tt">ppqs_fluct_force</span> requires <span class="tt">qs_force</span> &gt; 0: the fluctuations are built on the quasi-steady drag</li>
-<li>ppcoupling = <span class="tt">two_way</span> or <span class="tt">four_way</span> requires <span class="tt">pppressure_gradient_force</span> = T: the gas momentum source carries the full -grad <span class="tt">p</span>, so without the force on the particles the gas also takes the particles' share</li>
-<li><span class="tt">particles_lagrange</span> is not supported with flag = T</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">added_mass_force</code> requires coupling = <span class="tt">two_way</span>: the fluid acceleration it uses is only computed with two-way coupling</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">qs_fluct_force</code> requires <span class="tt">qs_force</span> &gt; 0: the fluctuations are built on the quasi-steady drag</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">coupling</code> = <span class="tt">two_way</span> or <span class="tt">four_way</span> requires <code class="f90l">particle_params%</code><code class="f90r">pressure_gradient_force</code> = T: the gas momentum source carries the full -grad <span class="tt">p</span>, so without the force on the particles the gas also takes the particles' share</li>
 <li><span class="tt">particles_lagrange</span> does not support body forces (<span class="tt">bf_x</span>/y/z): the particles get no gravity, and the added-mass force would read g as a fluid acceleration</li>
-<li><span class="tt">lag_flag_wrt</span> is a bubble output and is not supported with <span class="tt">particles_lagrange</span></li>
 <li><code class="f90l">particle_pp%</code><code class="f90r">rho0ref_particle</code> must be positive</li>
 <li><span class="tt">particles_lagrange</span> requires <span class="tt">model_eqns</span> = 2 (5-equation model)</li>
 <li><span class="tt">particles_lagrange</span> with <span class="tt">lag_db_wrt</span> requires <span class="tt">parallel_io</span> = T</li>
-<li>ppcoupling must be <span class="tt">one_way</span> (<span class="tt">one_way</span>), <span class="tt">two_way</span> (<span class="tt">two_way</span>), or <span class="tt">four_way</span> (<span class="tt">four_way</span>)</li>
-<li><span class="tt">ppqs_force</span> must be 0 (off), 1 (Gidaspow), 2 (Parmar), or 3 (Osnes)</li>
-<li><span class="tt">ppvel_model</span> must be 0 (fixed), 1 (tracer), or 2 (Newton's second law)</li>
-<li><span class="tt">ppvel_model</span> = 1 (tracer) follows the fluid velocity: it requires coupling = <span class="tt">one_way</span> and no particle forces</li>
-<li>ppcoupling = <span class="tt">four_way</span> adds particle collisions: it requires <span class="tt">ppvel_model</span> = 2 and <span class="tt">collision_model</span> &gt; 0</li>
-<li><span class="tt">ppadded_mass_force</span> must be 0 (off) or 1</li>
-<li><span class="tt">ppnparticles_glb</span> must be positive</li>
-<li><span class="tt">ppinterpolation_order</span> must be a positive even integer</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">coupling</code> must be <span class="tt">one_way</span> (<span class="tt">one_way</span>), <span class="tt">two_way</span> (<span class="tt">two_way</span>), or <span class="tt">four_way</span> (<span class="tt">four_way</span>)</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">qs_force</code> must be 0 (off), 1 (Gidaspow), 2 (Parmar), or 3 (Osnes)</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">vel_model</code> must be 0 (fixed), 1 (tracer), or 2 (Newton's second law)</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">vel_model</code> = 1 (tracer) follows the fluid velocity: it requires coupling = <span class="tt">one_way</span> and no particle forces</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">coupling</code> = <span class="tt">four_way</span> adds particle collisions: it requires <code class="f90l">particle_params%</code><code class="f90r">vel_model</code> = 2 and <span class="tt">collision_model</span> &gt; 0</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">added_mass_force</code> must be 0 (off) or 1</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">nparticles_glb</code> must be positive</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">interpolation_order</code> must be a positive even integer</li>
 <li><span class="tt">particles_lagrange</span> requires <span class="tt">fd_order</span> = 2 or 4: the particle gradients use a centered stencil of <span class="tt">fd_order</span> + 1 points, and <span class="tt">fd_order</span> sets the particle halo width</li>
-<li><span class="tt">ppinterpolation_order</span> = <span class="tt">interp_order</span> reaches <span class="tt">interp_order</span> // 2 cells past a rank edge, but only <span class="tt">max_half</span> ghost layers hold valid data (reason); use <span class="tt">interpolation_order</span> &lt;= 2 * <span class="tt">max_half</span></li>
-<li>ppcharwidth must be positive for 2D <span class="tt">particles_lagrange</span></li>
-<li>ppvalmaxvoid must be in (0, 1)</li>
-<li><span class="tt">ppmu_ref(fluid)</span> must be positive for QS drag in an inviscid case</li>
-<li>ppsuth(fluid) must be positive if given</li>
-<li>ppsuth(fluid) needs <code class="f90l">fluid_pp(fluid)%</code><code class="f90r">cv</code> &gt; 0: Sutherland's law uses the temperature <span class="tt">p</span>/(rho cv (gamma - 1)) in K</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">interpolation_order</code> = ... reaches ... cells past a rank edge, but only <span class="tt">max_half</span> ghost layers hold valid data (reason); use <span class="tt">interpolation_order</span> &lt;= ...</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">charwidth</code> must be positive for 2D <span class="tt">particles_lagrange</span></li>
+<li><code class="f90l">particle_params%</code><code class="f90r">valmaxvoid</code> must be in (0, 1)</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">mu_ref(fluid)</code> must be positive for QS drag in an inviscid case</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> must be positive if given</li>
+<li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> needs <code class="f90l">fluid_pp(fluid)%</code><code class="f90r">cv</code> &gt; 0: Sutherland's law uses the temperature <span class="tt">p</span>/(rho cv (gamma - 1)) in K</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-29</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

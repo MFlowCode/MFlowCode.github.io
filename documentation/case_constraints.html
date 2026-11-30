@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Case Creator Guide</title>
-<meta name="description" content="Case Creator Guide — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Case Creator Guide - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,27 +159,25 @@ $(function(){initNavTree('case_constraints.html','',''); });
   <div class="headertitle"><div class="title">Case Creator Guide </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
-Case Creator Guide</h1>
-<blockquote class="doxtable">
+<div class="textblock"><blockquote class="doxtable">
 <p><b>Quick reference</b> for building MFC cases: working examples, compatibility rules, and configuration requirements. </p>
 </blockquote>
 <blockquote class="doxtable">
 <p>Auto-generated from <span class="tt">case_validator.py</span> and <span class="tt">examples/</span>. </p>
 </blockquote>
-<h2 class="doxsection"><a class="anchor" id="case-design-playbook"></a>
-🧩 Case Design Playbook</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+Case Design Playbook</h2>
 <blockquote class="doxtable">
 <p><b>Learn by example:</b> The cases below are curated from MFC's <span class="tt">examples/</span> directory and are validated, working configurations. Use them as blueprints for building your own simulations. </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
-🟢 Beginner Examples</h3>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+Beginner Examples</h3>
 <details >
 <summary >
-<b>2D Shock-Bubble Interaction</b> 🟢 <em>Beginner</em> · <code>2D_shockbubble</code></summary>
+<b>2D Shock-Bubble Interaction</b> <em>(Beginner)</em>, <code>2D_shockbubble</code></summary>
 <p></p>
 <p><b>Two-fluid shock-interface benchmark. Classic validation case for compressible multiphase flows.</b></p>
-<p><b>Tags:</b> 2D · Multiphase · Shock</p>
+<p><b>Tags:</b> 2D, Multiphase, Shock</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -191,19 +191,19 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 </ul>
 <p></p>
 </details>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
-🟡 Intermediate Examples</h3>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+Intermediate Examples</h3>
 <details >
 <summary >
-<b>1D Bubble Screen</b> 🟡 <em>Intermediate</em> · <code>1D_bubblescreen</code></summary>
+<b>1D Bubble Screen</b> <em>(Intermediate)</em>, <code>1D_bubblescreen</code></summary>
 <p></p>
 <p><b>Euler-Euler ensemble-averaged bubble dynamics through shock wave.</b></p>
-<p><b>Tags:</b> 1D · Bubbles · Euler-Euler</p>
+<p><b>Tags:</b> 1D, Bubbles, Euler-Euler</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -218,18 +218,18 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
-<li><a class="el" href="#bubble-models" title="💧 Bubble Models">Bubble Models</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#bubble-models" title="Bubble Models">Bubble Models</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>2D Lagrangian Bubble Screen</b> 🟡 <em>Intermediate</em> · <code>2D_lagrange_bubblescreen</code></summary>
+<b>2D Lagrangian Bubble Screen</b> <em>(Intermediate)</em>, <code>2D_lagrange_bubblescreen</code></summary>
 <p></p>
 <p><b>Individual bubble tracking with Euler-Lagrange method.</b></p>
-<p><b>Tags:</b> 2D · Bubbles · Euler-Lagrange</p>
+<p><b>Tags:</b> 2D, Bubbles, Euler-Lagrange</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -244,19 +244,19 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
-<li><a class="el" href="#bubble-models" title="💧 Bubble Models">Bubble Models</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#bubble-models" title="Bubble Models">Bubble Models</a></li>
 <li><a class="el" href="#compat-physics-models" title="Physics Models">Viscosity</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>2D Orszag-Tang MHD Vortex</b> 🟡 <em>Intermediate</em> · <code>2D_orszag_tang</code></summary>
+<b>2D Orszag-Tang MHD Vortex</b> <em>(Intermediate)</em>, <code>2D_orszag_tang</code></summary>
 <p></p>
 <p><b>Magnetohydrodynamics test problem with complex vortex structures.</b></p>
-<p><b>Tags:</b> 2D · MHD</p>
+<p><b>Tags:</b> 2D, MHD</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -271,18 +271,18 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 <li><a class="el" href="#compat-physics-models" title="Physics Models">MHD</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>2D IBM Airfoil</b> 🟡 <em>Intermediate</em> · <code>2D_ibm_airfoil</code></summary>
+<b>2D IBM Airfoil</b> <em>(Intermediate)</em>, <code>2D_ibm_airfoil</code></summary>
 <p></p>
 <p><b>Immersed boundary method around a NACA airfoil geometry.</b></p>
-<p><b>Tags:</b> 2D · IBM · Geometry</p>
+<p><b>Tags:</b> 2D, IBM, Geometry</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -297,18 +297,18 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
-<li><a class="el" href="#compat-geometry" title="Geometry">Immersed Boundaries</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#compat-grid-and-geometry" title="Grid and Geometry">Immersed Boundaries</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>2D Viscous Shock Tube</b> 🟡 <em>Intermediate</em> · <code>2D_viscous_shock_tube</code></summary>
+<b>2D Viscous Shock Tube</b> <em>(Intermediate)</em>, <code>2D_viscous_shock_tube</code></summary>
 <p></p>
 <p><b>Shock tube with viscous effects and heat transfer.</b></p>
-<p><b>Tags:</b> 2D · Viscous · Shock</p>
+<p><b>Tags:</b> 2D, Viscous, Shock</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -323,20 +323,20 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 <li><a class="el" href="#compat-physics-models" title="Physics Models">Viscosity</a></li>
 </ul>
 <p></p>
 </details>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
-🔴 Advanced Examples</h3>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+Advanced Examples</h3>
 <details >
 <summary >
-<b>2D Phase Change Bubble</b> 🔴 <em>Advanced</em> · <code>2D_phasechange_bubble</code></summary>
+<b>2D Phase Change Bubble</b> <em>(Advanced)</em>, <code>2D_phasechange_bubble</code></summary>
 <p></p>
 <p><b>Phase change and cavitation modeling with 6-equation model.</b></p>
-<p><b>Tags:</b> 2D · Phase-change · Cavitation</p>
+<p><b>Tags:</b> 2D, Phase-change, Cavitation</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 6-Equation (<span class="tt">model_eqns = 3</span>)</li>
@@ -352,17 +352,17 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 3)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 3)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>3D Taylor-Green Vortex</b> 🔴 <em>Advanced</em> · <code>3D_TaylorGreenVortex</code></summary>
+<b>3D Taylor-Green Vortex</b> <em>(Advanced)</em>, <code>3D_TaylorGreenVortex</code></summary>
 <p></p>
 <p><b>Classic 3D turbulence benchmark with viscous dissipation.</b></p>
-<p><b>Tags:</b> 3D · Viscous · Turbulence</p>
+<p><b>Tags:</b> 3D, Viscous, Turbulence</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -377,18 +377,18 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 <li><a class="el" href="#compat-physics-models" title="Physics Models">Viscosity</a></li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>2D IGR Triple Point</b> 🔴 <em>Advanced</em> · <code>2D_IGR_triple_point</code></summary>
+<b>2D IGR Triple Point</b> <em>(Advanced)</em>, <code>2D_IGR_triple_point</code></summary>
 <p></p>
 <p><b>Triple point problem using Iterative Generalized Riemann solver.</b></p>
-<p><b>Tags:</b> 2D · IGR · Multiphase</p>
+<p><b>Tags:</b> 2D, IGR, Multiphase</p>
 <p><b>Physics Configuration:</b></p>
 <ul>
 <li><b>Model:</b> 5eq (<span class="tt">model_eqns = 5eq</span>)</li>
@@ -402,17 +402,17 @@ Case Creator Guide</h1>
 <li><b>Time stepping:</b> rk3</li>
 </ul>
 <p><b>Related Documentation:</b></p><ul>
-<li><a class="el" href="#model-equations" title="🔢 Model Equations">Model Equations (model_eqns = 5eq)</a></li>
-<li><a class="el" href="#riemann-solvers" title="⚙️ Riemann Solvers">Riemann Solvers</a></li>
+<li><a class="el" href="#model-equations" title="Model Equations">Model Equations (model_eqns = 5eq)</a></li>
+<li><a class="el" href="#riemann-solvers" title="Riemann Solvers">Riemann Solvers</a></li>
 </ul>
 <p></p>
 </details>
 <h2 class="doxsection"><a class="anchor" id="common-configuration-patterns"></a>
-🚀 Common Configuration Patterns</h2>
+Common Configuration Patterns</h2>
 <p>Start with these proven combinations:</p>
 <details  open="true">
 <summary >
-<b>💧 Multiphase Flow (Bubbles)</b></summary>
+<b>Multiphase Flow (Bubbles)</b></summary>
 <p></p>
 <div class="fragment"><div class="line"><span class="stringliteral">&#39;model_eqns&#39;</span>: 2,              <span class="comment"># 5-equation model</span></div>
 <div class="line"><span class="stringliteral">&#39;num_fluids&#39;</span>: 2,              <span class="comment"># Two-phase</span></div>
@@ -422,7 +422,7 @@ Case Creator Guide</h1>
 </div><!-- fragment --> </details>
 <details >
 <summary >
-<b>⚡ Magnetohydrodynamics (MHD)</b></summary>
+<b>Magnetohydrodynamics (MHD)</b></summary>
 <p></p>
 <div class="fragment"><div class="line"><span class="stringliteral">&#39;model_eqns&#39;</span>: 2,              <span class="comment"># 5-equation model</span></div>
 <div class="line"><span class="stringliteral">&#39;num_fluids&#39;</span>: 1,              <span class="comment"># Single component</span></div>
@@ -431,7 +431,20 @@ Case Creator Guide</h1>
 </div><!-- fragment --> </details>
 <details >
 <summary >
-<b>🌡️ Phase Change</b></summary>
+<b>Adaptive Mesh Refinement (AMR)</b></summary>
+<p></p>
+<div class="fragment"><div class="line"><span class="stringliteral">&#39;amr&#39;</span>: <span class="stringliteral">&#39;T&#39;</span>,                   <span class="comment"># Block-structured AMR</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_block_beg(1)&#39;</span>: lo,        <span class="comment"># Initial refined block, level-0 cell indices</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_block_end(1)&#39;</span>: hi,        <span class="comment"># (and (2), (3) in 2D/3D)</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_regrid_int&#39;</span>: 8,           <span class="comment"># Regrid every 8 steps (0 keeps the initial block)</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_tag_eps&#39;</span>: 0.05,           <span class="comment"># Density-gradient tagging threshold</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_buf&#39;</span>: 8,                  <span class="comment"># Padding around tagged cells</span></div>
+<div class="line"><span class="stringliteral">&#39;amr_max_level&#39;</span>: 2,            <span class="comment"># Refined levels above the base grid</span></div>
+</div><!-- fragment --><p> See <a class="el" href="case.html" title="Case Files">Case Files</a> (Adaptive Mesh Refinement) for every <span class="tt">amr_*</span> parameter and <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a> for the algorithm. </p>
+</details>
+<details >
+<summary >
+<b>Phase Change</b></summary>
 <p></p>
 <div class="fragment"><div class="line"><span class="stringliteral">&#39;model_eqns&#39;</span>: 3,              <span class="comment"># 6-equation model</span></div>
 <div class="line"><span class="stringliteral">&#39;num_fluids&#39;</span>: 2,              <span class="comment"># Two-phase</span></div>
@@ -440,14 +453,14 @@ Case Creator Guide</h1>
 </div><!-- fragment --> </details>
 <details >
 <summary >
-<b>💎 Elastic Materials</b></summary>
+<b>Elastic Materials</b></summary>
 <p></p>
 <div class="fragment"><div class="line"><span class="stringliteral">&#39;model_eqns&#39;</span>: 2,              <span class="comment"># 5-equation model</span></div>
 <div class="line"><span class="stringliteral">&#39;hypoelasticity&#39;</span>: <span class="stringliteral">&#39;T&#39;</span>,        <span class="comment"># Elastic solids</span></div>
 <div class="line"><span class="stringliteral">&#39;riemann_solver&#39;</span>: 1,          <span class="comment"># HLL</span></div>
 </div><!-- fragment --> </details>
 <h2 class="doxsection"><a class="anchor" id="feature-compatibility"></a>
-📊 Feature Compatibility</h2>
+Feature Compatibility</h2>
 <p>What works together:</p>
 <h3 class="doxsection"><a class="anchor" id="compat-physics-models"></a>
 Physics Models</h3>
@@ -455,17 +468,17 @@ Physics Models</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Requirements  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Magnetohydrodynamics (MHD)  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Magnetohydrodynamics (MHD)  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Surface Tension Model  </td><td class="markdownTableBodyNone">Specific model  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Surface Tension Model  </td><td class="markdownTableBodyNone">Specific model  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Hypoelasticity  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Hypoelasticity  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Phase Change (Relaxation)  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Phase Change (Relaxation)  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Viscosity  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Viscosity  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Acoustic Sources  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Acoustic Sources  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="compat-bubble-models"></a>
 Bubble Models</h3>
@@ -473,15 +486,15 @@ Bubble Models</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Requirements  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Euler-Euler Bubble Model  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">⚠️ Not with: Euler-Lagrange Bubble Model  </td></tr>
+<td class="markdownTableBodyNone">Euler-Euler Bubble Model  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">Not with: Euler-Lagrange Bubble Model  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Euler-Lagrange Bubble Model  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">⚠️ Not with: Euler-Euler Bubble Model  </td></tr>
+<td class="markdownTableBodyNone">Euler-Lagrange Bubble Model  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">Not with: Euler-Euler Bubble Model  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Quadrature-Based Moment Method (QBMM)  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Quadrature-Based Moment Method (QBMM)  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Polydisperse Bubble Dynamics  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Polydisperse Bubble Dynamics  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">adv_n  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">adv_n  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="compat-numerics"></a>
 Numerics</h3>
@@ -489,24 +502,26 @@ Numerics</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Requirements  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Riemann Solver  </td><td class="markdownTableBodyNone">Specific model  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Riemann Solver  </td><td class="markdownTableBodyNone">Specific model  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">WENO Order  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">WENO Order  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">MUSCL Order  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">MUSCL Order  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="compat-geometry"></a>
-Geometry</h3>
+<h3 class="doxsection"><a class="anchor" id="compat-grid-and-geometry"></a>
+Grid and Geometry</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Feature  </th><th class="markdownTableHeadNone">Requirements  </th><th class="markdownTableHeadNone">Notes  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Immersed Boundaries  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Immersed Boundaries  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Cylindrical Coordinates  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">✓ General use  </td></tr>
+<td class="markdownTableBodyNone">Cylindrical Coordinates  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Adaptive Mesh Refinement (AMR)  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">General use  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="model-equations"></a>
-🔢 Model Equations</h2>
+Model Equations</h2>
 <p>Choose your governing equations:</p>
 <details >
 <summary >
@@ -541,12 +556,12 @@ Geometry</h3>
 </ul>
 </details>
 <h2 class="doxsection"><a class="anchor" id="riemann-solvers"></a>
-⚙️ Riemann Solvers</h2>
+Riemann Solvers</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Solver  </th><th class="markdownTableHeadNone"><span class="tt">riemann_solver</span>  </th><th class="markdownTableHeadNone">Best For  </th><th class="markdownTableHeadNone">Requirements  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>HLL</b>  </td><td class="markdownTableBodyNone"><span class="tt">1</span>  </td><td class="markdownTableBodyNone">MHD, elastic materials  </td><td class="markdownTableBodyNone">—  </td></tr>
+<td class="markdownTableBodyNone"><b>HLL</b>  </td><td class="markdownTableBodyNone"><span class="tt">1</span>  </td><td class="markdownTableBodyNone">MHD, elastic materials  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>HLLC</b>  </td><td class="markdownTableBodyNone"><span class="tt">2</span>  </td><td class="markdownTableBodyNone">Bubbles, phase change, multiphase  </td><td class="markdownTableBodyNone"><span class="tt">avg_state=2</span> for bubbles  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -555,7 +570,7 @@ Geometry</h3>
 <td class="markdownTableBodyNone"><b>Lax-Friedrichs</b>  </td><td class="markdownTableBodyNone"><span class="tt">5</span>  </td><td class="markdownTableBodyNone">Robust fallback  </td><td class="markdownTableBodyNone">Not with cylindrical+viscous  </td></tr>
 </table>
 <h2 class="doxsection"><a class="anchor" id="bubble-models"></a>
-💧 Bubble Models</h2>
+Bubble Models</h2>
 <details >
 <summary >
 <b>Euler-Euler (<span class="tt">bubbles_euler</span>)</b></summary>
@@ -583,12 +598,41 @@ Geometry</h3>
 </ul>
 <p><b>Note:</b> Tracks individual bubbles </p>
 </details>
+<h2 class="doxsection"><a class="anchor" id="amr-constraints"></a>
+Adaptive Mesh Refinement</h2>
+<p>Parameters: <a class="el" href="case.html" title="Case Files">Case Files</a> (Adaptive Mesh Refinement); algorithm and validation: <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
+<p><b>Requirements:</b></p>
+<ul>
+<li>amr requires Cartesian coordinates (cyl_coord = F)</li>
+<li>amr requires a uniform grid (no stretching)</li>
+<li>amr requires model_eqns = 2 (5-equation) or 3 (6-equation)</li>
+<li>amr requires time_stepper = 1, 2 or 3 (SSP-RK)</li>
+<li>amr with bubbles_euler requires amr_prolong = 1 (not yet validated)</li>
+<li>amr with bubbles_euler requires num_fluids = 1 (not yet validated)</li>
+<li>amr with bubbles_euler requires polytropic = T (not yet validated)</li>
+<li>amr with num_fluids &gt; 1 requires mpp_lim (its volume-fraction clamp+renormalize maintains coarse/fine alpha consistency); Lagrangian bubbles are exempt (their alphas sum to the local liquid fraction)</li>
+</ul>
+<p><b>Not supported:</b></p>
+<ul>
+<li>amr is incompatible with bc_x%beg = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with bc_x%end = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with bc_y%beg = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with bc_y%end = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with bc_z%beg = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with bc_z%end = -4 under null_weights (block-face WENO weight edits)</li>
+<li>amr is incompatible with qbmm = T</li>
+<li>amr with bubbles_euler does not support adap_dt (it advances the bubbles on level 0 only)</li>
+<li>amr with bubbles_euler does not support ib (not yet validated)</li>
+<li>amr with ib does not support ib_heat_wrt (not yet validated)</li>
+<li>amr with ib does not support ib_surface_wrt (not yet validated)</li>
+<li>amr with ib does not support patch_ib thermal_layer (not yet validated)</li>
+</ul>
 <h2 class="doxsection"><a class="anchor" id="quick-parameter-reference"></a>
-📖 Quick Parameter Reference</h2>
+Quick Parameter Reference</h2>
 <p>Key parameters and their constraints:</p>
 <details >
 <summary >
-<b>R0ref</b> (<span class="tt">R0ref</span>)</summary>
+<b><span class="tt">R0ref</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -606,7 +650,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>avg_state</b> (<span class="tt">avg_state</span>)</summary>
+<b><span class="tt">avg_state</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = Roe, <span class="tt">2</span> = arithmetic</li>
@@ -623,7 +667,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>bf_x</b> (<span class="tt">bf_x</span>)</summary>
+<b><span class="tt">bf_x</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">k_x</span>, <span class="tt">w_x</span>, <span class="tt">p_x</span>, <span class="tt">g_x</span></li>
@@ -637,7 +681,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>bf_y</b> (<span class="tt">bf_y</span>)</summary>
+<b><span class="tt">bf_y</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">k_y</span>, <span class="tt">w_y</span>, <span class="tt">p_y</span>, <span class="tt">g_y</span></li>
@@ -651,7 +695,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>bf_z</b> (<span class="tt">bf_z</span>)</summary>
+<b><span class="tt">bf_z</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">k_z</span>, <span class="tt">w_z</span>, <span class="tt">p_z</span>, <span class="tt">g_z</span></li>
@@ -665,7 +709,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>bubble_model</b> (<span class="tt">bubble_model</span>)</summary>
+<b><span class="tt">bubble_model</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">0</span> = Particle, <span class="tt">1</span> = Gilmore, <span class="tt">2</span> = Keller-Miksis, <span class="tt">3</span> = Rayleigh-Plesset</li>
@@ -694,16 +738,16 @@ Geometry</h3>
 <li>ib_mass_relax is not supported with bubbles</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
-<li>patch_icpp(istr)r0 must be positive (got r0)</li>
+<li>patch_icpp(istr)%r0 must be positive</li>
 </ul>
 <p><b>Warnings</b> (non-fatal):</p><ul>
-<li>⚠️ mpp_lim clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see mpp_lim in <a class="el" href="case_8md.html">docs/documentation/case.md</a>)</li>
+<li>Warning: mpp_lim clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see mpp_lim in <a class="el" href="case.html" title="Case Files">Case Files</a>)</li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>cfl_adap_dt</b> (<span class="tt">cfl_adap_dt</span>)</summary>
+<b><span class="tt">cfl_adap_dt</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, recommends: <span class="tt">cfl_target</span></li>
@@ -721,7 +765,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>cfl_dt</b> (<span class="tt">cfl_dt</span>)</summary>
+<b><span class="tt">cfl_dt</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, recommends: <span class="tt">cfl_target</span></li>
@@ -730,7 +774,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>cfl_target</b> (<span class="tt">cfl_target</span>)</summary>
+<b><span class="tt">cfl_target</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -739,7 +783,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>chemistry</b> (<span class="tt">chemistry</span>)</summary>
+<b><span class="tt">chemistry</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">cantera_file</span></li>
@@ -747,7 +791,7 @@ Geometry</h3>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>ib_surface_wrt requires ib and chemistry</li>
 <li>ib_heat_wrt requires ib and chemistry</li>
-<li>patch_ib(i)thermal_bc = thermal_bc requires chemistry = T</li>
+<li>patch_ib(i)%thermal_bc = ... requires chemistry = T</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>face_bound = 2 does not support chemistry (use face_bound = 1 with chemistry)</li>
@@ -755,28 +799,28 @@ Geometry</h3>
 <li>riemann_hypo_ADC does not support bubbles, surface tension, chemistry, or continuum damage (the ADC HLL blend omits their flux components)</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
-<li>patch_ib(i)Twall must be positive when thermal_bc = 1</li>
-<li>ppmu_ref(fluid) must be positive for QS drag in an inviscid case</li>
+<li>patch_ib(i)%Twall must be positive when thermal_bc = 1</li>
+<li>particle_params%mu_ref(fluid) must be positive for QS drag in an inviscid case</li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>collision_model</b> (<span class="tt">collision_model</span>)</summary>
+<b><span class="tt">collision_model</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When set, requires: <span class="tt">coefficient_of_restitution</span>, <span class="tt">collision_time</span></li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>ib_friction_slip_eps requires collision_model &gt; 0</li>
-<li>collision_model requires ib = T or particle_paramscoupling = four_way</li>
-<li>ppcoupling = four_way adds particle collisions: it requires ppvel_model = 2 and collision_model &gt; 0</li>
+<li>collision_model requires ib = T or particle_params%coupling = four_way</li>
+<li>particle_params%coupling = four_way adds particle collisions: it requires particle_params%vel_model = 2 and collision_model &gt; 0</li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>collision_temporal_resolution</b> (<span class="tt">collision_temporal_resolution</span>)</summary>
+<b><span class="tt">collision_temporal_resolution</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -788,7 +832,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>dt</b> (<span class="tt">dt</span>)</summary>
+<b><span class="tt">dt</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -800,7 +844,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>face_bound</b> (<span class="tt">face_bound</span>)</summary>
+<b><span class="tt">face_bound</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">0</span> = off, <span class="tt">1</span> = positivity bound on face states, <span class="tt">2</span> = Zhang-Shu positivity bound on face states, 5- and 6-equation models</li>
@@ -811,14 +855,15 @@ Geometry</h3>
 <li>face_bound = 2 requires stiffened-gas fluids: its bounds are linear in the volume fractions</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
-<li>face_bound = 2 does not support chemistry (use face_bound = 1 with chemistry)</li>
-<li>face_bound = 2 does not support flag</li>
+<li>face_bound = 2 does not support bubbles_euler</li>
+<li>face_bound = 2 does not support mhd</li>
+<li>face_bound = 2 does not support hypoelasticity</li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>fluid_pp(1)eos</b> (<span class="tt">fluid_pp(1)eos</span>)</summary>
+<b><span class="tt">fluid_pp(1)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -827,7 +872,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(10)eos</b> (<span class="tt">fluid_pp(10)eos</span>)</summary>
+<b><span class="tt">fluid_pp(2)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -836,7 +881,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(2)eos</b> (<span class="tt">fluid_pp(2)eos</span>)</summary>
+<b><span class="tt">fluid_pp(3)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -845,7 +890,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(3)eos</b> (<span class="tt">fluid_pp(3)eos</span>)</summary>
+<b><span class="tt">fluid_pp(4)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -854,7 +899,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(4)eos</b> (<span class="tt">fluid_pp(4)eos</span>)</summary>
+<b><span class="tt">fluid_pp(5)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -863,7 +908,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(5)eos</b> (<span class="tt">fluid_pp(5)eos</span>)</summary>
+<b><span class="tt">fluid_pp(6)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -872,7 +917,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(6)eos</b> (<span class="tt">fluid_pp(6)eos</span>)</summary>
+<b><span class="tt">fluid_pp(7)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -881,7 +926,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(7)eos</b> (<span class="tt">fluid_pp(7)eos</span>)</summary>
+<b><span class="tt">fluid_pp(8)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -890,7 +935,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(8)eos</b> (<span class="tt">fluid_pp(8)eos</span>)</summary>
+<b><span class="tt">fluid_pp(9)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -899,7 +944,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>fluid_pp(9)eos</b> (<span class="tt">fluid_pp(9)eos</span>)</summary>
+<b><span class="tt">fluid_pp(10)%eos</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = stiffened-gas, <span class="tt">2</span> = ideal-gas, <span class="tt">3</span> = Mie-Gruneisen, <span class="tt">4</span> = JWL, <span class="tt">5</span> = Vinet</li>
@@ -908,7 +953,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>format</b> (<span class="tt">format</span>)</summary>
+<b><span class="tt">format</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = Silo, <span class="tt">2</span> = binary</li>
@@ -923,7 +968,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>hll_u_interface</b> (<span class="tt">hll_u_interface</span>)</summary>
+<b><span class="tt">hll_u_interface</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires <span class="tt">riemann_solver</span> = <span class="tt">1</span> (HLL)</li>
@@ -941,7 +986,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>hypo_hll_interface_rhs</b> (<span class="tt">hypo_hll_interface_rhs</span>)</summary>
+<b><span class="tt">hypo_hll_interface_rhs</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">hypoelasticity</span></li>
@@ -967,8 +1012,8 @@ Geometry</h3>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>ib_heat_wrt with a moving immersed boundary is not supported with amr</li>
-<li>amr with bubbles_euler does not support ib (not yet validated)</li>
-<li>amr with ib does not support patch_ib thermal_layer (not yet validated)</li>
+<li>amr with ib does not support ib_surface_wrt (not yet validated)</li>
+<li>amr with ib does not support ib_heat_wrt (not yet validated)</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
 <li>num_ibs must be &gt;= 1 when ib is enabled (or specify at least one particle_cloud with num_particles &gt; 0)</li>
@@ -978,7 +1023,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>ib_ip_interp</b> (<span class="tt">ib_ip_interp</span>)</summary>
+<b><span class="tt">ib_ip_interp</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = inverse-distance weights, 2x2(x2) cells, <span class="tt">2</span> = triangular-shaped-cloud weights, 3x3(x3) cells (default)</li>
@@ -990,7 +1035,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>ib_mass_relax</b> (<span class="tt">ib_mass_relax</span>)</summary>
+<b><span class="tt">ib_mass_relax</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: -1</li>
@@ -1009,7 +1054,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>ib_neighborhood_radius</b> (<span class="tt">ib_neighborhood_radius</span>)</summary>
+<b><span class="tt">ib_neighborhood_radius</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1018,7 +1063,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>ib_wall_order</b> (<span class="tt">ib_wall_order</span>)</summary>
+<b><span class="tt">ib_wall_order</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = wall-value ghost fill, <span class="tt">2</span> = two-probe quadratic wall-normal ghost velocity at no-slip walls (default)</li>
@@ -1030,7 +1075,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>int_comp</b> (<span class="tt">int_comp</span>)</summary>
+<b><span class="tt">int_comp</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">0</span> = off, <span class="tt">1</span> = THINC, <span class="tt">2</span> = MTHINC</li>
@@ -1046,7 +1091,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>lag_paramscoupling</b> (<span class="tt">lag_paramscoupling</span>)</summary>
+<b><span class="tt">lag_params%coupling</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = one-way, <span class="tt">2</span> = two-way, <span class="tt">4</span> = four-way</li>
@@ -1055,18 +1100,18 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>m</b> (<span class="tt">m</span>)</summary>
+<b><span class="tt">m</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
-<li>x_domainbeg must be set when m &gt; 0</li>
-<li>x_domainend must be set when m &gt; 0</li>
+<li>x_domain%beg must be set when m &gt; 0</li>
+<li>x_domain%end must be set when m &gt; 0</li>
 <li>down sample requires m divisible by 3</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
-<li>m must be at least param_name - 1 (= order - 1)</li>
+<li>m must be at least param_name - 1</li>
 <li>m must be positive</li>
 </ul>
 <p></p>
@@ -1099,7 +1144,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>muscl_eps</b> (<span class="tt">muscl_eps</span>)</summary>
+<b><span class="tt">muscl_eps</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1111,7 +1156,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>muscl_lim</b> (<span class="tt">muscl_lim</span>)</summary>
+<b><span class="tt">muscl_lim</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">0</span> = unlimited, <span class="tt">1</span> = minmod, <span class="tt">2</span> = MC, <span class="tt">3</span> = Van Albada, <span class="tt">4</span> = Van Leer, <span class="tt">5</span> = SUPERBEE</li>
@@ -1132,7 +1177,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>n</b> (<span class="tt">n</span>)</summary>
+<b><span class="tt">n</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1154,7 +1199,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>nb</b> (<span class="tt">nb</span>)</summary>
+<b><span class="tt">nb</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1184,7 +1229,7 @@ Geometry</h3>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>num_fluids is not supported for model_eqns = 1</li>
 <li>num_fluids = 1 does not support mpp_lim</li>
-<li>igr does not support fluid_pp(i)qv (heat of formation); it is discarded</li>
+<li>igr does not support fluid_pp(i)%qv (heat of formation); it is discarded</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
 <li>num_fluids must be positive</li>
@@ -1194,7 +1239,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>num_ibs</b> (<span class="tt">num_ibs</span>)</summary>
+<b><span class="tt">num_ibs</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1207,7 +1252,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>num_local_ibs_max</b> (<span class="tt">num_local_ibs_max</span>)</summary>
+<b><span class="tt">num_local_ibs_max</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1219,7 +1264,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>num_patches</b> (<span class="tt">num_patches</span>)</summary>
+<b><span class="tt">num_patches</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1233,7 +1278,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>num_probes</b> (<span class="tt">num_probes</span>)</summary>
+<b><span class="tt">num_probes</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1242,7 +1287,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>num_source</b> (<span class="tt">num_source</span>)</summary>
+<b><span class="tt">num_source</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1257,15 +1302,15 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>p</b> (<span class="tt">p</span>)</summary>
+<b><span class="tt">p</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
-<li>patch_ib(i)kin_model requires a 3D case (p &gt; 0)</li>
-<li>particle_cloud(i)periodic requires positive box lengths in each active dimension</li>
-<li>z_domainbeg must be set when p &gt; 0</li>
+<li>patch_ib(i)%kin_model requires a 3D case (p &gt; 0)</li>
+<li>particle_cloud(i)%periodic requires positive box lengths in each active dimension</li>
+<li>z_domain%beg must be set when p &gt; 0</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>6-equation model (model_eqns = 3) does not support cylindrical coordinates (cyl_coord = T and p != 0)</li>
@@ -1280,7 +1325,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>particle_paramscoupling</b> (<span class="tt">particle_paramscoupling</span>)</summary>
+<b><span class="tt">particle_params%coupling</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = one-way, <span class="tt">2</span> = two-way, <span class="tt">4</span> = four-way</li>
@@ -1307,13 +1352,13 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>precision</b> (<span class="tt">precision</span>)</summary>
+<b><span class="tt">precision</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = single, <span class="tt">2</span> = double</li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
-<li>precision = 2 (double output) requires MFC built without &ndash;single</li>
+<li>precision = 2 (double output) requires MFC built without <span class="tt">--single</span></li>
 <li>output_partial_domain requires precision = 2</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
@@ -1323,7 +1368,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>probe_wrt</b> (<span class="tt">probe_wrt</span>)</summary>
+<b><span class="tt">probe_wrt</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">num_probes</span>, <span class="tt">fd_order</span></li>
@@ -1352,7 +1397,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>ramp_ratio</b> (<span class="tt">ramp_ratio</span>)</summary>
+<b><span class="tt">ramp_ratio</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1364,7 +1409,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>recon_type</b> (<span class="tt">recon_type</span>)</summary>
+<b><span class="tt">recon_type</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = WENO, <span class="tt">2</span> = MUSCL</li>
@@ -1376,7 +1421,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>relativity</b> (<span class="tt">relativity</span>)</summary>
+<b><span class="tt">relativity</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">mhd</span></li>
@@ -1391,7 +1436,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>riemann_hypo_ADC</b> (<span class="tt">riemann_hypo_ADC</span>)</summary>
+<b><span class="tt">riemann_hypo_ADC</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">hypoelasticity</span></li>
@@ -1433,7 +1478,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>schlieren_wrt</b> (<span class="tt">schlieren_wrt</span>)</summary>
+<b><span class="tt">schlieren_wrt</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">fd_order</span></li>
@@ -1450,7 +1495,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>sigma</b> (<span class="tt">sigma</span>)</summary>
+<b><span class="tt">sigma</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1465,7 +1510,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>stretch_x</b> (<span class="tt">stretch_x</span>)</summary>
+<b><span class="tt">stretch_x</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">a_x</span>, <span class="tt">x_a</span>, <span class="tt">x_b</span></li>
@@ -1485,7 +1530,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>stretch_y</b> (<span class="tt">stretch_y</span>)</summary>
+<b><span class="tt">stretch_y</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">a_y</span>, <span class="tt">y_a</span>, <span class="tt">y_b</span></li>
@@ -1505,7 +1550,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>stretch_z</b> (<span class="tt">stretch_z</span>)</summary>
+<b><span class="tt">stretch_z</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">a_z</span>, <span class="tt">z_a</span>, <span class="tt">z_b</span></li>
@@ -1547,7 +1592,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>t_save</b> (<span class="tt">t_save</span>)</summary>
+<b><span class="tt">t_save</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1560,7 +1605,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>t_step_print</b> (<span class="tt">t_step_print</span>)</summary>
+<b><span class="tt">t_step_print</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1569,7 +1614,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>t_step_save</b> (<span class="tt">t_step_save</span>)</summary>
+<b><span class="tt">t_step_save</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 1</li>
@@ -1582,7 +1627,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>t_stop</b> (<span class="tt">t_stop</span>)</summary>
+<b><span class="tt">t_stop</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1595,7 +1640,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>teno</b> (<span class="tt">teno</span>)</summary>
+<b><span class="tt">teno</span></b></summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
 <li>When enabled, requires: <span class="tt">teno_CT</span></li>
@@ -1611,7 +1656,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>time_stepper</b> (<span class="tt">time_stepper</span>)</summary>
+<b><span class="tt">time_stepper</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = RK1 (Forward Euler), <span class="tt">2</span> = RK2, <span class="tt">3</span> = RK3 (SSP)</li>
@@ -1631,25 +1676,25 @@ Geometry</h3>
 <b>Viscosity</b> (<span class="tt">viscous</span>)</summary>
 <p></p>
 <p><b>Dependencies:</b></p><ul>
-<li>When enabled, recommends: <span class="tt">fluid_pp(1)Re(1)</span></li>
+<li>When enabled, recommends: <span class="tt">fluid_pp(1)%Re(1)</span></li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>ib_visc_compact requires ib and viscous</li>
 <li>weno_Re_flux requires viscous to be enabled</li>
-<li>fluid_pp(i)non_newtonian requires viscous = T</li>
+<li>fluid_pp(i)%non_newtonian requires viscous = T</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>HLLD hypoelasticity does not support viscous effects (the dual-pass omits the viscous source term)</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
-<li>ppmu_ref(fluid) must be positive for QS drag in an inviscid case</li>
-<li>ppsuth(fluid) must be positive if given</li>
+<li>particle_params%mu_ref(fluid) must be positive for QS drag in an inviscid case</li>
+<li>particle_params%suth(fluid) must be positive if given</li>
 </ul>
 <p></p>
 </details>
 <details >
 <summary >
-<b>wave_speeds</b> (<span class="tt">wave_speeds</span>)</summary>
+<b><span class="tt">wave_speeds</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Choices: <span class="tt">1</span> = direct, <span class="tt">2</span> = pressure</li>
@@ -1669,7 +1714,7 @@ Geometry</h3>
 </details>
 <details >
 <summary >
-<b>weno_eps</b> (<span class="tt">weno_eps</span>)</summary>
+<b><span class="tt">weno_eps</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
 <li>Min: 0</li>
@@ -1690,14 +1735,14 @@ Geometry</h3>
 <li>Choices: <span class="tt">0</span> = MUSCL mode, <span class="tt">1</span> = 1st order, <span class="tt">3</span> = WENO3, <span class="tt">5</span> = WENO5, <span class="tt">7</span> = WENO7</li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
-<li>recon_type = 2 (MUSCL) requires weno_order unset or 0, but got weno_order</li>
+<li>recon_type = 2 (MUSCL) requires weno_order unset or 0</li>
 <li>weno_order != 1 requires weno_eps to be set. A typical value is 1e-6</li>
 <li>wenoz at 7th order requires wenoz_q to be set (should be 2, 3, or 4)</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>mapped_weno is not compatible with weno_order = 1</li>
 <li>wenoz is not compatible with weno_order = 1</li>
-<li>weno_order = 1 without weno_avg does not support fluid_pp(i)Re(j)</li>
+<li>weno_order = 1 without weno_avg does not support fluid_pp(i)%Re(j)</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
 <li>weno_order must be 1, 3, 5, or 7</li>
@@ -1705,27 +1750,27 @@ Geometry</h3>
 <p></p>
 </details>
 <h2 class="doxsection"><a class="anchor" id="physics-warnings"></a>
-⚠️ Physics Warnings</h2>
-<p>These checks are <b>non-fatal</b> — they print a yellow warning but do not abort the run. They catch common mistakes in initial conditions and EOS parameters.</p>
+Physics Warnings</h2>
+<p>These checks are <b>non-fatal</b>: they print a yellow warning but do not abort the run. They catch common mistakes in initial conditions and EOS parameters.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Check  </th><th class="markdownTableHeadNone">Stage  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Alpha-Rho Consistency</b>  </td><td class="markdownTableBodyNone">pre_process  </td><td class="markdownTableBodyNone">patch_icpp(i): alpha(j) = 0 but alpha_rho(j) = alpha_rho (density in absent phase); patch_icpp(i): alpha(j) = alpha but alpha_rho(j) = 0 (present phase has zero density)  </td></tr>
+<td class="markdownTableBodyNone"><b>Alpha-Rho Consistency</b>  </td><td class="markdownTableBodyNone">pre_process  </td><td class="markdownTableBodyNone">patch_icpp(i): alpha(j) = 0 but alpha_rho(j) = ... (density in absent phase); patch_icpp(i): alpha(j) = ... but alpha_rho(j) = 0 (present phase has zero density)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>Amr</b>  </td><td class="markdownTableBodyNone">simulation  </td><td class="markdownTableBodyNone">amr_buf &lt; amr_regrid_int: at CFL near 1 a feature can outrun the tag buffer between regrids  </td></tr>
+<td class="markdownTableBodyNone"><b>Adaptive Mesh Refinement (AMR)</b>  </td><td class="markdownTableBodyNone">simulation  </td><td class="markdownTableBodyNone">amr_buf &lt; amr_regrid_int: at CFL near 1 a feature can outrun the tag buffer between regrids  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Bubbles Euler</b>  </td><td class="markdownTableBodyNone">common, post_process, pre_process, simulation  </td><td class="markdownTableBodyNone">patch_icpp(i)alpha(void_idx) = alpha is not a dilute void fraction; the Ensemble-Averaged Bubble Model is an O(alpha) expansion and is not recommended above DILUTE_VOID_FRACTION_MAX  </td></tr>
+<td class="markdownTableBodyNone"><b>Euler-Euler Bubble Model</b>  </td><td class="markdownTableBodyNone">common, post_process, pre_process, simulation  </td><td class="markdownTableBodyNone">patch_icpp(i)%alpha(void_idx) = ... is not a dilute void fraction; the Ensemble-Averaged Bubble Model is an O(alpha) expansion and is not recommended above DILUTE_VOID_FRACTION_MAX  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>EOS Parameter Sanity</b>  </td><td class="markdownTableBodyNone">common, post_process, pre_process, simulation  </td><td class="markdownTableBodyNone">fluid_pp(i)gamma = gamma implies physical gamma = physical_gamma (unusually high). MFC uses the transformed parameter Gamma = 1/(gamma-1); fluid_pp(i)gamma = gamma implies physical gamma = physical_gamma (very close to 1). Did you enter the physical gamma instead of 1/(gamma-1)?  </td></tr>
+<td class="markdownTableBodyNone"><b>EOS Parameter Sanity</b>  </td><td class="markdownTableBodyNone">common, post_process, pre_process, simulation  </td><td class="markdownTableBodyNone">fluid_pp(i)%gamma = ... implies physical gamma = ... (unusually high). MFC uses the transformed parameter Gamma = 1/(gamma-1); fluid_pp(i)%gamma = ... implies physical gamma = ... (very close to 1). Did you enter the physical gamma instead of 1/(gamma-1)?  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Mpp Lim</b>  </td><td class="markdownTableBodyNone">simulation  </td><td class="markdownTableBodyNone">mpp_lim clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see mpp_lim in <a class="el" href="case_8md.html">docs/documentation/case.md</a>)  </td></tr>
+<td class="markdownTableBodyNone"><b>Volume-Fraction Clipping (mpp_lim)</b>  </td><td class="markdownTableBodyNone">simulation  </td><td class="markdownTableBodyNone">mpp_lim clips volume fractions to [0, 1] where the mixture equation of state is formed, which breaks pressure equilibrium at material interfaces; use it only if the case fails without it (see mpp_lim in <a class="el" href="case.html" title="Case Files">Case Files</a>)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>Volume Fraction Sum</b>  </td><td class="markdownTableBodyNone">pre_process  </td><td class="markdownTableBodyNone">patch_icpp(i): volume fractions sum to alpha_sum, expected 1.0  </td></tr>
+<td class="markdownTableBodyNone"><b>Volume Fraction Sum</b>  </td><td class="markdownTableBodyNone">pre_process  </td><td class="markdownTableBodyNone">patch_icpp(i): volume fractions sum to ..., expected 1.0  </td></tr>
 </table>
 <hr  />
-<p>💡 <b>Tip:</b> If you encounter a validation error, check the relevant section above or review <a href="https://github.com/MFlowCode/MFC/blob/master/toolchain/mfc/case_validator.py"><span class="tt">case_validator.py</span></a> for complete validation logic.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-29</div> </div></div><!-- contents -->
+<p><b>Tip:</b> If you encounter a validation error, check the relevant section above or review <a href="https://github.com/MFlowCode/MFC/blob/master/toolchain/mfc/case_validator.py"><span class="tt">case_validator.py</span></a> for complete validation logic.</p>
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

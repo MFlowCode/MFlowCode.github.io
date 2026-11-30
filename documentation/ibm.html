@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Immersed Boundaries</title>
-<meta name="description" content="Immersed Boundaries — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Immersed Boundaries - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,8 @@ $(function(){initNavTree('ibm.html','',''); });
   <div class="headertitle"><div class="title">Immersed Boundaries </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md552"></a>
-Immersed Boundaries</h1>
-<p>This page is a map of the immersed-boundary (IB) options. The parameters and their constraints are in <a class="el" href="case.html#sec-immersed-boundary-patches" title="4. Immersed Boundary Patches">Immersed Boundary Patches</a> of the case-file documentation; this page only says which option does what and where it is checked. Enable the model with <span class="tt">ib = T</span> and <span class="tt">num_ibs</span>; each body is a <span class="tt">patch_ib(i)</span> entry whose geometry is listed in <a class="el" href="case.html#immersed-boundary-patch-types" title="Immersed Boundary Patch Types">Immersed Boundary Patch Types</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
+<div class="textblock"><p>This page is a map of the immersed-boundary (IB) options. The parameters and their constraints are in <a class="el" href="case.html#sec-immersed-boundary-patches" title="4. Immersed Boundary Patches">Immersed Boundary Patches</a> of the case-file documentation. This page only says which option does what and where it is checked. Enable the model with <span class="tt">ib = T</span> and <span class="tt">num_ibs</span>. Each body is a <span class="tt">patch_ib(i)</span> entry whose geometry is listed in <a class="el" href="case.html#immersed-boundary-patch-types" title="Immersed Boundary Patch Types">Immersed Boundary Patch Types</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md567"></a>
 Motion</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -177,7 +177,7 @@ Motion</h2>
 <td class="markdownTableBodyLeft"><span class="tt">ib_friction_slip_eps</span>  </td><td class="markdownTableBodyLeft">regularises the friction direction at small slip speed, so contacts split across MPI ranks agree with a single rank  </td></tr>
 </table>
 <p>Moving-body kinematics and the restitution of a wall collision are checked in <a class="el" href="validation_moving_kinematics.html" title="Moving-Body Kinematics and Wall Collisions">Moving-Body Kinematics and Wall Collisions</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md554"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md568"></a>
 Wall treatment</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -195,14 +195,14 @@ Wall treatment</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"><span class="tt">ib_mass_relax</span>  </td><td class="markdownTableBodyLeft">returns the spurious gas mass of a body over about N steps; the default resolves at start-up (see the parameter entry)  </td></tr>
 </table>
-<p><span class="tt">ib_ip_interp = 2</span> and <span class="tt">ib_wall_order = 2</span> are the defaults (both resolve to 1 with <span class="tt">ib_second_order_vel</span>); set them to 1 for the earlier behaviour. <span class="tt">weno_Re_flux_compact</span> is on by default, and so is <span class="tt">ib_visc_compact</span> with <span class="tt">weno_Re_flux</span> (set it to F for the earlier gradient). <span class="tt">ib_mass_relax</span> resolves at start-up from whether a body moves. The other options default to off. Drag and Nusselt number of a cylinder: <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>. Interpolation against an exact conduction solution: <a class="el" href="validation_tsc_annulus.html" title="Isothermal Conduction Annulus: Image-Point Interpolation">Isothermal Conduction Annulus: Image-Point Interpolation</a>. Slip walls (mass budget, exact vortex, known failures): <a class="el" href="validation_slip_walls.html" title="Slip Immersed Walls">Slip Immersed Walls</a>. Lumped cooling and the wall conduction column: <a class="el" href="validation_wall_thermal.html" title="Solid-Wall Thermal Models">Solid-Wall Thermal Models</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md555"></a>
+<p><span class="tt">ib_ip_interp = 2</span> and <span class="tt">ib_wall_order = 2</span> are the defaults (both resolve to 1 with <span class="tt">ib_second_order_vel</span>). Set them to 1 for the earlier behaviour. <span class="tt">weno_Re_flux_compact</span> is on by default, as is <span class="tt">ib_visc_compact</span> with <span class="tt">weno_Re_flux</span> (set it to F for the earlier gradient). <span class="tt">ib_mass_relax</span> resolves at start-up from whether a body moves. The other options default to off. Drag and Nusselt number of a cylinder: <a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>. Interpolation compared with an exact conduction solution: <a class="el" href="validation_tsc_annulus.html" title="Isothermal Conduction Annulus: Image-Point Interpolation">Isothermal Conduction Annulus: Image-Point Interpolation</a>. Slip walls (mass budget, exact vortex, known failures): <a class="el" href="validation_slip_walls.html" title="Slip Immersed Walls">Slip Immersed Walls</a>. Lumped cooling and the wall conduction column: <a class="el" href="validation_wall_thermal.html" title="Solid-Wall Thermal Models">Solid-Wall Thermal Models</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md569"></a>
 Heat transfer and chemistry</h2>
 <p><span class="tt">thermal_bc</span> selects the wall condition: zero-gradient (0), prescribed <span class="tt">Twall</span> (1), reacting-surface energy balance (2), lumped solid with an evolving temperature (3). <span class="tt">wall_column</span> adds a sub-grid conduction column to a fixed isothermal circle or sphere, and <span class="tt">ib_flux_wall</span> sets the face fluxes of a reacting wall from its surface solve. Examples: <span class="tt">examples/2D_ibm_lumped_wall</span>, <span class="tt">examples/2D_ibm_wall_mass_budget</span>, <span class="tt">examples/2D_ibm_conduction_annulus</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md556"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md570"></a>
 Output and restart</h2>
 <ul>
-<li><span class="tt">ib_force_wrt</span> writes <span class="tt">ib_forces.dat</span> (<a class="el" href="case.html#sec-ib-force-history" title="Immersed-boundary force history">force history</a>); <span class="tt">ib_heat_wrt</span> writes <span class="tt">ib_heat.dat</span> (<a class="el" href="case.html#sec-ib-heat-history" title="Immersed-boundary heat history">heat history</a>); <span class="tt">ib_surface_wrt</span> writes surface-point records for a chemistry run.</li>
+<li><span class="tt">ib_force_wrt</span> writes <span class="tt">ib_forces.dat</span> (<a class="el" href="case.html#sec-ib-force-history" title="Immersed-boundary force history">force history</a>), <span class="tt">ib_heat_wrt</span> writes <span class="tt">ib_heat.dat</span> (<a class="el" href="case.html#sec-ib-heat-history" title="Immersed-boundary heat history">heat history</a>) and <span class="tt">ib_surface_wrt</span> writes surface-point records for a chemistry run.</li>
 <li><span class="tt">ib_state_wrt</span> writes the IB state as a point mesh in post-processing.</li>
 <li>The IB state is saved under <span class="tt">restart_data/</span> (<span class="tt">ib_state_*.dat</span>; the conduction temperature of ghost points in <span class="tt">ib_tcond_&lt;step&gt;.dat</span>).</li>
 </ul>

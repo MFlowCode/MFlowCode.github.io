@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: CLI Reference</title>
-<meta name="description" content="CLI Reference — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="CLI Reference - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,16 +159,14 @@ $(function(){initNavTree('cli-reference.html','',''); });
   <div class="headertitle"><div class="title">CLI Reference </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
-CLI Reference</h1>
-<blockquote class="doxtable">
+<div class="textblock"><blockquote class="doxtable">
 <p><b>Auto-generated</b> from <span class="tt">toolchain/mfc/cli/commands.py</span></p>
 <p>Regenerate with: <span class="tt">./mfc.sh generate</span> </p>
 </blockquote>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Overview</h2>
 <p>Welcome to the MFC master script. This tool automates and manages building, testing, running, and cleaning of MFC in various configurations on all supported platforms. The README documents this tool and its various commands in more detail. To get started, run <span class="tt">./mfc.sh build -h</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Quick Reference</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -214,9 +214,9 @@ Quick Reference</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="#count_diff" title="count_diff"><code>count_diff</code></a>  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">Compare LOC between two MFC source trees.  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>fp-stability</code>  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">Run floating-point stability tests using Verrou.  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#fp-stability" title="fp-stability"><code>fp-stability</code></a>  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">Run floating-point stability tests using Verrou.  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Commands</h2>
 <h3 class="doxsection"><a class="anchor" id="build"></a>
 build</h3>
@@ -238,7 +238,7 @@ build</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-i</span>, <span class="tt">--input</span>  </td><td class="markdownTableBodyNone">(GPU Optimization) Build a version of MFC optimized for a case.  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--case-optimization</span>  </td><td class="markdownTableBodyNone">(GPU Optimization) Compile MFC targets with some case parameters hard-coded (requires &ndash;input).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--case-optimization</span>  </td><td class="markdownTableBodyNone">(GPU Optimization) Compile MFC targets with some case parameters hard-coded (requires <span class="tt">--input</span>).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--deps-only</span>  </td><td class="markdownTableBodyNone">Only fetch and build dependencies, do not build MFC targets.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -410,15 +410,15 @@ test</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--shard</span>  </td><td class="markdownTableBodyNone">Run only a subset of tests (e.g., '1/2' for first half, '2/2' for second half).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--build-coverage-map</span>  </td><td class="markdownTableBodyNone">Build the gcov coverage map (requires a prior &ndash;gcov build). Master-side only.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--build-coverage-map</span>  </td><td class="markdownTableBodyNone">Build the gcov coverage map (requires a prior <span class="tt">--gcov</span> build). Master-side only.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--only-changes</span>  </td><td class="markdownTableBodyNone">Shadow mode: compute and print the coverage-based test selection but still run the full suite. Use &ndash;select-enforce to actually prune.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--only-changes</span>  </td><td class="markdownTableBodyNone">Shadow mode: compute and print the coverage-based test selection but still run the full suite. Use <span class="tt">--select-enforce</span> to actually prune.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--select-enforce</span>  </td><td class="markdownTableBodyNone">Run only the coverage-selected tests (implies selection; skips unselected tests). Without it, &ndash;only-changes is shadow-only.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--select-enforce</span>  </td><td class="markdownTableBodyNone">Run only the coverage-selected tests (implies selection; skips unselected tests). Without it, <span class="tt">--only-changes</span> is shadow-only.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--changed-files</span>  </td><td class="markdownTableBodyNone">Changed-file list (newline-, space-, or comma-separated; from CI paths-filter). Overrides git detection.  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--changes-branch</span>  </td><td class="markdownTableBodyNone">Branch to diff against for &ndash;only-changes.  </td><td class="markdownTableBodyNone"><span class="tt">master</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--changes-branch</span>  </td><td class="markdownTableBodyNone">Branch to diff against for <span class="tt">--only-changes</span>.  </td><td class="markdownTableBodyNone"><span class="tt">master</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--generate</span>  </td><td class="markdownTableBodyNone">(Test Generation) Generate golden files.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -505,7 +505,7 @@ validate</h3>
 <div class="line"># Rewrite integer codes to named values</div>
 <div class="line">./mfc.sh validate case.py --migrate</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Utility Commands</h2>
 <h3 class="doxsection"><a class="anchor" id="new"></a>
 new</h3>
@@ -540,14 +540,19 @@ new</h3>
 <h3 class="doxsection"><a class="anchor" id="viz"></a>
 viz</h3>
 <p>Render post-processed MFC output as PNG images or MP4 video, or explore interactively. Supports 1D line plots, 2D colormaps, 3D midplane slices, and tiled all-variable views.</p>
-<p>Output modes: (default) Launch a terminal UI (works over SSH, no browser needed) &ndash;interactive Launch a Dash web UI in your browser &ndash;png Save PNG image(s) to case_dir/viz/ &ndash;mp4 Encode frames into an MP4 video</p>
-<p>Variable selection: &ndash;var NAME Plot a single variable (omit &ndash;var) 1D/2D: tiled layout of all variables; 3D: first variable</p>
-<p>Quick-start workflow:</p><ol type="1">
-<li>./mfc.sh viz case_dir/ &ndash;list-steps</li>
-<li>./mfc.sh viz case_dir/ &ndash;list-vars &ndash;step 0</li>
-<li>./mfc.sh viz case_dir/</li>
-</ol>
-<p><b>Usage:</b> <span class="tt">./mfc.sh viz INPUT [OPTIONS]</span></p>
+<p>Output modes:</p>
+<div class="fragment"><div class="line">(default)      Launch a terminal UI (works over SSH, no browser needed)</div>
+<div class="line">--interactive  Launch a Dash web UI in your browser</div>
+<div class="line">--png          Save PNG image(s) to case_dir/viz/</div>
+<div class="line">--mp4          Encode frames into an MP4 video</div>
+</div><!-- fragment --><p>Variable selection:</p>
+<div class="fragment"><div class="line">--var NAME     Plot a single variable</div>
+<div class="line">(omit --var)   1D/2D: tiled layout of all variables; 3D: first variable</div>
+</div><!-- fragment --><p>Quick-start workflow:</p>
+<div class="fragment"><div class="line">1. ./mfc.sh viz case_dir/ --list-steps</div>
+<div class="line">2. ./mfc.sh viz case_dir/ --list-vars --step 0</div>
+<div class="line">3. ./mfc.sh viz case_dir/</div>
+</div><!-- fragment --><p><b>Usage:</b> <span class="tt">./mfc.sh viz INPUT [OPTIONS]</span></p>
 <p><b>Arguments:</b></p>
 <ul>
 <li><span class="tt">INPUT</span> - Path to the case directory containing binary/ or silo_hdf5/ output.</li>
@@ -557,43 +562,43 @@ viz</h3>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Default  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--var</span>  </td><td class="markdownTableBodyNone">Variable to visualize (e.g. pres, rho, vel1). Omit (or pass 'all') for a tiled layout of all variables (1D and 2D data) or the first variable (3D data). Use &ndash;list-vars to see available names.  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--var</span>  </td><td class="markdownTableBodyNone">Variable to visualize (e.g. pres, rho, vel1). Omit (or pass 'all') for a tiled layout of all variables (1D and 2D data) or the first variable (3D data). Use <span class="tt">--list-vars</span> to see available names.  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--step</span>  </td><td class="markdownTableBodyNone">Timestep(s) to render. Formats: a single integer (e.g. 1000), a range start:end:stride (e.g. 0:5000:500), a comma list (e.g. 0,100,200), an ellipsis list (e.g. 0,100,...,1000), 'last' (default — renders the final step only), or 'all'. Use &ndash;list-steps to see available timesteps.  </td><td class="markdownTableBodyNone"><span class="tt">last</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--step</span>  </td><td class="markdownTableBodyNone">Timestep(s) to render. Formats: a single integer (e.g. 1000), a range start:end:stride (e.g. 0:5000:500), a comma list (e.g. 0,100,200), an ellipsis list (e.g. 0,100,...,1000), 'last' (default: renders the final step only), or 'all'. Use <span class="tt">--list-steps</span> to see available timesteps.  </td><td class="markdownTableBodyNone"><span class="tt">last</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-f</span>, <span class="tt">--format</span>  </td><td class="markdownTableBodyNone">Input data format: binary or silo (auto-detected from directory structure if omitted).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">-o</span>, <span class="tt">--output</span>  </td><td class="markdownTableBodyNone">Output directory for &ndash;png and &ndash;mp4.  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">-o</span>, <span class="tt">--output</span>  </td><td class="markdownTableBodyNone">Output directory for <span class="tt">--png</span> and <span class="tt">--mp4</span>.  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--cmap</span>  </td><td class="markdownTableBodyNone">Matplotlib colormap name (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone"><span class="tt">viridis</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--cmap</span>  </td><td class="markdownTableBodyNone">Matplotlib colormap name (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone"><span class="tt">viridis</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--vmin</span>  </td><td class="markdownTableBodyNone">Minimum value for color scale (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--vmin</span>  </td><td class="markdownTableBodyNone">Minimum value for color scale (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--vmax</span>  </td><td class="markdownTableBodyNone">Maximum value for color scale (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--vmax</span>  </td><td class="markdownTableBodyNone">Maximum value for color scale (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--dpi</span>  </td><td class="markdownTableBodyNone">Image resolution in DPI (&ndash;png, &ndash;mp4).  </td><td class="markdownTableBodyNone"><span class="tt">150</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--dpi</span>  </td><td class="markdownTableBodyNone">Image resolution in DPI (<span class="tt">--png</span>, <span class="tt">--mp4</span>).  </td><td class="markdownTableBodyNone"><span class="tt">150</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--slice-axis</span>  </td><td class="markdownTableBodyNone">Axis for 3D slice (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone"><span class="tt">z</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--slice-axis</span>  </td><td class="markdownTableBodyNone">Axis for 3D slice (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone"><span class="tt">z</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--slice-value</span>  </td><td class="markdownTableBodyNone">Coordinate value at which to take the 3D slice (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--slice-value</span>  </td><td class="markdownTableBodyNone">Coordinate value at which to take the 3D slice (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--slice-index</span>  </td><td class="markdownTableBodyNone">Array index at which to take the 3D slice (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--slice-index</span>  </td><td class="markdownTableBodyNone">Array index at which to take the 3D slice (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--mp4</span>  </td><td class="markdownTableBodyNone">Encode all rendered frames into an MP4 video (requires &ndash;step with multiple timesteps).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--mp4</span>  </td><td class="markdownTableBodyNone">Encode all rendered frames into an MP4 video (requires <span class="tt">--step</span> with multiple timesteps).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--fps</span>  </td><td class="markdownTableBodyNone">Frames per second for &ndash;mp4 output.  </td><td class="markdownTableBodyNone"><span class="tt">10</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--fps</span>  </td><td class="markdownTableBodyNone">Frames per second for <span class="tt">--mp4</span> output.  </td><td class="markdownTableBodyNone"><span class="tt">10</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--list-vars</span>  </td><td class="markdownTableBodyNone">Print the variable names available at the given timestep and exit.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--list-steps</span>  </td><td class="markdownTableBodyNone">Print all available timesteps and exit.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--log-scale</span>  </td><td class="markdownTableBodyNone">Logarithmic color/y scale (&ndash;png, &ndash;mp4 only).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--log-scale</span>  </td><td class="markdownTableBodyNone">Logarithmic color/y scale (<span class="tt">--png</span>, <span class="tt">--mp4</span> only).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">-i</span>, <span class="tt">--interactive</span>  </td><td class="markdownTableBodyNone">Launch an interactive Dash web UI in your browser. Loads all timesteps (or the set given by &ndash;step) and lets you scrub through them and switch variables live.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">-i</span>, <span class="tt">--interactive</span>  </td><td class="markdownTableBodyNone">Launch an interactive Dash web UI in your browser. Loads all timesteps (or the set given by <span class="tt">--step</span>) and lets you scrub through them and switch variables live.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--port</span>  </td><td class="markdownTableBodyNone">Port for &ndash;interactive web server.  </td><td class="markdownTableBodyNone"><span class="tt">8050</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--port</span>  </td><td class="markdownTableBodyNone">Port for <span class="tt">--interactive</span> web server.  </td><td class="markdownTableBodyNone"><span class="tt">8050</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">--host</span>  </td><td class="markdownTableBodyNone">Bind address for &ndash;interactive web server.  </td><td class="markdownTableBodyNone"><span class="tt">127.0.0.1</span>  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--host</span>  </td><td class="markdownTableBodyNone">Bind address for <span class="tt">--interactive</span> web server.  </td><td class="markdownTableBodyNone"><span class="tt">127.0.0.1</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">--png</span>  </td><td class="markdownTableBodyNone">Save PNG image(s) to the output directory instead of launching the terminal UI.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 </table>
@@ -607,7 +612,7 @@ viz</h3>
 <div class="line"># Discover available variables at step 0</div>
 <div class="line">./mfc.sh viz case_dir/ --list-vars --step 0</div>
 <div class="line"> </div>
-<div class="line"># Browser UI — scrub timesteps and switch vars</div>
+<div class="line"># Browser UI: scrub timesteps and switch vars</div>
 <div class="line">./mfc.sh viz case_dir/ --var pres --interactive</div>
 <div class="line"> </div>
 <div class="line"># Save pressure PNG at step 1000</div>
@@ -616,7 +621,7 @@ viz</h3>
 <div class="line"># Encode pressure MP4 from range</div>
 <div class="line">./mfc.sh viz case_dir/ --var pres --step 0:10000:500 --mp4</div>
 <div class="line"> </div>
-<div class="line"># Render all steps 0–1000 as images</div>
+<div class="line"># Render all steps 0-1000 as images</div>
 <div class="line">./mfc.sh viz case_dir/ --step 0,100,200,...,1000 --png</div>
 <div class="line"> </div>
 <div class="line"># 3D: x-plane slice of pressure</div>
@@ -641,7 +646,7 @@ params</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-F</span>, <span class="tt">--features</span>  </td><td class="markdownTableBodyNone">List feature groups (mhd, bubbles, weno, etc.).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">--feature</span>  </td><td class="markdownTableBodyNone">Show all parameters for a feature group (e.g., &ndash;feature mhd).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">--feature</span>  </td><td class="markdownTableBodyNone">Show all parameters for a feature group (e.g., <span class="tt">--feature</span> mhd).  </td><td class="markdownTableBodyNone">-  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--names-only</span>  </td><td class="markdownTableBodyNone">Only search parameter names (not descriptions).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 <tr class="markdownTableRowEven">
@@ -681,27 +686,29 @@ packer</h3>
 <div class="line"># Compare two packed files</div>
 <div class="line">./mfc.sh packer compare a.pack b.pack</div>
 </div><!-- fragment --><p><b>Subcommands:</b></p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 packer pack</h4>
 <p>Pack a case into a single file.</p>
-<p>Arguments:</p><ul>
+<p><b>Arguments:</b></p>
+<ul>
 <li><span class="tt">INPUT</span> - Input file of case to pack.</li>
 </ul>
-<p>Options:</p>
+<p><b>Options:</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Default  </th></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">-o</span>, <span class="tt">--output</span>  </td><td class="markdownTableBodyNone">Base name of output file.  </td><td class="markdownTableBodyNone">-  </td></tr>
 </table>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 packer compare</h4>
 <p>Compare two cases.</p>
-<p>Arguments:</p><ul>
+<p><b>Arguments:</b></p>
+<ul>
 <li><span class="tt">INPUT1</span> - First pack file.</li>
 <li><span class="tt">INPUT2</span> - Second pack file.</li>
 </ul>
-<p>Options:</p>
+<p><b>Options:</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Default  </th></tr>
@@ -753,11 +760,11 @@ generate</h3>
 <div class="line"># Generate JSON Schema for IDE support</div>
 <div class="line">./mfc.sh generate --json-schema</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
 Development Commands</h2>
 <h3 class="doxsection"><a class="anchor" id="amr_check"></a>
 amr_check</h3>
-<p>Run a case with one static AMR block and on a uniform grid at the block's resolution, then compare the block cells away from its edges, which must agree to roundoff. Needs a fixed dt and an initial condition of piecewise-constant patches on coarse cell faces. Arguments after &ndash; go to ./mfc.sh run.</p>
+<p>Run a case with one static AMR block and on a uniform grid at the block's resolution, then compare the block cells away from its edges, which must agree to roundoff. Needs a fixed dt and an initial condition of piecewise-constant patches on coarse cell faces. Arguments after <span class="tt">--</span> go to ./mfc.sh run.</p>
 <p><b>Usage:</b> <span class="tt">./mfc.sh amr_check INPUT [OPTIONS]</span></p>
 <p><b>Arguments:</b></p>
 <ul>
@@ -901,7 +908,7 @@ count_diff</h3>
 <div class="fragment"><div class="line"># Compare this tree&#39;s LOC against another checkout</div>
 <div class="line">./mfc.sh count_diff ../master .</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 CI Commands</h2>
 <h3 class="doxsection"><a class="anchor" id="bench"></a>
 bench</h3>
@@ -972,7 +979,7 @@ bench_diff</h3>
 <td class="markdownTableBodyNone"><span class="tt">--reldebug</span>, <span class="tt">--no-reldebug</span>  </td><td class="markdownTableBodyNone">Build with lightweight debug flags (CI)  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 </table>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Other Commands</h2>
 <h3 class="doxsection"><a class="anchor" id="load"></a>
 load</h3>
@@ -985,10 +992,82 @@ load</h3>
 <div class="line"># Load Frontier CPU modules</div>
 <div class="line">source ./mfc.sh load -c f -m c</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h3 class="doxsection"><a class="anchor" id="fp-stability"></a>
+fp-stability</h3>
+<p>Runs Verrou random-rounding stability analysis on a built-in suite of small 1-D cases, or - given a case .py (positional INPUT) - on your own case. Each case is run N times under Verrou's random IEEE-754 rounding and compared against a nearest-rounding reference. PASS/FAIL is scale-free: a case must retain at least ~24 significant bits (single precision) under random rounding (no per-case thresholds).</p>
+<p>With a case .py, that case is run as a SINGLE serial CPU process under Verrou (~30x slower, and run many times), so it must be a small, short proxy - large grids or long runs are rejected with guidance; serial .dat I/O is forced. Example: ./mfc.sh fp-stability my_case.py</p>
+<p>Uses a Verrou-enabled Valgrind at <span class="tt">$VERROU_HOME/bin/valgrind</span> (defaults to <span class="tt">$HOME/.local/verrou</span>); if absent it is installed automatically (a pinned, hash-verified prebuilt is downloaded, with a source build as fallback) - aborts if that install fails. The simulation and pre_process binaries must be serial (no-MPI, no-GPU) debug builds.</p>
+<p>Analysis passes (skip with <span class="tt">--no-*</span> flags):</p>
+<div class="fragment"><div class="line">float proxy    One run with --rounding-mode=float (single-precision sensitivity)</div>
+<div class="line">vprec sweep    Runs at mantissa bits [52, 23, 16, 10] (precision floor curve)</div>
+<div class="line">cancellation   --check-cancellation origins, ranked by significant digits lost</div>
+<div class="line">float-max      --check-max-float detection of double-&gt;float overflow sites</div>
+</div><!-- fragment --><p><b>Usage:</b> <span class="tt">./mfc.sh fp-stability [INPUT] [OPTIONS]</span></p>
+<p><b>Arguments:</b></p>
+<ul>
+<li><span class="tt">INPUT</span> - Optional case .py to analyze instead of the built-in suite (run as a single serial CPU process under Verrou; must be small/short).</li>
+</ul>
+<p><b>Options:</b></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Description  </th><th class="markdownTableHeadNone">Default  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">-v</span>, <span class="tt">--verbose</span>  </td><td class="markdownTableBodyNone">Increase output verbosity (-v, -vv, -vvv for more detail).  </td><td class="markdownTableBodyNone"><span class="tt">0</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-d</span>, <span class="tt">--debug-log</span>  </td><td class="markdownTableBodyNone">Enable Python toolchain debug logging (not MFC code).  </td><td class="markdownTableBodyNone">-  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--sim-binary</span>  </td><td class="markdownTableBodyNone">Path to a serial simulation binary (debug, no-MPI). Auto-discovered from build/install/ if omitted.  </td><td class="markdownTableBodyNone">-  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--pre-binary</span>  </td><td class="markdownTableBodyNone">Path to a serial pre_process binary (no-MPI). Auto-discovered from build/install/ if omitted.  </td><td class="markdownTableBodyNone">-  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--verrou-binary</span>  </td><td class="markdownTableBodyNone">Path to a Verrou-enabled valgrind binary. Defaults to <span class="tt">$VERROU_HOME/bin/valgrind</span> or <span class="tt">$HOME/.local/verrou/bin/valgrind.</span>  </td><td class="markdownTableBodyNone">-  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">-N</span>, <span class="tt">--samples</span>  </td><td class="markdownTableBodyNone">Number of random-rounding simulation runs per test case.  </td><td class="markdownTableBodyNone"><span class="tt">5</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--no-float-proxy</span>  </td><td class="markdownTableBodyNone">Skip the <span class="tt">--rounding-mode</span>=float single-precision sensitivity run.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--no-vprec</span>  </td><td class="markdownTableBodyNone">Skip the VPREC mantissa-bit precision sweep.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--no-cancellation</span>  </td><td class="markdownTableBodyNone">Skip <span class="tt">--check-cancellation</span> catastrophic-cancellation detection.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--no-float-max</span>  </td><td class="markdownTableBodyNone">Skip <span class="tt">--check-max-float</span> float32 overflow detection.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--force</span>  </td><td class="markdownTableBodyNone">Run a user case that exceeds the size feasibility guard anyway. Expect long runtimes: ~30x Verrou slowdown per run, times up to ~12 runs (trim passes with -N 1 and <span class="tt">--no-*</span> flags).  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--mpi</span>, <span class="tt">--no-mpi</span>  </td><td class="markdownTableBodyNone">Enable/disable MPI  </td><td class="markdownTableBodyNone"><span class="tt">true</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--gpu [acc/mp]</span>, <span class="tt">--no-gpu</span>  </td><td class="markdownTableBodyNone">Enable GPU (OpenACC/OpenMP)  </td><td class="markdownTableBodyNone"><span class="tt">no</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--debug</span>, <span class="tt">--no-debug</span>  </td><td class="markdownTableBodyNone">Build with full debug compiler flags  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">--reldebug</span>, <span class="tt">--no-reldebug</span>  </td><td class="markdownTableBodyNone">Build with lightweight debug flags (CI)  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
+</table>
+<p><b>Examples:</b></p>
+<div class="fragment"><div class="line"># Auto-discover binaries and run the built-in suite</div>
+<div class="line">./mfc.sh fp-stability</div>
+<div class="line"> </div>
+<div class="line"># Analyze your own case (small/short, serial, CPU)</div>
+<div class="line">./mfc.sh fp-stability my_case.py</div>
+<div class="line"> </div>
+<div class="line"># Specify simulation binary explicitly</div>
+<div class="line">./mfc.sh fp-stability --sim-binary build/install/abc123/bin/simulation</div>
+<div class="line"> </div>
+<div class="line"># Run 10 random-rounding samples per case</div>
+<div class="line">./mfc.sh fp-stability -N 10</div>
+<div class="line"> </div>
+<div class="line"># Skip VPREC sweep and cancellation detection</div>
+<div class="line">./mfc.sh fp-stability --no-vprec --no-cancellation</div>
+<div class="line"> </div>
+<div class="line"># Skip analysis passes</div>
+<div class="line">./mfc.sh fp-stability --no-cancellation --no-float-max</div>
+<div class="line"> </div>
+<div class="line"># Run a case beyond the size guard, trimming passes to keep it tractable</div>
+<div class="line">./mfc.sh fp-stability big_case.py --force -N 1 --no-vprec --no-float-proxy</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 Common Options</h2>
 <p>Many commands share common option sets:</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 Target Selection (<span class="tt">-t, --targets</span>)</h3>
 <p>Available targets:</p><ul>
 <li><span class="tt">pre_process</span> - Pre-processor</li>
@@ -997,7 +1076,7 @@ Target Selection (<span class="tt">-t, --targets</span>)</h3>
 <li><span class="tt">syscheck</span> - System check utility</li>
 <li><span class="tt">documentation</span> - Build documentation</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Build Configuration Flags</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -1017,7 +1096,7 @@ Build Configuration Flags</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--mixed</span> / <span class="tt">--no-mixed</span>  </td><td class="markdownTableBodyNone">Mixed precision  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Verbosity (<span class="tt">-v, --verbose</span>)</h3>
 <p>Controls output verbosity level:</p>
 <ul>
@@ -1025,10 +1104,10 @@ Verbosity (<span class="tt">-v, --verbose</span>)</h3>
 <li><span class="tt">-vv</span> - Show build commands</li>
 <li><span class="tt">-vvv</span> - Full verbose output including CMake details</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Debug Logging (<span class="tt">-d, --debug-log</span>)</h3>
 <p>Enables debug logging for the Python toolchain (mfc.sh internals). This is for troubleshooting the build system, not the MFC simulation code.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-29</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

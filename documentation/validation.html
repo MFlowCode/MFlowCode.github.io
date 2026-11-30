@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Validation</title>
-<meta name="description" content="Validation — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Validation - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,8 @@ $(function(){initNavTree('validation.html','',''); });
   <div class="headertitle"><div class="title">Validation </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md812"></a>
-Validation</h1>
-<p>These pages record what MFC has been checked against: exact solutions, reference data and conservation laws. Each page is one family of checks: its status, the code version, the setup, the reference, the measured values with signed errors, and the limits. Every family has an example in <span class="tt">examples/</span> with a checker script and a README, and a small version of it runs in the test suite (<span class="tt">./mfc.sh test</span>).</p>
-<p>Status words: <b>validated</b> (agrees with the reference within the stated error), <b>partially validated</b> (agrees where measured; a regime or quantity is open), <b>open discrepancy</b> (disagrees, cause known or not), <b>comparison only</b> (reference data are qualitative). Errors are (MFC − reference)/reference.</p>
+<div class="textblock"><p>These pages record what MFC has been checked against: exact solutions, reference data and conservation laws. Each page covers one family of checks and gives its status, the code version, the setup, the reference, the measured values with signed errors, and the limits. Every family has an example in <span class="tt">examples/</span> (with a checker script and a README) whose small version runs in the test suite (<span class="tt">./mfc.sh test</span>).</p>
+<p>Status words: <b>validated</b> (agrees with the reference within the stated error), <b>partially validated</b> (agrees where measured; a regime or quantity is open), <b>open discrepancy</b> (disagrees, cause known or not), <b>comparison only</b> (reference data are qualitative). Errors are (MFC - reference)/reference.</p>
 <ul>
 <li><a class="el" href="validation-gas-dynamics.html" title="Gas Dynamics">Gas Dynamics</a></li>
 <li><a class="el" href="validation-ib-particles.html" title="Immersed Boundaries and Particles">Immersed Boundaries and Particles</a></li>
@@ -172,13 +172,6 @@ Validation</h1>
 <div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
-<div id="page-nav" class="page-nav-panel">
-<div id="page-nav-resize-handle"></div>
-<div id="page-nav-tree">
-<div id="page-nav-contents">
-</div><!-- page-nav-contents -->
-</div><!-- page-nav-tree -->
-</div><!-- page-nav -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.9.1-->
 <!-- start footer part -->

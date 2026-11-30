@@ -1,8 +1,8 @@
 var indexSectionsWithContent =
 {
-  0: "0123456789abcdefghijklmnopqrstuvwxyz⚙⚠💧📊📖🔢🔴🚀🟡🟢🧩",
+  0: "0123456789abcdefghijklmnopqrstuvwxyz",
   1: "acdegiprtv",
-  2: "0123456789abcdefghijklmnopqrstuvwxyz⚙⚠💧📊📖🔢🔴🚀🟡🟢🧩"
+  2: "0123456789abcdefghijklmnopqrstuvwxyz"
 };
 
 var indexSectionNames =

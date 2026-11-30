@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Moving-Body Mass Budget and Galilean Twin</title>
-<meta name="description" content="Moving-Body Mass Budget and Galilean Twin — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Moving-Body Mass Budget and Galilean Twin - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,13 +159,13 @@ $(function(){initNavTree('validation_moving_body_budget.html','',''); });
   <div class="headertitle"><div class="title">Moving-Body Mass Budget and Galilean Twin </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md856"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md864"></a>
 Moving immersed boundary: gas mass created at the surface, and the heat and force of a body against its Galilean twin</h1>
 <p><b>Status:</b> partially validated. <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a. <b>Example:</b> <span class="tt">examples/2D_ibm_moving_mass_budget</span>. <b>Last run:</b> 2026-11-22 (mass runs); 2026-11-24 (twin runs, with <span class="tt">weno_avg = T</span>, which <span class="tt">weno_Re_flux</span> now requires).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md857"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md865"></a>
 Purpose</h2>
-<p>A ghost-cell immersed boundary is not conservative at a moving wall. Gas flows through the faces between the fluid and the body into ghost cells whose values are then overwritten, and cells change side as the body moves, so the gas total drifts with the distance the body travels. This measures that drift, checks the opt-in correction <span class="tt">ib_mass_relax</span> (the solver default for a moving body, 30), and compares the conducted heat and the force of a translating body with the same body held in the same relative flow. Both matter for particle-resolved runs, where a particle's drag and heating are read from these quantities.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md858"></a>
+<p>A ghost-cell immersed boundary is not conservative at a moving wall. Gas flows through the faces between the fluid and the body into ghost cells whose values are then overwritten, and cells change side as the body moves, so the gas total drifts with the distance the body travels. This case measures that drift and checks the opt-in correction <span class="tt">ib_mass_relax</span> (the solver default for a moving body, 30). The conducted heat and the force of a translating body are also compared with those of the same body held in the same relative flow. Heat and force both matter for particle-resolved runs, where a particle's drag and heating are read from these quantities.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md866"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -185,22 +187,22 @@ Setup</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Hardware  </td><td class="markdownTableBodyLeft">GNU 13 on an x86 CPU, double precision  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md859"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md867"></a>
 Reference data</h2>
 <ul>
 <li>Exact: the gas mass of a closed periodic box with an inert body is constant.</li>
-<li>Exact: a body moving through gas at rest and the same body held in gas moving at the opposite velocity feel the same relative flow, so their conducted heat and force agree (ratio 1). The twin is a self-consistency check, not a comparison with an external value.</li>
-<li>Qualitative background on the force noise and the mass error of fresh and dead cells: Lee et al. <a class="el" href="citelist.html#CITEREF_lee2011">[44]</a> and Seo and Mittal <a class="el" href="citelist.html#CITEREF_seomittal2011">[81]</a>. Neither is used as a number here.</li>
+<li>Exact: since a body moving through gas at rest and the same body held in gas moving at the opposite velocity feel the same relative flow, their conducted heat and force agree (ratio 1). The twin is a self-consistency check, not a comparison with an external value.</li>
+<li>Qualitative background on the force noise and the mass error of fresh and dead cells: Lee et al. <a class="el" href="citelist.html#CITEREF_lee2011">[49]</a> and Seo and Mittal <a class="el" href="citelist.html#CITEREF_seomittal2011">[88]</a>. Neither is used as a number here.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md860"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md868"></a>
 Quantities</h2>
 <ul>
 <li><b>Gas mass</b> M: \(\sum\rho\,dV\) over the cells whose centre is outside the body at its prescribed position (periodic wrap), from the saves. <b>Steady rate</b>: the least-squares slope of 100 (M - M_0)/M_0 against the distance travelled after the first diameter (the impulsive start is excluded), in % of the gas per diameter.</li>
-<li><b>Conducted heat</b> Q: \(k\,R\!\int\partial T/\partial n\,d\theta\) at the wall, with \(\partial T/\partial n\) from a cubic fit of T along 720 rays at 1.5, 2, 2.5 and 3 cell widths (bilinear samples). The same estimator is used for both twins, so only the ratio is meaningful. Means over the last 3 D travelled.</li>
-<li><b>Force</b>: \(F_x\) of <span class="tt">D/ib_forces.dat</span> (<span class="tt">ib_force_wrt</span>, one row per step), means over the same window; the RMS of the difference of the two histories (the fixed history interpolated to the moving times, mean removed) is given in percent of the mean fixed force.</li>
+<li><b>Conducted heat</b> Q: \(k\,R\!\int\partial T/\partial n\,d\theta\) at the wall, with \(\partial T/\partial n\) from a cubic fit of T along 720 rays at 1.5, 2, 2.5 and 3 cell widths (bilinear samples). Only the ratio is meaningful because the same estimator is used for both twins. Means are taken over the last 3 D travelled.</li>
+<li><b>Force</b>: \(F_x\) of <span class="tt">D/ib_forces.dat</span> (<span class="tt">ib_force_wrt</span>, one row per step). Means are taken over the same window. The RMS of the difference of the two histories (the fixed history interpolated to the moving times, mean removed) is given in percent of the mean fixed force.</li>
 <li>Script: <span class="tt">examples/2D_ibm_moving_mass_budget/check_budget.py</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md861"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md869"></a>
 Results</h2>
 <p>Steady rate of the gas mass, % of the gas per diameter travelled, and the total change after 6 D (inviscid, inverse-distance image points):</p>
 <table class="markdownTable">
@@ -213,7 +215,7 @@ Results</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">32  </td><td class="markdownTableBodyRight">+0.0130  </td><td class="markdownTableBodyRight">+0.134 %  </td><td class="markdownTableBodyRight">-0.0023  </td><td class="markdownTableBodyRight">+0.003 %  </td></tr>
 </table>
-<p>With TSC image points (<span class="tt">ib_ip_interp = 2</span>) the uncorrected rate is +0.0544 and +0.0166 %/D at 16 and 32 cells/D, and +0.0024 and -0.0022 with the correction. The stair-step geometry makes the mass oscillate with a period of half a diameter at these grids, so the slope uses all saves after the first diameter.</p>
+<p>For TSC image points (<span class="tt">ib_ip_interp = 2</span>) at 16 and 32 cells/D, the uncorrected rate is +0.0544 and +0.0166 %/D, respectively. With the correction it is +0.0024 and -0.0022. The slope uses all saves after the first diameter because the stair-step geometry makes the mass oscillate with a period of half a diameter at these grids.</p>
 <p>Galilean twin, viscous, moving over fixed (ratio 1 is exact agreement):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -227,25 +229,25 @@ Results</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyRight">0.2  </td><td class="markdownTableBodyRight">32  </td><td class="markdownTableBodyRight">0.894  </td><td class="markdownTableBodyRight">0.928  </td><td class="markdownTableBodyRight">0.784  </td><td class="markdownTableBodyRight">0.785  </td><td class="markdownTableBodyRight">7.3 %  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md862"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md870"></a>
 Assessment</h2>
 <ul>
-<li>A moving no-slip circle creates gas mass at 0.013-0.05 % of the gas per diameter travelled (inverse-distance image points), falling at about first order with refinement. Over the 6 D of the runs this is 0.13-0.36 %, and it would grow with the distance a particle travels.</li>
-<li><span class="tt">ib_mass_relax = 30</span> holds the total to 0.016 % or less over 6 D at every grid and the steady rate to 0.002 %/D, with the start-up offset bounded.</li>
-<li>With the correction, the conducted heat of a wall at 0.9 of the gas temperature agrees with its twin to 0.9 % at 16 and 32 cells/D; the correction moves the ratio from 0.94 and 0.97 and does not change the force (2 % low at 16 cells/D, 1.6 % at 32).</li>
-<li>A cold wall (0.2 of the gas temperature) is not reproduced: the heat is 18 % low at 16 cells/D and 7 % low at 32 with the correction, and the force of the moving body is not close to its twin's.</li>
-<li>Status is partially validated: the mass budget and the warm-wall twin close; the cold-wall twin and the force do not.</li>
+<li>The rate at which a moving no-slip circle creates gas mass, 0.013-0.05 % of the gas per diameter travelled (inverse-distance image points), decreases at about first order with refinement. The mass created over the 6 D of the runs is 0.13-0.36 % and would grow with the distance a particle travels.</li>
+<li><span class="tt">ib_mass_relax = 30</span> limits the total to 0.016 % or less over 6 D at every grid and the steady rate to 0.002 %/D, with the start-up offset bounded.</li>
+<li>For a wall at 0.9 of the gas temperature, the corrected conducted heat agrees with its twin to 0.9 % at 16 and 32 cells/D. The correction moves the ratio from 0.94 and 0.97 and does not change the force (2 % low at 16 cells/D, 1.6 % at 32).</li>
+<li>For the cold wall (0.2 of the gas temperature), which is not reproduced, the corrected heat is 18 % low at 16 cells/D and 7 % low at 32. The force of the moving body is also not close to its twin's.</li>
+<li>Status is partially validated. The mass budget and the warm-wall twin close. The cold-wall twin and the force do not.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md863"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md871"></a>
 Known limitations</h2>
 <ul>
-<li><b>Cold moving wall.</b> The conducted heat is low by 7-18 % at 16-32 cells/D even with the correction, converging about first order. The cause is a ghost-state error at the advancing nose that the correction does not remove (found in a separate Python prototype; not re-verified in MFC). The solver documentation lists measured twin ratios for the same case.</li>
-<li><b>Force of a moving body.</b> <span class="tt">ib_forces.dat</span> is the lab-frame face momentum flux (<span class="tt">ib_face_ft</span>); it has no \(-V f_m\) term and the cells a body covers or uncovers book no momentum. The twin ratio is 0.98 for a wall near the gas temperature and not meaningful for the cold wall (1.40 and 1.92 at 16 cells/D, 0.78 at 32, RMS difference 7-118 % of the fixed force). The force noise of a moving body (the cell-crossing frequency) is visible in the RMS column and was not separated here. Not changed in this example.</li>
-<li>Drift with the box: 2D, one body, Mach 0.3, inviscid; 3D bodies cross cells in three directions and a particle array was not run here (the fixed-body array is covered by <span class="tt">ib_flux_wall</span>, see the <span class="tt">2D_ibm_wall_mass_budget</span> example).</li>
+<li><b>Cold moving wall.</b> The conducted heat is low by 7-18 % at 16-32 cells/D even with the correction and converges at about first order. The cause is a ghost-state error at the advancing nose that the correction does not remove (found in a separate Python prototype and not re-verified in MFC). The solver documentation lists measured twin ratios for the same case.</li>
+<li><b>Force of a moving body.</b> <span class="tt">ib_forces.dat</span> is the lab-frame face momentum flux (<span class="tt">ib_face_ft</span>), which has no \(-V f_m\) term. The cells that a body covers or uncovers book no momentum. The twin ratio is 0.98 for a wall near the gas temperature. The ratio is not meaningful for the cold wall (1.40 and 1.92 at 16 cells/D, 0.78 at 32, RMS difference 7-118 % of the fixed force). The force noise of a moving body (the cell-crossing frequency) is visible in the RMS column and was not separated here. Not changed in this example.</li>
+<li>Drift with the box: 2D, one body, Mach 0.3, inviscid. 3D bodies cross cells in three directions. A particle array was not run here (the fixed-body array is covered by <span class="tt">ib_flux_wall</span>, see the <span class="tt">2D_ibm_wall_mass_budget</span> example).</li>
 <li>The reacting moving body (gasification plus swept cells) is covered by the suite's <span class="tt">Moving Heat Output</span> tests (regression only), not by a validation case.</li>
-<li>The conducted-heat estimator is a cubic fit; its absolute value is not an independent measurement.</li>
+<li>The absolute value of the conducted-heat estimator, a cubic fit, is not an independent measurement.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md864"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md872"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_ibm_moving_mass_budget/case.py -t pre_process simulation -n 1 --gpu -- \</div>
 <div class="line">    --cells_per_D 24 --mach 0.3 --box 5 --travel 6 --nsave 24 --relax 0 --wall_order 1</div>

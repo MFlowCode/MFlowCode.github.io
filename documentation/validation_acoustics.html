@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Acoustic Sources</title>
-<meta name="description" content="Acoustic Sources — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Acoustic Sources - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,23 +159,23 @@ $(function(){initNavTree('validation_acoustics.html','',''); });
   <div class="headertitle"><div class="title">Acoustic Sources </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md813"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md821"></a>
 Acoustic sources: planar pulses and a focused transducer</h1>
-<p><b>Status:</b> validated for 1D planar sources. The emitted pulses arrive on time and converge to linear acoustics at third order, down to a floor of about 2e-4. <b>Code:</b> <span class="tt">master</span> at 3e4c53258 with the stage-time fix of <a href="https://github.com/MFlowCode/MFC/issues/2462">#2462</a>. <b>Examples:</b> <span class="tt">examples/1D_acoustic_gauss_sigmatime</span>, <span class="tt">examples/1D_acoustic_gauss_sigmadist</span>, <span class="tt">examples/1D_acoustic_sine_frequency</span>, <span class="tt">examples/1D_acoustic_dipole</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a> and <a class="el" href="validation_coordinates.html" title="Cylindrical Coordinates and Stretched Grids">Cylindrical Coordinates and Stretched Grids</a> (the same pulse on a stretched grid).</p>
-<p>The tables were measured on the CPU with NVHPC 25.11 (one rank, double precision), except the stage-time rows of the time-step refinement, which ran on the A100. On an NVIDIA A100 (NVHPC 25.5, OpenACC) the 400-cell Gaussian run and the dipole deck give the CPU values to the digits shown.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md814"></a>
+<p><b>Status:</b> validated for 1D planar sources. The emitted pulses arrive on time and converge to linear acoustics at third order down to a floor of about 2e-4. <b>Code:</b> <span class="tt">master</span> at 3e4c53258 with the stage-time fix of <a href="https://github.com/MFlowCode/MFC/issues/2462">#2462</a>. <b>Examples:</b> <span class="tt">examples/1D_acoustic_gauss_sigmatime</span>, <span class="tt">examples/1D_acoustic_gauss_sigmadist</span>, <span class="tt">examples/1D_acoustic_sine_frequency</span>, <span class="tt">examples/1D_acoustic_dipole</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a> and <a class="el" href="validation_coordinates.html" title="Cylindrical Coordinates and Stretched Grids">Cylindrical Coordinates and Stretched Grids</a> (the same pulse on a stretched grid).</p>
+<p>The tables were measured on the CPU with NVHPC 25.11 (one rank, double precision), except the stage-time rows of the time-step refinement, which ran on the A100. The 400-cell Gaussian run and the dipole deck on an NVIDIA A100 (NVHPC 25.5, OpenACC) give the CPU values to the digits shown.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md822"></a>
 Source model</h2>
-<p>The source adds \(S = \mathrm{mag}\,g(t)\,f(\mathbf{x})\) to the momentum along the emission direction, \(S/c\) to the mass and \(S c/(\gamma - 1)\) to the energy, so \(\partial_t p = c S\) and only the invariant travelling along the emission direction, \(p + \rho c u\), is driven. With <span class="tt">dipole = T</span> the mass and energy terms are doubled and the momentum term is dropped, so both invariants are driven and two pulses of the same sign leave the source, one each way. In 1D (<span class="tt">support = 1</span>) the support \(f\) is a Gaussian of standard deviation \(1.25\Delta x\) normalized to unit integral, and linear acoustics gives, away from the support, </p><p class="formulaDsp">
+<p>The source adds \(S = \mathrm{mag}\,g(t)\,f(\mathbf{x})\) to the momentum along the emission direction, \(S/c\) to the mass and \(S c/(\gamma - 1)\) to the energy. This forcing gives \(\partial_t p = c S\) and drives only the invariant travelling along the emission direction, \(p + \rho c u\). For <span class="tt">dipole = T</span>, the mass and energy terms are doubled and the momentum term is dropped, so that both invariants are driven. Two pulses of the same sign then leave the source in opposite directions. In 1D (<span class="tt">support = 1</span>), the support \(f\) is a Gaussian of standard deviation \(1.25\Delta x\) normalized to unit integral. Away from the support, linear acoustics gives </p><p class="formulaDsp">
 \[ p&#39;(x, t) = \mathrm{mag} \sum_j f_j \Delta x_j\, g\big(t - t_d - |x - x_j|/c\big), \]
 </p>
-<p> which <span class="tt">check_acoustic.py</span> evaluates with the discrete weights \(f_j\) of the run. The support width therefore enters the reference, and the comparison isolates the propagation and the time integration of the source.</p>
+<p> which <span class="tt">check_acoustic.py</span> evaluates with the discrete weights \(f_j\) of the run. The support width therefore enters the reference. The comparison isolates the propagation and the time integration of the source.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-acoustics-planar"></a>
 Planar Gaussian and sine pulses</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Medium  </td><td class="markdownTableBodyLeft">water, stiffened gas \(\gamma\) = 4.4, \(\pi_\infty\) = 5.57e8 Pa, 1100 kg/m³, 1e5 Pa at rest; c = 1492.8 m/s  </td></tr>
+<td class="markdownTableBodyLeft">Medium  </td><td class="markdownTableBodyLeft">water, stiffened gas \(\gamma\) = 4.4, \(\pi_\infty\) = 5.57e8 Pa, 1100 kg/m^3, 1e5 Pa at rest; c = 1492.8 m/s  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Domain  </td><td class="markdownTableBodyLeft">\(x \in [0, 1]\) mm, non-reflecting ends (<span class="tt">bc_x = -6</span>), source at 0.1 mm (0.5 mm for the dipole)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -190,28 +192,28 @@ Planar Gaussian and sine pulses</h2>
 <p>Gaussian pulse (<span class="tt">1D_acoustic_gauss_sigmatime</span>), grid sweep at fixed \(c\Delta t/\Delta x\):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadRight">cells  </th><th class="markdownTableHeadRight">\(\Delta t\) [ns]  </th><th class="markdownTableHeadRight">A − 1  </th><th class="markdownTableHeadRight">\(\tau/\Delta t\)  </th><th class="markdownTableHeadRight">rel. L2 error  </th><th class="markdownTableHeadRight">order  </th><th class="markdownTableHeadRight">rel. L2 after the fit  </th><th class="markdownTableHeadRight"><span class="tt">mag</span> = 1e3 Pa: rel. L2 error  </th></tr>
+<th class="markdownTableHeadRight">cells  </th><th class="markdownTableHeadRight">\(\Delta t\) [ns]  </th><th class="markdownTableHeadRight">A - 1  </th><th class="markdownTableHeadRight">\(\tau/\Delta t\)  </th><th class="markdownTableHeadRight">rel. L2 error  </th><th class="markdownTableHeadRight">order  </th><th class="markdownTableHeadRight">rel. L2 after the fit  </th><th class="markdownTableHeadRight"><span class="tt">mag</span> = 1e3 Pa: rel. L2 error  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyRight">2.0  </td><td class="markdownTableBodyRight">−6.5e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.33e-3  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">2.24e-3  </td><td class="markdownTableBodyRight">2.38e-3  </td></tr>
+<td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyRight">2.0  </td><td class="markdownTableBodyRight">-6.5e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.33e-3  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">2.24e-3  </td><td class="markdownTableBodyRight">2.38e-3  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyRight">1.0  </td><td class="markdownTableBodyRight">−1.2e-4  </td><td class="markdownTableBodyRight">+0.001  </td><td class="markdownTableBodyRight">3.08e-4  </td><td class="markdownTableBodyRight">2.92  </td><td class="markdownTableBodyRight">2.80e-4  </td><td class="markdownTableBodyRight">2.99e-4  </td></tr>
+<td class="markdownTableBodyRight">400  </td><td class="markdownTableBodyRight">1.0  </td><td class="markdownTableBodyRight">-1.2e-4  </td><td class="markdownTableBodyRight">+0.001  </td><td class="markdownTableBodyRight">3.08e-4  </td><td class="markdownTableBodyRight">2.92  </td><td class="markdownTableBodyRight">2.80e-4  </td><td class="markdownTableBodyRight">2.99e-4  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">800  </td><td class="markdownTableBodyRight">0.5  </td><td class="markdownTableBodyRight">−1.1e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.53e-4  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">2.27e-4  </td><td class="markdownTableBodyRight">2.28e-4  </td></tr>
+<td class="markdownTableBodyRight">800  </td><td class="markdownTableBodyRight">0.5  </td><td class="markdownTableBodyRight">-1.1e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.53e-4  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">2.27e-4  </td><td class="markdownTableBodyRight">2.28e-4  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">1600  </td><td class="markdownTableBodyRight">0.25  </td><td class="markdownTableBodyRight">−1.8e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">4.67e-4  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">4.30e-4  </td><td class="markdownTableBodyRight">9.5e-5  </td></tr>
+<td class="markdownTableBodyRight">1600  </td><td class="markdownTableBodyRight">0.25  </td><td class="markdownTableBodyRight">-1.8e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">4.67e-4  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight">4.30e-4  </td><td class="markdownTableBodyRight">9.5e-5  </td></tr>
 </table>
 <p>The other decks, at their own resolution (200 cells):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">example  </th><th class="markdownTableHeadRight">A − 1  </th><th class="markdownTableHeadRight">\(\tau/\Delta t\)  </th><th class="markdownTableHeadRight">rel. L2 error  </th><th class="markdownTableHeadRight">rel. L2 after the fit  </th></tr>
+<th class="markdownTableHeadLeft">example  </th><th class="markdownTableHeadRight">A - 1  </th><th class="markdownTableHeadRight">\(\tau/\Delta t\)  </th><th class="markdownTableHeadRight">rel. L2 error  </th><th class="markdownTableHeadRight">rel. L2 after the fit  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_gauss_sigmadist</span>  </td><td class="markdownTableBodyRight">−6.5e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.33e-3  </td><td class="markdownTableBodyRight">2.23e-3  </td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_gauss_sigmadist</span>  </td><td class="markdownTableBodyRight">-6.5e-4  </td><td class="markdownTableBodyRight">+0.002  </td><td class="markdownTableBodyRight">2.33e-3  </td><td class="markdownTableBodyRight">2.23e-3  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_dipole</span> (sine, both directions)  </td><td class="markdownTableBodyRight">−3.8e-4  </td><td class="markdownTableBodyRight">0.000  </td><td class="markdownTableBodyRight">1.35e-3  </td><td class="markdownTableBodyRight">1.30e-3  </td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_dipole</span> (sine, both directions)  </td><td class="markdownTableBodyRight">-3.8e-4  </td><td class="markdownTableBodyRight">0.000  </td><td class="markdownTableBodyRight">1.35e-3  </td><td class="markdownTableBodyRight">1.30e-3  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_sine_frequency</span> (15 cells per wavelength)  </td><td class="markdownTableBodyRight">−4.6e-2  </td><td class="markdownTableBodyRight">+0.021  </td><td class="markdownTableBodyRight">6.25e-2  </td><td class="markdownTableBodyRight">4.21e-2  </td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">1D_acoustic_sine_frequency</span> (15 cells per wavelength)  </td><td class="markdownTableBodyRight">-4.6e-2  </td><td class="markdownTableBodyRight">+0.021  </td><td class="markdownTableBodyRight">6.25e-2  </td><td class="markdownTableBodyRight">4.21e-2  </td></tr>
 </table>
-<p>The pulses arrive on time ( \(|\tau| \le 0.002\,\Delta t\), against \(-0.50\,\Delta t\) before the fix), so the plain L2 error now equals the error left after the fit and falls at third order (2.92 from 200 to 400 cells; it was first order, 3.45e-2, 1.75e-2, 8.8e-3 and 4.4e-3, while the pulse lagged). From 800 cells on the error stops falling. At <span class="tt">mag</span> = 1 Pa the floor rises with the number of steps (2.3e-4 at 1000 steps, 4.3e-4 at 2000). This is round-off: a 1 Pa signal is 1.4e-9 of the energy \((p + \gamma p_\infty)/(\gamma - 1)\) = 7.2e8 Pa it is computed from, and the <span class="tt">master</span> code shows the same floor after its shift is removed (2.2e-4 and 4.1e-4). With <span class="tt">mag</span> = 1e3 Pa, still linear ( \(p&#39;/\rho c^2\) = 4e-7), the error is 2.3e-4 at 800 cells and 9.5e-5 at 1600 (last column), the level the unfixed code reaches after its shift is removed (1.9e-4 and 1.7e-4). The \(-4.6\) % amplitude of the sine deck is the dissipation of WENO5 at 15 cells per wavelength over 9 wavelengths of travel; it was not refined (the deck has no resolution argument). The dipole sends one pulse each way with the amplitude <span class="tt">mag</span>, as the doubled mass and energy terms predict.</p>
+<p>The pulses arrive on time ( \(|\tau| \le 0.002\,\Delta t\), compared with \(-0.50\,\Delta t\) before the fix), so that the plain L2 error now equals the error left after the fit and decreases at third order (2.92 from 200 to 400 cells). The same error was first order while the pulse lagged (3.45e-2, 1.75e-2, 8.8e-3 and 4.4e-3). From 800 cells on, the error stops decreasing. For <span class="tt">mag</span> = 1 Pa, the floor rises with the number of steps (2.3e-4 at 1000 steps, 4.3e-4 at 2000). This floor is round-off, with a 1 Pa signal at 1.4e-9 of the energy \((p + \gamma p_\infty)/(\gamma - 1)\) = 7.2e8 Pa it is computed from. The <span class="tt">master</span> code shows the same floor after its shift is removed (2.2e-4 and 4.1e-4). For <span class="tt">mag</span> = 1e3 Pa, which is still linear ( \(p&#39;/\rho c^2\) = 4e-7), the error is 2.3e-4 at 800 cells and 9.5e-5 at 1600 (last column). The unfixed code has this level of error after its shift is removed (1.9e-4 and 1.7e-4). The \(-4.6\) % amplitude of the sine deck is the dissipation of WENO5 at 15 cells per wavelength over 9 wavelengths of travel. The deck was not refined (it has no resolution argument). As the doubled mass and energy terms predict, the dipole sends one pulse each way with the amplitude <span class="tt">mag</span>.</p>
 <p>Time-step refinement, 800 cells, <span class="tt">mag</span> = 1e3 Pa, \(\Delta t\) = 0.5 ns / q (<span class="tt">master</span>: CPU; stage times: A100): the relative L2 difference of p' between successive \(\Delta t\).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -223,11 +225,11 @@ Planar Gaussian and sine pulses</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">stage times, WENO5-M  </td><td class="markdownTableBodyRight">2.7e-4  </td><td class="markdownTableBodyRight">6.4e-5 (2.06)  </td><td class="markdownTableBodyRight">5.2e-6 (3.63)  </td></tr>
 </table>
-<p>The step-start source time made the whole solution first order in \(\Delta t\). With the stage times the time error of WENO5-M falls at second to third order. With TENO (<span class="tt">teno_CT</span> = 1e-8) it stays at the 1e-4 level and does not fall regularly, consistent with the stencil selection switching between runs of different \(\Delta t\); that was not traced further.</p>
-<p>Limits: 1D planar sources only on this page; two linear amplitudes (1 Pa and 1e3 Pa on 1e5 Pa); the square and broadband pulses (<span class="tt">pulse = 3, 4</span>) and the 2D and 3D planar supports are not checked. Multifluid sources are the subject of <a href="https://github.com/MFlowCode/MFC/issues/1921">#1921</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md815"></a>
+<p>The step-start source time made the whole solution first order in \(\Delta t\). For the stage times, the time error of WENO5-M decreases at second to third order. For TENO (<span class="tt">teno_CT</span> = 1e-8), it stays at the 1e-4 level and does not decrease regularly, consistent with the stencil selection switching between runs of different \(\Delta t\); that was not traced further.</p>
+<p>Limits: this page covers only 1D planar sources and two linear amplitudes (1 Pa and 1e3 Pa on 1e5 Pa). The square and broadband pulses (<span class="tt">pulse = 3, 4</span>) and the 2D and 3D planar supports are not checked. Multifluid sources are the subject of <a href="https://github.com/MFlowCode/MFC/issues/1921">#1921</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md823"></a>
 Focused transducer</h2>
-<p>The axisymmetric focused transducer (<span class="tt">support = 6</span>, <span class="tt">examples/2D_acoustic_support6_axisym</span>) is on validation_coordinates: its focal peak pressure converges to the exact on-axis solution of a spherical cap (−0.4 % at the finest grid) and arrives on time (the 1.5 \(\Delta t\) lag measured before the fix was \(\Delta t/2\) of source time and \(\Delta t\) of probe time axis in the checker).</p>
+<p>The axisymmetric focused transducer (<span class="tt">support = 6</span>, <span class="tt">examples/2D_acoustic_support6_axisym</span>) is on <a class="el" href="validation_coordinates.html" title="Cylindrical Coordinates and Stretched Grids">Cylindrical Coordinates and Stretched Grids</a>. Its focal peak pressure converges to the exact on-axis solution of a spherical cap (-0.4 % at the finest grid) and arrives on time (the 1.5 \(\Delta t\) lag measured before the fix was \(\Delta t/2\) of source time and \(\Delta t\) of probe time axis in the checker).</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-acoustics-run"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/1D_acoustic_gauss_sigmatime/case.py -t pre_process simulation post_process -n 1 -- -N 400</div>

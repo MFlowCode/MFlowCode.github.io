@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Moving-Body Kinematics and Wall Collisions</title>
-<meta name="description" content="Moving-Body Kinematics and Wall Collisions — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Moving-Body Kinematics and Wall Collisions - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -160,18 +162,18 @@ $(function(){initNavTree('validation_moving_kinematics.html','',''); });
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="sec-validation-moving-kinematics"></a>
 Moving-body kinematics: constant acceleration and a sphere-wall collision</h1>
 <p><b>Status:</b> validated. <b>Code:</b> <span class="tt">master</span> at 067f23074, with the stage-consistent position update of <a href="https://github.com/MFlowCode/MFC/pull/2040">#2040</a>. <b>Examples:</b> <span class="tt">examples/2D_mibm_constant_acceleration</span>, <span class="tt">examples/3D_mibm_wall_collision</span>.</p>
-<p>Two-way coupled bodies (<span class="tt">moving_ibm = 2</span>) are advanced from the force on them. Particle-resolved runs depend on the integration being exact where an exact answer exists, and on collisions returning the prescribed restitution.</p>
+<p>Two-way coupled bodies (<span class="tt">moving_ibm = 2</span>) are advanced from the force on them. Particle-resolved runs need exact integration wherever an exact answer exists, as well as collisions that return the prescribed restitution.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-moving-kinematics-accel"></a>
 Constant acceleration</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Body  </td><td class="markdownTableBodyLeft">circle, R = 50 µm, 1000 kg/m, <span class="tt">moving_ibm = 2</span>  </td></tr>
+<td class="markdownTableBodyLeft">Body  </td><td class="markdownTableBodyLeft">circle, R = 50 um, 1000 kg/m, <span class="tt">moving_ibm = 2</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Gas  </td><td class="markdownTableBodyLeft">air at rest, 1e5 Pa, 1.2 kg/m³, inviscid; the gas force is negligible against the body force  </td></tr>
+<td class="markdownTableBodyLeft">Gas  </td><td class="markdownTableBodyLeft">air at rest, 1e5 Pa, 1.2 kg/m^3, inviscid; the gas force is negligible against the body force  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Drive  </td><td class="markdownTableBodyLeft"><span class="tt">bf_x = T</span>, <span class="tt">g_x = 1e5</span> m/s², <span class="tt">k_x = w_x = p_x = 0</span>  </td></tr>
+<td class="markdownTableBodyLeft">Drive  </td><td class="markdownTableBodyLeft"><span class="tt">bf_x = T</span>, <span class="tt">g_x = 1e5</span> m/s^2, <span class="tt">k_x = w_x = p_x = 0</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">first-order reconstruction, HLLC, SSP-RK3, fixed \(\Delta t\) at acoustic CFL 0.4, 200 steps, 6R half-width, extrapolation boundaries  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -183,12 +185,12 @@ Constant acceleration</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">Cells per radius  </th><th class="markdownTableHeadRight">Position error  </th><th class="markdownTableHeadRight">Velocity error  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">5  </td><td class="markdownTableBodyRight">−3.6e-13  </td><td class="markdownTableBodyRight">−2.3e-13  </td></tr>
+<td class="markdownTableBodyRight">5  </td><td class="markdownTableBodyRight">-3.6e-13  </td><td class="markdownTableBodyRight">-2.3e-13  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">10  </td><td class="markdownTableBodyRight">−2.9e-13  </td><td class="markdownTableBodyRight">−1.9e-13  </td></tr>
+<td class="markdownTableBodyRight">10  </td><td class="markdownTableBodyRight">-2.9e-13  </td><td class="markdownTableBodyRight">-1.9e-13  </td></tr>
 </table>
-<p>Both are round-off. A build with the stage weights of the position update from before #2040 gave a position error of 1.2e-3 with an exact velocity (measured earlier on a build without #2040; not repeated). The check cannot see a wrong stage velocity in the velocity, only in the position, which is why it uses a position.</p>
-<p>Limits: only constant acceleration is checked. For a prescribed body (<span class="tt">moving_ibm = 1</span>) with an analytic velocity such as \(U_0\sin\omega t\), the velocity is evaluated at the step time rather than the stage time, and the centroid is off by about 1e-3 relative (measured earlier; the cause is not verified and is not addressed here).</p>
+<p>Both errors are round-off. A build with the stage weights of the position update from before #2040 gave a position error of 1.2e-3 with an exact velocity (measured earlier on a build without #2040; not repeated). The check cannot see a wrong stage velocity in the velocity, only in the position, which is why it uses a position.</p>
+<p>Limits: only constant acceleration is checked. For a prescribed body (<span class="tt">moving_ibm = 1</span>) with an analytic velocity such as \(U_0\sin\omega t\), the velocity is evaluated at the step time, not the stage time, and the centroid is off by about 1e-3 relative (measured earlier; the cause is not verified and is not addressed here).</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-moving-kinematics-collision"></a>
 Sphere-wall collision</h2>
 <table class="markdownTable">
@@ -201,35 +203,38 @@ Sphere-wall collision</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Model  </td><td class="markdownTableBodyLeft"><span class="tt">collision_model = 1</span>, <span class="tt">collision_time</span> = N \(\Delta t\), \(\Delta t\) = 5e-6 s, <span class="tt">coefficient_of_restitution</span> e, <span class="tt">coefficient_of_friction</span> \(\mu\)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">first-order reconstruction, HLLC, SSP-RK3, fixed \(\Delta t\), 16³ cells, air at 1e5 Pa (the gas plays no role)  </td></tr>
+<td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">first-order reconstruction, HLLC, SSP-RK3, fixed \(\Delta t\), 16^3 cells, air at 1e5 Pa (the gas plays no role)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">rigid-body impact of a sphere on a fixed wall with Coulomb friction and no tangential elasticity (Maw et al. <a class="el" href="citelist.html#CITEREF_maw1976">[59]</a>): \(v_n&#39; = -e v_n\); sliding throughout ( \(\tan\theta \ge 3.5\mu(1+e)\)): \(v_t&#39; = v_t - \mu(1+e)\vert v_n\vert \); sticking ( \(\tan\theta &lt; 3.5\mu(1+e)\)): \(v_t&#39; = \frac{5}{7}v_t\). Setup after Di Maio and Di Renzo <a class="el" href="citelist.html#CITEREF_dimaio2004">[26]</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">\(e_n = -v_y^\text{out}/v_y^\text{in}\) and \(v_x^\text{out}\) from the last <span class="tt">ib_state</span> record, by <span class="tt">check_collision.py</span>  </td></tr>
 </table>
-<p>| Reference | rigid-body impact of a sphere on a fixed wall with Coulomb friction and no tangential elasticity (Maw et al. <a class="el" href="citelist.html#CITEREF_maw1976">[54]</a>): \(v_n&#39; = -e v_n\); sliding throughout ( \(\tan\theta \ge 3.5\mu(1+e)\)): \(v_t&#39; = v_t - \mu(1+e)|v_n|\); sticking ( \(\tan\theta &lt; 3.5\mu(1+e)\)): \(v_t&#39; = \frac{5}{7}v_t\). Setup after Di Maio and Di Renzo <a class="el" href="citelist.html#CITEREF_dimaio2004">[24]</a> | | Measured | \(e_n = -v_y^\text{out}/v_y^\text{in}\) and \(v_x^\text{out}\) from the last <span class="tt">ib_state</span> record, by <span class="tt">check_collision.py</span> |</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Case  </th><th class="markdownTableHeadRight">Prescribed  </th><th class="markdownTableHeadRight">Measured  </th><th class="markdownTableHeadRight">Error  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">normal, e = 0.5  </td><td class="markdownTableBodyRight">0.5000  </td><td class="markdownTableBodyRight">0.4765  </td><td class="markdownTableBodyRight">−4.70 %  </td></tr>
+<td class="markdownTableBodyLeft">normal, e = 0.5  </td><td class="markdownTableBodyRight">0.5000  </td><td class="markdownTableBodyRight">0.4765  </td><td class="markdownTableBodyRight">-4.70 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">normal, e = 0.8  </td><td class="markdownTableBodyRight">0.8000  </td><td class="markdownTableBodyRight">0.7877  </td><td class="markdownTableBodyRight">−1.54 %  </td></tr>
+<td class="markdownTableBodyLeft">normal, e = 0.8  </td><td class="markdownTableBodyRight">0.8000  </td><td class="markdownTableBodyRight">0.7877  </td><td class="markdownTableBodyRight">-1.54 %  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">normal, e = 0.98  </td><td class="markdownTableBodyRight">0.9800  </td><td class="markdownTableBodyRight">0.97948  </td><td class="markdownTableBodyRight">−0.05 %  </td></tr>
+<td class="markdownTableBodyLeft">normal, e = 0.98  </td><td class="markdownTableBodyRight">0.9800  </td><td class="markdownTableBodyRight">0.97948  </td><td class="markdownTableBodyRight">-0.05 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">30°, \(\mu\) = 0, e = 0.98: \(v_x^\text{out}\)  </td><td class="markdownTableBodyRight">1.9500  </td><td class="markdownTableBodyRight">1.94998  </td><td class="markdownTableBodyRight">0.00 %  </td></tr>
+<td class="markdownTableBodyLeft">30 deg, \(\mu\) = 0, e = 0.98: \(v_x^\text{out}\)  </td><td class="markdownTableBodyRight">1.9500  </td><td class="markdownTableBodyRight">1.94998  </td><td class="markdownTableBodyRight">0.00 %  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">30°, \(\mu\) = 0.092, e = 0.98: \(v_x^\text{out}\) (sticking)  </td><td class="markdownTableBodyRight">1.3929  </td><td class="markdownTableBodyRight">1.3958  </td><td class="markdownTableBodyRight">+0.21 %  </td></tr>
+<td class="markdownTableBodyLeft">30 deg, \(\mu\) = 0.092, e = 0.98: \(v_x^\text{out}\) (sticking)  </td><td class="markdownTableBodyRight">1.3929  </td><td class="markdownTableBodyRight">1.3958  </td><td class="markdownTableBodyRight">+0.21 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">50°, \(\mu\) = 0.092, e = 0.98: \(v_x^\text{out}\) (sliding)  </td><td class="markdownTableBodyRight">2.5309  </td><td class="markdownTableBodyRight">2.5310  </td><td class="markdownTableBodyRight">+0.00 %  </td></tr>
+<td class="markdownTableBodyLeft">50 deg, \(\mu\) = 0.092, e = 0.98: \(v_x^\text{out}\) (sliding)  </td><td class="markdownTableBodyRight">2.5309  </td><td class="markdownTableBodyRight">2.5310  </td><td class="markdownTableBodyRight">+0.00 %  </td></tr>
 </table>
-<p>Error in \(e_n\) against the steps per collision:</p>
+<p>Error in \(e_n\) as a function of the steps per collision:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">e  </th><th class="markdownTableHeadRight">20  </th><th class="markdownTableHeadRight">40  </th><th class="markdownTableHeadRight">80  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight">0.5  </td><td class="markdownTableBodyRight">−4.70 %  </td><td class="markdownTableBodyRight">−2.33 %  </td><td class="markdownTableBodyRight">−1.16 %  </td></tr>
+<td class="markdownTableBodyRight">0.5  </td><td class="markdownTableBodyRight">-4.70 %  </td><td class="markdownTableBodyRight">-2.33 %  </td><td class="markdownTableBodyRight">-1.16 %  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight">0.8  </td><td class="markdownTableBodyRight">−1.54 %  </td><td class="markdownTableBodyRight">not run  </td><td class="markdownTableBodyRight">−0.37 %  </td></tr>
+<td class="markdownTableBodyRight">0.8  </td><td class="markdownTableBodyRight">-1.54 %  </td><td class="markdownTableBodyRight">not run  </td><td class="markdownTableBodyRight">-0.37 %  </td></tr>
 </table>
-<p>The restitution error is first order in the steps per collision. At the default of 20 steps, expect a few percent in e at low e. Its size and sign depend on where in a step the contact begins: an earlier run with the contact beginning on a step boundary gave +2.17 % and +0.69 % for e = 0.5 and 0.8 at 20 steps. Without friction the tangential velocity is conserved exactly. The sticking and sliding regimes both match the rigid-body result.</p>
+<p>The restitution error is first order in the steps per collision. For the default of 20 steps, expect a few percent in e at low e. The size and sign of the error depend on where in a step the contact begins. An earlier run with the contact beginning on a step boundary gave +2.17 % and +0.69 % for e = 0.5 and 0.8 at 20 steps. The tangential velocity is conserved exactly without friction. The sticking and sliding regimes both match the rigid-body result.</p>
 <p>Limits: one sphere against a wall, three angles. Body-body collisions, spin and other speeds are not covered. The first-order behavior is in the collision force; whether it is the force evaluation or the contact detection is not separated.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-moving-kinematics-run"></a>
 Reproduce</h2>
@@ -237,7 +242,7 @@ Reproduce</h2>
 <div class="line">python3 examples/2D_mibm_constant_acceleration/check_kinematics.py examples/2D_mibm_constant_acceleration</div>
 <div class="line">./mfc.sh run examples/3D_mibm_wall_collision/case.py -t pre_process simulation -n 1 -- --angle 30 --e 0.98 --mu 0.092</div>
 <div class="line">python3 examples/3D_mibm_wall_collision/check_collision.py examples/3D_mibm_wall_collision --angle 30 --e 0.98 --mu 0.092</div>
-</div><!-- fragment --><p>The small cases run in the test suite as <span class="tt">2D -&gt; IBM -&gt; Moving Circle -&gt; Constant Acceleration</span> and <span class="tt">3D -&gt; IBM -&gt; Wall Collision -&gt; Normal</span> and <span class="tt">-&gt; Sliding Friction</span>. The tables above were measured with GNU 13.3 (CPU, one rank). The golden tolerance is 1e-6 for both. Against goldens generated on the current master, the GNU, Intel, NVHPC and macOS CI lanes agreed to 1e-13 absolute on the fields and 5e-9 relative on the contact force; the checker scripts validate the physics, and the golden is a regression guard. Both tests are skipped in the single-precision lane. The sticking case is checked by <span class="tt">check_collision.py</span> and is not a golden, because the friction direction there depends on round-off.</p>
+</div><!-- fragment --><p>The small cases run in the test suite as <span class="tt">2D -&gt; IBM -&gt; Moving Circle -&gt; Constant Acceleration</span> and <span class="tt">3D -&gt; IBM -&gt; Wall Collision -&gt; Normal</span> and <span class="tt">-&gt; Sliding Friction</span>. The tables above were measured with GNU 13.3 (CPU, one rank). The golden tolerance is 1e-6 for both. The GNU, Intel, NVHPC and macOS CI lanes agreed with goldens generated on the current master to 1e-13 absolute on the fields and 5e-9 relative on the contact force. The checker scripts validate the physics, and the golden is a regression guard. Both tests are skipped in the single-precision lane. The sticking case is checked by <span class="tt">check_collision.py</span> and is not a golden because the friction direction there depends on round-off.</p>
 <div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

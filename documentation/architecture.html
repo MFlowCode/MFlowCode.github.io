@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Code Architecture</title>
-<meta name="description" content="Code Architecture — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Code Architecture - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,12 +159,11 @@ $(function(){initNavTree('architecture.html','',''); });
   <div class="headertitle"><div class="title">Code Architecture </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_architecture"></a></p>
-<p>This page explains how MFC's source code is organized, how data flows through the solver, and where to find things. Read this before diving into the source.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
-Three-Phase Pipeline</h1>
+<div class="textblock"><p>This page explains how MFC's source code is organized, how data flows through the solver, and where to find things. Read this before diving into the source.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Three-Phase Pipeline</h2>
 <p>MFC runs as three separate executables that communicate via binary files on disk:</p>
-<div class="fragment"><div class="line">pre_process ──&gt; simulation ──&gt; post_process</div>
+<div class="fragment"><div class="line">pre_process --&gt; simulation --&gt; post_process</div>
 <div class="line">  (grid +          (time         (derived</div>
 <div class="line">  initial           advance)      quantities +</div>
 <div class="line">  conditions)                     visualization)</div>
@@ -176,18 +177,18 @@ Three-Phase Pipeline</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Post-Process</b>  </td><td class="markdownTableBodyNone"><span class="tt">src/post_process/p_main.fpp</span>  </td><td class="markdownTableBodyNone">Reads snapshots, computes derived quantities (vorticity, Schlieren, etc.), and writes Silo/HDF5 files for VisIt or ParaView.  </td></tr>
 </table>
-<p>Each phase is an independent MPI program. The simulation phase is where nearly all compute time is spent.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
-Directory Layout</h1>
+<p>Each phase is an independent MPI program, of which the simulation phase takes nearly all compute time.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Directory Layout</h2>
 <div class="fragment"><div class="line">src/</div>
 <div class="line">  common/          Shared modules used by all three phases</div>
 <div class="line">  pre_process/     Pre-process source (grid generation, patch construction)</div>
 <div class="line">  simulation/      Simulation source (solver core, physics models)</div>
 <div class="line">  post_process/    Post-process source (derived quantities, formatted I/O)</div>
 </div><!-- fragment --><p>Shared modules in <span class="tt">src/common/</span> include MPI communication, derived types, variable conversion, and utility functions. They are compiled into each phase.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
-Key Data Structures</h1>
-<p>Two arrays carry the solution through the entire simulation:</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Key Data Structures</h2>
+<p>Two arrays store the solution through the entire simulation:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Variable  </th><th class="markdownTableHeadNone">Contents  </th><th class="markdownTableHeadNone">When Used  </th></tr>
@@ -203,40 +204,40 @@ Key Data Structures</h1>
 <div class="line">  Index:    1 .. num_fluids | num_fluids+1 .. +num_vels | eqn_idx%E | eqn_idx%adv</div>
 <div class="line">  Meaning:  alpha*rho_k     | momentum components       | energy    | volume fractions</div>
 </div><!-- fragment --><p>Additional variables are appended for bubbles, elastic stress, magnetic fields, or chemistry species when those models are enabled. The total count is <span class="tt">sys_size</span>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
-The Simulation Loop</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+The Simulation Loop</h2>
 <p>The simulation advances the solution through this call chain each time step:</p>
 <div class="fragment"><div class="line">p_main (time-step loop)</div>
-<div class="line"> └─ s_perform_time_step</div>
-<div class="line">     ├─ s_compute_dt                    [adaptive CFL time step]</div>
-<div class="line">     └─ s_tvd_rk                        [Runge-Kutta stages]</div>
-<div class="line">         ├─ s_compute_rhs               [assemble dq/dt]</div>
-<div class="line">         │   ├─ s_convert_conservative_to_primitive_variables</div>
-<div class="line">         │   ├─ s_populate_variables_buffers     [MPI halo exchange]</div>
-<div class="line">         │   └─ for each direction (x, y, z):</div>
-<div class="line">         │       ├─ s_reconstruct_cell_boundary_values  [WENO]</div>
-<div class="line">         │       ├─ s_riemann_solver                    [HLL/HLLC/HLLD]</div>
-<div class="line">         │       ├─ s_compute_advection_source_term     [flux divergence]</div>
-<div class="line">         │       └─ (physics source terms: viscous, bubbles, etc.)</div>
-<div class="line">         ├─ RK update: q_cons = weighted combination of stages</div>
-<div class="line">         ├─ s_apply_bodyforces           [if enabled]</div>
-<div class="line">         ├─ s_pressure_relaxation        [if 6-equation model]</div>
-<div class="line">         └─ s_ibm_correct_state          [if immersed boundaries]</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
-What happens at each stage</h2>
+<div class="line"> `- s_perform_time_step</div>
+<div class="line">     |- s_compute_dt                    [adaptive CFL time step]</div>
+<div class="line">     `- s_tvd_rk                        [Runge-Kutta stages]</div>
+<div class="line">         |- s_compute_rhs               [assemble dq/dt]</div>
+<div class="line">         |   |- s_convert_conservative_to_primitive_variables</div>
+<div class="line">         |   |- s_populate_variables_buffers     [MPI halo exchange]</div>
+<div class="line">         |   `- for each direction (x, y, z):</div>
+<div class="line">         |       |- s_reconstruct_cell_boundary_values  [WENO]</div>
+<div class="line">         |       |- s_riemann_solver                    [HLL/HLLC/HLLD]</div>
+<div class="line">         |       |- s_compute_advection_source_term     [flux divergence]</div>
+<div class="line">         |       `- (physics source terms: viscous, bubbles, etc.)</div>
+<div class="line">         |- RK update: q_cons = weighted combination of stages</div>
+<div class="line">         |- s_apply_bodyforces           [if enabled]</div>
+<div class="line">         |- s_pressure_relaxation        [if 6-equation model]</div>
+<div class="line">         `- s_ibm_correct_state          [if immersed boundaries]</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+What happens at each stage</h3>
 <ol type="1">
-<li><b>Conservative → Primitive</b>: Convert stored <span class="tt">q_cons_vf</span> to <span class="tt">q_prim_vf</span> (density, velocity, pressure) using the equation of state. This is done by <span class="tt">m_variables_conversion</span>.</li>
-<li><b>MPI Halo Exchange</b>: Ghost cells at subdomain boundaries are filled by communicating with neighbor ranks. Handled by <span class="tt">m_mpi_proxy</span>.</li>
+<li><b>Conservative -&gt; Primitive</b>: Convert stored <span class="tt">q_cons_vf</span> to <span class="tt">q_prim_vf</span> (density, velocity, pressure) using the equation of state (done by <span class="tt">m_variables_conversion</span>).</li>
+<li><b>MPI Halo Exchange</b>: Communication with neighbor ranks, handled by <span class="tt">m_mpi_proxy</span>, fills the ghost cells at subdomain boundaries.</li>
 <li><b>WENO Reconstruction</b> (<span class="tt">m_weno</span>): For each coordinate direction, reconstruct left and right states at cell faces from cell-average primitives using high-order weighted essentially non-oscillatory stencils.</li>
 <li><b>Riemann Solver</b> (<span class="tt">m_riemann_solvers</span>): At each cell face, solve the Riemann problem between left and right states to compute intercell fluxes. Available solvers: HLL, HLLC, HLLD.</li>
 <li><b>Flux Differencing</b> (<span class="tt">m_rhs</span>): Accumulate the RHS as \(\partial q / \partial t = -\frac{1}{\Delta x}(F_{j+1/2} - F_{j-1/2})\) plus source terms (viscous stress, surface tension, bubble dynamics, body forces, etc.).</li>
 <li><b>Runge-Kutta Update</b> (<span class="tt">m_time_steppers</span>): Combine the RHS with the current state using TVD Runge-Kutta coefficients (1st, 2nd, or 3rd order SSP).</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
-Module Map</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Module Map</h2>
 <p>MFC has ~80 Fortran modules organized by function. Here is where to look for what:</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
-Solver Core</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+Solver Core</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -269,8 +270,8 @@ Solver Core</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">m_thinc</span>  </td><td class="markdownTableBodyNone">THINC and MTHINC interface compression for volume fraction sharpening  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
-Physics Models</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Physics Models</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -319,8 +320,8 @@ Physics Models</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">m_species_bounds</span>  </td><td class="markdownTableBodyNone">Keeps reconstructed species mass fractions on the simplex (Y &gt;= 0, sum Y = 1)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
-Boundary Conditions</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Boundary Conditions</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -349,8 +350,8 @@ Boundary Conditions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">m_compute_levelset</span>  </td><td class="markdownTableBodyNone">Computes signed-distance level-set fields and surface normals for immersed-boundary patch geometries  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
-I/O and Startup</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+I/O and Startup</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -363,8 +364,8 @@ I/O and Startup</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">m_delay_file_access</span>  </td><td class="markdownTableBodyNone">Rank-staggered file access delays to prevent I/O contention on parallel file systems  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
-Infrastructure</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Infrastructure</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -447,8 +448,8 @@ Infrastructure</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">m_phase_timing</span>  </td><td class="markdownTableBodyNone">Per-phase wall-time budget of the AMR step, reported when rank_time_wrt is on  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
-Pre-Process</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Pre-Process</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Module  </th><th class="markdownTableHeadNone">Role  </th></tr>
@@ -471,12 +472,12 @@ Pre-Process</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">m_boundary_conditions</span>  </td><td class="markdownTableBodyNone">Applies spatially varying boundary condition patches along domain edges and faces  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
-MPI Parallelization</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+MPI Parallelization</h2>
 <p>The computational domain is decomposed into subdomains via <span class="tt">MPI_Cart_create</span>. Each rank owns a contiguous block of cells in (x, y, z). Ghost cells of width <span class="tt">buff_size</span> surround each subdomain and are filled by halo exchange before each RHS evaluation.</p>
 <p>On GPUs, the same domain decomposition applies. GPU kernels operate on the local subdomain, with explicit host-device transfers for MPI communication (unless GPU-aware MPI / RDMA is available).</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-Adding New Physics</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+Adding New Physics</h2>
 <p>To add a new source term or physics model:</p>
 <ol type="1">
 <li><b>Create a module</b> in <span class="tt">src/simulation/</span> (e.g., <span class="tt">m_my_model.fpp</span>)</li>
@@ -487,7 +488,7 @@ Adding New Physics</h1>
 <li><b>Add the module to <span class="tt">docs/module_categories.json</span></b> so it appears in this page</li>
 </ol>
 <p>Follow the pattern of existing modules like <span class="tt">m_body_forces</span> (simple) or <span class="tt">m_viscous</span> (more involved) as a template.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-29</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

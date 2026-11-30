@@ -15,7 +15,7 @@
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>MFC: Burning Carbon Body</title>
-<meta name="description" content="Burning Carbon Body — MFC documentation. Open-source exascale multiphase flow solver." />
+<meta name="description" content="Burning Carbon Body - MFC documentation. Open-source exascale multiphase flow solver." />
 <meta name="keywords" content="exascale, fluid dynamics, cfd, computational fluid dynamics, compressible, hpc, bryngelson, colonius, subgrid, multiphase, frontier, summit, el capitan, aurora, amd gpu, gpu, nvidia"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
@@ -34,14 +34,16 @@ MathJax.Hub.Config({
 });
 // This file is set as MATHJAX_CODEFILE in the Doxyfile. It configures how
 // MathJax renders expressions in Markdown so that it is consistent with GitHub.
+// This call replaces the extension list of Doxygen's own MathJax config, so it must repeat
+// the AMS extensions (\tfrac, \dfrac, \text, align, ...); lint_docs.py checks that it does.
 MathJax.Hub.Config({
-    extensions: ["tex2jax.js"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
     jax: ["input/TeX", "output/HTML-CSS"],
     tex2jax: {
       inlineMath:  [ ['$',  '$'], ["\\(","\\)"] ],
       displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
       processEscapes: true,
-      ignoreClass: "line" // Ignore code blocks: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
+      ignoreClass: "line|tt" // Ignore code blocks and inline code: https://web.archive.org/web/20120430100225/http://www.mathjax.org/docs/1.1/options/tex2jax.html
     },
     "HTML-CSS": {
       fonts: ["TeX"]
@@ -157,10 +159,10 @@ $(function(){initNavTree('validation_burning_body.html','',''); });
   <div class="headertitle"><div class="title">Burning Carbon Body </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md831"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md839"></a>
 Burning carbon body validation</h1>
-<p><b>Status:</b> cylinder burn rate against a 1D radial reference: validated with <span class="tt">ib_ip_interp = 2</span> (+0.15 % at 10 us and -0.11 % at 20 us at 24 cells per diameter, +0.90 % and +0.07 % at 12), which with the per-species ghost mirror weight reproduces the earlier study; with the default image points +0.6 to +0.9 % at 24 and +1.3 to +1.9 % at 12; sphere: partially validated with <span class="tt">ib_ip_interp = 2</span> (+2.1 % at 10 us, +1.1 % at 20 us at 12 cells per diameter), +6 to +9 % with the default. <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a; the per-species ghost mirror weight and its numbers: 5c43aa27d with this change. <b>Example:</b> <span class="tt">examples/nD_ibm_carbon_burn</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<p>A carbon body at fixed temperature gasifies in hot, high-pressure moist air with a CO flame off the surface. The reference is an independent 1D radially symmetric transient solution of the same model (<span class="tt">ref1d.py</span>, shipped), so the comparison checks the immersed-boundary surface chemistry (<span class="tt">ib_flux_wall</span>, the surface solve's species fluxes through the wall faces) and the reacting transport around a staircase body, with the mechanisms (<span class="tt">2D_ibm_reacting_surface</span>) shared. Tables marked "earlier" were measured on a pre-merge build and were not repeated.</p>
+<p><b>Status:</b> The cylinder burn rate, compared with a 1D radial reference, is validated with <span class="tt">ib_ip_interp = 2</span>. The errors are +0.15 % at 10 us and -0.11 % at 20 us at 24 cells per diameter, and +0.90 % and +0.07 % at 12. With the per-species ghost mirror weight, these results reproduce the earlier study. With the default image points, the errors are +0.6 to +0.9 % at 24 and +1.3 to +1.9 % at 12. The sphere is partially validated with <span class="tt">ib_ip_interp = 2</span> (+2.1 % at 10 us, +1.1 % at 20 us at 12 cells per diameter). With the default, its error is +6 to +9 %. <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a; the per-species ghost mirror weight and its numbers: 5c43aa27d with this change. <b>Example:</b> <span class="tt">examples/nD_ibm_carbon_burn</span>. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
+<p>A carbon body at fixed temperature gasifies in hot, high-pressure moist air with a CO flame off the surface. The reference is an independent 1D radially symmetric transient solution of the same model (<span class="tt">ref1d.py</span>, shipped) with the mechanisms (<span class="tt">2D_ibm_reacting_surface</span>) shared. The comparison therefore checks the immersed-boundary surface chemistry (<span class="tt">ib_flux_wall</span>, the surface solve's species fluxes through the wall faces) and the reacting transport around a staircase body. Tables marked "earlier" were measured on a pre-merge build and were not repeated.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-burning-body-setup"></a>
 Setup</h2>
 <table class="markdownTable">
@@ -179,11 +181,11 @@ Setup</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft"><span class="tt">ref1d.py</span>: finite volumes on r in [R, 200 R] with geometric stretching (N = 400, first cell 0.002 R), cell unknowns T and Y; Cantera thermodynamics, mixture-averaged transport and kinetics; the wall receives the surface-solve fluxes; BDF time integration. Tabulated in <span class="tt">ref_cylinder.txt</span>, <span class="tt">ref_sphere.txt</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft"><span class="tt">compare_burn_rate.py</span>: <span class="tt">D/ib_heat.dat</span> column 4 (face mass outflow of the flux wall) and column 3 (surface-solve rate) against the reference \(2\pi R\sum_k W_k s_k\) (cylinder) or \(4\pi R^2\sum_k W_k s_k\) (sphere), averaged over .5 us; flame peak temperature and radius from the temperature binned in r  </td></tr>
+<td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft"><span class="tt">compare_burn_rate.py</span>: <span class="tt">D/ib_heat.dat</span> column 4 (face mass outflow of the flux wall) and column 3 (surface-solve rate) against the reference \(2\pi R\sum_k W_k s_k\) (cylinder) or \(4\pi R^2\sum_k W_k s_k\) (sphere), averaged over \(\pm 0.5\ \mu\mathrm{s}\); flame peak temperature and radius from the temperature binned in r  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md832"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md840"></a>
 Cylinder</h3>
-<p>Burn rate \(\dot m&#39;\) [kg/(m s)] against the reference (default settings of <span class="tt">master</span>) (column 4 of <span class="tt">ib_heat.dat</span>, error = MFC/reference - 1; column 3 in parentheses). Measured on <span class="tt">master</span> at 0cdfdf02a with NVHPC 25.11 on an NVIDIA A100 (12 cells per diameter to 60 us, 24 cells per diameter to 30 us); the 12-cell run on the CPU (NVHPC 25.11) agrees with the A100 to 1e-5 relative and the 24-cell run at 10 us to 1e-4. The right-hand columns are the errors of the earlier study (pre-merge build whose defaults differed from <span class="tt">master</span>: triangular-shaped-cloud image points and the compact viscous face gradient).</p>
+<p>The table gives the burn rate \(\dot m&#39;\) [kg/(m s)] compared with the reference for the default settings of <span class="tt">master</span> (column 4 of <span class="tt">ib_heat.dat</span>, error = MFC/reference - 1; column 3 in parentheses). The runs were measured on <span class="tt">master</span> at 0cdfdf02a with NVHPC 25.11 on an NVIDIA A100 (12 cells per diameter to 60 us, 24 cells per diameter to 30 us). The 12-cell run on the CPU (NVHPC 25.11) agrees with the A100 to 1e-5 relative, and the 24-cell run at 10 us to 1e-4. The right-hand columns are the errors of the earlier study, which used a pre-merge build whose defaults differed from <span class="tt">master</span> (triangular-shaped-cloud image points and the compact viscous face gradient).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">t [us]  </th><th class="markdownTableHeadRight">reference  </th><th class="markdownTableHeadRight">12 cells/D  </th><th class="markdownTableHeadRight">24 cells/D  </th><th class="markdownTableHeadRight">earlier, 12 / 24  </th></tr>
@@ -196,8 +198,8 @@ Cylinder</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyRight">60  </td><td class="markdownTableBodyRight">7.876e-5  </td><td class="markdownTableBodyRight">+1.39 % (+1.50 %)  </td><td class="markdownTableBodyRight">not run  </td><td class="markdownTableBodyRight">+0.03 % / -0.03 %  </td></tr>
 </table>
-<p>Flame: the peak of the temperature binned in r is 2404.5 K at r = 2.09 R at 60 us on 12 cells per diameter (reference 2399.1 K at 2.04 R) and 2308.0 K at 1.80 R at 30 us on 24 cells per diameter (reference 2305.6 K at 1.79 R).</p>
-<p>The cause of the gap to the earlier study was traced by rerunning the 12-cell cylinder with each default set back one at a time (CPU, 10 and 20 us; a run is compared at times at least 0.5 us before its end, since the averaging window of <span class="tt">compare_burn_rate.py</span> is cut off at the last row):</p>
+<p>For the flame on 12 cells per diameter at 60 us, the peak of the temperature binned in r is 2404.5 K at r = 2.09 R (reference 2399.1 K at 2.04 R). For 24 cells per diameter at 30 us, the peak is 2308.0 K at 1.80 R (reference 2305.6 K at 1.79 R).</p>
+<p>To trace the cause of the gap to the earlier study, the 12-cell cylinder was rerun with each default set back one at a time (CPU, 10 and 20 us; a run is compared at times at least 0.5 us before its end, since the averaging window of <span class="tt">compare_burn_rate.py</span> is cut off at the last row):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Build and setting (12 cells/D)  </th><th class="markdownTableHeadRight">10 us  </th><th class="markdownTableHeadRight">20 us  </th></tr>
@@ -216,9 +218,9 @@ Cylinder</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft"><span class="tt">master</span>, <span class="tt">weno_Re_flux_compact = T</span>  </td><td class="markdownTableBodyRight">+1.86 %  </td><td class="markdownTableBodyRight">+1.85 % (end of run)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><span class="tt">master</span> before #2248 (wall conduction through the unbounded mirror temperature)  </td><td class="markdownTableBodyRight">burn rate equal to <span class="tt">master</span> to 5 digits through 5 us  </td><td class="markdownTableBodyRight"></td></tr>
+<td class="markdownTableBodyLeft"><span class="tt">master</span> before #2248 (wall conduction through the unbounded mirror temperature)  </td><td class="markdownTableBodyRight">burn rate equal to <span class="tt">master</span> to 5 digits (compared through 5 us)  </td><td class="markdownTableBodyRight">not compared  </td></tr>
 </table>
-<p>The earlier study's build reproduces its numbers exactly with this case file, so the case and the reference are not the difference. The default that moves the burn rate is the image-point interpolation: the earlier build used triangular-shaped-cloud weights (<span class="tt">ib_ip_interp = 2</span>), <span class="tt">master</span> then used inverse-distance weights (<span class="tt">ib_ip_interp = 1</span>; TSC is now the default). Setting it recovers about half of the gap at 12 cells per diameter and nearly all of it at 24 (below). The other options of the earlier build do not matter here (<span class="tt">ib_smooth_contact</span>, <span class="tt">ib_mass_relax</span>, which the flux wall makes redundant, <span class="tt">weno_Re_flux_compact</span>). What remained at 12 cells per diameter (+0.5 and +0.7 percentage points at 10 and 20 us) is the species ghost (next section). The recommended setting for these cases, <span class="tt">ib_ip_interp = 2</span>, is now the default.</p>
+<p>With this case file, the earlier study's build reproduces its numbers exactly, which rules out the case and the reference as the difference. The default that moves the burn rate is the image-point interpolation, for which the earlier build used triangular-shaped-cloud weights (<span class="tt">ib_ip_interp = 2</span>), and <span class="tt">master</span> then used inverse-distance weights (<span class="tt">ib_ip_interp = 1</span>; TSC is now the default). Setting the earlier weights recovers about half of the gap at 12 cells per diameter and nearly all of it at 24 (below). The other options of the earlier build do not matter here (<span class="tt">ib_smooth_contact</span>, <span class="tt">ib_mass_relax</span>, which the flux wall makes redundant, <span class="tt">weno_Re_flux_compact</span>). The gap that remained at 12 cells per diameter (+0.5 and +0.7 percentage points at 10 and 20 us) is the species ghost (next section). The recommended setting for these cases, <span class="tt">ib_ip_interp = 2</span>, is now the default.</p>
 <p>With <span class="tt">ib_ip_interp = 2</span> (A100, NVHPC 25.11):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -228,7 +230,7 @@ Cylinder</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyRight">20  </td><td class="markdownTableBodyRight">+0.80 %  </td><td class="markdownTableBodyRight">+0.16 %  </td><td class="markdownTableBodyRight">+0.08 % / -0.11 %  </td></tr>
 </table>
-<p><b>The per-species ghost mirror weight.</b> The ghost state of a chemistry wall blends each mass fraction from the mirror back toward the surface value, \(Y_g = Y_s + \theta (Y_s - Y_{IP})\), with \(\theta\) the largest weight up to 1 that keeps \(Y_g\) positive. <span class="tt">master</span> used one \(\theta\) for all species, the smallest; at a carbon wall the surface consumes the trace radicals (O, OH), their \(Y_s\) is far below \(Y_{IP}\), and the shared weight falls to about 0.006, so every species ghost is the first-order Dirichlet value \(Y_s\). The earlier build gave each species its own \(\theta\) and let the most abundant species at the surface close \(\sum Y_g = 1\) (the shared weight only if that species would go negative). With that rule (now in <span class="tt">master</span> through this change; A100, NVHPC 25.11, error of column 4):</p>
+<p><b>The per-species ghost mirror weight.</b> The ghost state of a chemistry wall blends each mass fraction from the mirror back toward the surface value, \(Y_g = Y_s + \theta (Y_s - Y_{IP})\), where \(\theta\) is the largest weight up to 1 that keeps \(Y_g\) positive. <span class="tt">master</span> used the smallest \(\theta\) for all species. At a carbon wall, the surface consumes the trace radicals (O, OH), whose \(Y_s\) is far below \(Y_{IP}\). The shared weight decreases to about 0.006 there, which makes every species ghost the first-order Dirichlet value \(Y_s\). The earlier build gave each species its own \(\theta\) and let the most abundant species at the surface close \(\sum Y_g = 1\) (the shared weight only if that species would go negative). With that rule (now in <span class="tt">master</span> through this change; A100, NVHPC 25.11, error of column 4):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Body, cells/D, image points  </th><th class="markdownTableHeadRight">t [us]  </th><th class="markdownTableHeadRight">shared \(\theta\)  </th><th class="markdownTableHeadRight">per-species \(\theta\)  </th><th class="markdownTableHeadRight">earlier study  </th></tr>
@@ -253,10 +255,10 @@ Cylinder</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">sphere, 12, default  </td><td class="markdownTableBodyRight">20  </td><td class="markdownTableBodyRight">+6.22 %  </td><td class="markdownTableBodyRight">+6.20 %  </td><td class="markdownTableBodyRight"></td></tr>
 </table>
-<p>The per-species weight reproduces the earlier study on both bodies and both grids to 0.02 percentage points, so the rest of the gap was this rule and not the advected-ghost temperature mentioned before: that mirror applies to moving walls only, in <span class="tt">master</span> and in the earlier build alike. With the default inverse-distance image points the weight changes the burn rate by under 0.02 percentage points (cylinder and sphere). The TSC stencil reads the solid cells next to the image point, which hold the last ghost values (<span class="tt">ib_keep_ghost</span>), so the species ghost feeds back into the image-point state there; this is the likely reason the two settings act together (not separately verified).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md833"></a>
+<p>On both bodies and both grids, the per-species weight reproduces the earlier study to 0.02 percentage points. The rest of the gap was therefore this rule and not the advected-ghost temperature mentioned before. That mirror applies to moving walls only, both in <span class="tt">master</span> and in the earlier build. With the default inverse-distance image points, the weight changes the burn rate by under 0.02 percentage points (cylinder and sphere). Because the TSC stencil reads the solid cells next to the image point, which hold the last ghost values (<span class="tt">ib_keep_ghost</span>), the species ghost feeds back into the image-point state there. This feedback is the likely reason that the two settings act together (not separately verified).</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md841"></a>
 Sphere</h3>
-<p>Same setup in 3D (<span class="tt">--ndim 3</span>), 12 cells per diameter (72 x 72 x 72 cells) to 30 us, <span class="tt">master</span> at 0cdfdf02a, NVHPC 25.11 on an NVIDIA A100, reference in kg/s:</p>
+<p>The sphere uses the same setup in 3D (<span class="tt">--ndim 3</span>) with 12 cells per diameter (72 x 72 x 72 cells) to 30 us on <span class="tt">master</span> at 0cdfdf02a with NVHPC 25.11 and an NVIDIA A100. The reference is in kg/s:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadRight">t [us]  </th><th class="markdownTableHeadRight">reference  </th><th class="markdownTableHeadRight">MFC, column 4  </th><th class="markdownTableHeadRight">error  </th><th class="markdownTableHeadRight">column 3  </th><th class="markdownTableHeadRight">error  </th></tr>
@@ -267,13 +269,13 @@ Sphere</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight">30  </td><td class="markdownTableBodyRight">1.4490e-8  </td><td class="markdownTableBodyRight">1.5416e-8  </td><td class="markdownTableBodyRight">+6.39 %  </td><td class="markdownTableBodyRight">1.5464e-8  </td><td class="markdownTableBodyRight">+6.72 %  </td></tr>
 </table>
-<p>With TSC image points (<span class="tt">ib_ip_interp = 2</span>, the recommended setting) the error is +4.05 % at 5 us, +3.17 % at 10 us and +2.49 % at 20 us (default: +9.14 %, +7.35 %, +6.22 %), against +2.07 %, +1.14 % (10, 20 us) of the earlier study (pre-merge build with <span class="tt">ib_ip_interp = 2</span> as the default and an older flux-wall face rule); with the per-species ghost mirror weight +2.72 %, +2.07 % and +1.15 % (above). The flame peak is 2247.5 K at r = 1.59 R at 30 us with the default settings (reference 2236.1 K at 1.61 R). The remaining 1 to 1.3 percentage points were the shared species mirror weight (see the cylinder). Finer grids were not run (a 24-cell sphere is 144^3 cells). Status: partially validated with <span class="tt">ib_ip_interp = 2</span> (within 2.1 % from 10 us on at 12 cells per diameter, one grid), open discrepancy with the default image points.</p>
+<p>With TSC image points (<span class="tt">ib_ip_interp = 2</span>, the recommended setting), the error is +4.05 % at 5 us, +3.17 % at 10 us and +2.49 % at 20 us (default: +9.14 %, +7.35 %, +6.22 %). The earlier study gave +2.07 %, +1.14 % (10, 20 us) with a pre-merge build that had <span class="tt">ib_ip_interp = 2</span> as the default and an older flux-wall face rule. With the per-species ghost mirror weight, the errors are +2.72 %, +2.07 % and +1.15 % (above). For the default settings, the flame peak is 2247.5 K at r = 1.59 R at 30 us (reference 2236.1 K at 1.61 R). The remaining 1 to 1.3 percentage points were the shared species mirror weight (see the cylinder). Finer grids were not run (a 24-cell sphere is \(144^3\) cells). Status: The sphere is partially validated with <span class="tt">ib_ip_interp = 2</span> (within 2.1 % from 10 us on at 12 cells per diameter, one grid). The discrepancy with the default image points is open.</p>
 <h2 class="doxsection"><a class="anchor" id="sec-validation-burning-body-limits"></a>
 Known limitations</h2>
 <ul>
-<li>The 1D reference converges at order 1.3 in its own grid (stretched mesh, first-order wall closure); its N = 400 cylinder value is within 0.08 % of its Richardson limit and the box (6 R and 8.5 R) changes it by 0.1 %, which bounds how far MFC can be checked (earlier).</li>
-<li>Element conservation of the flux wall (closed-box O, H and N inventories to round-off) is checked by <span class="tt">2D_ibm_wall_mass_budget</span> (see <a class="el" href="ib_accuracy_limits.html" title="Accuracy Limits of the Ghost-Cell Immersed Boundary">Accuracy Limits of the Ghost-Cell Immersed Boundary</a>); the 64-particle array budget of the earlier study is not repeated here.</li>
-<li>The film-theory series and the stagnation-flow comparisons (Makino and co-workers) of the earlier study are not part of this page: they need the stagnation reference of a separate study and were not re-measured.</li>
+<li>The 1D reference converges at order 1.3 in its own grid (stretched mesh, first-order wall closure). Its N = 400 cylinder value is within 0.08 % of its Richardson limit and the box (6 R and 8.5 R) changes it by 0.1 %, which bounds how far MFC can be checked (earlier).</li>
+<li>Element conservation of the flux wall (closed-box O, H and N inventories to round-off) is checked by <span class="tt">2D_ibm_wall_mass_budget</span> (see <a class="el" href="ib_accuracy_limits.html" title="Accuracy Limits of the Ghost-Cell Immersed Boundary">Accuracy Limits of the Ghost-Cell Immersed Boundary</a>). The 64-particle array budget of the earlier study is not repeated here.</li>
+<li>The film-theory series and the stagnation-flow comparisons (Makino and co-workers) of the earlier study are not part of this page. They need the stagnation reference of a separate study and were not re-measured.</li>
 </ul>
 <div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
