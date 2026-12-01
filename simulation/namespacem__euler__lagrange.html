@@ -163,6 +163,10 @@ $(function(){initNavTree('namespacem__euler__lagrange.html','',''); });
 <p>Utilities shared by the Euler-Lagrange bubble and solid-particle solvers: cell location, domain and cell-volume helpers, boundary handling, RK stages and Fornberg gradients. Their file I/O is in <a class="el" href="namespacem__data__output.html" title="Writes solution data, run-time stability diagnostics (ICFL, VCFL, CCFL, Rc), and probe/center-of-mass...">m_data_output</a> (writes) and <a class="el" href="namespacem__start__up.html" title="Reads input files, loads initial conditions and grid data, and orchestrates solver initialization and...">m_start_up</a> (reads).  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Types</h2></td></tr>
+<tr class="memitem:s_5Flag_5Fhook" id="r_s_5Flag_5Fhook"><td class="memItemLeft">interface &#160;</td><td class="memItemRight"><a class="el" href="interfacem__euler__lagrange_1_1s__lag__hook.html">s_lag_hook</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a96f627e44a64d627aa12b1019ebfcb3c" id="r_a96f627e44a64d627aa12b1019ebfcb3c"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a96f627e44a64d627aa12b1019ebfcb3c">s_get_lag_restart_point</a> (save_count, qtime)</td></tr>
@@ -199,6 +203,41 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a47af949badf0364d54439cbfb0c2c923"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shift the entities flagged by s_apply_lag_entity_domain_bc across the periodic domain, both time levels (host data).  <br /></td></tr>
 <tr class="memitem:a6556fe07d99a830545eb5947ea225edb" id="r_a6556fe07d99a830545eb5947ea225edb"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a6556fe07d99a830545eb5947ea225edb">s_get_char_vol</a> (cellx, celly, cellz, charwidth, charvol)</td></tr>
 <tr class="memdesc:a6556fe07d99a830545eb5947ea225edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volume of cell (cellx, celly, cellz); in planar 2D the cell has depth charwidth.  <br /></td></tr>
+<tr class="memitem:a70d0a4ada57119c99fb1001eac7fd2fa" id="r_a70d0a4ada57119c99fb1001eac7fd2fa"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a70d0a4ada57119c99fb1001eac7fd2fa">s_lag_own_alloc</a> (cap)</td></tr>
+<tr class="memdesc:a70d0a4ada57119c99fb1001eac7fd2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size the owning-frame list for cap entities, keeping the current owners; new entries are on level 0.  <br /></td></tr>
+<tr class="memitem:afb96960ea7598fd126164d930cc9a133" id="r_afb96960ea7598fd126164d930cc9a133"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#afb96960ea7598fd126164d930cc9a133">s_lag_set_frame</a> (fr, changed)</td></tr>
+<tr class="memdesc:afb96960ea7598fd126164d930cc9a133"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the kernels on frame fr (0: level 0, else the installed block slot); changed when the grid weights were recomputed for it (the caller then refreshes its own).  <br /></td></tr>
+<tr class="memitem:a35026e6a4ec43c7d63e1339906e65c5c" id="r_a35026e6a4ec43c7d63e1339906e65c5c"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a35026e6a4ec43c7d63e1339906e65c5c">s_lag_mark_frame</a> (fr)</td></tr>
+<tr class="memdesc:a35026e6a4ec43c7d63e1339906e65c5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark fr as the frame the kernels run on, without refreshing the grid weights (projection passes do not read them).  <br /></td></tr>
+<tr class="memitem:aaa55d8e71f9c40886370fffbef7b78bd" id="r_aaa55d8e71f9c40886370fffbef7b78bd"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aaa55d8e71f9c40886370fffbef7b78bd">s_lag_rhs_frame</a> (begin, changed)</td></tr>
+<tr class="memdesc:aaa55d8e71f9c40886370fffbef7b78bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Around the RHS hooks: begin runs them on the current frame (the block slot during the fine advance), with a block frame's sources over the block interior only (the fine RHS widens idwint to the ghost shell); end restores the bounds and level 0. changed: the grid weights were recomputed for the frame.  <br /></td></tr>
+<tr class="memitem:acf5ce01905a874928c2df915eb158416" id="r_acf5ce01905a874928c2df915eb158416"><td class="memItemLeft">logical function, public&#160;</td><td class="memItemRight"><a class="el" href="#acf5ce01905a874928c2df915eb158416">f_lag_frame_on</a> ()</td></tr>
+<tr class="memdesc:acf5ce01905a874928c2df915eb158416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the Lagrangian hooks run on the current frame: level 0, or a block that carries kernels.  <br /></td></tr>
+<tr class="memitem:a27f193461090f93681001aa8e6dfbddf" id="r_a27f193461090f93681001aa8e6dfbddf"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a27f193461090f93681001aa8e6dfbddf">s_lag_glb_cell</a> (pos, gc, sc)</td></tr>
+<tr class="memdesc:a27f193461090f93681001aa8e6dfbddf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global level-0 cell and computational coordinates of pos (installed level-0 frame, host).  <br /></td></tr>
+<tr class="memitem:aace7d027740780123c85a4833cbf0414" id="r_aace7d027740780123c85a4833cbf0414"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aace7d027740780123c85a4833cbf0414">s_lag_set_owners</a> (<a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>, pos, hw, nq)</td></tr>
+<tr class="memdesc:aace7d027740780123c85a4833cbf0414"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR: own each of the n local entities by the level-1 block whose interior holds its step-start position pos(:,:,1) (0: level 0), then rebuild the footprints (nq projected fields): the blocks that own an entity or that a level-0 kernel of half-width hw reaches from the stage position pos(:,:,2) (or that a block's kernel reaches). A block's kernel must stay in its frame.  <br /></td></tr>
+<tr class="memitem:a32b97b2c9fd8872a065cefe0531511e9" id="r_a32b97b2c9fd8872a065cefe0531511e9"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a32b97b2c9fd8872a065cefe0531511e9">s_lag_guest_sends</a> (<a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>, ns, idx, dest, tag)</td></tr>
+<tr class="memdesc:a32b97b2c9fd8872a065cefe0531511e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The local entities 1..n owned by blocks other ranks own, ordered by that rank: their indices, ranks and tags (index, block).  <br /></td></tr>
+<tr class="memitem:a9d9874a7489a0f212c85ec4fa6f434a6" id="r_a9d9874a7489a0f212c85ec4fa6f434a6"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a9d9874a7489a0f212c85ec4fa6f434a6">s_lag_guest_keep</a> (<a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>, nr, src, tin)</td></tr>
+<tr class="memdesc:a9d9874a7489a0f212c85ec4fa6f434a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep the nr entities just received after the n own ones as guests: their blocks, and the ranks and indices they came from.  <br /></td></tr>
+<tr class="memitem:addcf6696a7ee9e5272484060013e97b7" id="r_addcf6696a7ee9e5272484060013e97b7"><td class="memItemLeft">pure logical function&#160;</td><td class="memItemRight"><a class="el" href="#addcf6696a7ee9e5272484060013e97b7">f_lag_boxes_meet</a> (alo, ahi, blo, bhi)</td></tr>
+<tr class="memitem:a6bc692a2bf5355494967a5f573540c8d" id="r_a6bc692a2bf5355494967a5f573540c8d"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6bc692a2bf5355494967a5f573540c8d">s_lag_fp_geom</a> (i, lo, e, off, r, o)</td></tr>
+<tr class="memdesc:a6bc692a2bf5355494967a5f573540c8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Footprint i's level-0 box (lo, extents e), buffer offset, ratios r and the frame index of its first cell's first child o.  <br /></td></tr>
+<tr class="memitem:abb01c691fdce78df233b1cb3b759d9c8" id="r_abb01c691fdce78df233b1cb3b759d9c8"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#abb01c691fdce78df233b1cb3b759d9c8">s_lag_fp_fold</a> (q, f1, f2, i, ring, ialf)</td></tr>
+<tr class="memdesc:abb01c691fdce78df233b1cb3b759d9c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fine frame of footprint i: each footprint cell's buffer value of fields f1..f2 = the mean over its rr**d children of the frame values (divided by field ialf when ialf &gt; 0), children in the block interior skipped when ring.  <br /></td></tr>
+<tr class="memitem:a19405a9d4e97d664c5bc9c994fae2f73" id="r_a19405a9d4e97d664c5bc9c994fae2f73"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a19405a9d4e97d664c5bc9c994fae2f73">s_lag_fp_inject</a> (q, f1, f2, i)</td></tr>
+<tr class="memdesc:a19405a9d4e97d664c5bc9c994fae2f73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fine frame of footprint i: add each cell's parent injection value to fields f1..f2, ghost shell included.  <br /></td></tr>
+<tr class="memitem:ab4c70d9f6d75168d821b278ea7f75ac6" id="r_ab4c70d9f6d75168d821b278ea7f75ac6"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab4c70d9f6d75168d821b278ea7f75ac6">s_lag_fp_add</a> (dst, f1, f2, doff)</td></tr>
+<tr class="memdesc:ab4c70d9f6d75168d821b278ea7f75ac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level 0: add every footprint's fold values of fields f1..f2 into dst(f + doff) on the cells this rank owns.  <br /></td></tr>
+<tr class="memitem:a6278f442cbe8791fb8329964daf6eb11" id="r_a6278f442cbe8791fb8329964daf6eb11"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a6278f442cbe8791fb8329964daf6eb11">s_lag_fp_add_fine</a> (dst, f1, f2, doff, i, blk, fac)</td></tr>
+<tr class="memdesc:a6278f442cbe8791fb8329964daf6eb11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fine frame of block blk: add fac times footprint i's fold values of fields f1..f2 into dst(f + doff) on the interior cells whose parent lies in that footprint (another block's kernel folded onto this block's cells).  <br /></td></tr>
+<tr class="memitem:a12c33eea195e69634b1407d25203edf1" id="r_a12c33eea195e69634b1407d25203edf1"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a12c33eea195e69634b1407d25203edf1">s_lag_fp_fill</a> (q, f1, f2, sub_fold)</td></tr>
+<tr class="memdesc:a12c33eea195e69634b1407d25203edf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level 0: every footprint's injection values of fields f1..f2 from the cells this rank owns (0 elsewhere), less the footprint's own fold when sub_fold, then summed over the ranks.  <br /></td></tr>
+<tr class="memitem:a36bd466133f96c230367bcfcdec7a62b" id="r_a36bd466133f96c230367bcfcdec7a62b"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a36bd466133f96c230367bcfcdec7a62b">s_lag_fp_reduce</a> (buf, f1, f2)</td></tr>
+<tr class="memdesc:a36bd466133f96c230367bcfcdec7a62b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sum fields f1..f2 of a footprint buffer over the ranks.  <br /></td></tr>
+<tr class="memitem:a3982d5825c98905f989d2e9a08597a2d" id="r_a3982d5825c98905f989d2e9a08597a2d"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a3982d5825c98905f989d2e9a08597a2d">s_lag_fp_zero</a> (f1, f2)</td></tr>
+<tr class="memdesc:a3982d5825c98905f989d2e9a08597a2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero fields f1..f2 of the fold buffer.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -210,6 +249,31 @@ Variables</h2></td></tr>
 <tr class="memdesc:a1993255ccf04a073b85f1a9903b361e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of stencil points.  <br /></td></tr>
 <tr class="memitem:aad56408566263930a3ec3cca1fc05e93" id="r_aad56408566263930a3ec3cca1fc05e93"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), parameter&#160;</td><td class="memItemRight"><a class="el" href="#aad56408566263930a3ec3cca1fc05e93">void_stat_min</a> = 5.e-11_wp</td></tr>
 <tr class="memdesc:aad56408566263930a3ec3cca1fc05e93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lagrangian volume fraction above which a cell counts in the cloud statistics.  <br /></td></tr>
+<tr class="memitem:ac2775a1d47f4767834324ef87602745f" id="r_ac2775a1d47f4767834324ef87602745f"><td class="memItemLeft">logical, public&#160;</td><td class="memItemRight"><a class="el" href="#ac2775a1d47f4767834324ef87602745f">lag_amr_on</a> = .false.</td></tr>
+<tr class="memdesc:ac2775a1d47f4767834324ef87602745f"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR: entities live under level-1 blocks (else the cloud is kept clear of every block).  <br /></td></tr>
+<tr class="memitem:a9850c524dd14df9aa10d2df50c0b37c1" id="r_a9850c524dd14df9aa10d2df50c0b37c1"><td class="memItemLeft">integer, public&#160;</td><td class="memItemRight"><a class="el" href="#a9850c524dd14df9aa10d2df50c0b37c1">lag_frame</a> = 0</td></tr>
+<tr class="memdesc:a9850c524dd14df9aa10d2df50c0b37c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frame the kernels run on (0: level 0, else the block slot), and the frame each entity is owned by.  <br /></td></tr>
+<tr class="memitem:a4d7605323e18891f8f3691fc483fb404" id="r_a4d7605323e18891f8f3691fc483fb404"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a4d7605323e18891f8f3691fc483fb404">lag_own</a></td></tr>
+<tr class="memitem:a4a3f6dbfdbeb7d6639c4dac2ad8d1189" id="r_a4a3f6dbfdbeb7d6639c4dac2ad8d1189"><td class="memItemLeft">integer, public&#160;</td><td class="memItemRight"><a class="el" href="#a4a3f6dbfdbeb7d6639c4dac2ad8d1189">lag_coef_frame</a> = 0</td></tr>
+<tr class="memdesc:a4a3f6dbfdbeb7d6639c4dac2ad8d1189"><td class="mdescLeft">&#160;</td><td class="mdescRight">frame the grid weights were computed on (-1: recompute)  <br /></td></tr>
+<tr class="memitem:a44caff574e641861da19f67ee1b1f63a" id="r_a44caff574e641861da19f67ee1b1f63a"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>), dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#a44caff574e641861da19f67ee1b1f63a">lag_idwint_keep</a></td></tr>
+<tr class="memdesc:a44caff574e641861da19f67ee1b1f63a"><td class="mdescLeft">&#160;</td><td class="mdescRight">a block frame's RHS bounds, narrowed for the hooks  <br /></td></tr>
+<tr class="memitem:afee4732fe83651908e19bdda1aa9df1d" id="r_afee4732fe83651908e19bdda1aa9df1d"><td class="memItemLeft">integer, public&#160;</td><td class="memItemRight"><a class="el" href="#afee4732fe83651908e19bdda1aa9df1d">n_lag_guest</a> = 0</td></tr>
+<tr class="memdesc:afee4732fe83651908e19bdda1aa9df1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entities this rank advances for a block it owns while another rank holds them, stored after its own: the rank holding each and its index there.  <br /></td></tr>
+<tr class="memitem:a12b708484406f3b4a6308771d7a137a7" id="r_a12b708484406f3b4a6308771d7a137a7"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a12b708484406f3b4a6308771d7a137a7">lag_guest_src</a></td></tr>
+<tr class="memitem:a4a70fdbd55a0e51258be2791d195f63d" id="r_a4a70fdbd55a0e51258be2791d195f63d"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a4a70fdbd55a0e51258be2791d195f63d">lag_guest_home</a></td></tr>
+<tr class="memitem:afe2d7e9eed52a4686aeaa6056627fafa" id="r_afe2d7e9eed52a4686aeaa6056627fafa"><td class="memItemLeft">integer, public&#160;</td><td class="memItemRight"><a class="el" href="#afe2d7e9eed52a4686aeaa6056627fafa">lag_fp_n</a> = 0</td></tr>
+<tr class="memdesc:afe2d7e9eed52a4686aeaa6056627fafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Footprints: per block that carries kernels, its level-0 box (the block grown by its frame's ghost shell), with the fold (fine frame to level 0) and injection (level 0 to fine frame) buffers, (cell, projected field).  <br /></td></tr>
+<tr class="memitem:a4e6e9da670441a08771899705df1eb4d" id="r_a4e6e9da670441a08771899705df1eb4d"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a4e6e9da670441a08771899705df1eb4d">lag_fp_ncell</a> = 0</td></tr>
+<tr class="memitem:a4ba0407af552c3c9b6be4106e6a3cabf" id="r_a4ba0407af552c3c9b6be4106e6a3cabf"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a4ba0407af552c3c9b6be4106e6a3cabf">lag_fp_of</a></td></tr>
+<tr class="memitem:a52f78535a5a17d13dd6663a49cfb7b08" id="r_a52f78535a5a17d13dd6663a49cfb7b08"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a52f78535a5a17d13dd6663a49cfb7b08">lag_fp_blk</a></td></tr>
+<tr class="memitem:a5df63e4d9281e6dca63ae4b0e37403c7" id="r_a5df63e4d9281e6dca63ae4b0e37403c7"><td class="memItemLeft">integer, dimension(:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a5df63e4d9281e6dca63ae4b0e37403c7">lag_fp_off</a></td></tr>
+<tr class="memitem:ad0700a10a774f861173d6f8dddc65d79" id="r_ad0700a10a774f861173d6f8dddc65d79"><td class="memItemLeft">integer, dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#ad0700a10a774f861173d6f8dddc65d79">lag_fp_lo</a></td></tr>
+<tr class="memitem:a9188ff5d84a933c4ae370cba059cfa34" id="r_a9188ff5d84a933c4ae370cba059cfa34"><td class="memItemLeft">integer, dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a9188ff5d84a933c4ae370cba059cfa34">lag_fp_hi</a></td></tr>
+<tr class="memitem:a8ee1e6d1c523345fb7644eef972d3cf8" id="r_a8ee1e6d1c523345fb7644eef972d3cf8"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a8ee1e6d1c523345fb7644eef972d3cf8">lag_fp_fold</a></td></tr>
+<tr class="memitem:a4570d5ec807438fc0ec929d6f110c217" id="r_a4570d5ec807438fc0ec929d6f110c217"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a4570d5ec807438fc0ec929d6f110c217">lag_fp_inj</a></td></tr>
+<tr class="memitem:a8fc686f5fe66f65a04dd0c3bafec09d1" id="r_a8fc686f5fe66f65a04dd0c3bafec09d1"><td class="memItemLeft">procedure(<a class="el" href="interfacem__euler__lagrange_1_1s__lag__hook.html">s_lag_hook</a>), pointer, public&#160;</td><td class="memItemRight"><a class="el" href="#a8fc686f5fe66f65a04dd0c3bafec09d1">lag_smear_hook</a> =&gt; null()</td></tr>
+<tr class="memdesc:a8fc686f5fe66f65a04dd0c3bafec09d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR: the fine frames' fold pass, run at the top of each level-0 projection.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Utilities shared by the Euler-Lagrange bubble and solid-particle solvers: cell location, domain and cell-volume helpers, boundary handling, RK stages and Fornberg gradients. Their file I/O is in <a class="el" href="namespacem__data__output.html" title="Writes solution data, run-time stability diagnostics (ICFL, VCFL, CCFL, Rc), and probe/center-of-mass...">m_data_output</a> (writes) and <a class="el" href="namespacem__start__up.html" title="Reads input files, loads initial conditions and grid data, and orchestrates solver initialization and...">m_start_up</a> (reads). </p>
@@ -239,11 +303,57 @@ Variables</h2></td></tr>
 
 <p>True for the boundary types a Lagrangian entity cannot cross. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01379">1379</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01432">1432</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a7a164bada064b1ecb585e58345847283_icgraph.svg" width="424" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="addcf6696a7ee9e5272484060013e97b7" name="addcf6696a7ee9e5272484060013e97b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addcf6696a7ee9e5272484060013e97b7">&#9670;&#160;</a></span>f_lag_boxes_meet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure logical function m_euler_lagrange::f_lag_boxes_meet </td>
+          <td>(</td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>alo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ahi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>blo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bhi</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01943">1943</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_addcf6696a7ee9e5272484060013e97b7_icgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -265,7 +375,7 @@ Here is the caller graph for this function:</div>
 
 <p>True if pos lies in this rank's physical domain (ghost cells excluded). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00543">543</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00595">595</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -291,12 +401,30 @@ Here is the caller graph for this function:</div>
 
 <p>True if cell is a ghost cell beyond one of this rank's wall or symmetry boundaries. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00573">573</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00625">625</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_ac7e7bef72b9c1cd24074625764af9f88_cgraph.svg" width="362" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="acf5ce01905a874928c2df915eb158416" name="acf5ce01905a874928c2df915eb158416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5ce01905a874928c2df915eb158416">&#9670;&#160;</a></span>f_lag_frame_on()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical function, public m_euler_lagrange::f_lag_frame_on</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the Lagrangian hooks run on the current frame: level 0, or a block that carries kernels. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01722">1722</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -331,7 +459,7 @@ Here is the call graph for this function:</div>
 
 <p>One TVD RK stage in the Shu-Osher form of <a class="el" href="namespacem__time__steppers.html" title="Total-variation-diminishing (TVD) Runge–Kutta time integrators (1st-, 2nd-, and 3rd-order SSP).">m_time_steppers</a>, from stage value u_cur, step start u_n and stage RHS rhs. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01251">1251</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01304">1304</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -376,7 +504,7 @@ Here is the call graph for this function:</div>
 
 <p>Apply this rank's domain boundary in direction dir to one Lagrangian entity at stage position pos (pos_prev before the stage): clamp it offset inside a wall, flag a periodic crossing in wrap_loc (-1 beg, 1 end, else 0), or clear keep once it leaves the domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01281">1281</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01334">1334</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -410,7 +538,7 @@ Here is the call graph for this function:</div>
 
 <p>Fornberg first-derivative weights at every cell center in each direction, computed once on the host and copied to the device. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01113">1113</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01166">1166</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -419,7 +547,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a5476549b73c64b47c5606435548e8d61_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a5476549b73c64b47c5606435548e8d61_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -450,7 +578,7 @@ Here is the caller graph for this function:</div>
 
 <p>Sum the local count n_loc over the ranks into n_glb and abort if no entity lies in the domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00476">476</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00528">528</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -473,7 +601,7 @@ Here is the call graph for this function:</div>
 
 <p>Deallocate the Fornberg first-derivative weights. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00863">863</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00916">916</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -521,11 +649,11 @@ Here is the call graph for this function:</div>
 
 <p>Fornberg (1988) finite-difference weights at x0 on the given stencil, for derivatives up to m_order. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01190">1190</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01243">1243</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a9ecdb2b9c911d6168b441a64bc20d049_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a9ecdb2b9c911d6168b441a64bc20d049_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -551,7 +679,7 @@ Here is the caller graph for this function:</div>
 
 <p>Convert computational (real) cell coordinates to integer cell indices. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00492">492</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00544">544</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -596,7 +724,7 @@ Here is the caller graph for this function:</div>
 
 <p>Volume of cell (cellx, celly, cellz); in planar 2D the cell has depth charwidth. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01426">1426</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01479">1479</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -626,7 +754,7 @@ Here is the caller graph for this function:</div>
 
 <p>Save index and time the run starts from: zero on a fresh start, the restart point otherwise. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00408">408</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00460">460</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -652,7 +780,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate the Fornberg first-derivative weights for an n_weights-point stencil and compute them on this rank's grid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00585">585</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00637">637</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -662,6 +790,402 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a3b6bd487ce4380aeca6b8831bcbe8460_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ab4c70d9f6d75168d821b278ea7f75ac6" name="ab4c70d9f6d75168d821b278ea7f75ac6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4c70d9f6d75168d821b278ea7f75ac6">&#9670;&#160;</a></span>s_lag_fp_add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_add </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>doff</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Level 0: add every footprint's fold values of fields f1..f2 into dst(f + doff) on the cells this rank owns. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02105">2105</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_ab4c70d9f6d75168d821b278ea7f75ac6_cgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_ab4c70d9f6d75168d821b278ea7f75ac6_icgraph.svg" width="371" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6278f442cbe8791fb8329964daf6eb11" name="a6278f442cbe8791fb8329964daf6eb11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6278f442cbe8791fb8329964daf6eb11">&#9670;&#160;</a></span>s_lag_fp_add_fine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_add_fine </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>doff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>blk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fac</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fine frame of block blk: add fac times footprint i's fold values of fields f1..f2 into dst(f + doff) on the interior cells whose parent lies in that footprint (another block's kernel folded onto this block's cells). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02171">2171</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a6278f442cbe8791fb8329964daf6eb11_cgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a12c33eea195e69634b1407d25203edf1" name="a12c33eea195e69634b1407d25203edf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12c33eea195e69634b1407d25203edf1">&#9670;&#160;</a></span>s_lag_fp_fill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_fill </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>sub_fold</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Level 0: every footprint's injection values of fields f1..f2 from the cells this rank owns (0 elsewhere), less the footprint's own fold when sub_fold, then summed over the ranks. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02237">2237</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a12c33eea195e69634b1407d25203edf1_cgraph.svg" width="366" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="abb01c691fdce78df233b1cb3b759d9c8" name="abb01c691fdce78df233b1cb3b759d9c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb01c691fdce78df233b1cb3b759d9c8">&#9670;&#160;</a></span>s_lag_fp_fold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_fold </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ring</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ialf</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fine frame of footprint i: each footprint cell's buffer value of fields f1..f2 = the mean over its rr**d children of the frame values (divided by field ialf when ialf &gt; 0), children in the block interior skipped when ring. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01966">1966</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_abb01c691fdce78df233b1cb3b759d9c8_cgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6bc692a2bf5355494967a5f573540c8d" name="a6bc692a2bf5355494967a5f573540c8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc692a2bf5355494967a5f573540c8d">&#9670;&#160;</a></span>s_lag_fp_geom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_euler_lagrange::s_lag_fp_geom </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>lo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>off</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>o</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Footprint i's level-0 box (lo, extents e), buffer offset, ratios r and the frame index of its first cell's first child o. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01952">1952</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a6bc692a2bf5355494967a5f573540c8d_icgraph.svg" width="572" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a19405a9d4e97d664c5bc9c994fae2f73" name="a19405a9d4e97d664c5bc9c994fae2f73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19405a9d4e97d664c5bc9c994fae2f73">&#9670;&#160;</a></span>s_lag_fp_inject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_inject </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fine frame of footprint i: add each cell's parent injection value to fields f1..f2, ghost shell included. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02046">2046</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a19405a9d4e97d664c5bc9c994fae2f73_cgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a36bd466133f96c230367bcfcdec7a62b" name="a36bd466133f96c230367bcfcdec7a62b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36bd466133f96c230367bcfcdec7a62b">&#9670;&#160;</a></span>s_lag_fp_reduce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_reduce </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sum fields f1..f2 of a footprint buffer over the ranks. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02308">2308</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a36bd466133f96c230367bcfcdec7a62b_icgraph.svg" width="371" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3982d5825c98905f989d2e9a08597a2d" name="a3982d5825c98905f989d2e9a08597a2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3982d5825c98905f989d2e9a08597a2d">&#9670;&#160;</a></span>s_lag_fp_zero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_fp_zero </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>f2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zero fields f1..f2 of the fold buffer. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l02343">2343</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a3982d5825c98905f989d2e9a08597a2d_icgraph.svg" width="371" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a27f193461090f93681001aa8e6dfbddf" name="a27f193461090f93681001aa8e6dfbddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27f193461090f93681001aa8e6dfbddf">&#9670;&#160;</a></span>s_lag_glb_cell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_euler_lagrange::s_lag_glb_cell </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>gc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>sc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Global level-0 cell and computational coordinates of pos (installed level-0 frame, host). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01731">1731</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a27f193461090f93681001aa8e6dfbddf_icgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -692,7 +1216,234 @@ Here is the caller graph for this function:</div>
 
 <p>Derivative of a cell-centered field along dir with the precomputed Fornberg finite-difference weights. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00937">937</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00990">990</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9d9874a7489a0f212c85ec4fa6f434a6" name="a9d9874a7489a0f212c85ec4fa6f434a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d9874a7489a0f212c85ec4fa6f434a6">&#9670;&#160;</a></span>s_lag_guest_keep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_guest_keep </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>tin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Keep the nr entities just received after the n own ones as guests: their blocks, and the ranks and indices they came from. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01919">1919</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a32b97b2c9fd8872a065cefe0531511e9" name="a32b97b2c9fd8872a065cefe0531511e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32b97b2c9fd8872a065cefe0531511e9">&#9670;&#160;</a></span>s_lag_guest_sends()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_guest_sends </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>ns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:,:), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>tag</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The local entities 1..n owned by blocks other ranks own, ordered by that rank: their indices, ranks and tags (index, block). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01895">1895</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a35026e6a4ec43c7d63e1339906e65c5c" name="a35026e6a4ec43c7d63e1339906e65c5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35026e6a4ec43c7d63e1339906e65c5c">&#9670;&#160;</a></span>s_lag_mark_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_mark_frame </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mark fr as the frame the kernels run on, without refreshing the grid weights (projection passes do not read them). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01667">1667</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_a35026e6a4ec43c7d63e1339906e65c5c_icgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a70d0a4ada57119c99fb1001eac7fd2fa" name="a70d0a4ada57119c99fb1001eac7fd2fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70d0a4ada57119c99fb1001eac7fd2fa">&#9670;&#160;</a></span>s_lag_own_alloc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_own_alloc </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cap</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Size the owning-frame list for cap entities, keeping the current owners; new entries are on level 0. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01535">1535</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aaa55d8e71f9c40886370fffbef7b78bd" name="aaa55d8e71f9c40886370fffbef7b78bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa55d8e71f9c40886370fffbef7b78bd">&#9670;&#160;</a></span>s_lag_rhs_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_rhs_frame </td>
+          <td>(</td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>begin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(out)</td>          <td class="paramname"><span class="paramname"><em>changed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Around the RHS hooks: begin runs them on the current frame (the block slot during the fine advance), with a block frame's sources over the block interior only (the fine RHS widens idwint to the ghost shell); end restores the bounds and level 0. changed: the grid weights were recomputed for the frame. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01690">1690</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_aaa55d8e71f9c40886370fffbef7b78bd_cgraph.svg" width="100%" height="400"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="afb96960ea7598fd126164d930cc9a133" name="afb96960ea7598fd126164d930cc9a133"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb96960ea7598fd126164d930cc9a133">&#9670;&#160;</a></span>s_lag_set_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_set_frame </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(out)</td>          <td class="paramname"><span class="paramname"><em>changed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run the kernels on frame fr (0: level 0, else the installed block slot); changed when the grid weights were recomputed for it (the caller then refreshes its own). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01641">1641</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_afb96960ea7598fd126164d930cc9a133_cgraph.svg" width="582" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_afb96960ea7598fd126164d930cc9a133_icgraph.svg" width="366" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aace7d027740780123c85a4833cbf0414" name="aace7d027740780123c85a4833cbf0414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace7d027740780123c85a4833cbf0414">&#9670;&#160;</a></span>s_lag_set_owners()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_euler_lagrange::s_lag_set_owners </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>hw</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nq</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR: own each of the n local entities by the level-1 block whose interior holds its step-start position pos(:,:,1) (0: level 0), then rebuild the footprints (nq projected fields): the blocks that own an entity or that a level-0 kernel of half-width hw reaches from the stage position pos(:,:,2) (or that a block's kernel reaches). A block's kernel must stay in its frame. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01746">1746</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__euler__lagrange_aace7d027740780123c85a4833cbf0414_cgraph.svg" width="366" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -722,7 +1473,7 @@ Here is the caller graph for this function:</div>
 
 <p>Mirror an entity whose center crossed a wall back inside along dir and point its velocity away from the wall (host data). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01354">1354</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01407">1407</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -745,7 +1496,7 @@ Here is the call graph for this function:</div>
 
 <p>Physical coordinates for triggering MPI communication of a Lagrangian entity. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00424">424</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00476">476</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -785,11 +1536,329 @@ Here is the caller graph for this function:</div>
 
 <p>Shift the entities flagged by s_apply_lag_entity_domain_bc across the periodic domain, both time levels (host data). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01405">1405</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l01458">1458</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ac2775a1d47f4767834324ef87602745f" name="ac2775a1d47f4767834324ef87602745f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2775a1d47f4767834324ef87602745f">&#9670;&#160;</a></span>lag_amr_on</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical, public m_euler_lagrange::lag_amr_on = .false.</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR: entities live under level-1 blocks (else the cloud is kept clear of every block). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00408">408</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4a3f6dbfdbeb7d6639c4dac2ad8d1189" name="a4a3f6dbfdbeb7d6639c4dac2ad8d1189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a3f6dbfdbeb7d6639c4dac2ad8d1189">&#9670;&#160;</a></span>lag_coef_frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, public m_euler_lagrange::lag_coef_frame = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>frame the grid weights were computed on (-1: recompute) </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00424">424</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a52f78535a5a17d13dd6663a49cfb7b08" name="a52f78535a5a17d13dd6663a49cfb7b08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52f78535a5a17d13dd6663a49cfb7b08">&#9670;&#160;</a></span>lag_fp_blk</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_fp_blk</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a8ee1e6d1c523345fb7644eef972d3cf8" name="a8ee1e6d1c523345fb7644eef972d3cf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ee1e6d1c523345fb7644eef972d3cf8">&#9670;&#160;</a></span>lag_fp_fold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable, public m_euler_lagrange::lag_fp_fold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00435">435</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9188ff5d84a933c4ae370cba059cfa34" name="a9188ff5d84a933c4ae370cba059cfa34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9188ff5d84a933c4ae370cba059cfa34">&#9670;&#160;</a></span>lag_fp_hi</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:,:), allocatable, public m_euler_lagrange::lag_fp_hi</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00434">434</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4570d5ec807438fc0ec929d6f110c217" name="a4570d5ec807438fc0ec929d6f110c217"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4570d5ec807438fc0ec929d6f110c217">&#9670;&#160;</a></span>lag_fp_inj</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable, public m_euler_lagrange::lag_fp_inj</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00435">435</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="ad0700a10a774f861173d6f8dddc65d79" name="ad0700a10a774f861173d6f8dddc65d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0700a10a774f861173d6f8dddc65d79">&#9670;&#160;</a></span>lag_fp_lo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:,:), allocatable, public m_euler_lagrange::lag_fp_lo</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00434">434</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="afe2d7e9eed52a4686aeaa6056627fafa" name="afe2d7e9eed52a4686aeaa6056627fafa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe2d7e9eed52a4686aeaa6056627fafa">&#9670;&#160;</a></span>lag_fp_n</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, public m_euler_lagrange::lag_fp_n = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Footprints: per block that carries kernels, its level-0 box (the block grown by its frame's ghost shell), with the fold (fine frame to level 0) and injection (level 0 to fine frame) buffers, (cell, projected field). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4e6e9da670441a08771899705df1eb4d" name="a4e6e9da670441a08771899705df1eb4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e6e9da670441a08771899705df1eb4d">&#9670;&#160;</a></span>lag_fp_ncell</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer m_euler_lagrange::lag_fp_ncell = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4ba0407af552c3c9b6be4106e6a3cabf" name="a4ba0407af552c3c9b6be4106e6a3cabf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba0407af552c3c9b6be4106e6a3cabf">&#9670;&#160;</a></span>lag_fp_of</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_fp_of</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a5df63e4d9281e6dca63ae4b0e37403c7" name="a5df63e4d9281e6dca63ae4b0e37403c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5df63e4d9281e6dca63ae4b0e37403c7">&#9670;&#160;</a></span>lag_fp_off</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_fp_off</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9850c524dd14df9aa10d2df50c0b37c1" name="a9850c524dd14df9aa10d2df50c0b37c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9850c524dd14df9aa10d2df50c0b37c1">&#9670;&#160;</a></span>lag_frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, public m_euler_lagrange::lag_frame = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frame the kernels run on (0: level 0, else the block slot), and the frame each entity is owned by. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00410">410</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4a70fdbd55a0e51258be2791d195f63d" name="a4a70fdbd55a0e51258be2791d195f63d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a70fdbd55a0e51258be2791d195f63d">&#9670;&#160;</a></span>lag_guest_home</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_guest_home</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a12b708484406f3b4a6308771d7a137a7" name="a12b708484406f3b4a6308771d7a137a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12b708484406f3b4a6308771d7a137a7">&#9670;&#160;</a></span>lag_guest_src</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_guest_src</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a44caff574e641861da19f67ee1b1f63a" name="a44caff574e641861da19f67ee1b1f63a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44caff574e641861da19f67ee1b1f63a">&#9670;&#160;</a></span>lag_idwint_keep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>), dimension(3) m_euler_lagrange::lag_idwint_keep</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>a block frame's RHS bounds, narrowed for the hooks </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00425">425</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4d7605323e18891f8f3691fc483fb404" name="a4d7605323e18891f8f3691fc483fb404"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d7605323e18891f8f3691fc483fb404">&#9670;&#160;</a></span>lag_own</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:), allocatable, public m_euler_lagrange::lag_own</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00411">411</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a8fc686f5fe66f65a04dd0c3bafec09d1" name="a8fc686f5fe66f65a04dd0c3bafec09d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fc686f5fe66f65a04dd0c3bafec09d1">&#9670;&#160;</a></span>lag_smear_hook</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">procedure(<a class="el" href="interfacem__euler__lagrange_1_1s__lag__hook.html">s_lag_hook</a>), pointer, public m_euler_lagrange::lag_smear_hook =&gt; null()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR: the fine frames' fold pass, run at the top of each level-0 projection. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00455">455</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="afee4732fe83651908e19bdda1aa9df1d" name="afee4732fe83651908e19bdda1aa9df1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afee4732fe83651908e19bdda1aa9df1d">&#9670;&#160;</a></span>n_lag_guest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, public m_euler_lagrange::n_lag_guest = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Entities this rank advances for a block it owns while another rank holds them, stored after its own: the rank holding each and its index there. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+
+</div>
+</div>
 <a id="a1993255ccf04a073b85f1a9903b361e4" name="a1993255ccf04a073b85f1a9903b361e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1993255ccf04a073b85f1a9903b361e4">&#9670;&#160;</a></span>nweights_grad</h2>
 
@@ -812,7 +1881,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of stencil points. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00391">391</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -838,7 +1907,7 @@ Here is the caller graph for this function:</div>
 
 <p>Lagrangian volume fraction above which a cell counts in the cloud statistics. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00403">403</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00405">405</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -864,7 +1933,7 @@ Here is the caller graph for this function:</div>
 
 <p>Fornberg first-derivative weights at each cell center along x, y and z, one field per stencil point. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -888,7 +1957,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -912,7 +1981,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__euler__lagrange_8fpp_8f90_source.html">m_euler_lagrange.fpp.f90</a>.</p>
 
 </div>
 </div>

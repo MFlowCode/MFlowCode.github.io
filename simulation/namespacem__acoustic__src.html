@@ -172,9 +172,17 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ae7c2fe00940963c650cd3f28f65a4d1b" id="r_ae7c2fe00940963c650cd3f28f65a4d1b"><td class="memItemLeft">elemental subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae7c2fe00940963c650cd3f28f65a4d1b">s_source_temporal</a> (sim_time, c, ai, term_index, frequency_local, gauss_sigma_time_local, source, sum_bb)</td></tr>
 <tr class="memdesc:ae7c2fe00940963c650cd3f28f65a4d1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the temporally varying amplitude of the pulse.  <br /></td></tr>
 <tr class="memitem:a40f6c71199c072410336b34829823c6f" id="r_a40f6c71199c072410336b34829823c6f"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a40f6c71199c072410336b34829823c6f">s_precalculate_acoustic_spatial_sources</a></td></tr>
-<tr class="memdesc:a40f6c71199c072410336b34829823c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-compute non-zero spatial source weights before time-stepping.  <br /></td></tr>
+<tr class="memdesc:a40f6c71199c072410336b34829823c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-compute the level-0 source points (row 0) before time-stepping.  <br /></td></tr>
+<tr class="memitem:a719f9ae36e4ca29d5186c8ccf1e1729e" id="r_a719f9ae36e4ca29d5186c8ccf1e1729e"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a719f9ae36e4ca29d5186c8ccf1e1729e">s_acoustic_src_add_frame</a> (row)</td></tr>
+<tr class="memdesc:a719f9ae36e4ca29d5186c8ccf1e1729e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append the non-zero source points of the installed grid frame as row <span class="tt">row</span> (0: level 0; b &gt; 0: block b). row &lt; 0 first drops every block row.  <br /></td></tr>
+<tr class="memitem:a4e3ca8b1edcb8162aec3f8879cd545d1" id="r_a4e3ca8b1edcb8162aec3f8879cd545d1"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a4e3ca8b1edcb8162aec3f8879cd545d1">s_push_point</a> (ijk, w, angle, r)</td></tr>
+<tr class="memdesc:a4e3ca8b1edcb8162aec3f8879cd545d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append one source point to the host staging, growing it by doubling.  <br /></td></tr>
+<tr class="memitem:a14183c1d2e065722eadd5d8bf22ac143" id="r_a14183c1d2e065722eadd5d8bf22ac143"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a14183c1d2e065722eadd5d8bf22ac143">s_acoustic_src_publish</a> ()</td></tr>
+<tr class="memdesc:a14183c1d2e065722eadd5d8bf22ac143"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the staged points of every row to the device.  <br /></td></tr>
 <tr class="memitem:ae8d761a5ac6caa80c09bfe578e82f10a" id="r_ae8d761a5ac6caa80c09bfe578e82f10a"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae8d761a5ac6caa80c09bfe578e82f10a">s_source_spatial</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, loc, ai, source, angle, xyz_to_r_ratios)</td></tr>
-<tr class="memdesc:ae8d761a5ac6caa80c09bfe578e82f10a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the spatial support of the acoustic source.  <br /></td></tr>
+<tr class="memdesc:ae8d761a5ac6caa80c09bfe578e82f10a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spatial weight of source ai in cell (j, k, l). With amr, or with <a class="el" href="namespacem__global__parameters__common.html#a835597025d19a2d9d8c120e1b428c23a" title="Acoustic source parameters.">acoustic(ai)</a>support_width, the kernel width is fixed by the level-0 cell and the weight is the kernel's cell average (3-point Gauss-Legendre per dimension), so every level samples one continuous kernel and a coarse cell's weight is the mean of its children's; otherwise the kernel is sampled at the cell center with the local cell's width. The angle and [xyz]/r ratios are taken at the cell center.  <br /></td></tr>
+<tr class="memitem:a93f19bb5c942c8b67a57d487db194653" id="r_a93f19bb5c942c8b67a57d487db194653"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a93f19bb5c942c8b67a57d487db194653">s_source_point</a> (ai, sig, r, source, angle, xyz_to_r_ratios)</td></tr>
+<tr class="memdesc:a93f19bb5c942c8b67a57d487db194653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kernel of source ai of width sig at displacement r from the source location.  <br /></td></tr>
 <tr class="memitem:a81303eaff1fd7f12acd3b1386529c769" id="r_a81303eaff1fd7f12acd3b1386529c769"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a81303eaff1fd7f12acd3b1386529c769">s_source_spatial_planar</a> (ai, sig, r, source)</td></tr>
 <tr class="memdesc:a81303eaff1fd7f12acd3b1386529c769"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the spatial support for planar acoustic sources in 1D, 2D, and 3D.  <br /></td></tr>
 <tr class="memitem:a10a80e623f32e69cb4968eae8b2d56b1" id="r_a10a80e623f32e69cb4968eae8b2d56b1"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a10a80e623f32e69cb4968eae8b2d56b1">s_source_spatial_transducer</a> (ai, sig, r, source, angle, xyz_to_r_ratios)</td></tr>
@@ -188,10 +196,9 @@ Functions/Subroutines</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aa58e00d36d76e9cd0cf6db571a6168cc" id="r_aa58e00d36d76e9cd0cf6db571a6168cc"><td class="memItemLeft">integer, dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#aa58e00d36d76e9cd0cf6db571a6168cc">acoustic_supp_lo</a></td></tr>
-<tr class="memdesc:aa58e00d36d76e9cd0cf6db571a6168cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global (level-0 index space) bounding box of each source's spatial support, reduced over ranks. The AMR dynamic regrid keeps fine blocks clear of these (the source acts on the coarse grid only). Allocated/filled only when amr with acoustic_source.  <br /></td></tr>
-<tr class="memitem:a6ac7f64c3a9e017a58b0fef78924204c" id="r_a6ac7f64c3a9e017a58b0fef78924204c"><td class="memItemLeft">integer, dimension(:,:), allocatable, public&#160;</td><td class="memItemRight"><a class="el" href="#a6ac7f64c3a9e017a58b0fef78924204c">acoustic_supp_hi</a></td></tr>
-<tr class="memdesc:a6ac7f64c3a9e017a58b0fef78924204c"><td class="mdescLeft">&#160;</td><td class="mdescRight">(1:3, 1:num_source)  <br /></td></tr>
+<tr class="memitem:a6627078b3b2c73bf589869c87434a6c8" id="r_a6627078b3b2c73bf589869c87434a6c8"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a6627078b3b2c73bf589869c87434a6c8">sup_w</a></td></tr>
+<tr class="memdesc:a6627078b3b2c73bf589869c87434a6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kernel width per source (sig = sup_w * cell size; the level-0 cell on every AMR level) and the level-0 cell size.  <br /></td></tr>
+<tr class="memitem:a21202708dfca95853e2a0ff5b1b2599b" id="r_a21202708dfca95853e2a0ff5b1b2599b"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#a21202708dfca95853e2a0ff5b1b2599b">dl0</a> = 0._wp</td></tr>
 <tr class="memitem:a18d26a5188134d9afb7df1a553815ed7" id="r_a18d26a5188134d9afb7df1a553815ed7"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a18d26a5188134d9afb7df1a553815ed7">pulse</a></td></tr>
 <tr class="memitem:a5c0f8a431e60962834c768a742b0f258" id="r_a5c0f8a431e60962834c768a742b0f258"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a5c0f8a431e60962834c768a742b0f258">support</a></td></tr>
 <tr class="memitem:ac6beeb95f75dd54bb24f403e5b427b50" id="r_ac6beeb95f75dd54bb24f403e5b427b50"><td class="memItemLeft">logical, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ac6beeb95f75dd54bb24f403e5b427b50">dipole</a></td></tr>
@@ -216,10 +223,22 @@ Variables</h2></td></tr>
 <tr class="memitem:aa61bb1c56fc5a2785663d01aeda60ac4" id="r_aa61bb1c56fc5a2785663d01aeda60ac4"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aa61bb1c56fc5a2785663d01aeda60ac4">num_elements</a></td></tr>
 <tr class="memitem:a71f2dfa6774e56e16fcc4a0d014687d7" id="r_a71f2dfa6774e56e16fcc4a0d014687d7"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a71f2dfa6774e56e16fcc4a0d014687d7">element_on</a></td></tr>
 <tr class="memitem:a3debf2dbde510cddad3b89cab1190867" id="r_a3debf2dbde510cddad3b89cab1190867"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a3debf2dbde510cddad3b89cab1190867">bb_num_freq</a></td></tr>
-<tr class="memitem:aeaa0bfd14e7b469ab4e4e499f995691f" id="r_aeaa0bfd14e7b469ab4e4e499f995691f"><td class="memItemLeft">integer, dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aeaa0bfd14e7b469ab4e4e499f995691f">source_spatials_num_points</a></td></tr>
-<tr class="memdesc:aeaa0bfd14e7b469ab4e4e499f995691f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of non-zero source grid points for each source.  <br /></td></tr>
-<tr class="memitem:a1036c4e51494617873916e9d4b15786c" id="r_a1036c4e51494617873916e9d4b15786c"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1source__spatial__type.html">source_spatial_type</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a1036c4e51494617873916e9d4b15786c">source_spatials</a></td></tr>
-<tr class="memdesc:a1036c4e51494617873916e9d4b15786c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data of non-zero source grid points for each source.  <br /></td></tr>
+<tr class="memitem:a2b471519a46e81b883114c9b35542e38" id="r_a2b471519a46e81b883114c9b35542e38"><td class="memItemLeft">integer, dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a2b471519a46e81b883114c9b35542e38">src_ij</a></td></tr>
+<tr class="memdesc:a2b471519a46e81b883114c9b35542e38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero source points of every grid frame, flat: row 0 is level 0, row b is AMR block b. Source ai's points in row r are <a class="el" href="#ac06cb5dce624a973c2bbd9a2ff5d1c5a" title="host only">src_ptr(ai, r)</a>:src_ptr(ai + 1, r) - 1, each with its cell, weight, angle (2D) and [xyz]/r ratios (3D).  <br /></td></tr>
+<tr class="memitem:ac06cb5dce624a973c2bbd9a2ff5d1c5a" id="r_ac06cb5dce624a973c2bbd9a2ff5d1c5a"><td class="memItemLeft">integer, dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ac06cb5dce624a973c2bbd9a2ff5d1c5a">src_ptr</a></td></tr>
+<tr class="memdesc:ac06cb5dce624a973c2bbd9a2ff5d1c5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">host only  <br /></td></tr>
+<tr class="memitem:aa5483857e723b168f4557d530bb443eb" id="r_aa5483857e723b168f4557d530bb443eb"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aa5483857e723b168f4557d530bb443eb">src_w</a></td></tr>
+<tr class="memitem:a920dcc706ed3351ea51024cff0a33bd3" id="r_a920dcc706ed3351ea51024cff0a33bd3"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a920dcc706ed3351ea51024cff0a33bd3">src_ang</a></td></tr>
+<tr class="memitem:ad381e832924fc540f6fa569a9b7286e1" id="r_ad381e832924fc540f6fa569a9b7286e1"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ad381e832924fc540f6fa569a9b7286e1">src_r</a></td></tr>
+<tr class="memitem:a73a12634163b1c962eb5e864d6e5c3cf" id="r_a73a12634163b1c962eb5e864d6e5c3cf"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a73a12634163b1c962eb5e864d6e5c3cf">h_n</a> = 0</td></tr>
+<tr class="memdesc:a73a12634163b1c962eb5e864d6e5c3cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">host point count  <br /></td></tr>
+<tr class="memitem:a9c24afcfce85625e37c1603713ae773f" id="r_a9c24afcfce85625e37c1603713ae773f"><td class="memItemLeft">integer, dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a9c24afcfce85625e37c1603713ae773f">h_ij</a></td></tr>
+<tr class="memdesc:a9c24afcfce85625e37c1603713ae773f"><td class="mdescLeft">&#160;</td><td class="mdescRight">host staging of src_ij, src_w, src_ang, src_r  <br /></td></tr>
+<tr class="memitem:a9fb62566e7b045c3e88998a9686d7cca" id="r_a9fb62566e7b045c3e88998a9686d7cca"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a9fb62566e7b045c3e88998a9686d7cca">h_w</a></td></tr>
+<tr class="memitem:add296732ae61c4a69e8f9abcecaa4a6b" id="r_add296732ae61c4a69e8f9abcecaa4a6b"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#add296732ae61c4a69e8f9abcecaa4a6b">h_ang</a></td></tr>
+<tr class="memitem:aa1211f6f2e3b7f87f7d6e314380013e5" id="r_aa1211f6f2e3b7f87f7d6e314380013e5"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aa1211f6f2e3b7f87f7d6e314380013e5">h_r</a></td></tr>
+<tr class="memitem:aeea9d68c56092612a5618792e72a995c" id="r_aeea9d68c56092612a5618792e72a995c"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aeea9d68c56092612a5618792e72a995c">bb_phase</a></td></tr>
+<tr class="memdesc:aeea9d68c56092612a5618792e72a995c"><td class="mdescLeft">&#160;</td><td class="mdescRight">level 0's latest broadband phases, reused by the blocks  <br /></td></tr>
 <tr id="var-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Acoustic source terms</div></td></tr>
 <tr class="memitem:ac6c4a5da6c25dc057d7062baac055702" id="r_ac6c4a5da6c25dc057d7062baac055702"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ac6c4a5da6c25dc057d7062baac055702">mass_src</a></td></tr>
 <tr class="memitem:ae835cfb1f5fe2b3a2432dffd59bce952" id="r_ae835cfb1f5fe2b3a2432dffd59bce952"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ae835cfb1f5fe2b3a2432dffd59bce952">e_src</a></td></tr>
@@ -254,7 +273,7 @@ Variables</h2></td></tr>
 
 <p>Convert wavelength to frequency. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01882">1882</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01601">1601</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -294,7 +313,7 @@ Here is the caller graph for this function:</div>
 
 <p>Convert Gaussian sigma from distance to time. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01914">1914</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01633">1633</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -304,6 +323,37 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_ae8269daac06b5490e1b307b8d910d7fe_icgraph.svg" width="436" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a719f9ae36e4ca29d5186c8ccf1e1729e" name="a719f9ae36e4ca29d5186c8ccf1e1729e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a719f9ae36e4ca29d5186c8ccf1e1729e">&#9670;&#160;</a></span>s_acoustic_src_add_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_acoustic_src::s_acoustic_src_add_frame </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>row</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append the non-zero source points of the installed grid frame as row <span class="tt">row</span> (0: level 0; b &gt; 0: block b). row &lt; 0 first drops every block row. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01255">1255</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a719f9ae36e4ca29d5186c8ccf1e1729e_cgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a719f9ae36e4ca29d5186c8ccf1e1729e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -341,11 +391,34 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00811">811</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00809">809</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a5f6ea4eae76dc25419f2b7e2758051fe_cgraph.svg" width="463" height="243"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a14183c1d2e065722eadd5d8bf22ac143" name="a14183c1d2e065722eadd5d8bf22ac143"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14183c1d2e065722eadd5d8bf22ac143">&#9670;&#160;</a></span>s_acoustic_src_publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_acoustic_src::s_acoustic_src_publish</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the staged points of every row to the device. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01304">1304</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a14183c1d2e065722eadd5d8bf22ac143_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -364,7 +437,7 @@ Here is the call graph for this function:</div>
 
 <p>Initialize the acoustic source module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00563">563</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00556">556</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -390,9 +463,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Pre-compute non-zero spatial source weights before time-stepping. </p>
+<p>Pre-compute the level-0 source points (row 0) before time-stepping. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01228">1228</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01231">1231</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -402,6 +475,101 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a40f6c71199c072410336b34829823c6f_icgraph.svg" width="572" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4e3ca8b1edcb8162aec3f8879cd545d1" name="a4e3ca8b1edcb8162aec3f8879cd545d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e3ca8b1edcb8162aec3f8879cd545d1">&#9670;&#160;</a></span>s_push_point()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_acoustic_src::s_push_point </td>
+          <td>(</td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ijk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append one source point to the host staging, growing it by doubling. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01284">1284</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a4e3ca8b1edcb8162aec3f8879cd545d1_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a93f19bb5c942c8b67a57d487db194653" name="a93f19bb5c942c8b67a57d487db194653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93f19bb5c942c8b67a57d487db194653">&#9670;&#160;</a></span>s_source_point()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_acoustic_src::s_source_point </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ai</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>sig</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(out)</td>          <td class="paramname"><span class="paramname"><em>xyz_to_r_ratios</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Kernel of source ai of width sig at displacement r from the source location. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01444">1444</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a93f19bb5c942c8b67a57d487db194653_cgraph.svg" width="435" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_a93f19bb5c942c8b67a57d487db194653_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -455,13 +623,14 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute the spatial support of the acoustic source. </p>
+<p>Spatial weight of source ai in cell (j, k, l). With amr, or with <a class="el" href="namespacem__global__parameters__common.html#a835597025d19a2d9d8c120e1b428c23a" title="Acoustic source parameters.">acoustic(ai)</a>support_width, the kernel width is fixed by the level-0 cell and the weight is the kernel's cell average (3-point Gauss-Legendre per dimension), so every level samples one continuous kernel and a coarse cell's weight is the mean of its children's; otherwise the kernel is sampled at the cell center with the local cell's width. The angle and [xyz]/r ratios are taken at the cell center. </p>
+<p>Gauss-Legendre nodes +/-sqrt(3/5) as a literal: nvfortran rejects sqrt in this initializer</p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01708">1708</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01406">1406</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_ae8d761a5ac6caa80c09bfe578e82f10a_cgraph.svg" width="435" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__acoustic__src_ae8d761a5ac6caa80c09bfe578e82f10a_cgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -502,7 +671,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the spatial support for planar acoustic sources in 1D, 2D, and 3D. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01742">1742</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01461">1461</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -552,7 +721,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the spatial support for a single transducer in 2D, 2D axisymmetric, and 3D. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01768">1768</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01487">1487</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -602,7 +771,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the spatial support for multiple transducers in 2D, 2D axisymmetric, and 3D. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01806">1806</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01525">1525</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -662,7 +831,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the temporally varying amplitude of the pulse. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01151">1151</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l01154">1154</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -672,42 +841,6 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a6ac7f64c3a9e017a58b0fef78924204c" name="a6ac7f64c3a9e017a58b0fef78924204c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ac7f64c3a9e017a58b0fef78924204c">&#9670;&#160;</a></span>acoustic_supp_hi</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">integer, dimension(:,:), allocatable, public m_acoustic_src::acoustic_supp_hi</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>(1:3, 1:num_source) </p>
-
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
-
-</div>
-</div>
-<a id="aa58e00d36d76e9cd0cf6db571a6168cc" name="aa58e00d36d76e9cd0cf6db571a6168cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa58e00d36d76e9cd0cf6db571a6168cc">&#9670;&#160;</a></span>acoustic_supp_lo</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">integer, dimension(:,:), allocatable, public m_acoustic_src::acoustic_supp_lo</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Global (level-0 index space) bounding box of each source's spatial support, reduced over ranks. The AMR dynamic regrid keeps fine blocks clear of these (the source acts on the coarse grid only). Allocated/filled only when amr with acoustic_source. </p>
-
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
-
-</div>
-</div>
 <a id="a7b6d9532f559aa1bacbcc103862f69bc" name="a7b6d9532f559aa1bacbcc103862f69bc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7b6d9532f559aa1bacbcc103862f69bc">&#9670;&#160;</a></span>aperture</h2>
 
@@ -720,7 +853,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00458">458</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00454">454</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -736,7 +869,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00486">486</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00482">482</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -752,7 +885,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00486">486</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00482">482</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -768,7 +901,25 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00500">500</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00496">496</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aeea9d68c56092612a5618792e72a995c" name="aeea9d68c56092612a5618792e72a995c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeea9d68c56092612a5618792e72a995c">&#9670;&#160;</a></span>bb_phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable m_acoustic_src::bb_phase</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>level 0's latest broadband phases, reused by the blocks </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00551">551</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -784,7 +935,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -800,7 +951,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00403">403</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00399">399</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -816,7 +967,23 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a21202708dfca95853e2a0ff5b1b2599b" name="a21202708dfca95853e2a0ff5b1b2599b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21202708dfca95853e2a0ff5b1b2599b">&#9670;&#160;</a></span>dl0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3) m_acoustic_src::dl0 = 0._wp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00384">384</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -832,7 +999,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00516">516</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00512">512</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -848,7 +1015,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00500">500</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00496">496</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -864,7 +1031,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -880,7 +1047,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -896,7 +1063,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00458">458</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00454">454</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -912,7 +1079,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -928,7 +1095,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -944,7 +1111,91 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="add296732ae61c4a69e8f9abcecaa4a6b" name="add296732ae61c4a69e8f9abcecaa4a6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add296732ae61c4a69e8f9abcecaa4a6b">&#9670;&#160;</a></span>h_ang</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable m_acoustic_src::h_ang</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00549">549</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9c24afcfce85625e37c1603713ae773f" name="a9c24afcfce85625e37c1603713ae773f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c24afcfce85625e37c1603713ae773f">&#9670;&#160;</a></span>h_ij</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:,:), allocatable m_acoustic_src::h_ij</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>host staging of src_ij, src_w, src_ang, src_r </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00548">548</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a73a12634163b1c962eb5e864d6e5c3cf" name="a73a12634163b1c962eb5e864d6e5c3cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a12634163b1c962eb5e864d6e5c3cf">&#9670;&#160;</a></span>h_n</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer m_acoustic_src::h_n = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>host point count </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00547">547</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aa1211f6f2e3b7f87f7d6e314380013e5" name="aa1211f6f2e3b7f87f7d6e314380013e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1211f6f2e3b7f87f7d6e314380013e5">&#9670;&#160;</a></span>h_r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable m_acoustic_src::h_r</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00550">550</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9fb62566e7b045c3e88998a9686d7cca" name="a9fb62566e7b045c3e88998a9686d7cca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb62566e7b045c3e88998a9686d7cca">&#9670;&#160;</a></span>h_w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable m_acoustic_src::h_w</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00549">549</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -960,7 +1211,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -976,7 +1227,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -992,7 +1243,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00417">417</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1008,7 +1259,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1024,7 +1275,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00516">516</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00512">512</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1040,7 +1291,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00517">517</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00513">513</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1056,7 +1307,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1072,7 +1323,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00500">500</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00496">496</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1088,7 +1339,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00385">385</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1104,43 +1355,109 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
-<a id="a1036c4e51494617873916e9d4b15786c" name="a1036c4e51494617873916e9d4b15786c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1036c4e51494617873916e9d4b15786c">&#9670;&#160;</a></span>source_spatials</h2>
+<a id="a920dcc706ed3351ea51024cff0a33bd3" name="a920dcc706ed3351ea51024cff0a33bd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a920dcc706ed3351ea51024cff0a33bd3">&#9670;&#160;</a></span>src_ang</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">type(<a class="el" href="structm__derived__types_1_1source__spatial__type.html">source_spatial_type</a>), dimension(:), allocatable m_acoustic_src::source_spatials</td>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable m_acoustic_src::src_ang</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Data of non-zero source grid points for each source. </p>
-
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00546">546</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
-
-</div>
-</div>
-<a id="aeaa0bfd14e7b469ab4e4e499f995691f" name="aeaa0bfd14e7b469ab4e4e499f995691f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeaa0bfd14e7b469ab4e4e499f995691f">&#9670;&#160;</a></span>source_spatials_num_points</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">integer, dimension(:), allocatable m_acoustic_src::source_spatials_num_points</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Number of non-zero source grid points for each source. </p>
 
 <p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00532">532</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a2b471519a46e81b883114c9b35542e38" name="a2b471519a46e81b883114c9b35542e38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b471519a46e81b883114c9b35542e38">&#9670;&#160;</a></span>src_ij</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:,:), allocatable m_acoustic_src::src_ij</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-zero source points of every grid frame, flat: row 0 is level 0, row b is AMR block b. Source ai's points in row r are <a class="el" href="#ac06cb5dce624a973c2bbd9a2ff5d1c5a" title="host only">src_ptr(ai, r)</a>:src_ptr(ai + 1, r) - 1, each with its cell, weight, angle (2D) and [xyz]/r ratios (3D). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00530">530</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="ac06cb5dce624a973c2bbd9a2ff5d1c5a" name="ac06cb5dce624a973c2bbd9a2ff5d1c5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac06cb5dce624a973c2bbd9a2ff5d1c5a">&#9670;&#160;</a></span>src_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(:,:), allocatable m_acoustic_src::src_ptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>host only </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00531">531</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="ad381e832924fc540f6fa569a9b7286e1" name="ad381e832924fc540f6fa569a9b7286e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad381e832924fc540f6fa569a9b7286e1">&#9670;&#160;</a></span>src_r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), allocatable m_acoustic_src::src_r</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00533">533</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aa5483857e723b168f4557d530bb443eb" name="aa5483857e723b168f4557d530bb443eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5483857e723b168f4557d530bb443eb">&#9670;&#160;</a></span>src_w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable m_acoustic_src::src_w</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00532">532</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a6627078b3b2c73bf589869c87434a6c8" name="a6627078b3b2c73bf589869c87434a6c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6627078b3b2c73bf589869c87434a6c8">&#9670;&#160;</a></span>sup_w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:), allocatable m_acoustic_src::sup_w</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Kernel width per source (sig = sup_w * cell size; the level-0 cell on every AMR level) and the level-0 cell size. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00383">383</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1156,7 +1473,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00385">385</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1172,7 +1489,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__acoustic__src_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__acoustic__src_8fpp_8f90_source.html">m_acoustic_src.fpp.f90</a>.</p>
 
 </div>
 </div>

@@ -23,5 +23,6 @@ var structm__derived__types_1_1acoustic__parameters =
     [ "pulse", "structm__derived__types_1_1acoustic__parameters.html#abe7c667095b7ebb933e1ec8e7879f2f1", null ],
     [ "rotate_angle", "structm__derived__types_1_1acoustic__parameters.html#a2a5926c776adbec01398ff354324b836", null ],
     [ "support", "structm__derived__types_1_1acoustic__parameters.html#a11971a4761b5fa3482a6c37d1efec4b5", null ],
+    [ "support_width", "structm__derived__types_1_1acoustic__parameters.html#a6e0f3bfb7ba6f81d5598f45defd610dc", null ],
     [ "wavelength", "structm__derived__types_1_1acoustic__parameters.html#abbd722a2dc80054a7785b77a9b97d56c", null ]
 ];

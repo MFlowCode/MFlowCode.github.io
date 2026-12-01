@@ -33,14 +33,13 @@ var searchData=
   ['amr_5frestart_5fblk_5fhdr_5fints_30',['amr_restart_blk_hdr_ints',['../namespacem__constants.html#a2cd21f88269df4b06570f75829611f01',1,'m_constants']]],
   ['amr_5frestart_5fblk_5fown_5fints_31',['amr_restart_blk_own_ints',['../namespacem__constants.html#a0a13000152335788d27286e5d59f3e68',1,'m_constants']]],
   ['amr_5frestart_5fghdr_5fints_32',['amr_restart_ghdr_ints',['../namespacem__amr__restart__io.html#a2e73ab5ebe3984830e69a4fc0669f286',1,'m_amr_restart_io']]],
-  ['angle_33',['angle',['../structm__derived__types_1_1source__spatial__type.html#a39fd51f9d8b268bbbb1e202e482841d2',1,'m_derived_types::source_spatial_type']]],
-  ['angles_34',['angles',['../structm__derived__types_1_1ib__patch__parameters.html#a8ee5100dc887219f927f276c47af5d42',1,'m_derived_types::ib_patch_parameters']]],
-  ['angular_5faccel_35',['angular_accel',['../structm__derived__types_1_1ib__patch__parameters.html#a6e947201db989a2380cbc844ad64e9d6',1,'m_derived_types::ib_patch_parameters']]],
-  ['angular_5fvel_36',['angular_vel',['../structm__derived__types_1_1ib__patch__parameters.html#a96ab94e72531ee91cb2dd40405b4c5f0',1,'m_derived_types::ib_patch_parameters']]],
-  ['any_5fstate_5fdependent_5feos_37',['any_state_dependent_eos',['../namespacem__global__parameters__common.html#aaa444a960761cc93e73732d001e840c2',1,'m_global_parameters_common']]],
-  ['aperture_38',['aperture',['../structm__derived__types_1_1acoustic__parameters.html#a6ed9fb62c973016d196bfa9666397f48',1,'m_derived_types::acoustic_parameters']]],
-  ['associated_5flegendre_39',['associated_legendre',['../namespacem__helper.html#a23f996aa705b54698b032bf924a1e854',1,'m_helper']]],
-  ['avg_5fstate_40',['avg_state',['../namespacem__global__parameters__common.html#ab05ba2cf97e55309cc76ef937ab78be3',1,'m_global_parameters_common']]],
-  ['avg_5fstate_5farithmetic_41',['avg_state_arithmetic',['../namespacem__constants.html#aeaf15f622be7f53d39ed01fd396e2837',1,'m_constants']]],
-  ['avg_5fstate_5froe_42',['avg_state_roe',['../namespacem__constants.html#a182ac8dbad5469309c86202a8f0e8103',1,'m_constants']]]
+  ['angles_33',['angles',['../structm__derived__types_1_1ib__patch__parameters.html#a8ee5100dc887219f927f276c47af5d42',1,'m_derived_types::ib_patch_parameters']]],
+  ['angular_5faccel_34',['angular_accel',['../structm__derived__types_1_1ib__patch__parameters.html#a6e947201db989a2380cbc844ad64e9d6',1,'m_derived_types::ib_patch_parameters']]],
+  ['angular_5fvel_35',['angular_vel',['../structm__derived__types_1_1ib__patch__parameters.html#a96ab94e72531ee91cb2dd40405b4c5f0',1,'m_derived_types::ib_patch_parameters']]],
+  ['any_5fstate_5fdependent_5feos_36',['any_state_dependent_eos',['../namespacem__global__parameters__common.html#aaa444a960761cc93e73732d001e840c2',1,'m_global_parameters_common']]],
+  ['aperture_37',['aperture',['../structm__derived__types_1_1acoustic__parameters.html#a6ed9fb62c973016d196bfa9666397f48',1,'m_derived_types::acoustic_parameters']]],
+  ['associated_5flegendre_38',['associated_legendre',['../namespacem__helper.html#a23f996aa705b54698b032bf924a1e854',1,'m_helper']]],
+  ['avg_5fstate_39',['avg_state',['../namespacem__global__parameters__common.html#ab05ba2cf97e55309cc76ef937ab78be3',1,'m_global_parameters_common']]],
+  ['avg_5fstate_5farithmetic_40',['avg_state_arithmetic',['../namespacem__constants.html#aeaf15f622be7f53d39ed01fd396e2837',1,'m_constants']]],
+  ['avg_5fstate_5froe_41',['avg_state_roe',['../namespacem__constants.html#a182ac8dbad5469309c86202a8f0e8103',1,'m_constants']]]
 ];

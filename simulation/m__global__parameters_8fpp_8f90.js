@@ -43,6 +43,8 @@ var m__global__parameters_8fpp_8f90 =
     [ "m_global_parameters::amr_isect_lo", "namespacem__global__parameters.html#a60f0009e9ce6100eeb5f844a6527814f", null ],
     [ "m_global_parameters::amr_isect_lo_all", "namespacem__global__parameters.html#a02d3818030f8b9243af51e862f55e12a", null ],
     [ "m_global_parameters::amr_mesh_epoch", "namespacem__global__parameters.html#a3cb0893188c3de6ca57c3ec695c5ecaa", null ],
+    [ "m_global_parameters::amr_npb", "namespacem__global__parameters.html#a793094afc07c1926f27be11bf4f82d61", null ],
+    [ "m_global_parameters::amr_nst", "namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f", null ],
     [ "m_global_parameters::amr_num_blocks", "namespacem__global__parameters.html#acf29d3b30faaffb1f9fa23152388cba6", null ],
     [ "m_global_parameters::amr_num_levels", "namespacem__global__parameters.html#ab58b018379177688003375c76cbacb99", null ],
     [ "m_global_parameters::amr_owns_all", "namespacem__global__parameters.html#a66f52f596d106a60cd862f367cbc2ac0", null ],

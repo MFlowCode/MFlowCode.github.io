@@ -57,9 +57,10 @@ var searchData=
   ['stress_54',['stress',['../structm__derived__types_1_1eqn__idx__info.html#a34de6c19a6e9bc3b3b3a1053cb549751',1,'m_derived_types::eqn_idx_info']]],
   ['substeps_55',['substeps',['../structm__derived__types_1_1reactive__burn__parameters.html#a700b4e7b1fdd9ef38c3de058f6b74a63',1,'m_derived_types::reactive_burn_parameters']]],
   ['support_56',['support',['../structm__derived__types_1_1acoustic__parameters.html#a11971a4761b5fa3482a6c37d1efec4b5',1,'m_derived_types::acoustic_parameters']]],
-  ['surface_5freaction_57',['surface_reaction',['../structm__derived__types_1_1ib__patch__parameters.html#a693beca108bda3e82d5fdbe7db9c1e80',1,'m_derived_types::ib_patch_parameters']]],
-  ['surface_5ftension_58',['surface_tension',['../namespacem__global__parameters__common.html#a075c54267c968a7b78122aabf7631844',1,'m_global_parameters_common']]],
-  ['suth_59',['suth',['../structm__derived__types_1_1particle__lagrange__parameters.html#a93deed264f91712e0e519a6ca1ea4f54',1,'m_derived_types::particle_lagrange_parameters']]],
-  ['sys_5fsize_60',['sys_size',['../namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2',1,'m_global_parameters_common']]],
-  ['sys_5fsize_5fio_61',['sys_size_io',['../namespacem__global__parameters.html#a9b09819161c921871ac30ba87743c224',1,'m_global_parameters']]]
+  ['support_5fwidth_57',['support_width',['../structm__derived__types_1_1acoustic__parameters.html#a6e0f3bfb7ba6f81d5598f45defd610dc',1,'m_derived_types::acoustic_parameters']]],
+  ['surface_5freaction_58',['surface_reaction',['../structm__derived__types_1_1ib__patch__parameters.html#a693beca108bda3e82d5fdbe7db9c1e80',1,'m_derived_types::ib_patch_parameters']]],
+  ['surface_5ftension_59',['surface_tension',['../namespacem__global__parameters__common.html#a075c54267c968a7b78122aabf7631844',1,'m_global_parameters_common']]],
+  ['suth_60',['suth',['../structm__derived__types_1_1particle__lagrange__parameters.html#a93deed264f91712e0e519a6ca1ea4f54',1,'m_derived_types::particle_lagrange_parameters']]],
+  ['sys_5fsize_61',['sys_size',['../namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2',1,'m_global_parameters_common']]],
+  ['sys_5fsize_5fio_62',['sys_size_io',['../namespacem__global__parameters.html#a9b09819161c921871ac30ba87743c224',1,'m_global_parameters']]]
 ];

@@ -19,7 +19,7 @@ var m__phase__timing_8fpp_8f90 =
     [ "m_phase_timing::mem_fill_sum", "namespacem__phase__timing.html#abec4b97a9575bd802bccfe47852967df", null ],
     [ "m_phase_timing::mem_ghost_frac", "namespacem__phase__timing.html#a086fb31d32aeed248c33bd44ebac2d75", null ],
     [ "m_phase_timing::mem_ib", "namespacem__phase__timing.html#a40a8be43105f36a2eac2f26706b5d90c", null ],
-    [ "m_phase_timing::mem_ibhost", "namespacem__phase__timing.html#a684ea9522fa0e53f67a3a06c3bff8a36", null ],
+    [ "m_phase_timing::mem_ibmk", "namespacem__phase__timing.html#a9ca2676b834f9786954068248a933e1b", null ],
     [ "m_phase_timing::mem_lev_hw", "namespacem__phase__timing.html#a45484419b89ea22443989996f08426e4", null ],
     [ "m_phase_timing::mem_mib", "namespacem__phase__timing.html#af4a1ddca043cd9f2364156039929c7f6", null ],
     [ "m_phase_timing::mem_n", "namespacem__phase__timing.html#abd91afd89c76b09c77871c73dccef424", null ],

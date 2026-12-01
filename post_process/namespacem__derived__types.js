@@ -45,7 +45,6 @@ var namespacem__derived__types =
     [ "mpi_io_airfoil_ib_var", "structm__derived__types_1_1mpi__io__airfoil__ib__var.html", "structm__derived__types_1_1mpi__io__airfoil__ib__var" ],
     [ "spbf_parameters", "structm__derived__types_1_1spbf__parameters.html", "structm__derived__types_1_1spbf__parameters" ],
     [ "acoustic_parameters", "structm__derived__types_1_1acoustic__parameters.html", "structm__derived__types_1_1acoustic__parameters" ],
-    [ "source_spatial_type", "structm__derived__types_1_1source__spatial__type.html", "structm__derived__types_1_1source__spatial__type" ],
     [ "ghost_point", "structm__derived__types_1_1ghost__point.html", "structm__derived__types_1_1ghost__point" ],
     [ "species_parameters", "structm__derived__types_1_1species__parameters.html", "structm__derived__types_1_1species__parameters" ],
     [ "chemistry_parameters", "structm__derived__types_1_1chemistry__parameters.html", "structm__derived__types_1_1chemistry__parameters" ],

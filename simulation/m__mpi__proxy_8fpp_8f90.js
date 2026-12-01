@@ -13,6 +13,8 @@ var m__mpi__proxy_8fpp_8f90 =
     [ "m_mpi_proxy::s_finalize_mpi_proxy_module", "namespacem__mpi__proxy.html#ac984c84fe4140876d6600250af9807da", null ],
     [ "m_mpi_proxy::s_initialize_lag_entity_mpi", "namespacem__mpi__proxy.html#abc525fae7cfd2e5f08d0b248e164e2a8", null ],
     [ "m_mpi_proxy::s_initialize_mpi_proxy_module", "namespacem__mpi__proxy.html#a015ee2c0892e9cfcb858da8f27b646d5", null ],
+    [ "m_mpi_proxy::s_lag_entity_alltoall", "namespacem__mpi__proxy.html#a89d47c4077bd57c531f6ad15c6ec86eb", null ],
+    [ "m_mpi_proxy::s_lag_reserve_send", "namespacem__mpi__proxy.html#accdab3ec3fe498d9fcb585fd4f4a27e9", null ],
     [ "m_mpi_proxy::s_mpi_bcast_user_inputs", "namespacem__mpi__proxy.html#af90ff0c1a1201411176602946199f96c", null ],
     [ "m_mpi_proxy::s_mpi_send_random_number", "namespacem__mpi__proxy.html#a7fd7006df83da0fe282503cd5f126870", null ],
     [ "m_mpi_proxy::s_reserve_lag_send_list", "namespacem__mpi__proxy.html#a3492d3ae6a68515e69b3d50c0a9fddd8", null ],

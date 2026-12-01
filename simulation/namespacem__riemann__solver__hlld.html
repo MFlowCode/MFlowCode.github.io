@@ -167,6 +167,8 @@ $(function(){initNavTree('namespacem__riemann__solver__hlld.html','',''); });
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:acd1db92bcc408e6d6ab1041b9ab29474" id="r_acd1db92bcc408e6d6ab1041b9ab29474"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#acd1db92bcc408e6d6ab1041b9ab29474">s_hlld_riemann_solver</a> (ql_prim_rsx_vf, dql_prim_dx_vf, dql_prim_dy_vf, dql_prim_dz_vf, ql_prim_vf, qr_prim_rsx_vf, dqr_prim_dx_vf, dqr_prim_dy_vf, dqr_prim_dz_vf, qr_prim_vf, q_prim_vf, norm_dir, ix, iy, iz)</td></tr>
 <tr class="memdesc:acd1db92bcc408e6d6ab1041b9ab29474"><td class="mdescLeft">&#160;</td><td class="mdescRight">HLLD Riemann solver for MHD, Miyoshi &amp; Kusano JCP (2005).  <br /></td></tr>
+<tr class="memitem:aafe30709a9d5b50fe2418f85bc5d67cd" id="r_aafe30709a9d5b50fe2418f85bc5d67cd"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aafe30709a9d5b50fe2418f85bc5d67cd">s_hlld_state</a> (rho, mom_n, v, w, by, bz, e, u)</td></tr>
+<tr class="memdesc:aafe30709a9d5b50fe2418f85bc5d67cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">HLLD conserved state (rho, rho*u, rho*v, rho*w, By, Bz, E) in the permuted frame, element by element.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>HLLD approximate Riemann solver for MHD, Miyoshi &amp; Kusano JCP (2005). </p>
@@ -257,16 +259,76 @@ Functions/Subroutines</h2></td></tr>
 
 <p>HLLD Riemann solver for MHD, Miyoshi &amp; Kusano JCP (2005). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html#l00393">393</a> of file <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html">m_riemann_solver_hlld.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html">m_riemann_solver_hlld.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__solver__hlld_acd1db92bcc408e6d6ab1041b9ab29474_cgraph.svg" width="512" height="296"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__solver__hlld_acd1db92bcc408e6d6ab1041b9ab29474_cgraph.svg" width="512" height="366"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__solver__hlld_acd1db92bcc408e6d6ab1041b9ab29474_icgraph.svg" width="392" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aafe30709a9d5b50fe2418f85bc5d67cd" name="aafe30709a9d5b50fe2418f85bc5d67cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafe30709a9d5b50fe2418f85bc5d67cd">&#9670;&#160;</a></span>s_hlld_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_riemann_solver_hlld::s_hlld_state </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rho</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mom_n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>by</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(7), intent(out)</td>          <td class="paramname"><span class="paramname"><em>u</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>HLLD conserved state (rho, rho*u, rho*v, rho*w, By, Bz, E) in the permuted frame, element by element. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html#l01218">1218</a> of file <a class="el" href="m__riemann__solver__hlld_8fpp_8f90_source.html">m_riemann_solver_hlld.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__solver__hlld_aafe30709a9d5b50fe2418f85bc5d67cd_icgraph.svg" width="614" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

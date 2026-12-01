@@ -174,6 +174,8 @@ var NAVTREEINDEX4 =
 "structm__derived__types_1_1acoustic__parameters.html#a2e07a70596715caaa5d4eca019cc7aec":[2,0,2,44,11],
 "structm__derived__types_1_1acoustic__parameters.html#a5090a1cda3e3e3a335671b80493d5de8":[1,0,13,44,15],
 "structm__derived__types_1_1acoustic__parameters.html#a5090a1cda3e3e3a335671b80493d5de8":[2,0,2,44,15],
+"structm__derived__types_1_1acoustic__parameters.html#a6e0f3bfb7ba6f81d5598f45defd610dc":[1,0,13,44,23],
+"structm__derived__types_1_1acoustic__parameters.html#a6e0f3bfb7ba6f81d5598f45defd610dc":[2,0,2,44,23],
 "structm__derived__types_1_1acoustic__parameters.html#a6ed9fb62c973016d196bfa9666397f48":[1,0,13,44,0],
 "structm__derived__types_1_1acoustic__parameters.html#a6ed9fb62c973016d196bfa9666397f48":[2,0,2,44,0],
 "structm__derived__types_1_1acoustic__parameters.html#a74ee39d881159a3c5276f713cca9a10e":[1,0,13,44,7],
@@ -188,8 +190,8 @@ var NAVTREEINDEX4 =
 "structm__derived__types_1_1acoustic__parameters.html#aa0a12551a47f62b0d20f0d0930da4a1c":[2,0,2,44,9],
 "structm__derived__types_1_1acoustic__parameters.html#aa4ba699fa87f54cb9ea63cf7a3f5a6c9":[1,0,13,44,5],
 "structm__derived__types_1_1acoustic__parameters.html#aa4ba699fa87f54cb9ea63cf7a3f5a6c9":[2,0,2,44,5],
-"structm__derived__types_1_1acoustic__parameters.html#abbd722a2dc80054a7785b77a9b97d56c":[1,0,13,44,23],
-"structm__derived__types_1_1acoustic__parameters.html#abbd722a2dc80054a7785b77a9b97d56c":[2,0,2,44,23],
+"structm__derived__types_1_1acoustic__parameters.html#abbd722a2dc80054a7785b77a9b97d56c":[1,0,13,44,24],
+"structm__derived__types_1_1acoustic__parameters.html#abbd722a2dc80054a7785b77a9b97d56c":[2,0,2,44,24],
 "structm__derived__types_1_1acoustic__parameters.html#abe7c667095b7ebb933e1ec8e7879f2f1":[1,0,13,44,20],
 "structm__derived__types_1_1acoustic__parameters.html#abe7c667095b7ebb933e1ec8e7879f2f1":[2,0,2,44,20],
 "structm__derived__types_1_1acoustic__parameters.html#ac85b2712678cace28a685de797b4655a":[1,0,13,44,16],
@@ -246,8 +248,6 @@ var NAVTREEINDEX4 =
 "structm__derived__types_1_1bub__q__idx__info.html#a9b12b0e0287091c17f8ec82b2ab321ff":[2,0,2,20,0],
 "structm__derived__types_1_1bub__q__idx__info.html#aea6d606cbe3c9e6684bed21f8e37c0cb":[1,0,13,20,1],
 "structm__derived__types_1_1bub__q__idx__info.html#aea6d606cbe3c9e6684bed21f8e37c0cb":[2,0,2,20,1],
-"structm__derived__types_1_1bubbles__lagrange__parameters.html":[1,0,13,51],
-"structm__derived__types_1_1bubbles__lagrange__parameters.html":[2,0,2,51],
-"structm__derived__types_1_1bubbles__lagrange__parameters.html#a08e927579cc8af10da9a0b1b241a7633":[1,0,13,51,9],
-"structm__derived__types_1_1bubbles__lagrange__parameters.html#a08e927579cc8af10da9a0b1b241a7633":[2,0,2,51,9]
+"structm__derived__types_1_1bubbles__lagrange__parameters.html":[1,0,13,50],
+"structm__derived__types_1_1bubbles__lagrange__parameters.html":[2,0,2,50]
 };

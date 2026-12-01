@@ -61,11 +61,11 @@ var NAVTREEINDEX =
 "namespacem__eos.html#a87cb1284cde4a4acbb3ccd640afa82bb",
 "namespacem__global__parameters__common.html#aa804dc9bb0ab17b1ea7fd822abdf2212",
 "namespacem__start__up.html#a8511fa910551581e80da00df1bb0b894",
-"structm__derived__types_1_1bubbles__lagrange__parameters.html#a0f692cc6a232774236c9a6e9b4a067dc",
-"structm__derived__types_1_1ib__patch__parameters.html#a420720fd093b726ac3772a306983b382",
-"structm__derived__types_1_1idx__bounds__info.html#ac892bc0211538af7667e7a3b8de8a7f0",
-"structm__derived__types_1_1physical__parameters.html#a28d0a7acae7a9a7ffb667a55bb22a180",
-"structm__derived__types_1_1vec3__dt.html#ace4febb4f02a613da59014c8269567c4"
+"structm__derived__types_1_1bubbles__lagrange__parameters.html#a08e927579cc8af10da9a0b1b241a7633",
+"structm__derived__types_1_1ib__patch__parameters.html#a3bde934a9f3428e2ff39149470f5d049",
+"structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c",
+"structm__derived__types_1_1physical__parameters.html#a0c3971e93e42bee243c4f799614ccbc0",
+"structm__derived__types_1_1vector__field.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

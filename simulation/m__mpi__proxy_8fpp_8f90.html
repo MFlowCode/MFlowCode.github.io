@@ -182,6 +182,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a3492d3ae6a68515e69b3d50c0a9fddd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the per-neighbor send lists hold n entities each; their contents are rebuilt for every exchange, so they are not kept.  <br /></td></tr>
 <tr class="memitem:ad8b7258cf71721ebd400caa2fe39dc8f" id="r_ad8b7258cf71721ebd400caa2fe39dc8f"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__mpi__proxy.html#ad8b7258cf71721ebd400caa2fe39dc8f">m_mpi_proxy::s_reserve_lag_send_slots</a> (<a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>)</td></tr>
 <tr class="memdesc:ad8b7258cf71721ebd400caa2fe39dc8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the slot-ordered send list hold n slots; a halo entity goes to up to 7 neighbors, so this can exceed the entity count.  <br /></td></tr>
+<tr class="memitem:accdab3ec3fe498d9fcb585fd4f4a27e9" id="r_accdab3ec3fe498d9fcb585fd4f4a27e9"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__mpi__proxy.html#accdab3ec3fe498d9fcb585fd4f4a27e9">m_mpi_proxy::s_lag_reserve_send</a> (<a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>)</td></tr>
+<tr class="memdesc:accdab3ec3fe498d9fcb585fd4f4a27e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size the packed send buffer for n entity slots, before they are packed.  <br /></td></tr>
+<tr class="memitem:a89d47c4077bd57c531f6ad15c6ec86eb" id="r_a89d47c4077bd57c531f6ad15c6ec86eb"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__mpi__proxy.html#a89d47c4077bd57c531f6ad15c6ec86eb">m_mpi_proxy::s_lag_entity_alltoall</a> (n_send, dest, tag_out, n_recv, src, tag_in)</td></tr>
+<tr class="memdesc:a89d47c4077bd57c531f6ad15c6ec86eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exchange packed entity slots with any ranks (collective): the n_send slots of p_send_buff go to ranks dest (ascending, grouped), each with two integer tags; the n_recv slots sent here land in p_recv_buff in source-rank order, with their sources src and tags tag_in.  <br /></td></tr>
 <tr class="memitem:af90ff0c1a1201411176602946199f96c" id="r_af90ff0c1a1201411176602946199f96c"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__mpi__proxy.html#af90ff0c1a1201411176602946199f96c">m_mpi_proxy::s_mpi_bcast_user_inputs</a> ()</td></tr>
 <tr class="memdesc:af90ff0c1a1201411176602946199f96c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Since only the processor with rank 0 reads and verifies the consistency of user inputs, these are initially not available to the other processors. Then, the purpose of this subroutine is to distribute the user inputs to the remaining processors in the communicator.  <br /></td></tr>
 <tr class="memitem:ac6f7626f03c5e592ad1a0d5139a7a4f0" id="r_ac6f7626f03c5e592ad1a0d5139a7a4f0"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__mpi__proxy.html#ac6f7626f03c5e592ad1a0d5139a7a4f0">m_mpi_proxy::s_add_lag_entities_to_transfer_list</a> (nbub, pos, posprev)</td></tr>
@@ -276,7 +280,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__proxy_8fpp_8f90_source.html#l01584">1584</a> of file <a class="el" href="m__mpi__proxy_8fpp_8f90_source.html">m_mpi_proxy.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__proxy_8fpp_8f90_source.html#l01645">1645</a> of file <a class="el" href="m__mpi__proxy_8fpp_8f90_source.html">m_mpi_proxy.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

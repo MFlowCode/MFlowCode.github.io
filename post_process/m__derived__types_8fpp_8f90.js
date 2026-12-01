@@ -45,7 +45,6 @@ var m__derived__types_8fpp_8f90 =
     [ "m_derived_types::mpi_io_airfoil_ib_var", "structm__derived__types_1_1mpi__io__airfoil__ib__var.html", "structm__derived__types_1_1mpi__io__airfoil__ib__var" ],
     [ "m_derived_types::spbf_parameters", "structm__derived__types_1_1spbf__parameters.html", "structm__derived__types_1_1spbf__parameters" ],
     [ "m_derived_types::acoustic_parameters", "structm__derived__types_1_1acoustic__parameters.html", "structm__derived__types_1_1acoustic__parameters" ],
-    [ "m_derived_types::source_spatial_type", "structm__derived__types_1_1source__spatial__type.html", "structm__derived__types_1_1source__spatial__type" ],
     [ "m_derived_types::ghost_point", "structm__derived__types_1_1ghost__point.html", "structm__derived__types_1_1ghost__point" ],
     [ "m_derived_types::species_parameters", "structm__derived__types_1_1species__parameters.html", "structm__derived__types_1_1species__parameters" ],
     [ "m_derived_types::chemistry_parameters", "structm__derived__types_1_1chemistry__parameters.html", "structm__derived__types_1_1chemistry__parameters" ],

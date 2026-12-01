@@ -609,7 +609,6 @@ Adaptive Mesh Refinement</h2>
 <li>amr requires time_stepper = 1, 2 or 3 (SSP-RK)</li>
 <li>amr with bubbles_euler requires amr_prolong = 1 (not yet validated)</li>
 <li>amr with bubbles_euler requires num_fluids = 1 (not yet validated)</li>
-<li>amr with bubbles_euler requires polytropic = T (not yet validated)</li>
 <li>amr with num_fluids &gt; 1 requires mpp_lim (its volume-fraction clamp+renormalize maintains coarse/fine alpha consistency); Lagrangian bubbles are exempt (their alphas sum to the local liquid fraction)</li>
 </ul>
 <p><b>Not supported:</b></p>
@@ -620,7 +619,6 @@ Adaptive Mesh Refinement</h2>
 <li>amr is incompatible with bc_y%end = -4 under null_weights (block-face WENO weight edits)</li>
 <li>amr is incompatible with bc_z%beg = -4 under null_weights (block-face WENO weight edits)</li>
 <li>amr is incompatible with bc_z%end = -4 under null_weights (block-face WENO weight edits)</li>
-<li>amr is incompatible with qbmm = T</li>
 <li>amr with bubbles_euler does not support adap_dt (it advances the bubbles on level 0 only)</li>
 <li>amr with bubbles_euler does not support ib (not yet validated)</li>
 <li>amr with ib does not support ib_heat_wrt (not yet validated)</li>
@@ -1048,7 +1046,7 @@ Quick Parameter Reference</h2>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>ib_mass_relax is not supported with igr</li>
 <li>ib_mass_relax is not supported with bubbles</li>
-<li>ib_mass_relax is not supported with amr</li>
+<li>ib_mass_relax with amr does not support a reacting body (surface_reaction = 1)</li>
 </ul>
 <p></p>
 </details>
@@ -1431,6 +1429,7 @@ Quick Parameter Reference</h2>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>HLLD is not available for RMHD (relativity)</li>
+<li>amr_tag_var = 4 (pressure) is not available with relativity</li>
 </ul>
 <p></p>
 </details>
@@ -1770,7 +1769,7 @@ Physics Warnings</h2>
 </table>
 <hr  />
 <p><b>Tip:</b> If you encounter a validation error, check the relevant section above or review <a href="https://github.com/MFlowCode/MFC/blob/master/toolchain/mfc/case_validator.py"><span class="tt">case_validator.py</span></a> for complete validation logic.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

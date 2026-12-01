@@ -786,6 +786,7 @@ Acoustic Sources</h3>
 <ul>
 <li><span class="tt">num_source</span> must be specified for <span class="tt">acoustic_source</span></li>
 <li><span class="tt">num_source</span> must be non-negative</li>
+<li><code class="f90l">acoustic(j)%</code><code class="f90r">support_width</code> must be positive</li>
 <li><code class="f90l">acoustic(j)%</code><code class="f90r">support</code> must be specified for <span class="tt">acoustic_source</span></li>
 <li>Only <code class="f90l">acoustic(j)%</code><code class="f90r">support</code> = 1 is allowed for 1D simulations</li>
 <li><code class="f90l">acoustic(j)%</code><code class="f90r">loc(1)</code> must be specified for support = 1</li>
@@ -861,11 +862,10 @@ FFT Output</h3>
 Adaptive Mesh Refinement</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md715"></a>
 Adaptive Mesh Refinement (AMR)</h3>
-<p>Block-structured AMR adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; amr_prolong = 2 needs amr_ref_ratio = 2; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension needs amr_max_level = 1; Euler-Euler bubbles need one fluid and polytropic bubbles. Incompatible with QBMM, cylindrical coordinates, stretched grids, 2D/3D MHD, Riemann-extrapolation and CBC boundaries. Operator-split reaction and burn substeps also run on each block. No immersed body may have a reacting surface, thermal_bc = 2 or 3, or a thermal layer; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
+<p>Block-structured AMR adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension and acoustic sources run on any number of levels. Euler-Euler bubbles (QBMM included) need one fluid, amr_prolong = 1, no adap_dt and no ib. IGR needs num_procs = 1. Incompatible with cylindrical coordinates, stretched grids, 2D/3D MHD, airfoil patches, and Riemann-extrapolation boundaries (bc = -4) under null_weights; characteristic boundaries are supported. Operator-split reaction and burn substeps also run on each block. No immersed body may have thermal_bc = 2 or 3, a thermal layer, ib_flux_wall or a wall column, nor a reacting surface under ib_mass_relax; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. amr_subcycle excludes force-driven particle clouds. Lagrangian bubbles and particles live under level-1 blocks in lock-step runs with amr_max_level = 1 and a fixed dt (particles without added mass or four-way coupling); otherwise the blocks are kept clear of the cloud. The pressure tag (amr_tag_var = 4) excludes relativity. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error + warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
-<li>amr is incompatible with qbmm = T</li>
 <li>amr is incompatible with <code class="f90l">bc_x%</code><code class="f90r">beg</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
 <li>amr is incompatible with <code class="f90l">bc_x%</code><code class="f90r">end</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
 <li>amr is incompatible with <code class="f90l">bc_y%</code><code class="f90r">beg</code> = -4 under <span class="tt">null_weights</span> (block-face WENO weight edits)</li>
@@ -878,9 +878,7 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li><span class="tt">amr_regrid_int</span> requires amr = T</li>
 <li>amr requires Cartesian coordinates (<span class="tt">cyl_coord</span> = F)</li>
 <li>amr requires a uniform grid (no stretching)</li>
-<li>amr with <span class="tt">surface_tension</span> supports one refined level (<span class="tt">amr_max_level</span> = 1)</li>
 <li>amr with <span class="tt">bubbles_euler</span> does not support <span class="tt">adap_dt</span> (it advances the bubbles on level 0 only)</li>
-<li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">polytropic</span> = T (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">num_fluids</span> = 1 (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">amr_prolong</span> = 1 (not yet validated)</li>
 <li>amr with <span class="tt">bubbles_euler</span> does not support ib (not yet validated)</li>
@@ -892,9 +890,8 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li>multi-level AMR (<span class="tt">amr_max_level</span> &gt; 1) needs <span class="tt">amr_max_blocks</span> &gt;= <span class="tt">amr_max_level</span> (the run aborts unless <span class="tt">amr_max_blocks</span> &gt;= the level-1 block count + <span class="tt">amr_max_level</span> - 1: one nested block per deeper level)</li>
 <li><span class="tt">amr_ref_ratio</span> must be 2 or 4</li>
 <li><span class="tt">amr_prolong</span> must be 1 (minmod-limited linear) or 2 (quartic)</li>
-<li><span class="tt">amr_prolong</span> = 2 requires <span class="tt">amr_ref_ratio</span> = 2</li>
 <li><span class="tt">amr_subcycle</span> requires <span class="tt">time_stepper</span> = 2 or 3 (RK1 keeps no step-start state)</li>
-<li><span class="tt">amr_subcycle</span> does not support moving particle clouds</li>
+<li><span class="tt">amr_subcycle</span> does not support force-driven particle clouds (<span class="tt">moving_ibm</span> &gt;= 2): their collisions run on the coarse stages only</li>
 <li><span class="tt">amr_cluster_eff</span> must satisfy 0 &lt; <span class="tt">amr_cluster_eff</span> &lt;= 1</li>
 <li><span class="tt">amr_blocking_factor</span> must be &gt;= 1 (1 = no minimum box size; the default is 4)</li>
 <li>amr requires WENO or MUSCL reconstruction (<span class="tt">recon_type</span> = 1 or 2) or the IGR solver</li>
@@ -917,7 +914,7 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li><span class="tt">amr_tag_var</span> = 5 (vorticity) vanishes in 1D: it requires <span class="tt">n</span> &gt; 0</li>
 <li><span class="tt">amr_tag_var</span> = 6 (temperature) and 7 (species mass fraction) require chemistry = T</li>
 <li><span class="tt">amr_tag_species</span> must be &gt;= 1 (and &lt;= the mechanism's species count, checked at run time)</li>
-<li><span class="tt">amr_tag_var</span> = 4 (pressure) uses the five-equation mixture pressure: it requires <span class="tt">model_eqns</span> = 2 without chemistry, <span class="tt">mhd</span>, <span class="tt">bubbles_euler</span> or <span class="tt">hypoelasticity</span></li>
+<li><span class="tt">amr_tag_var</span> = 4 (pressure) is not available with <span class="tt">relativity</span></li>
 <li><span class="tt">amr_tag_var</span> = ... (velocity magnitude, species mass fraction) requires <span class="tt">amr_tag_abs</span> = T: a relative jump is undefined where the variable vanishes</li>
 <li><span class="tt">amr_buf</span> must be &gt;= 1 when <span class="tt">amr_regrid_int</span> &gt; 0</li>
 <li><span class="tt">amr_snap</span> must be &gt;= 0</li>
@@ -1009,7 +1006,7 @@ Euler-Lagrange Particle Model</h3>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> must be positive if given</li>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> needs <code class="f90l">fluid_pp(fluid)%</code><code class="f90r">cv</code> &gt; 0: Sutherland's law uses the temperature <span class="tt">p</span>/(rho cv (gamma - 1)) in K</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-30</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

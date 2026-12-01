@@ -168,7 +168,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ad37254d89ca03c716a9ffb41712c7b18" id="r_ad37254d89ca03c716a9ffb41712c7b18"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad37254d89ca03c716a9ffb41712c7b18">s_smoothfunction</a> (nbubs, lbk_rad, lbk_vel, lbk_s, lbk_pos, updatedvar, kcomp)</td></tr>
 <tr class="memdesc:ad37254d89ca03c716a9ffb41712c7b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smear the Lagrangian bubble effects onto the Eulerian grid using the selected kernel.  <br /></td></tr>
 <tr class="memitem:a0eaa56538bf2c88d1b5cc39e1abe631d" id="r_a0eaa56538bf2c88d1b5cc39e1abe631d"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0eaa56538bf2c88d1b5cc39e1abe631d">s_build_cell_list</a> (nbubs, lbk_s)</td></tr>
-<tr class="memdesc:a0eaa56538bf2c88d1b5cc39e1abe631d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a sorted cell list mapping each interior cell (0:m,0:n,0:p) to its resident bubbles. Uses a counting-sort on the host (O(nBubs + N_cells)). Must be called before s_gaussian each RK stage.  <br /></td></tr>
+<tr class="memdesc:a0eaa56538bf2c88d1b5cc39e1abe631d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a sorted cell list mapping each interior cell (0:m,0:n,0:p) to its resident bubbles owned by the current frame. Uses a counting-sort on the host (O(nBubs + N_cells)). Must be called before s_gaussian each RK stage.  <br /></td></tr>
 <tr class="memitem:a3638d468bdfc8134090a666e8a20b1a2" id="r_a3638d468bdfc8134090a666e8a20b1a2"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3638d468bdfc8134090a666e8a20b1a2">s_deltafunc</a> (nbubs, lbk_rad, lbk_vel, lbk_s, updatedvar, kcomp)</td></tr>
 <tr class="memdesc:a3638d468bdfc8134090a666e8a20b1a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-centric delta-function smearing using the cell list (no GPU atomics). Each bubble only affects the cell it resides in. The outer GPU loop iterates over interior cells and sums contributions from resident bubbles.  <br /></td></tr>
 <tr class="memitem:add36415bcb7f4dd1d8c8944fb8284a41" id="r_add36415bcb7f4dd1d8c8944fb8284a41"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#add36415bcb7f4dd1d8c8944fb8284a41">s_gaussian</a> (nbubs, lbk_rad, lbk_vel, lbk_s, lbk_pos, updatedvar, kcomp)</td></tr>
@@ -261,7 +261,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l01307">1307</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l01306">1306</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -304,7 +304,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l01175">1175</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l01174">1174</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -357,7 +357,7 @@ Here is the caller graph for this function:</div>
 <p>2D cylindrical function:</p>
 <p>2D cartesian function: Equation (48) from Maeda and Colonius 2018</p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00830">830</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00829">829</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -385,9 +385,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Builds a sorted cell list mapping each interior cell (0:m,0:n,0:p) to its resident bubbles. Uses a counting-sort on the host (O(nBubs + N_cells)). Must be called before s_gaussian each RK stage. </p>
+<p>Builds a sorted cell list mapping each interior cell (0:m,0:n,0:p) to its resident bubbles owned by the current frame. Uses a counting-sort on the host (O(nBubs + N_cells)). Must be called before s_gaussian each RK stage. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00445">445</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -408,7 +408,7 @@ Here is the caller graph for this function:</div>
 
 <p>Precompute cell-centered pressure gradients (dp/dx, dp/dy, dp/dz). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00988">988</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00987">987</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -441,7 +441,7 @@ Here is the caller graph for this function:</div>
 <p>Compute characteristic volume</p>
 <p>Compute Standard deviaton</p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00925">925</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00924">924</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -496,7 +496,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cell-centric delta-function smearing using the cell list (no GPU atomics). Each bubble only affects the cell it resides in. The outer GPU loop iterates over interior cells and sums contributions from resident bubbles. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00527">527</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00526">526</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -556,7 +556,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cell-centric gaussian smearing using the cell list (no GPU atomics). Each grid cell accumulates contributions from nearby bubbles looked up via cell_list_start/count/idx. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00639">639</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00638">638</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -616,7 +616,7 @@ Here is the caller graph for this function:</div>
 
 <p>Smear the Lagrangian bubble effects onto the Eulerian grid using the selected kernel. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -638,7 +638,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00411">411</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00408">408</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -654,7 +654,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00409">409</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -670,7 +670,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00410">410</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00407">407</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -686,7 +686,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00393">393</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -702,7 +702,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00394">394</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00391">391</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -718,7 +718,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00392">392</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -734,7 +734,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00378">378</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00375">375</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -750,7 +750,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00378">378</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00375">375</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -766,7 +766,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00378">378</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html#l00375">375</a> of file <a class="el" href="m__bubbles__EL__kernels_8fpp_8f90_source.html">m_bubbles_EL_kernels.fpp.f90</a>.</p>
 
 </div>
 </div>

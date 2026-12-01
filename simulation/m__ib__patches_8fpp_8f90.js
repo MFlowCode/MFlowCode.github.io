@@ -14,6 +14,7 @@ var m__ib__patches_8fpp_8f90 =
     [ "m_ib_patches::s_get_ib_aabb", "namespacem__ib__patches.html#af7e884bd9861a74dcbb0987ac36f3094", null ],
     [ "m_ib_patches::s_get_ib_bound", "namespacem__ib__patches.html#a22773266b33691fb98deeeec33a6c7ea", null ],
     [ "m_ib_patches::s_get_ib_boxes", "namespacem__ib__patches.html#a9650167f1a82661c074e7a73c9746eb4", null ],
+    [ "m_ib_patches::s_get_ib_markers_bbox", "namespacem__ib__patches.html#af3882af520c3daa1ea0e68901f020c40", null ],
     [ "m_ib_patches::s_get_neighborhood_idx", "namespacem__ib__patches.html#a1fe3204ba624ed93b87b79285ab85def", null ],
     [ "m_ib_patches::s_get_periodicities", "namespacem__ib__patches.html#acbcf356203316a9b92241180755ae03f", null ],
     [ "m_ib_patches::s_initialize_ib_airfoils", "namespacem__ib__patches.html#ae9c1d0dfb93f8fd329061b059be276a6", null ],

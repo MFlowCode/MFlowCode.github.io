@@ -7,6 +7,7 @@ var m__amr__store_8fpp_8f90 =
     [ "m_amr_store::s_amr_br_load", "namespacem__amr__store.html#afd3fc334fe80ead9b56e1b06613539d7", null ],
     [ "m_amr_store::s_amr_br_load_batch", "namespacem__amr__store.html#a514a5867fd647628fdfd56c9572b513b", null ],
     [ "m_amr_store::s_amr_br_load_faces", "namespacem__amr__store.html#aae77eaf7c800c60ffe2aaa2396aa0881", null ],
+    [ "m_amr_store::s_amr_br_stor", "namespacem__amr__store.html#a91dc20e979435aa974038d5db672c7af", null ],
     [ "m_amr_store::s_amr_br_store", "namespacem__amr__store.html#a93b0cfab2c1076f8cd05408a2b6821d4", null ],
     [ "m_amr_store::s_amr_br_store_faces", "namespacem__amr__store.html#a56cd668918edc6a65bb1384c413b7520", null ],
     [ "m_amr_store::s_amr_compact_store", "namespacem__amr__store.html#a54b50ab298015d0ce1204caf762bca5a", null ],

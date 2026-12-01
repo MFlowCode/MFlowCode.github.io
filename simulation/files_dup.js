@@ -13,6 +13,7 @@ var files_dup =
     [ "m_amr_regrid.fpp.f90", "m__amr__regrid_8fpp_8f90.html", "m__amr__regrid_8fpp_8f90" ],
     [ "m_amr_restart.fpp.f90", "m__amr__restart_8fpp_8f90.html", "m__amr__restart_8fpp_8f90" ],
     [ "m_amr_restart_io.fpp.f90", "m__amr__restart__io_8fpp_8f90.html", "m__amr__restart__io_8fpp_8f90" ],
+    [ "m_amr_rk_update.fpp.f90", "m__amr__rk__update_8fpp_8f90.html", "m__amr__rk__update_8fpp_8f90" ],
     [ "m_amr_seam.fpp.f90", "m__amr__seam_8fpp_8f90.html", "m__amr__seam_8fpp_8f90" ],
     [ "m_amr_stage.fpp.f90", "m__amr__stage_8fpp_8f90.html", "m__amr__stage_8fpp_8f90" ],
     [ "m_amr_state.fpp.f90", "m__amr__state_8fpp_8f90.html", "m__amr__state_8fpp_8f90" ],

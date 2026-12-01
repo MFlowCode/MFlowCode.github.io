@@ -62,7 +62,6 @@ var annotated_dup =
       [ "mpi_io_airfoil_ib_var", "structm__derived__types_1_1mpi__io__airfoil__ib__var.html", "structm__derived__types_1_1mpi__io__airfoil__ib__var" ],
       [ "spbf_parameters", "structm__derived__types_1_1spbf__parameters.html", "structm__derived__types_1_1spbf__parameters" ],
       [ "acoustic_parameters", "structm__derived__types_1_1acoustic__parameters.html", "structm__derived__types_1_1acoustic__parameters" ],
-      [ "source_spatial_type", "structm__derived__types_1_1source__spatial__type.html", "structm__derived__types_1_1source__spatial__type" ],
       [ "ghost_point", "structm__derived__types_1_1ghost__point.html", "structm__derived__types_1_1ghost__point" ],
       [ "species_parameters", "structm__derived__types_1_1species__parameters.html", "structm__derived__types_1_1species__parameters" ],
       [ "chemistry_parameters", "structm__derived__types_1_1chemistry__parameters.html", "structm__derived__types_1_1chemistry__parameters" ],
@@ -73,6 +72,9 @@ var annotated_dup =
       [ "cell_num_bounds", "structm__derived__types_1_1cell__num__bounds.html", "structm__derived__types_1_1cell__num__bounds" ],
       [ "simplex_noise_params", "structm__derived__types_1_1simplex__noise__params.html", "structm__derived__types_1_1simplex__noise__params" ],
       [ "t_box", "structm__derived__types_1_1t__box.html", "structm__derived__types_1_1t__box" ]
+    ] ],
+    [ "m_euler_lagrange", "namespacem__euler__lagrange.html", [
+      [ "s_lag_hook", "interfacem__euler__lagrange_1_1s__lag__hook.html", "interfacem__euler__lagrange_1_1s__lag__hook" ]
     ] ],
     [ "m_ibm", "namespacem__ibm.html", [
       [ "wall_fill", "structm__ibm_1_1wall__fill.html", "structm__ibm_1_1wall__fill" ]

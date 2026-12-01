@@ -48,9 +48,12 @@ var searchData=
   ['dsrc_5ftmp_45',['dsrc_tmp',['../structm__derived__types_1_1bub__q__idx__info.html#a619e48737df6ec2f063b905019cac03e',1,'m_derived_types::bub_q_idx_info::dsrc_tmp'],['../structm__derived__types_1_1part__field__idx__info.html#ab855df128aebc909f5e573b77c4b2f51',1,'m_derived_types::part_field_idx_info::dsrc_tmp']]],
   ['du_46',['du',['../structm__derived__types_1_1part__field__idx__info.html#a466ec3e016ebf83bd61493805efc327c',1,'m_derived_types::part_field_idx_info']]],
   ['dx_47',['dx',['../namespacem__global__parameters.html#af17f60669f762f385170ba7eb25dab1b',1,'m_global_parameters']]],
-  ['dx_5fmin_48',['dx_min',['../structm__derived__types_1_1ic__grid.html#ae9a19a898710b02d88e1901d45d7a4d9',1,'m_derived_types::ic_grid::dx_min'],['../namespacem__global__parameters__common.html#a3d416fc9f60f4bb22533afca7437ce9c',1,'m_global_parameters_common::dx_min']]],
-  ['dy_49',['dy',['../namespacem__global__parameters.html#a92a394e5185f2e2ad8975c09f7f6b96f',1,'m_global_parameters']]],
-  ['dy_5fmin_50',['dy_min',['../structm__derived__types_1_1ic__grid.html#a365a9f64ff0d1f0b434ea426463874a7',1,'m_derived_types::ic_grid::dy_min'],['../namespacem__global__parameters__common.html#a0006a47bf3c50e489d66aaae0e55ceee',1,'m_global_parameters_common::dy_min']]],
-  ['dz_51',['dz',['../namespacem__global__parameters.html#a4dfe6af99cb9381fd69e6be677430bfd',1,'m_global_parameters']]],
-  ['dz_5fmin_52',['dz_min',['../structm__derived__types_1_1ic__grid.html#ad8a1c70df8e2311fed0673b83810dab6',1,'m_derived_types::ic_grid::dz_min'],['../namespacem__global__parameters__common.html#acd6d2d02b5d312c747d814aed35bf530',1,'m_global_parameters_common::dz_min']]]
+  ['dx_5fcell_48',['dx_cell',['../structm__derived__types_1_1ic__grid.html#afaf0dcceee3ad32fdf9522a7d644d644',1,'m_derived_types::ic_grid']]],
+  ['dx_5fmin_49',['dx_min',['../structm__derived__types_1_1ic__grid.html#ae9a19a898710b02d88e1901d45d7a4d9',1,'m_derived_types::ic_grid::dx_min'],['../namespacem__global__parameters__common.html#a3d416fc9f60f4bb22533afca7437ce9c',1,'m_global_parameters_common::dx_min']]],
+  ['dy_50',['dy',['../namespacem__global__parameters.html#a92a394e5185f2e2ad8975c09f7f6b96f',1,'m_global_parameters']]],
+  ['dy_5fcell_51',['dy_cell',['../structm__derived__types_1_1ic__grid.html#a515cc5dd8825a1c889ce71c0675bf3db',1,'m_derived_types::ic_grid']]],
+  ['dy_5fmin_52',['dy_min',['../structm__derived__types_1_1ic__grid.html#a365a9f64ff0d1f0b434ea426463874a7',1,'m_derived_types::ic_grid::dy_min'],['../namespacem__global__parameters__common.html#a0006a47bf3c50e489d66aaae0e55ceee',1,'m_global_parameters_common::dy_min']]],
+  ['dz_53',['dz',['../namespacem__global__parameters.html#a4dfe6af99cb9381fd69e6be677430bfd',1,'m_global_parameters']]],
+  ['dz_5fcell_54',['dz_cell',['../structm__derived__types_1_1ic__grid.html#a31179e5f61f570a3780cda11193e6254',1,'m_derived_types::ic_grid']]],
+  ['dz_5fmin_55',['dz_min',['../structm__derived__types_1_1ic__grid.html#ad8a1c70df8e2311fed0673b83810dab6',1,'m_derived_types::ic_grid::dz_min'],['../namespacem__global__parameters__common.html#acd6d2d02b5d312c747d814aed35bf530',1,'m_global_parameters_common::dz_min']]]
 ];

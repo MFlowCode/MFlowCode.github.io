@@ -174,7 +174,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:af937d5a4bbb36fd3e7028ef6bfc86ee3" id="r_af937d5a4bbb36fd3e7028ef6bfc86ee3"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#af937d5a4bbb36fd3e7028ef6bfc86ee3">s_amr_nest_mark_parents</a> (boxes, plo, phi, lev, mine, covered)</td></tr>
 <tr class="memdesc:af937d5a4bbb36fd3e7028ef6bfc86ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">mine(kb): this rank holds a level-(lev-1) block overlapping parent kb; covered(kb): any rank does (one LOR; every block has one owner).  <br /></td></tr>
 <tr class="memitem:a8c84bc31ced2b97d40081a4f26990980" id="r_a8c84bc31ced2b97d40081a4f26990980"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8c84bc31ced2b97d40081a4f26990980">s_amr_nest_close_seams</a> (boxes, par, box_level, clo, nboxes, lev)</td></tr>
-<tr class="memdesc:a8c84bc31ced2b97d40081a4f26990980"><td class="mdescLeft">&#160;</td><td class="mdescRight">Join children across parent seams. Where parent pb sits on parent pa's high face in dim d, and a child of each ends at its nesting window there with the same transverse extents, both are brought to the shared parent face (s_amr_nest_reach): the boxes on it become a fine-fine seam pair and the strip between the children is refined. The parent patch of such a box reaches amr_cpat_mar cells into the parent's ghosts, which the parents' own seam exchange fills. A closure that leaves a neighbour with a partly shared face is undone (a tile joins only if the tiles beside it do), as is one the block pool has no room for. One dim at a time, so a later dim sees the new extents and can close the corner where four parents meet. Replicated inputs: rank-invariant. Not with IB.  <br /></td></tr>
+<tr class="memdesc:a8c84bc31ced2b97d40081a4f26990980"><td class="mdescLeft">&#160;</td><td class="mdescRight">Join children across parent seams. Where parent pb sits on parent pa's high face in dim d, and a child of each ends at its nesting window there with the same transverse extents (s_amr_nest_match_seams widens them to match), both are brought to the shared parent face (s_amr_nest_reach): the boxes on it become a fine-fine seam pair and the strip between the children is refined. The parent patch of such a box reaches amr_cpat_mar cells into the parent's ghosts, which the parents' own seam exchange fills. A closure that leaves a neighbour with a partly shared face is undone (a tile joins only if the tiles beside it do), as is one the block pool has no room for. One dim at a time, so a later dim sees the new extents and can close the corner where four parents meet. Replicated inputs: rank-invariant. Not with IB.  <br /></td></tr>
+<tr class="memitem:a2b3373303654fb7d858cd69ce3c7bd14" id="r_a2b3373303654fb7d858cd69ce3c7bd14"><td class="memItemLeft">pure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a2b3373303654fb7d858cd69ce3c7bd14">s_amr_nest_match_seams</a> (boxes, par, clo, nboxes, d, lev)</td></tr>
+<tr class="memdesc:a2b3373303654fb7d858cd69ce3c7bd14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Before closing dim d: two children that end at their windows facing each other across a parent seam, overlapping but differing transversally, both widen to their transverse union (inside both windows and the level's slot cap) so the pair can close, unless that breaks compatibility with another box. Repeats so a chain of tiles ends with one extent. Refines more, never less: tags in the strip between the windows would otherwise stay on the parent level, a C/F face through the tagged feature.  <br /></td></tr>
 <tr class="memitem:ac324e92f0cc4fe4ab817ec25f63b6584" id="r_ac324e92f0cc4fe4ab817ec25f63b6584"><td class="memItemLeft">pure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac324e92f0cc4fe4ab817ec25f63b6584">s_amr_nest_reach</a> (boxes, par, box_level, nboxes, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, d, side, cap, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>)</td></tr>
 <tr class="memdesc:ac324e92f0cc4fe4ab817ec25f63b6584"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bring box k from its nesting window to its parent's edge in dim d on <span class="tt">side</span> (+1 high, -1 low): extend it, or, if it is wider than <span class="tt">cap</span>, append the strip between as its own tile. j = the box now on the edge.  <br /></td></tr>
 <tr class="memitem:a8ec8b7d7e02156150824339aa14bbad9" id="r_a8ec8b7d7e02156150824339aa14bbad9"><td class="memItemLeft">pure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8ec8b7d7e02156150824339aa14bbad9">s_amr_nest_retract</a> (boxes, par, n0, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, d, side)</td></tr>
@@ -208,18 +210,20 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a1fcddd5e8e2f26ef9c65e0af34f49482" id="r_a1fcddd5e8e2f26ef9c65e0af34f49482"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a1fcddd5e8e2f26ef9c65e0af34f49482">s_amr_nest_gather_children</a> (mych, nmych, plo, phi, gch, chord, ntot)</td></tr>
 <tr class="memdesc:a1fcddd5e8e2f26ef9c65e0af34f49482"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble every rank's children (7 ints each: lo, hi, parent kb) and order them by parent kb with a stable counting sort: chord(1:ntot) indexes gch in the canonical (kb ascending, emission) order.  <br /></td></tr>
 <tr class="memitem:a3dba5d8a93ad3db71bdc817523aa4b54" id="r_a3dba5d8a93ad3db71bdc817523aa4b54"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3dba5d8a93ad3db71bdc817523aa4b54">s_amr_tag_child_from_fine</a> (ob, win_lo, win_hi, ctag, any_tag)</td></tr>
-<tr class="memdesc:a3dba5d8a93ad3db71bdc817523aa4b54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sensor-on-fine child tagging: OR the density-gradient tags of an old fine block into an L0 tag grid over a parent window. Reads the flat store on the host (caller refreshes it); one-sided differences at the fine edges avoid stale ghosts.  <br /></td></tr>
+<tr class="memdesc:a3dba5d8a93ad3db71bdc817523aa4b54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sensor-on-fine child tagging: OR the tags of an old fine block into an L0 tag grid over a parent window, on the device (the pressure and temperature sensors evaluate the tagged variable on the host). One-sided differences at the fine edges avoid stale ghosts.  <br /></td></tr>
+<tr class="memitem:abc0e53736a2d2cfed968b816b8991e88" id="r_abc0e53736a2d2cfed968b816b8991e88"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#abc0e53736a2d2cfed968b816b8991e88">s_amr_tag_base</a> (q_cons_base, lo, hi, tag_grid)</td></tr>
+<tr class="memdesc:abc0e53736a2d2cfed968b816b8991e88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level-0 tags over the window [lo, hi] (the tagged variable's jump, or vorticity): tag_grid(0:m, 0:n, 0:p) on the host. Kept beside the tag functions: NVHPC 26.9 -mp at -march=sapphirerapids crashes (fort2 signal 11) compiling <a class="el" href="namespacem__amr__regrid.html" title="Dynamic regrid for the AMR level set: density-gradient tagging, clustering (m_amr_cluster),...">m_amr_regrid</a>'s later kernels when these calls are inlined there.  <br /></td></tr>
+<tr class="memitem:a8c68899c596c70313d675282a017cd2c" id="r_a8c68899c596c70313d675282a017cd2c"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a8c68899c596c70313d675282a017cd2c">f_amr_tag_cons_st</a> (loc, ci, cj, ck)</td></tr>
+<tr class="memdesc:a8c68899c596c70313d675282a017cd2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tagged variable at one cell (amr_tag_var): 1 total density (sum of the continuity variables), 2 volume fraction of fluid 1, 3 velocity magnitude, 4 pressure and 6 temperature (both from s_compute_pressure, as the solver's primitives), 7 mass fraction of species amr_tag_species. <span class="tt">_st</span> reads the flat store, <span class="tt">_sf</span> the level-0 field. f_amr_tag_cons (device) covers the variables read off the conserved state; f_amr_tag_val (host) adds 4 and 6, whose mixture rule is not callable from a device routine on Cray OpenACC. The vorticity (5) has its own stencil, f_amr_tag_vort.  <br /></td></tr>
 <tr class="memitem:a5a43e0dc26d3146b8ccfe1f741e2ee42" id="r_a5a43e0dc26d3146b8ccfe1f741e2ee42"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a5a43e0dc26d3146b8ccfe1f741e2ee42">f_amr_tag_val_st</a> (loc, ci, cj, ck)</td></tr>
-<tr class="memdesc:a5a43e0dc26d3146b8ccfe1f741e2ee42"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tagged variable at one cell (amr_tag_var): 1 total density (sum of the continuity variables), 2 volume fraction of fluid 1, 3 velocity magnitude, 4 pressure (five-equation mixture), 6 temperature (as s_compute_q_T_sf), 7 mass fraction of species amr_tag_species. <span class="tt">_st</span> reads the flat store, <span class="tt">_sf</span> the level-0 field. The vorticity (5) has its own stencil, f_amr_tag_vort.  <br /></td></tr>
 <tr class="memitem:af7e2bfc9bee776f75aae62bf5fb34067" id="r_af7e2bfc9bee776f75aae62bf5fb34067"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#af7e2bfc9bee776f75aae62bf5fb34067">f_amr_tag_vort_st</a> (loc, c, im, ip)</td></tr>
 <tr class="memdesc:af7e2bfc9bee776f75aae62bf5fb34067"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-scaled vorticity magnitude |curl u|*dx at cell c (amr_tag_var = 5), from the velocity differences between its neighbours im and ip along each direction (im = ip - 1 at a clamped block edge: a one-sided difference).  <br /></td></tr>
-<tr class="memitem:afa8b974b5be4f8bf3d867b865f4f314b" id="r_afa8b974b5be4f8bf3d867b865f4f314b"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#afa8b974b5be4f8bf3d867b865f4f314b">f_amr_tag_val_sf</a> (q, ci, cj, ck)</td></tr>
-<tr class="memitem:ab41219538ec95fe4fe5329d694749713" id="r_ab41219538ec95fe4fe5329d694749713"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#ab41219538ec95fe4fe5329d694749713">f_amr_tag_vort_sf</a> (q, c, im, ip)</td></tr>
-<tr class="memdesc:ab41219538ec95fe4fe5329d694749713"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-scaled vorticity magnitude |curl u|*dx at cell c (amr_tag_var = 5), from the velocity differences between its neighbours im and ip along each direction (im = ip - 1 at a clamped block edge: a one-sided difference).  <br /></td></tr>
-<tr class="memitem:a24c3bdca5ea26c7ec235e1ee4cde205c" id="r_a24c3bdca5ea26c7ec235e1ee4cde205c"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a24c3bdca5ea26c7ec235e1ee4cde205c">f_amr_tag_grad_st</a> (loc, ci, cj, ck, fm1, fm2, fm3)</td></tr>
-<tr class="memdesc:a24c3bdca5ea26c7ec235e1ee4cde205c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag indicator (jump of the amr_tag_var variable, or the cell-scaled vorticity) at one cell of a block in the flat store, max over the active dimensions. The stencil is clamped to the block (fm1:fm3 = block extents) since its ghosts are stale.  <br /></td></tr>
-<tr class="memitem:ac4993da543a027d8918b3c95fc20e1c6" id="r_ac4993da543a027d8918b3c95fc20e1c6"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#ac4993da543a027d8918b3c95fc20e1c6">f_amr_tag_ind</a> (rp, <a class="el" href="namespacem__global__parameters.html#a7c02cc28add79f8e14e3ed53517e74d0">r0</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#a7592a5109a55c163c58d7ea7fdc1e888">rm</a>)</td></tr>
-<tr class="memdesc:ac4993da543a027d8918b3c95fc20e1c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag indicator from the tagged variable at i+1, i, i-1: central difference over 2*r_i, or with amr_tag_abs the larger absolute face jump.  <br /></td></tr>
+<tr class="memitem:a8c62658b0f3c979f8434647686f48978" id="r_a8c62658b0f3c979f8434647686f48978"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a8c62658b0f3c979f8434647686f48978">f_amr_tag_cons_sf</a> (q, ci, cj, ck)</td></tr>
+<tr class="memitem:a90c0c7601edfe09a1654e7f9f437aded" id="r_a90c0c7601edfe09a1654e7f9f437aded"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a90c0c7601edfe09a1654e7f9f437aded">f_amr_tag_val_sf</a> (q, ci, cj, ck)</td></tr>
+<tr class="memitem:a6fc4b654ab90d86969085f7d3953d580" id="r_a6fc4b654ab90d86969085f7d3953d580"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a6fc4b654ab90d86969085f7d3953d580">f_amr_tag_vort_sf</a> (q, c, im, ip)</td></tr>
+<tr class="memdesc:a6fc4b654ab90d86969085f7d3953d580"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-scaled vorticity magnitude |curl u|*dx at cell c (amr_tag_var = 5), from the velocity differences between its neighbours im and ip along each direction (im = ip - 1 at a clamped block edge: a one-sided difference).  <br /></td></tr>
+<tr class="memitem:a1a8f2084855ee10a831b41fd9939929c" id="r_a1a8f2084855ee10a831b41fd9939929c"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a1a8f2084855ee10a831b41fd9939929c">f_amr_tag_ind</a> (rp, <a class="el" href="namespacem__global__parameters.html#a7c02cc28add79f8e14e3ed53517e74d0">r0</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#a7592a5109a55c163c58d7ea7fdc1e888">rm</a>)</td></tr>
+<tr class="memdesc:a1a8f2084855ee10a831b41fd9939929c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag indicator from the tagged variable at i+1, i, i-1: central difference over 2*r_i, or with amr_tag_abs the larger absolute face jump.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -278,7 +282,7 @@ Variables</h2></td></tr>
 
 <p>Same-level box kk shares box k's whole face in dim d on <span class="tt">side</span> (+1 high, -1 low). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00694">694</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00718">718</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -318,11 +322,11 @@ Here is the caller graph for this function:</div>
 
 <p>True iff two same-level blocks can coexist: disjoint, and either &gt;= 2 empty coarse cells apart or face-adjacent with an exact transverse match. Mirrors s_amr_check_seam_topology (<a class="el" href="namespacem__amr__regrid.html" title="Dynamic regrid for the AMR level set: density-gradient tagging, clustering (m_amr_cluster),...">m_amr_regrid</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00737">737</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00761">761</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a677cf00898d5933f5da4948084f63082_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a677cf00898d5933f5da4948084f63082_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -371,7 +375,7 @@ Here is the caller graph for this function:</div>
 
 <p>Box j is compatible with every other box of clo..chi (those emptied in dim d aside). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00679">679</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00703">703</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -380,7 +384,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a3cd66c3bb5ce0debec616428f921084e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a3cd66c3bb5ce0debec616428f921084e_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -414,7 +418,7 @@ Here is the caller graph for this function:</div>
 
 <p>Too small to nest a child in some active dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00771">771</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00795">795</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -454,7 +458,7 @@ Here is the caller graph for this function:</div>
 
 <p>Proper nesting of level &gt;= 2 box k: it overlaps one parent-level box and each of its faces lies inside that parent's nesting window, or on the parent's edge as a seam with a same-level box (s_amr_nest_close_seams). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00712">712</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00736">736</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -463,8 +467,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="a24c3bdca5ea26c7ec235e1ee4cde205c" name="a24c3bdca5ea26c7ec235e1ee4cde205c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24c3bdca5ea26c7ec235e1ee4cde205c">&#9670;&#160;</a></span>f_amr_tag_grad_st()</h2>
+<a id="a8c62658b0f3c979f8434647686f48978" name="a8c62658b0f3c979f8434647686f48978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c62658b0f3c979f8434647686f48978">&#9670;&#160;</a></span>f_amr_tag_cons_sf()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -473,109 +477,9 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_grad_st </td>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_cons_sf </td>
           <td>(</td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>loc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ci</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cj</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ck</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fm1</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fm2</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fm3</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Tag indicator (jump of the amr_tag_var variable, or the cell-scaled vorticity) at one cell of a block in the flat store, max over the active dimensions. The stencil is clamped to the block (fm1:fm3 = block extents) since its ghosts are stale. </p>
-
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01279">1279</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a24c3bdca5ea26c7ec235e1ee4cde205c_cgraph.svg" width="439" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a24c3bdca5ea26c7ec235e1ee4cde205c_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="ac4993da543a027d8918b3c95fc20e1c6" name="ac4993da543a027d8918b3c95fc20e1c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4993da543a027d8918b3c95fc20e1c6">&#9670;&#160;</a></span>f_amr_tag_ind()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_nest::f_amr_tag_ind </td>
-          <td>(</td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rp</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r0</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rm</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Tag indicator from the tagged variable at i+1, i, i-1: central difference over 2*r_i, or with amr_tag_abs the larger absolute face jump. </p>
-
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01300">1300</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_ac4993da543a027d8918b3c95fc20e1c6_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="afa8b974b5be4f8bf3d867b865f4f314b" name="afa8b974b5be4f8bf3d867b865f4f314b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa8b974b5be4f8bf3d867b865f4f314b">&#9670;&#160;</a></span>f_amr_tag_val_sf()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_nest::f_amr_tag_val_sf </td>
-          <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -593,9 +497,167 @@ Here is the caller graph for this function:</div>
           <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ck</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01175">1175</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01749">1749</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a8c62658b0f3c979f8434647686f48978_icgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8c68899c596c70313d675282a017cd2c" name="a8c68899c596c70313d675282a017cd2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c68899c596c70313d675282a017cd2c">&#9670;&#160;</a></span>f_amr_tag_cons_st()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_cons_st </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>loc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ci</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ck</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The tagged variable at one cell (amr_tag_var): 1 total density (sum of the continuity variables), 2 volume fraction of fluid 1, 3 velocity magnitude, 4 pressure and 6 temperature (both from s_compute_pressure, as the solver's primitives), 7 mass fraction of species amr_tag_species. <span class="tt">_st</span> reads the flat store, <span class="tt">_sf</span> the level-0 field. f_amr_tag_cons (device) covers the variables read off the conserved state; f_amr_tag_val (host) adds 4 and 6, whose mixture rule is not callable from a device routine on Cray OpenACC. The vorticity (5) has its own stencil, f_amr_tag_vort. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">loc</td><td>flat-store slot </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01537">1537</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a8c68899c596c70313d675282a017cd2c_icgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a1a8f2084855ee10a831b41fd9939929c" name="a1a8f2084855ee10a831b41fd9939929c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a8f2084855ee10a831b41fd9939929c">&#9670;&#160;</a></span>f_amr_tag_ind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_ind </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rm</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tag indicator from the tagged variable at i+1, i, i-1: central difference over 2*r_i, or with amr_tag_abs the larger absolute face jump. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01961">1961</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a1a8f2084855ee10a831b41fd9939929c_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a90c0c7601edfe09a1654e7f9f437aded" name="a90c0c7601edfe09a1654e7f9f437aded"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90c0c7601edfe09a1654e7f9f437aded">&#9670;&#160;</a></span>f_amr_tag_val_sf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_val_sf </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ci</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ck</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01820">1820</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a90c0c7601edfe09a1654e7f9f437aded_cgraph.svg" width="412" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a90c0c7601edfe09a1654e7f9f437aded_icgraph.svg" width="452" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -635,8 +697,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>The tagged variable at one cell (amr_tag_var): 1 total density (sum of the continuity variables), 2 volume fraction of fluid 1, 3 velocity magnitude, 4 pressure (five-equation mixture), 6 temperature (as s_compute_q_T_sf), 7 mass fraction of species amr_tag_species. <span class="tt">_st</span> reads the flat store, <span class="tt">_sf</span> the level-0 field. The vorticity (5) has its own stencil, f_amr_tag_vort. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">loc</td><td>flat-store slot </td></tr>
@@ -644,7 +704,12 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01070">1070</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01608">1608</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a5a43e0dc26d3146b8ccfe1f741e2ee42_cgraph.svg" width="412" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -653,16 +718,19 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ab41219538ec95fe4fe5329d694749713" name="ab41219538ec95fe4fe5329d694749713"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab41219538ec95fe4fe5329d694749713">&#9670;&#160;</a></span>f_amr_tag_vort_sf()</h2>
+<a id="a6fc4b654ab90d86969085f7d3953d580" name="a6fc4b654ab90d86969085f7d3953d580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fc4b654ab90d86969085f7d3953d580">&#9670;&#160;</a></span>f_amr_tag_vort_sf()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_nest::f_amr_tag_vort_sf </td>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_nest::f_amr_tag_vort_sf </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -680,11 +748,21 @@ Here is the caller graph for this function:</div>
           <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ip</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Cell-scaled vorticity magnitude |curl u|*dx at cell c (amr_tag_var = 5), from the velocity differences between its neighbours im and ip along each direction (im = ip - 1 at a clamped block edge: a one-sided difference). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01240">1240</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01886">1886</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a6fc4b654ab90d86969085f7d3953d580_icgraph.svg" width="452" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -733,7 +811,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01135">1135</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01674">1674</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -781,7 +859,7 @@ Here is the caller graph for this function:</div>
 
 <p>Grow the pack buffers sidx/skb geometrically to hold nloc+extra entries, preserving the first nloc. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00393">393</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -834,7 +912,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pad a child by <span class="tt">pad</span> and clamp it into the nesting window; collapsed dims are pinned to 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00938">938</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00962">962</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -890,13 +968,13 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Join children across parent seams. Where parent pb sits on parent pa's high face in dim d, and a child of each ends at its nesting window there with the same transverse extents, both are brought to the shared parent face (s_amr_nest_reach): the boxes on it become a fine-fine seam pair and the strip between the children is refined. The parent patch of such a box reaches amr_cpat_mar cells into the parent's ghosts, which the parents' own seam exchange fills. A closure that leaves a neighbour with a partly shared face is undone (a tile joins only if the tiles beside it do), as is one the block pool has no room for. One dim at a time, so a later dim sees the new extents and can close the corner where four parents meet. Replicated inputs: rank-invariant. Not with IB. </p>
+<p>Join children across parent seams. Where parent pb sits on parent pa's high face in dim d, and a child of each ends at its nesting window there with the same transverse extents (s_amr_nest_match_seams widens them to match), both are brought to the shared parent face (s_amr_nest_reach): the boxes on it become a fine-fine seam pair and the strip between the children is refined. The parent patch of such a box reaches amr_cpat_mar cells into the parent's ghosts, which the parents' own seam exchange fills. A closure that leaves a neighbour with a partly shared face is undone (a tile joins only if the tiles beside it do), as is one the block pool has no room for. One dim at a time, so a later dim sees the new extents and can close the corner where four parents meet. Replicated inputs: rank-invariant. Not with IB. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00585">585</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00566">566</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a8c84bc31ced2b97d40081a4f26990980_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a8c84bc31ced2b97d40081a4f26990980_cgraph.svg" width="100%" height="491"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -965,7 +1043,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cluster a parent's tagged cells into children, padded by amr_buf and clamped into the nesting window. IB: expand over bodies and re-clamp (the window already holds the body plus margin). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00901">901</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00925">925</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1028,7 +1106,7 @@ Here is the caller graph for this function:</div>
 
 <p>Tile a child to the level's slot cap, amr_maxc_fit/amr_ref_ratio**(lev-1) coarse cells, and append the tiles to this rank's list. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00949">949</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00973">973</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1091,7 +1169,7 @@ Here is the caller graph for this function:</div>
 
 <p>Assemble every rank's children (7 ints each: lo, hi, parent kb) and order them by parent kb with a stable counting sort: chord(1:ntot) indexes gch in the canonical (kb ascending, emission) order. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00976">976</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01000">1000</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1144,7 +1222,7 @@ Here is the caller graph for this function:</div>
 
 <p>Brand-new region (no old fine data yet): a centred inset so the child still appears this regrid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00923">923</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00947">947</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1207,11 +1285,74 @@ Here is the caller graph for this function:</div>
 
 <p>mine(kb): this rank holds a level-(lev-1) block overlapping parent kb; covered(kb): any rank does (one LOR; every block has one owner). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00551">551</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00532">532</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_af937d5a4bbb36fd3e7028ef6bfc86ee3_icgraph.svg" width="440" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2b3373303654fb7d858cd69ce3c7bd14" name="a2b3373303654fb7d858cd69ce3c7bd14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b3373303654fb7d858cd69ce3c7bd14">&#9670;&#160;</a></span>s_amr_nest_match_seams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine m_amr_nest::s_amr_nest_match_seams </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1t__box.html">t_box</a>), dimension(:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>boxes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>par</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>clo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nboxes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lev</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Before closing dim d: two children that end at their windows facing each other across a parent seam, overlapping but differing transversally, both widen to their transverse union (inside both windows and the level's slot cap) so the pair can close, unless that breaks compatibility with another box. Repeats so a chain of tiles ends with one extent. Refines more, never less: tags in the strip between the windows would otherwise stay on the parent level, a C/F face through the tagged feature. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00626">626</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a2b3373303654fb7d858cd69ce3c7bd14_cgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a2b3373303654fb7d858cd69ce3c7bd14_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1280,7 +1421,7 @@ Here is the caller graph for this function:</div>
 
 <p>Bring box k from its nesting window to its parent's edge in dim d on <span class="tt">side</span> (+1 high, -1 low): extend it, or, if it is wider than <span class="tt">cap</span>, append the strip between as its own tile. j = the box now on the edge. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00641">641</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00665">665</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1338,7 +1479,7 @@ Here is the caller graph for this function:</div>
 
 <p>Undo s_amr_nest_reach for box j: a strip (j &gt; n0) is emptied in dim d, an extended box goes back to its nesting window. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00663">663</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00687">687</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1406,7 +1547,7 @@ Here is the caller graph for this function:</div>
 
 <p>Route each parent's (index, kb) pairs to its clustering owner with a stable counting sort by owner. Serial: the send list is the gathered list. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00810">810</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00834">834</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1464,11 +1605,11 @@ Here is the caller graph for this function:</div>
 
 <p>Pass 1 for one parent: tag its window from owned level-(lev-1) blocks (amr_block_level still holds the old levels). IB: also mark the body bbox with margin max(amr_buf, 4) + amr_cpat_mar, so the clamp to the window keeps a full image-point stencil. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00781">781</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00805">805</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a83fa6cbf9a2988211892668a5a871df3_cgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a83fa6cbf9a2988211892668a5a871df3_cgraph.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1512,11 +1653,11 @@ Here is the caller graph for this function:</div>
 
 <p>The nesting window of a parent: its box inset by amr_cpat_mar, so a child's ghost prolongation reads valid parent interior. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00761">761</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00785">785</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a77e28e295d97e535ba260cebb4b94a87_icgraph.svg" width="444" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a77e28e295d97e535ba260cebb4b94a87_icgraph.svg" width="100%" height="403"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1580,7 +1721,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pass 2 for one parent: rebuild its dense window from the routed pairs with gkb == kb (dedups replicated tags) and extract the tags in (k,j,i) order. The int8 decode matches s_amr_pack_gwin_pairs. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00867">867</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00891">891</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1653,7 +1794,7 @@ Here is the caller graph for this function:</div>
 
 <p>Append this rank's tagged cells of child window [mlo:mhi] as (int8 linear index, parent kb) pairs; the encode matches the s_amr_nest_window_tags decode. gwin is not modified. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00421">421</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1694,11 +1835,51 @@ Here is the caller graph for this function:</div>
 <p>Regrid phase 3b: nest child boxes inside each level-(l-1) box for l = 2..amr_max_level (parents first) and set box_level. A child's extent is the density-gradient sensor on the old parent-level fine solution, coarsened and clustered; a new region with no fine data gets a centred inset. </p>
 <p>Per level: pass 1 tags each parent's window from owned old blocks and packs (index, kb) pairs; an alltoall routes them to the parent's round-robin owner; pass 2 rebuilds the window and clusters it into children; an allgatherv plus a stable sort by kb replays the children in serial order, so the list and its truncation are rank-invariant; s_amr_nest_close_seams then joins children across parent seams. IB nesting is np=1 only. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00449">449</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a8711103afd142d70b84cb8498a2e491d_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="abc0e53736a2d2cfed968b816b8991e88" name="abc0e53736a2d2cfed968b816b8991e88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc0e53736a2d2cfed968b816b8991e88">&#9670;&#160;</a></span>s_amr_tag_base()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_amr_nest::s_amr_tag_base </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_cons_base</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>lo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>hi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, dimension(:,:,:), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>tag_grid</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Level-0 tags over the window [lo, hi] (the tagged variable's jump, or vorticity): tag_grid(0:m, 0:n, 0:p) on the host. Kept beside the tag functions: NVHPC 26.9 -mp at -march=sapphirerapids crashes (fort2 signal 11) compiling <a class="el" href="namespacem__amr__regrid.html" title="Dynamic regrid for the AMR level set: density-gradient tagging, clustering (m_amr_cluster),...">m_amr_regrid</a>'s later kernels when these calls are inlined there. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01297">1297</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_abc0e53736a2d2cfed968b816b8991e88_cgraph.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1745,13 +1926,13 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Sensor-on-fine child tagging: OR the density-gradient tags of an old fine block into an L0 tag grid over a parent window. Reads the flat store on the host (caller refreshes it); one-sided differences at the fine edges avoid stale ghosts. </p>
+<p>Sensor-on-fine child tagging: OR the tags of an old fine block into an L0 tag grid over a parent window, on the device (the pressure and temperature sensors evaluate the tagged variable on the host). One-sided differences at the fine edges avoid stale ghosts. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01024">1024</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l01049">1049</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a3dba5d8a93ad3db71bdc817523aa4b54_cgraph.svg" width="666" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__nest_a3dba5d8a93ad3db71bdc817523aa4b54_cgraph.svg" width="666" height="199"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1784,7 +1965,7 @@ Here is the caller graph for this function:</div>
 
 <p>Nested children were dropped for lack of block capacity (warn once per regrid). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00391">391</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__nest_8fpp_8f90_source.html#l00388">388</a> of file <a class="el" href="m__amr__nest_8fpp_8f90_source.html">m_amr_nest.fpp.f90</a>.</p>
 
 </div>
 </div>

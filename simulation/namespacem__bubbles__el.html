@@ -178,7 +178,17 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a7f93509f0a39d6470a23a5b3ce859780" id="r_a7f93509f0a39d6470a23a5b3ce859780"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a7f93509f0a39d6470a23a5b3ce859780">s_compute_bubbles_el_source</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_prim_vf, rhs_vf)</td></tr>
 <tr class="memdesc:a7f93509f0a39d6470a23a5b3ce859780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the Lagrangian bubble source terms and add them to the RHS.  <br /></td></tr>
 <tr class="memitem:a973d46dc22b5dc217d51b3555d52d731" id="r_a973d46dc22b5dc217d51b3555d52d731"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a973d46dc22b5dc217d51b3555d52d731">s_smear_voidfraction</a> (bc_type)</td></tr>
-<tr class="memdesc:a973d46dc22b5dc217d51b3555d52d731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smear the bubble effects onto the Eulerian grid.  <br /></td></tr>
+<tr class="memdesc:a973d46dc22b5dc217d51b3555d52d731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smear the bubble effects onto the level-0 grid. With AMR the blocks' bubbles are folded in first (lag_smear_hook) and the blocks' injection values are taken once the rank halos are exchanged.  <br /></td></tr>
+<tr class="memitem:ac4f1522c34b28f5e279a59ba589accf8" id="r_ac4f1522c34b28f5e279a59ba589accf8"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac4f1522c34b28f5e279a59ba589accf8">s_bubbles_el_frame_smear</a> (fold)</td></tr>
+<tr class="memdesc:ac4f1522c34b28f5e279a59ba589accf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block frame lag_frame: smear its own bubbles, then fold them into its footprint (fold) or add the footprint's level-0 injection (the RHS frame).  <br /></td></tr>
+<tr class="memitem:a7bfbb6a8c44bafb24b57925fa39f8312" id="r_a7bfbb6a8c44bafb24b57925fa39f8312"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a7bfbb6a8c44bafb24b57925fa39f8312">s_gather_beta</a> ()</td></tr>
+<tr class="memdesc:a7bfbb6a8c44bafb24b57925fa39f8312"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero the projected fields over the frame and gather the frame's own bubbles into them.  <br /></td></tr>
+<tr class="memitem:acf562c4583dda0371969a3ac06b959fb" id="r_acf562c4583dda0371969a3ac06b959fb"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#acf562c4583dda0371969a3ac06b959fb">s_beta_to_alphaf</a> ()</td></tr>
+<tr class="memdesc:acf562c4583dda0371969a3ac06b959fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store 1 - beta, limited by the maximum void fraction.  <br /></td></tr>
+<tr class="memitem:aa480264a86fe80b865e60579bb36945e" id="r_aa480264a86fe80b865e60579bb36945e"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aa480264a86fe80b865e60579bb36945e">s_bubbles_el_rhs_frame</a> (begin)</td></tr>
+<tr class="memdesc:aa480264a86fe80b865e60579bb36945e"><td class="mdescLeft">&#160;</td><td class="mdescRight">RHS hooks on the current frame: refresh the frame's grid weights, and on a block frame smear its bubbles with the footprint's injection (begin) or put the RHS bounds back (end).  <br /></td></tr>
+<tr class="memitem:ad11cceadbf4b9531e79dae3e5806172a" id="r_ad11cceadbf4b9531e79dae3e5806172a"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad11cceadbf4b9531e79dae3e5806172a">s_pgrad_coeffs</a> ()</td></tr>
+<tr class="memdesc:ad11cceadbf4b9531e79dae3e5806172a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pressure-gradient finite-difference coefficients on the installed grid.  <br /></td></tr>
 <tr class="memitem:afe5c1d9044b73531faaf8e9406a6082c" id="r_afe5c1d9044b73531faaf8e9406a6082c"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#afe5c1d9044b73531faaf8e9406a6082c">s_get_pinf</a> (bub_id, q_prim_vf, ptype, f_pinfl, cell, preterm1, term2, romega)</td></tr>
 <tr class="memdesc:afe5c1d9044b73531faaf8e9406a6082c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the bubble driving pressure p_inf.  <br /></td></tr>
 <tr class="memitem:a0f57b1d306459b93f21b21754f3cb2e8" id="r_a0f57b1d306459b93f21b21754f3cb2e8"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0f57b1d306459b93f21b21754f3cb2e8">s_update_lagrange_tdv_rk</a> (q_prim_vf, bc_type, stage, coef)</td></tr>
@@ -199,6 +209,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:aae420f3c5a31549df5f6616dca17f721"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pack bubble k into MPI send slot q, in the field order of s_unpack_lag_bubble.  <br /></td></tr>
 <tr class="memitem:a74225478f9560064a2f6356a248e2027" id="r_a74225478f9560064a2f6356a248e2027"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a74225478f9560064a2f6356a248e2027">s_unpack_lag_bubble</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, q)</td></tr>
 <tr class="memdesc:a74225478f9560064a2f6356a248e2027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unpack bubble k from MPI receive slot q, in the field order of s_pack_lag_bubble.  <br /></td></tr>
+<tr class="memitem:a0b920aafddaa7e0a13376393cb7f558a" id="r_a0b920aafddaa7e0a13376393cb7f558a"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0b920aafddaa7e0a13376393cb7f558a">s_bubbles_el_ship_guests</a> ()</td></tr>
+<tr class="memdesc:a0b920aafddaa7e0a13376393cb7f558a"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR, several ranks: copy each bubble that a block on another rank owns to that rank, a guest there for the stage.  <br /></td></tr>
+<tr class="memitem:a4ceb62a66175bba6b769bad318e0c637" id="r_a4ceb62a66175bba6b769bad318e0c637"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a4ceb62a66175bba6b769bad318e0c637">s_bubbles_el_return_guests</a> ()</td></tr>
+<tr class="memdesc:a4ceb62a66175bba6b769bad318e0c637"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR, several ranks: return the guests' stage results to the ranks holding them.  <br /></td></tr>
 <tr class="memitem:ac149e30fa735ef743f6dd21234a3796e" id="r_ac149e30fa735ef743f6dd21234a3796e"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac149e30fa735ef743f6dd21234a3796e">s_copy_lag_bubble</a> (dest, src)</td></tr>
 <tr class="memdesc:ac149e30fa735ef743f6dd21234a3796e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a lag bubble from a src index to a destination index.  <br /></td></tr>
 <tr class="memitem:ade4e00f6ff205074c51fac9ee67b5fc1" id="r_ade4e00f6ff205074c51fac9ee67b5fc1"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ade4e00f6ff205074c51fac9ee67b5fc1">s_finalize_lagrangian_solver</a> ()</td></tr>
@@ -290,11 +304,137 @@ Variables</h2></td></tr>
 
 <p>Add a new bubble from input data for a fresh start. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02101">2101</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02060">2060</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a4f042d2a68a99bf08f3b487232dcbeaf_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="acf562c4583dda0371969a3ac06b959fb" name="acf562c4583dda0371969a3ac06b959fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf562c4583dda0371969a3ac06b959fb">&#9670;&#160;</a></span>s_beta_to_alphaf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_bubbles_el::s_beta_to_alphaf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Store 1 - beta, limited by the maximum void fraction. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02813">2813</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_acf562c4583dda0371969a3ac06b959fb_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac4f1522c34b28f5e279a59ba589accf8" name="ac4f1522c34b28f5e279a59ba589accf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4f1522c34b28f5e279a59ba589accf8">&#9670;&#160;</a></span>s_bubbles_el_frame_smear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_bubbles_el::s_bubbles_el_frame_smear </td>
+          <td>(</td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fold</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Block frame lag_frame: smear its own bubbles, then fold them into its footprint (fold) or add the footprint's level-0 injection (the RHS frame). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02695">2695</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_ac4f1522c34b28f5e279a59ba589accf8_cgraph.svg" width="455" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_ac4f1522c34b28f5e279a59ba589accf8_icgraph.svg" width="428" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4ceb62a66175bba6b769bad318e0c637" name="a4ceb62a66175bba6b769bad318e0c637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ceb62a66175bba6b769bad318e0c637">&#9670;&#160;</a></span>s_bubbles_el_return_guests()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_bubbles_el::s_bubbles_el_return_guests</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR, several ranks: return the guests' stage results to the ranks holding them. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03870">3870</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a4ceb62a66175bba6b769bad318e0c637_icgraph.svg" width="402" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa480264a86fe80b865e60579bb36945e" name="aa480264a86fe80b865e60579bb36945e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa480264a86fe80b865e60579bb36945e">&#9670;&#160;</a></span>s_bubbles_el_rhs_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_bubbles_el::s_bubbles_el_rhs_frame </td>
+          <td>(</td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>begin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RHS hooks on the current frame: refresh the frame's grid weights, and on a block frame smear its bubbles with the footprint's injection (begin) or put the RHS bounds back (end). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02865">2865</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_aa480264a86fe80b865e60579bb36945e_cgraph.svg" width="100%" height="416"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a0b920aafddaa7e0a13376393cb7f558a" name="a0b920aafddaa7e0a13376393cb7f558a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b920aafddaa7e0a13376393cb7f558a">&#9670;&#160;</a></span>s_bubbles_el_ship_guests()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_bubbles_el::s_bubbles_el_ship_guests</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR, several ranks: copy each bubble that a block on another rank owns to that rank, a guest there for the stage. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03825">3825</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a0b920aafddaa7e0a13376393cb7f558a_cgraph.svg" width="424" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -313,7 +453,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the maximum and minimum radius of each bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03518">3518</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03623">3623</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -343,11 +483,11 @@ Here is the caller graph for this function:</div>
 
 <p>Contains the bubble dynamics subroutines. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02219">2219</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02178">2178</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a1539cd6f4667c9bf7c280c5abd61b271_cgraph.svg" width="100%" height="484"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a1539cd6f4667c9bf7c280c5abd61b271_cgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -378,7 +518,7 @@ Here is the call graph for this function:</div>
 
 <p>Compute the Lagrangian bubble source terms and add them to the RHS. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02455">2455</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02416">2416</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -403,7 +543,7 @@ Here is the call graph for this function:</div>
 
 <p>Copy time level src into dest (1: committed u^n, 2: stage value). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03370">3370</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03475">3475</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -433,7 +573,7 @@ Here is the caller graph for this function:</div>
 
 <p>Copy a lag bubble from a src index to a destination index. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03720">3720</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03940">3940</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -459,7 +599,7 @@ Here is the caller graph for this function:</div>
 
 <p>Hand bubbles over between ranks, apply the domain boundaries and remove bubbles that left the liquid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03180">3180</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03285">3285</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -485,7 +625,30 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03744">3744</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03964">3964</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a7bfbb6a8c44bafb24b57925fa39f8312" name="a7bfbb6a8c44bafb24b57925fa39f8312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bfbb6a8c44bafb24b57925fa39f8312">&#9670;&#160;</a></span>s_gather_beta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_bubbles_el::s_gather_beta</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zero the projected fields over the frame and gather the frame's own bubbles into them. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02756">2756</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a7bfbb6a8c44bafb24b57925fa39f8312_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -547,7 +710,7 @@ Here is the caller graph for this function:</div>
 <p>Obtaining the cell volume</p>
 <p>Update values</p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02821">2821</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02926">2926</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -592,11 +755,11 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize the Lagrangian subgrid bubble solver with this rank's n_loc bubbles from rows (input file, with global IDs ids, or restart). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00535">535</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00531">531</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_af2aa31c33f5f13915ec2711c4efbcf6c_cgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_af2aa31c33f5f13915ec2711c4efbcf6c_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -627,7 +790,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank-local bounding box of Lagrangian bubble positions; pmin &gt; pmax when the rank holds none. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03464">3464</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03569">3569</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -672,11 +835,11 @@ Here is the caller graph for this function:</div>
 
 <p>Store this rank's n_loc bubbles: on a fresh start rows hold the input-file columns with global IDs ids, on a restart the restart-file columns. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02015">2015</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l01974">1974</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_ad1fe48a60a9f65a7acb83581447defd1_cgraph.svg" width="396" height="264"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_ad1fe48a60a9f65a7acb83581447defd1_cgraph.svg" width="656" height="284"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -700,7 +863,7 @@ Here is the caller graph for this function:</div>
 
 <p>Send the bubbles on the transfer list to their new ranks and append the bubbles received from the neighbors (host data). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03568">3568</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03673">3673</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -735,11 +898,34 @@ Here is the caller graph for this function:</div>
 
 <p>Pack bubble k into MPI send slot q, in the field order of s_unpack_lag_bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03588">3588</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03693">3693</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_aae420f3c5a31549df5f6616dca17f721_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_aae420f3c5a31549df5f6616dca17f721_icgraph.svg" width="100%" height="420"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad11cceadbf4b9531e79dae3e5806172a" name="ad11cceadbf4b9531e79dae3e5806172a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad11cceadbf4b9531e79dae3e5806172a">&#9670;&#160;</a></span>s_pgrad_coeffs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_bubbles_el::s_pgrad_coeffs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pressure-gradient finite-difference coefficients on the installed grid. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02877">2877</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_ad11cceadbf4b9531e79dae3e5806172a_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -765,7 +951,7 @@ Here is the caller graph for this function:</div>
 
 <p>Store this rank's n_loc bubbles from the restart file columns io_data. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02190">2190</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02149">2149</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -789,9 +975,14 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Smear the bubble effects onto the Eulerian grid. </p>
+<p>Smear the bubble effects onto the level-0 grid. With AMR the blocks' bubbles are folded in first (lag_smear_hook) and the blocks' injection values are taken once the rank halos are exchanged. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02707">2707</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l02669">2669</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a973d46dc22b5dc217d51b3555d52d731_cgraph.svg" width="444" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -814,7 +1005,7 @@ Here is the caller graph for this function:</div>
 
 <p>Bring the bubble state and void fraction to the host for a save, aborting on a negative or NaN radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03426">3426</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03531">3531</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -844,11 +1035,11 @@ Here is the caller graph for this function:</div>
 
 <p>Unpack bubble k from MPI receive slot q, in the field order of s_pack_lag_bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03654">3654</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03759">3759</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a74225478f9560064a2f6356a248e2027_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a74225478f9560064a2f6356a248e2027_icgraph.svg" width="100%" height="420"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -884,11 +1075,11 @@ Here is the caller graph for this function:</div>
 
 <p>Advance the bubbles by one TVD RK stage with the stage coefficients coef (a row of rk_coef) and apply the boundaries. The last stage commits the step and updates the radius statistics. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03113">3113</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l03218">3218</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a0f57b1d306459b93f21b21754f3cb2e8_cgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__bubbles__el_a0f57b1d306459b93f21b21754f3cb2e8_cgraph.svg" width="100%" height="536"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -908,7 +1099,7 @@ Here is the call graph for this function:</div>
 
 <p>subgrid velocity potential (Maeda &amp; Colonius, 2018) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -926,7 +1117,7 @@ Here is the call graph for this function:</div>
 
 <p>Initial bubble radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00399">399</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -944,7 +1135,7 @@ Here is the call graph for this function:</div>
 
 <p>massflux model (Preston et al., 2007) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00417">417</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -962,7 +1153,7 @@ Here is the call graph for this function:</div>
 
 <p>heatflux model (Preston et al., 2007) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00416">416</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -980,7 +1171,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of the vapor mass in the bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00470">470</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -998,7 +1189,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of gas pressure. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00469">469</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1016,7 +1207,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble's gas mass. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00411">411</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1034,7 +1225,7 @@ Here is the call graph for this function:</div>
 
 <p>Vapor mass in the bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00434">434</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00430">430</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1052,7 +1243,7 @@ Here is the call graph for this function:</div>
 
 <p>Pressure in the bubble. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1070,7 +1261,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of bubble's radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00463">463</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1088,7 +1279,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of bubble's interface velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00464">464</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1106,7 +1297,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00435">435</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1124,7 +1315,7 @@ Here is the call graph for this function:</div>
 
 <p>Velocity of the bubble interface. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00436">436</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1142,7 +1333,7 @@ Here is the call graph for this function:</div>
 
 <p>Kahan compensation for q_beta accumulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00489">489</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00485">485</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1158,7 +1349,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00504">504</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00500">500</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1176,7 +1367,7 @@ Here is the call graph for this function:</div>
 
 <p>Global and local IDs. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00398">398</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00394">394</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1194,7 +1385,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of the bubble's position. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00471">471</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1212,7 +1403,7 @@ Here is the call graph for this function:</div>
 
 <p>Time derivative of the bubble's velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1230,7 +1421,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble's position. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00446">446</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1248,7 +1439,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble's previous position. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00447">447</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1457,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble's computational cell position in real format. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00453">453</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00449">449</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1284,7 +1475,7 @@ Here is the call graph for this function:</div>
 
 <p>Bubble's velocity. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1302,7 +1493,7 @@ Here is the call graph for this function:</div>
 
 <p>Projection of the Lagrangian bubbles in the Eulerian framework. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00488">488</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00484">484</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1318,7 +1509,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00486">486</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00482">482</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1336,7 +1527,7 @@ Here is the call graph for this function:</div>
 
 <p>Maximum radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00400">400</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1354,7 +1545,7 @@ Here is the call graph for this function:</div>
 
 <p>Maximum and minimum bubbe size in the local domain. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00486">486</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00482">482</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1372,7 +1563,7 @@ Here is the call graph for this function:</div>
 
 <p>Minimum radius. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00401">401</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1390,7 +1581,7 @@ Here is the call graph for this function:</div>
 
 <p>Periodic crossing per direction: -1 beg, 1 end, 0 none. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00505">505</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html#l00501">501</a> of file <a class="el" href="m__bubbles__EL_8fpp_8f90_source.html">m_bubbles_EL.fpp.f90</a>.</p>
 
 </div>
 </div>

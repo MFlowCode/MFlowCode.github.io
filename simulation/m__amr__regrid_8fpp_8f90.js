@@ -1,6 +1,5 @@
 var m__amr__regrid_8fpp_8f90 =
 [
-    [ "m_amr_regrid::f_in_acoustic_support", "namespacem__amr__regrid.html#a5fced0f02fd4cb49d283f0f0914048c6", null ],
     [ "m_amr_regrid::f_in_lag_support", "namespacem__amr__regrid.html#a2c93c552219065cb1bd075f441296d70", null ],
     [ "m_amr_regrid::s_amr_box_carve", "namespacem__amr__regrid.html#af278ab5cd7db5bc4c372ea087367115b", null ],
     [ "m_amr_regrid::s_amr_carry_old_into_slot", "namespacem__amr__regrid.html#a770f74bf1a1b57cca2589c63f0c6ef1d", null ],
@@ -10,7 +9,6 @@ var m__amr__regrid_8fpp_8f90 =
     [ "m_amr_regrid::s_amr_check_boxes_agree", "namespacem__amr__regrid.html#ad9b142d63d1eefcec3ab0280c747a2fc", null ],
     [ "m_amr_regrid::s_amr_check_seam_topology", "namespacem__amr__regrid.html#a8c72cddc819b83451c9e62c22d038de8", null ],
     [ "m_amr_regrid::s_amr_clip_box_clear", "namespacem__amr__regrid.html#a098377ad9fd54426290cb30e226c2dd9", null ],
-    [ "m_amr_regrid::s_amr_clip_box_from_sources", "namespacem__amr__regrid.html#a40507b1c123fbfa129c8e5e897ea20f3", null ],
     [ "m_amr_regrid::s_amr_clip_box_from_supp", "namespacem__amr__regrid.html#a29a650298de17cec4c1d22fab471afe7", null ],
     [ "m_amr_regrid::s_amr_commit_boxes", "namespacem__amr__regrid.html#a2f8fb389e30e30bd310ae5a87b59b82d", null ],
     [ "m_amr_regrid::s_amr_compute_lag_supp", "namespacem__amr__regrid.html#a040f169b0d001206c83b64d72f5033be", null ],

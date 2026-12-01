@@ -201,10 +201,24 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a05e1caa942c6eb4aa87bb5df95181e83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the cell-local end-of-step operator op to every owned fine block in its own frame (block order is free).  <br /></td></tr>
 <tr class="memitem:ae6580c1c7390696faa6e3976ef248f11" id="r_ae6580c1c7390696faa6e3976ef248f11"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ae6580c1c7390696faa6e3976ef248f11">s_amr_apply_ic_patches</a> (q_cons)</td></tr>
 <tr class="memdesc:ae6580c1c7390696faa6e3976ef248f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fresh start: set every owned fine block to the initial condition patches evaluated at its own cell centers, replacing the data interpolated from level 0, then restrict. Skipped when the patches alone do not reproduce the level-0 data.  <br /></td></tr>
+<tr class="memitem:ac98810823260ddbf7f7e6435b9d3e522" id="r_ac98810823260ddbf7f7e6435b9d3e522"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ac98810823260ddbf7f7e6435b9d3e522">s_amr_acoustic_rows</a> ()</td></tr>
+<tr class="memdesc:ac98810823260ddbf7f7e6435b9d3e522"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuild the acoustic source points of the owned blocks, each on its own grid (the support width is the level-0 cell's).  <br /></td></tr>
 <tr class="memitem:afad7d972e16299bb57169e18427fae1f" id="r_afad7d972e16299bb57169e18427fae1f"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#afad7d972e16299bb57169e18427fae1f">s_amr_check_ic_patches</a> (q_cons)</td></tr>
 <tr class="memdesc:afad7d972e16299bb57169e18427fae1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare the patches evaluated on level 0 with the loaded initial data. They differ when pre_process perturbed or smoothed the patches or started from old data; hard-coded and STL patches are not evaluated in the simulation.  <br /></td></tr>
-<tr class="memitem:aa9ec636e7303f394ea0ec2033aaf5ee3" id="r_aa9ec636e7303f394ea0ec2033aaf5ee3"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aa9ec636e7303f394ea0ec2033aaf5ee3">s_amr_ic_on_frame</a> (q_cons)</td></tr>
-<tr class="memdesc:aa9ec636e7303f394ea0ec2033aaf5ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the initial condition patches on the installed grid frame into the interior of q_cons, on the host.  <br /></td></tr>
+<tr class="memitem:a7f79d3f4d656e3b5f917c38dc90b4454" id="r_a7f79d3f4d656e3b5f917c38dc90b4454"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a7f79d3f4d656e3b5f917c38dc90b4454">s_amr_ic_on_frame</a> (q_cons, lev)</td></tr>
+<tr class="memdesc:a7f79d3f4d656e3b5f917c38dc90b4454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the initial condition patches on the installed grid frame of level lev into the interior of q_cons, on the host. The spacings are scaled to level 0, so smoothed patches keep the level-0 interface width on every level.  <br /></td></tr>
+<tr class="memitem:a4d74f8f988002f83840a2de62693e314" id="r_a4d74f8f988002f83840a2de62693e314"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a4d74f8f988002f83840a2de62693e314">s_amr_lag_init</a> ()</td></tr>
+<tr class="memdesc:a4d74f8f988002f83840a2de62693e314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lagrangian entities under blocks (lag_amr_on): level-1 blocks only, lock-step, fixed dt, no added mass or contacts. Otherwise the cloud is kept clear of every block.  <br /></td></tr>
+<tr class="memitem:ab8181d52c728e132e53e997cc7b3f5b7" id="r_ab8181d52c728e132e53e997cc7b3f5b7"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab8181d52c728e132e53e997cc7b3f5b7">s_amr_lag_refresh</a> (bc_type)</td></tr>
+<tr class="memdesc:ab8181d52c728e132e53e997cc7b3f5b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The blocks changed (start, regrid): project the entities again over them.  <br /></td></tr>
+<tr class="memitem:a0029d35936bc162de774dd2b4fb04c49" id="r_a0029d35936bc162de774dd2b4fb04c49"><td class="memItemLeft">logical function&#160;</td><td class="memItemRight"><a class="el" href="#a0029d35936bc162de774dd2b4fb04c49">f_amr_lag_src</a> ()</td></tr>
+<tr class="memdesc:a0029d35936bc162de774dd2b4fb04c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Particles' two-way sources fold across the block faces.  <br /></td></tr>
+<tr class="memitem:afd93c47502124964d63abcb959f30619" id="r_afd93c47502124964d63abcb959f30619"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#afd93c47502124964d63abcb959f30619">s_amr_lag_src_blocks</a> (fac)</td></tr>
+<tr class="memdesc:afd93c47502124964d63abcb959f30619"><td class="mdescLeft">&#160;</td><td class="mdescRight">The particle sources one block deposited past its interior onto another's cells (already advanced this stage): add them to that block's stage state, scaled by its RK weight fac (the update is linear in the RHS).  <br /></td></tr>
+<tr class="memitem:a2a14ea57148508e67e20bf8a6a86fd2f" id="r_a2a14ea57148508e67e20bf8a6a86fd2f"><td class="memItemLeft">logical function&#160;</td><td class="memItemRight"><a class="el" href="#a2a14ea57148508e67e20bf8a6a86fd2f">f_lag_fp_meets</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, b)</td></tr>
+<tr class="memdesc:a2a14ea57148508e67e20bf8a6a86fd2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether footprint j's box meets block b's region.  <br /></td></tr>
+<tr class="memitem:a51e816b24787ce910c49467936f87ecd" id="r_a51e816b24787ce910c49467936f87ecd"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a51e816b24787ce910c49467936f87ecd">s_amr_lag_pass</a> ()</td></tr>
+<tr class="memdesc:a51e816b24787ce910c49467936f87ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top of each level-0 projection (lag_smear_hook): own the entities by block, then each owned footprint block smears its own entities on its grid and folds them into its footprint, summed over the ranks.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -222,6 +236,85 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The AMR hooks of the SSP-RK stage loop (<a class="el" href="namespacem__time__steppers.html" title="Total-variation-diminishing (TVD) Runge–Kutta time integrators (1st-, 2nd-, and 3rd-order SSP).">m_time_steppers</a>): the stage-top coarse halo, the fine-level stage, and the end-of-step fold of the fine solution into the level-0 covered cells. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a0029d35936bc162de774dd2b4fb04c49" name="a0029d35936bc162de774dd2b4fb04c49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0029d35936bc162de774dd2b4fb04c49">&#9670;&#160;</a></span>f_amr_lag_src()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical function m_amr_stage::f_amr_lag_src</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Particles' two-way sources fold across the block faces. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01412">1412</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a0029d35936bc162de774dd2b4fb04c49_cgraph.svg" width="167" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a0029d35936bc162de774dd2b4fb04c49_icgraph.svg" width="374" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2a14ea57148508e67e20bf8a6a86fd2f" name="a2a14ea57148508e67e20bf8a6a86fd2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a14ea57148508e67e20bf8a6a86fd2f">&#9670;&#160;</a></span>f_lag_fp_meets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical function m_amr_stage::f_lag_fp_meets </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether footprint j's box meets block b's region. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01445">1445</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a2a14ea57148508e67e20bf8a6a86fd2f_cgraph.svg" width="162" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a2a14ea57148508e67e20bf8a6a86fd2f_icgraph.svg" width="574" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a36992a46a57a014e21510bfb6789ff11" name="a36992a46a57a014e21510bfb6789ff11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36992a46a57a014e21510bfb6789ff11">&#9670;&#160;</a></span>f_split_burn()</h2>
 
@@ -242,7 +335,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01170">1170</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01189">1189</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -276,7 +369,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01164">1164</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01183">1183</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -290,6 +383,29 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="ac98810823260ddbf7f7e6435b9d3e522" name="ac98810823260ddbf7f7e6435b9d3e522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac98810823260ddbf7f7e6435b9d3e522">&#9670;&#160;</a></span>s_amr_acoustic_rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_amr_stage::s_amr_acoustic_rows</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rebuild the acoustic source points of the owned blocks, each on its own grid (the support width is the level-0 cell's). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01277">1277</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_ac98810823260ddbf7f7e6435b9d3e522_icgraph.svg" width="507" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="ae6580c1c7390696faa6e3976ef248f11" name="ae6580c1c7390696faa6e3976ef248f11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6580c1c7390696faa6e3976ef248f11">&#9670;&#160;</a></span>s_amr_apply_ic_patches()</h2>
 
@@ -299,7 +415,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_apply_ic_patches </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -307,7 +423,7 @@ Here is the caller graph for this function:</div>
 
 <p>Fresh start: set every owned fine block to the initial condition patches evaluated at its own cell centers, replacing the data interpolated from level 0, then restrict. Skipped when the patches alone do not reproduce the level-0 data. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01203">1203</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01222">1222</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -341,7 +457,7 @@ Here is the call graph for this function:</div>
 
 <p>Compare the patches evaluated on level 0 with the loaded initial data. They differ when pre_process perturbed or smoothed the patches or started from old data; hard-coded and STL patches are not evaluated in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01254">1254</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01297">1297</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -364,7 +480,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_fill_levels </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -386,7 +502,7 @@ Here is the caller graph for this function:</div>
 
 <p>Ghost fill of levels lev_lo..lev_hi: the level-1 wave from the coarse q_cons (or, with theta, the patch cache at that coarse time fraction), then the parent waves. The fine-fine seam reads stage-entry interiors only, so it is posted before the fills and drained after. With a block on its parent's edge (amr_nest_seam) each level's seams are instead exchanged before the next level gathers, since that block's parent patch reads them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00623">623</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00642">642</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -417,7 +533,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -444,7 +560,7 @@ Here is the caller graph for this function:</div>
 
 <p>Ghost fill of level lev at the fraction th of its parent's current substep, which spans [th0, th0 + dth] of the coarse step. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00603">603</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00622">622</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -493,7 +609,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01177">1177</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01196">1196</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -507,8 +623,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="aa9ec636e7303f394ea0ec2033aaf5ee3" name="aa9ec636e7303f394ea0ec2033aaf5ee3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9ec636e7303f394ea0ec2033aaf5ee3">&#9670;&#160;</a></span>s_amr_ic_on_frame()</h2>
+<a id="a7f79d3f4d656e3b5f917c38dc90b4454" name="a7f79d3f4d656e3b5f917c38dc90b4454"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f79d3f4d656e3b5f917c38dc90b4454">&#9670;&#160;</a></span>s_amr_ic_on_frame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -519,8 +635,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine m_amr_stage::s_amr_ic_on_frame </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lev</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -530,13 +650,13 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Evaluate the initial condition patches on the installed grid frame into the interior of q_cons, on the host. </p>
+<p>Evaluate the initial condition patches on the installed grid frame of level lev into the interior of q_cons, on the host. The spacings are scaled to level 0, so smoothed patches keep the level-0 interface width on every level. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01300">1300</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01344">1344</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_aa9ec636e7303f394ea0ec2033aaf5ee3_icgraph.svg" width="582" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a7f79d3f4d656e3b5f917c38dc90b4454_icgraph.svg" width="582" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -558,7 +678,7 @@ Here is the caller graph for this function:</div>
 
 <p>Subcycled IGR, after level 0's stage s RHS: keep its sigma at stage times 0 (s = 1) and 1 (s = 2). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00859">859</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00878">878</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -596,7 +716,7 @@ Here is the call graph for this function:</div>
 
 <p>The coarse sigma jac against amr_sig over the buffered coarse range: t &gt;= 0 keeps jac as slot t (t = 0 sizes amr_sig); t = -1 sets jac = (1 - theta)*slot 0 + theta*slot 1; t = -2 restores jac from slot 2 (the step end). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00870">870</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00889">889</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -634,11 +754,135 @@ Here is the caller graph for this function:</div>
 
 <p>Save (save = T) or restore the level-0 q_T_sf around a fine pass (chemistry only: elsewhere no Newton reads it; the coarse mean_temp_wall source, which requires chemistry, reads it after the fine stage). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01012">1012</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01031">1031</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a8dd4bb1ba3368aa2fca57df6d00ebb14_icgraph.svg" width="376" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4d74f8f988002f83840a2de62693e314" name="a4d74f8f988002f83840a2de62693e314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d74f8f988002f83840a2de62693e314">&#9670;&#160;</a></span>s_amr_lag_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_amr_stage::s_amr_lag_init</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lagrangian entities under blocks (lag_amr_on): level-1 blocks only, lock-step, fixed dt, no added mass or contacts. Otherwise the cloud is kept clear of every block. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01385">1385</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a4d74f8f988002f83840a2de62693e314_cgraph.svg" width="376" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a4d74f8f988002f83840a2de62693e314_icgraph.svg" width="507" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a51e816b24787ce910c49467936f87ecd" name="a51e816b24787ce910c49467936f87ecd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e816b24787ce910c49467936f87ecd">&#9670;&#160;</a></span>s_amr_lag_pass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr_stage::s_amr_lag_pass</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Top of each level-0 projection (lag_smear_hook): own the entities by block, then each owned footprint block smears its own entities on its grid and folds them into its footprint, summed over the ranks. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01455">1455</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_a51e816b24787ce910c49467936f87ecd_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ab8181d52c728e132e53e997cc7b3f5b7" name="ab8181d52c728e132e53e997cc7b3f5b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8181d52c728e132e53e997cc7b3f5b7">&#9670;&#160;</a></span>s_amr_lag_refresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_amr_stage::s_amr_lag_refresh </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1integer__field.html">integer_field</a>), dimension(1:<a class="el" href="namespacem__global__parameters__common.html#a64d11fd6634dff139506a5b1ecd70a91">num_dims</a>,1:2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The blocks changed (start, regrid): project the entities again over them. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01400">1400</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_ab8181d52c728e132e53e997cc7b3f5b7_icgraph.svg" width="503" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="afd93c47502124964d63abcb959f30619" name="afd93c47502124964d63abcb959f30619"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd93c47502124964d63abcb959f30619">&#9670;&#160;</a></span>s_amr_lag_src_blocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr_stage::s_amr_lag_src_blocks </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>fac</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The particle sources one block deposited past its interior onto another's cells (already advanced this stage): add them to that block's stage state, scaled by its RK weight fac (the update is linear in the RHS). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01421">1421</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_afd93c47502124964d63abcb959f30619_cgraph.svg" width="368" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__stage_afd93c47502124964d63abcb959f30619_icgraph.svg" width="376" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -672,7 +916,7 @@ Here is the caller graph for this function:</div>
 
 <p>The used pool (amr_cg_nuse patches) against the cache amr_pc: t &gt;= 0 stores it as time level t (t = 0 sizes the cache); t &lt; 0 writes the pool = (1 - theta) * level 0 + theta * level 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00677">677</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00696">696</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -706,7 +950,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level-1 ghost fill at coarse time fraction theta: blend the cached time levels into the pool, then the batched fill. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00664">664</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00683">683</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -732,7 +976,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine m_amr_stage::s_amr_pc_gather </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -749,7 +993,7 @@ Here is the caller graph for this function:</div>
 
 <p>Gather every owned level-1 block's coarse patch ring from q into the pooled amr_cg and keep it as time level t (0: step start, 1: step end), once per coarse step; stages then blend in time with no wave or halo. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00652">652</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00671">671</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -772,7 +1016,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_relax_fine </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -780,7 +1024,7 @@ Here is the caller graph for this function:</div>
 
 <p>End-of-step phase-change relaxation on the fine blocks (the coarse grid's is in <a class="el" href="namespacem__start__up.html" title="Reads input files, loads initial conditions and grid data, and orchestrates solver initialization and...">m_start_up</a>), then a restrict so the covered cells hold the average of the relaxed fine cells. The relaxation is cell-local, so block order is free. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00987">987</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01006">1006</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -811,7 +1055,7 @@ Here is the caller graph for this function:</div>
 
 <p>End-of-step operator splits (chem_paramsreaction_substeps &gt; 0, rburnsubsteps &gt; 0) on the fine blocks over the full step; the coarse grid's are in <a class="el" href="namespacem__time__steppers.html" title="Total-variation-diminishing (TVD) Runge–Kutta time integrators (1st-, 2nd-, and 3rd-order SSP).">m_time_steppers</a>. Called before s_amr_step_fold, which restricts the reacted fine cells into the covered coarse cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00999">999</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l01018">1018</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -829,7 +1073,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_stage_begin </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -837,7 +1081,7 @@ Here is the call graph for this function:</div>
 
 <p>Stage top: hoist the cons halo (the AMR fill needs it) so the RHS converts over the buffered domain instead of exchanging a prim halo on the same faces (pointwise, so byte-identical). Only where the cons halo carries everything the prim halo did (no q_T_sf, no igr). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00425">425</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -870,7 +1114,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -912,7 +1156,7 @@ Here is the call graph for this function:</div>
 
 <p>The fine-level stage, with q_cons still the coarse stage-entry state: (1) fill every block's ghosts top-down as per-level waves after one coarse cons halo, (2) overwrite fine-fine seam ghosts with neighbours' stage-entry interiors (posted before the fills, drained after), (3) advance all owned blocks in batches, (4) reflux level-1 blocks into the coarse rhs (one face wave plus one batched apply, order-free). A level&gt;=2 block's coarse side is its parent, refluxed in s_amr_step_fold. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00442">442</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00446">446</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -930,7 +1174,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_step_fold </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -938,7 +1182,7 @@ Here is the call graph for this function:</div>
 
 <p>End of step: fold the fine solution into the level-0 covered cells (the only deliberate level-0 write) and Berger-Colella state-reflux each level&gt;=2 block into its parent. Bottom-up (per-level waves), so covered cells hold the finest data. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00972">972</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00991">991</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -951,12 +1195,12 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine, public m_amr_stage::s_amr_subcycle_fine </td>
           <td>(</td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_old</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_old</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1003,7 +1247,7 @@ Here is the call graph for this function:</div>
 
 <p>Subcycled fine advance (amr_subcycle): after level 0's step (q_old = step-start state, q_new = end state, coarse registers holding its dt-weighted flux integral) the fine levels substep recursively (s_amr_subcycle_level), accumulating their registers. The registers then correct the coarse state (Berger-Colella) and the caller's fold restricts. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00489">489</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1044,7 +1288,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters.html#af0e2cf67ca4881c30a6152c3f0fdb10f">amr_nst</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_new</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1096,7 +1340,7 @@ Here is the call graph for this function:</div>
 
 <p>Level lev's amr_ref_ratio substeps of dtl across the fraction [th0, th0 + dth] of the coarse step. Level 1 fills its ghosts from the patch cache at that coarse time; a deeper level fills from its parents blended between their substep-start backup and end state (amr_par_theta). After each substep the next level substeps across it: this level's ghosts are first refilled at the substep end (the children's parent patches can reach them), and the children are then synced back into this level. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00523">523</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00541">541</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1133,7 +1377,7 @@ Here is the caller graph for this function:</div>
 
 <p>Subcycled IGR: the coarse sigma (jac) solved at stage times 0 and 1 (stages 1 and 2), and at the step end. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00422">422</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1159,7 +1403,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level-0 q_T_sf kept across a fine pass (chemistry): the fine frames write their temperatures into q_T_sf at block indices, which would become the Newton guesses of unrelated level-0 cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00400">400</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00404">404</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1185,7 +1429,7 @@ Here is the caller graph for this function:</div>
 
 <p>cell-local end-of-step operators of s_amr_fine_cell_op </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00400">400</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1453,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00400">400</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1235,7 +1479,7 @@ Here is the caller graph for this function:</div>
 
 <p>Whether patch_icpp was compared with the level-0 initial data, and reproduces it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00419">419</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1259,7 +1503,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__stage_8fpp_8f90_source.html#l00419">419</a> of file <a class="el" href="m__amr__stage_8fpp_8f90_source.html">m_amr_stage.fpp.f90</a>.</p>
 
 </div>
 </div>
