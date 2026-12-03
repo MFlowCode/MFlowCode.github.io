@@ -1,6 +1,8 @@
 var m__constants_8fpp_8f90 =
 [
     [ "m_constants::acoustic_spatial_support_width", "namespacem__constants.html#a92bc4d3446d8473183e165116932778f", null ],
+    [ "m_constants::amd_nb_max", "namespacem__constants.html#a669c4a5ffbf2056d7e3abe69fc637d54", null ],
+    [ "m_constants::amd_num_fluids_max", "namespacem__constants.html#a14f74f232cc47aa4fd64b0eb23617a0d", null ],
     [ "m_constants::amplifier", "namespacem__constants.html#a1f52e85430eb7f1fba1d46370791e877", null ],
     [ "m_constants::amr_restart_blk_hdr_ints", "namespacem__constants.html#a2cd21f88269df4b06570f75829611f01", null ],
     [ "m_constants::amr_restart_blk_own_ints", "namespacem__constants.html#a0a13000152335788d27286e5d59f3e68", null ],
@@ -50,6 +52,7 @@ var m__constants_8fpp_8f90 =
     [ "m_constants::dflt_real", "namespacem__constants.html#a53cf8dfd06fcfa36c018ab624ef988b6", null ],
     [ "m_constants::dflt_t_guess", "namespacem__constants.html#a347d9c638ece21f6f356c5ba91e6438e", null ],
     [ "m_constants::dflt_vcfl_dt", "namespacem__constants.html#ae54580d6fa55ec139c1d82f85340dcc4", null ],
+    [ "m_constants::down_sample_factor", "namespacem__constants.html#a45cca16d29bba982ddedc84cbe3ce510", null ],
     [ "m_constants::eos_ideal_gas", "namespacem__constants.html#a8a91f8091f40b64128be166719c86f31", null ],
     [ "m_constants::eos_jwl", "namespacem__constants.html#af2506760b7a459ac115e81de7571a762", null ],
     [ "m_constants::eos_mie_gruneisen", "namespacem__constants.html#a4bb831a328b355d184ecba8c319b1145", null ],
@@ -126,6 +129,7 @@ var m__constants_8fpp_8f90 =
     [ "m_constants::nnode", "namespacem__constants.html#aa66c5f6942d6776bdc0152bbb26177fd", null ],
     [ "m_constants::node_coincidence_tol", "namespacem__constants.html#a1c3df7d00df8a34114deda7c7e77c45d", null ],
     [ "m_constants::num_bc_patches_max", "namespacem__constants.html#a8c2d85f8212ead54a233542e4b44a431", null ],
+    [ "m_constants::num_dims_max", "namespacem__constants.html#af88a4fa87d262297b5bdf76985ca8f31", null ],
     [ "m_constants::num_fluids_max", "namespacem__constants.html#a98d57985f5f6603153d9a870aaff08a1", null ],
     [ "m_constants::num_ib_airfoils_max", "namespacem__constants.html#a00a06abac10f6cb8ad7d7468b0c0b33e", null ],
     [ "m_constants::num_ib_patches_max_namelist", "namespacem__constants.html#a3088a7ca489e4d8281ad467d9eb5c74b", null ],

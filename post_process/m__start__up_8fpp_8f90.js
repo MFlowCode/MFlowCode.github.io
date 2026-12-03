@@ -11,6 +11,7 @@ var m__start__up_8fpp_8f90 =
     [ "m_start_up::s_perform_time_step", "namespacem__start__up.html#a8d9327774aa09798e954fe48fb02f0d5", null ],
     [ "m_start_up::s_read_input_file", "namespacem__start__up.html#a5df8ed5a8e1268f3d48821ee0dd8772a", null ],
     [ "m_start_up::s_save_data", "namespacem__start__up.html#a1b658dbb130b83de8ace22b3b76d76b3", null ],
+    [ "m_start_up::s_write_bubble_moment_fields", "namespacem__start__up.html#aed6dfda4d711bcd6b9ede8b2fbb7f1bf", null ],
     [ "m_start_up::s_write_field", "namespacem__start__up.html#a742dab7988fbf7098faea99c924cfe74", null ],
     [ "m_start_up::cart2d12_coords", "namespacem__start__up.html#afdb247201f960eee30ae251d1468902b", null ],
     [ "m_start_up::cart2d13_coords", "namespacem__start__up.html#a60defd7c59f932ace62e579943409087", null ],

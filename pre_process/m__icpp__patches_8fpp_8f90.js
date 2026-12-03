@@ -30,7 +30,6 @@ var m__icpp__patches_8fpp_8f90 =
     [ "m_icpp_patches::length_x", "namespacem__icpp__patches.html#a09bfe028b1fc7e71b3656b28b4ee9c14", null ],
     [ "m_icpp_patches::length_y", "namespacem__icpp__patches.html#ab239962eb88b411635c32c5be706c634", null ],
     [ "m_icpp_patches::length_z", "namespacem__icpp__patches.html#a4456287345c7226beb1f7a44e749f948", null ],
-    [ "m_icpp_patches::pid_kind", "namespacem__icpp__patches.html#acbcc2531de161db7dd0c122d9a886b29", null ],
     [ "m_icpp_patches::smooth_coeff", "namespacem__icpp__patches.html#a835e4414da7d62ba6a701e3cfe955032", null ],
     [ "m_icpp_patches::smooth_patch_id", "namespacem__icpp__patches.html#ad871cdbd8745010cb8cb46f13addb1ae", null ],
     [ "m_icpp_patches::x_boundary", "namespacem__icpp__patches.html#ad6dfc7826591d093ce5bfdb96be4efc6", null ],

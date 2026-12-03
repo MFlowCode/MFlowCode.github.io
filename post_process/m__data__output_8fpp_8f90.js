@@ -1,5 +1,6 @@
 var m__data__output_8fpp_8f90 =
 [
+    [ "m_data_output::f_lag_restart_data_offset", "namespacem__data__output.html#a698b2e7c027d98043308e7a1a3077b8d", null ],
     [ "m_data_output::s_close_binary_database_file", "namespacem__data__output.html#a9f993a6d11fee784f4e0216fc94f2630", null ],
     [ "m_data_output::s_close_energy_data_file", "namespacem__data__output.html#a6f03e6b2d7c7f4a6a21adebf719c33f8", null ],
     [ "m_data_output::s_close_formatted_database_file", "namespacem__data__output.html#a72ce8acc00510d108b27c805b97ea073", null ],
@@ -11,6 +12,7 @@ var m__data__output_8fpp_8f90 =
     [ "m_data_output::s_open_formatted_database_file", "namespacem__data__output.html#a85116323b58eb2fe6292647b9682d06d", null ],
     [ "m_data_output::s_open_intf_data_file", "namespacem__data__output.html#a3a7e2018fb2d4b7848d9065cf1e00043", null ],
     [ "s_put_amr_block_variable", "m__data__output_8fpp_8f90.html#a145554e584327cfdc942060f68a2e28c", null ],
+    [ "m_data_output::s_read_lag_restart_header", "namespacem__data__output.html#ac76a54aa76afe507d200bed8f2551f6b", null ],
     [ "m_data_output::s_write_amr_to_formatted_database_file", "namespacem__data__output.html#a3428b3f36d25677577f2489753165a3c", null ],
     [ "m_data_output::s_write_energy_data_file", "namespacem__data__output.html#a46f36ecca7ea4f45bba6abddb3b01e7b", null ],
     [ "m_data_output::s_write_grid_to_formatted_database_file", "namespacem__data__output.html#a00a1df7dd9a54fe10ae510fc59f56c7f", null ],
@@ -23,7 +25,9 @@ var m__data__output_8fpp_8f90 =
     [ "m_data_output::s_write_lag_variable_to_formatted_database_file", "namespacem__data__output.html#ade07913434048799e610ebd64584658d", null ],
     [ "m_data_output::s_write_variable_to_formatted_database_file", "namespacem__data__output.html#a342bb45ac15ca3a5da40fc6e2c8434bd", null ],
     [ "m_data_output::db_real", "namespacem__data__output.html#a89b990790ba269b93fd3a214685b9a21", null ],
+    [ "m_data_output::energy_unit", "namespacem__data__output.html#a03976846f652c4d561c2fc2f0101c730", null ],
     [ "m_data_output::err", "namespacem__data__output.html#a9200025029de298307a47699927a60fa", null ],
+    [ "m_data_output::intf_unit", "namespacem__data__output.html#a9bce0ecd0caeb09ce1d3e91915dcd848", null ],
     [ "m_data_output::lag_name", "namespacem__data__output.html#aea209641c75a4086efecb5a659631ffa", null ],
     [ "m_data_output::out", "namespacem__data__output.html#acdeb8b0cf51decddadad9b90af33e18a", null ]
 ];

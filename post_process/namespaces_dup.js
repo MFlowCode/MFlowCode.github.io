@@ -4,7 +4,7 @@ var namespaces_dup =
     [ "m_boundary_common", "namespacem__boundary__common.html", [
       [ "s_finalize_boundary_common_module", "namespacem__boundary__common.html#a69dbc2d02c7be259c30ea62e603f9f4b", null ],
       [ "s_initialize_boundary_common_module", "namespacem__boundary__common.html#a43cb5fc3635191028c54a0b56f628c24", null ],
-      [ "s_populate_bc_direction", "namespacem__boundary__common.html#aa58fb40b9a194a126b55c49aeea6dbbe", null ],
+      [ "s_populate_bc_direction", "namespacem__boundary__common.html#a352fa827d9dbbfb0be060dedcce86792", null ],
       [ "s_populate_beta_bc_direction", "namespacem__boundary__common.html#a3ff6536d3b88213b0e72542f1b8ff7a4", null ],
       [ "s_populate_beta_buffers", "namespacem__boundary__common.html#a4a97f5b41f720036ac757c0699f3057d", null ],
       [ "s_populate_capillary_bc_direction", "namespacem__boundary__common.html#a3ae990b28166105211eb26fe8360880c", null ],
@@ -25,8 +25,8 @@ var namespaces_dup =
       [ "s_read_serial_boundary_condition_files", "namespacem__boundary__io.html#a6bd453bc00436c7cbb2d823169f9dd10", null ],
       [ "s_write_parallel_boundary_condition_files", "namespacem__boundary__io.html#a1b6a5f4b89c0cc5313f8f448ce1a9b2c", null ],
       [ "s_write_serial_boundary_condition_files", "namespacem__boundary__io.html#ad75052b660e20d0be5fe68c2b0b24f65", null ],
-      [ "mpi_bc_buffer_type", "namespacem__boundary__io.html#a358f0f61cd25c20cda6384220f38214b", null ],
-      [ "mpi_bc_type_type", "namespacem__boundary__io.html#a08a01f94849046589e0337b0068adec0", null ]
+      [ "mpi_bc_buffer_dtype", "namespacem__boundary__io.html#a890789c68973f07b331476206ae32696", null ],
+      [ "mpi_bc_type_dtype", "namespacem__boundary__io.html#af644af216a63e421578f6337a45fe5b1", null ]
     ] ],
     [ "m_boundary_primitives", "namespacem__boundary__primitives.html", [
       [ "f_dir_vel", "namespacem__boundary__primitives.html#a3e5f49cde5d0774da4c67bc8eb91f847", null ],
@@ -93,6 +93,8 @@ var namespaces_dup =
     ] ],
     [ "m_constants", "namespacem__constants.html", [
       [ "acoustic_spatial_support_width", "namespacem__constants.html#a92bc4d3446d8473183e165116932778f", null ],
+      [ "amd_nb_max", "namespacem__constants.html#a669c4a5ffbf2056d7e3abe69fc637d54", null ],
+      [ "amd_num_fluids_max", "namespacem__constants.html#a14f74f232cc47aa4fd64b0eb23617a0d", null ],
       [ "amplifier", "namespacem__constants.html#a1f52e85430eb7f1fba1d46370791e877", null ],
       [ "amr_restart_blk_hdr_ints", "namespacem__constants.html#a2cd21f88269df4b06570f75829611f01", null ],
       [ "amr_restart_blk_own_ints", "namespacem__constants.html#a0a13000152335788d27286e5d59f3e68", null ],
@@ -142,6 +144,7 @@ var namespaces_dup =
       [ "dflt_real", "namespacem__constants.html#a53cf8dfd06fcfa36c018ab624ef988b6", null ],
       [ "dflt_t_guess", "namespacem__constants.html#a347d9c638ece21f6f356c5ba91e6438e", null ],
       [ "dflt_vcfl_dt", "namespacem__constants.html#ae54580d6fa55ec139c1d82f85340dcc4", null ],
+      [ "down_sample_factor", "namespacem__constants.html#a45cca16d29bba982ddedc84cbe3ce510", null ],
       [ "eos_ideal_gas", "namespacem__constants.html#a8a91f8091f40b64128be166719c86f31", null ],
       [ "eos_jwl", "namespacem__constants.html#af2506760b7a459ac115e81de7571a762", null ],
       [ "eos_mie_gruneisen", "namespacem__constants.html#a4bb831a328b355d184ecba8c319b1145", null ],
@@ -218,6 +221,7 @@ var namespaces_dup =
       [ "nnode", "namespacem__constants.html#aa66c5f6942d6776bdc0152bbb26177fd", null ],
       [ "node_coincidence_tol", "namespacem__constants.html#a1c3df7d00df8a34114deda7c7e77c45d", null ],
       [ "num_bc_patches_max", "namespacem__constants.html#a8c2d85f8212ead54a233542e4b44a431", null ],
+      [ "num_dims_max", "namespacem__constants.html#af88a4fa87d262297b5bdf76985ca8f31", null ],
       [ "num_fluids_max", "namespacem__constants.html#a98d57985f5f6603153d9a870aaff08a1", null ],
       [ "num_ib_airfoils_max", "namespacem__constants.html#a00a06abac10f6cb8ad7d7468b0c0b33e", null ],
       [ "num_ib_patches_max_namelist", "namespacem__constants.html#a3088a7ca489e4d8281ad467d9eb5c74b", null ],
@@ -270,6 +274,7 @@ var namespaces_dup =
     ] ],
     [ "m_data_input", "namespacem__data__input.html", "namespacem__data__input" ],
     [ "m_data_output", "namespacem__data__output.html", [
+      [ "f_lag_restart_data_offset", "namespacem__data__output.html#a698b2e7c027d98043308e7a1a3077b8d", null ],
       [ "s_close_binary_database_file", "namespacem__data__output.html#a9f993a6d11fee784f4e0216fc94f2630", null ],
       [ "s_close_energy_data_file", "namespacem__data__output.html#a6f03e6b2d7c7f4a6a21adebf719c33f8", null ],
       [ "s_close_formatted_database_file", "namespacem__data__output.html#a72ce8acc00510d108b27c805b97ea073", null ],
@@ -280,6 +285,7 @@ var namespaces_dup =
       [ "s_open_energy_data_file", "namespacem__data__output.html#a39d0a9b6b516d8b9fd81f5b811bbf509", null ],
       [ "s_open_formatted_database_file", "namespacem__data__output.html#a85116323b58eb2fe6292647b9682d06d", null ],
       [ "s_open_intf_data_file", "namespacem__data__output.html#a3a7e2018fb2d4b7848d9065cf1e00043", null ],
+      [ "s_read_lag_restart_header", "namespacem__data__output.html#ac76a54aa76afe507d200bed8f2551f6b", null ],
       [ "s_write_amr_to_formatted_database_file", "namespacem__data__output.html#a3428b3f36d25677577f2489753165a3c", null ],
       [ "s_write_energy_data_file", "namespacem__data__output.html#a46f36ecca7ea4f45bba6abddb3b01e7b", null ],
       [ "s_write_grid_to_formatted_database_file", "namespacem__data__output.html#a00a1df7dd9a54fe10ae510fc59f56c7f", null ],
@@ -292,7 +298,9 @@ var namespaces_dup =
       [ "s_write_lag_variable_to_formatted_database_file", "namespacem__data__output.html#ade07913434048799e610ebd64584658d", null ],
       [ "s_write_variable_to_formatted_database_file", "namespacem__data__output.html#a342bb45ac15ca3a5da40fc6e2c8434bd", null ],
       [ "db_real", "namespacem__data__output.html#a89b990790ba269b93fd3a214685b9a21", null ],
+      [ "energy_unit", "namespacem__data__output.html#a03976846f652c4d561c2fc2f0101c730", null ],
       [ "err", "namespacem__data__output.html#a9200025029de298307a47699927a60fa", null ],
+      [ "intf_unit", "namespacem__data__output.html#a9bce0ecd0caeb09ce1d3e91915dcd848", null ],
       [ "lag_name", "namespacem__data__output.html#aea209641c75a4086efecb5a659631ffa", null ],
       [ "out", "namespacem__data__output.html#acdeb8b0cf51decddadad9b90af33e18a", null ]
     ] ],
@@ -727,7 +735,6 @@ var namespaces_dup =
       [ "stl_bounding_boxes", "namespacem__model.html#aade7401ea1ee10374b17168b0842d998", null ]
     ] ],
     [ "m_mpi_common", "namespacem__mpi__common.html", [
-      [ "mpi_bcast_time_step_values", "namespacem__mpi__common.html#a98b6d5f758850a2ba16fb7553c055827", null ],
       [ "s_apply_decomposition_policies", "namespacem__mpi__common.html#af0f1fec8c6c9fe2f7c4cd8d5b8594a69", null ],
       [ "s_apply_grid_from_global_dim", "namespacem__mpi__common.html#a60205c097faf19c0240af2eb40b28fee", null ],
       [ "s_check_mpi_file_open", "namespacem__mpi__common.html#a43b25b98517883b9eb717081e80a068e", null ],
@@ -751,6 +758,8 @@ var namespaces_dup =
       [ "s_mpi_decompose_computational_domain", "namespacem__mpi__common.html#a942321ec8bf3861601c34366d6406010", null ],
       [ "s_mpi_finalize", "namespacem__mpi__common.html#a50d271a607262a2f55d7a00f7e692e38", null ],
       [ "s_mpi_gather_data", "namespacem__mpi__common.html#a078e1d24059f8545abda443a92575948", null ],
+      [ "s_mpi_gather_time_step_values", "namespacem__mpi__common.html#a5e7118009d82d39fc7521b1f77e7c74f", null ],
+      [ "s_mpi_halo_transfer", "namespacem__mpi__common.html#a38af560331b6394aa6a7d6e39452e867", null ],
       [ "s_mpi_initialize", "namespacem__mpi__common.html#a150d5a63224d7e80c1290d699fbb5855", null ],
       [ "s_mpi_reduce_beta_variables_buffers", "namespacem__mpi__common.html#ac845a1e0f60d597886e89eee6da38bdd", null ],
       [ "s_mpi_reduce_int_sum", "namespacem__mpi__common.html#a4372ad204e9190d55c0cc6f35a4b9acd", null ],
@@ -818,6 +827,7 @@ var namespaces_dup =
       [ "mpi_io_p", "namespacem__precision__select.html#a2823609812c944857e9491ea2728815e", null ],
       [ "mpi_io_type", "namespacem__precision__select.html#a5bf02cdf1175e7fe7137a3dbfe4bb30c", null ],
       [ "mpi_p", "namespacem__precision__select.html#a40bfd97e30d4c33e317f21fbfefe8aad", null ],
+      [ "pid_kind", "namespacem__precision__select.html#a58b9947019e89944546c02c6b675f850", null ],
       [ "single_precision", "namespacem__precision__select.html#a8e215e7c91f83ee6dc188b8ab12cd368", null ],
       [ "sp", "namespacem__precision__select.html#a04a3d9dba8fd92244fa307d1c6423622", null ],
       [ "stp", "namespacem__precision__select.html#acd6899441d0c646c22f322e87cfe2c23", null ],
@@ -835,6 +845,7 @@ var namespaces_dup =
       [ "s_perform_time_step", "namespacem__start__up.html#a8d9327774aa09798e954fe48fb02f0d5", null ],
       [ "s_read_input_file", "namespacem__start__up.html#a5df8ed5a8e1268f3d48821ee0dd8772a", null ],
       [ "s_save_data", "namespacem__start__up.html#a1b658dbb130b83de8ace22b3b76d76b3", null ],
+      [ "s_write_bubble_moment_fields", "namespacem__start__up.html#aed6dfda4d711bcd6b9ede8b2fbb7f1bf", null ],
       [ "s_write_field", "namespacem__start__up.html#a742dab7988fbf7098faea99c924cfe74", null ],
       [ "cart2d12_coords", "namespacem__start__up.html#afdb247201f960eee30ae251d1468902b", null ],
       [ "cart2d13_coords", "namespacem__start__up.html#a60defd7c59f932ace62e579943409087", null ],

@@ -22,7 +22,7 @@ var searchData=
   ['rdma_5fmpi_19',['rdma_mpi',['../namespacem__global__parameters__common.html#aadf67064d01659ac79bb78ea028806c6',1,'m_global_parameters_common']]],
   ['rdsp2_20',['rdsp2',['../namespacem__amr__cluster.html#ade664ba1eb0051b9b215e64648b67711',1,'m_amr_cluster']]],
   ['re_21',['re',['../structm__derived__types_1_1physical__parameters.html#a792dbeca30c5f84c2690d9e60164e761',1,'m_derived_types::physical_parameters']]],
-  ['re_5favg_5frsx_5fvf_22',['re_avg_rsx_vf',['../namespacem__riemann__state.html#aded57f0debe2782350f8df5579a6946f',1,'m_riemann_state']]],
+  ['re_5favg_5frs_5fvf_22',['re_avg_rs_vf',['../namespacem__riemann__state.html#a185d879aa0a631329a494c87066991d6',1,'m_riemann_state']]],
   ['re_5fidx_23',['re_idx',['../namespacem__global__parameters__common.html#a4948c1001a8275c4be86add3481f075f',1,'m_global_parameters_common']]],
   ['re_5finv_24',['re_inv',['../namespacem__global__parameters__common.html#acf943ae63eb7131dc914b3b92d20dd57',1,'m_global_parameters_common']]],
   ['re_5fsize_25',['re_size',['../namespacem__global__parameters__common.html#a201563f7d8fbe0094448fd4780dde73a',1,'m_global_parameters_common']]],
@@ -95,5 +95,6 @@ var searchData=
   ['rotation_5fmatrix_5finverse_92',['rotation_matrix_inverse',['../structm__derived__types_1_1ib__patch__parameters.html#aa69e095e0d26d0ff22f62356312347fd',1,'m_derived_types::ib_patch_parameters']]],
   ['rs_93',['rs',['../structm__derived__types_1_1qbmm__idx__info.html#a00c888e4b3ede7518e4c328519dafed7',1,'m_derived_types::qbmm_idx_info::rs'],['../namespacem__bubbles__ee.html#aec9c22c594554738d79b443bc395c987',1,'m_bubbles_ee::rs']]],
   ['rt_5fclock0_94',['rt_clock0',['../namespacem__data__output.html#ac8cdc6738abd4125a77abb02f7d6181e',1,'m_data_output']]],
-  ['run_5ftime_5finfo_95',['run_time_info',['../namespacem__global__parameters__common.html#ab17241db8d67e45024a160dc48b5c74d',1,'m_global_parameters_common']]]
+  ['run_5finfo_5funit_95',['run_info_unit',['../namespacem__data__output.html#aea26168df9d5f723f816ddb1e78c6be2',1,'m_data_output']]],
+  ['run_5ftime_5finfo_96',['run_time_info',['../namespacem__global__parameters__common.html#ab17241db8d67e45024a160dc48b5c74d',1,'m_global_parameters_common']]]
 ];

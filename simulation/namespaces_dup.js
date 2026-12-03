@@ -457,7 +457,7 @@ var namespaces_dup =
     [ "m_boundary_common", "namespacem__boundary__common.html", [
       [ "s_finalize_boundary_common_module", "namespacem__boundary__common.html#a69dbc2d02c7be259c30ea62e603f9f4b", null ],
       [ "s_initialize_boundary_common_module", "namespacem__boundary__common.html#a43cb5fc3635191028c54a0b56f628c24", null ],
-      [ "s_populate_bc_direction", "namespacem__boundary__common.html#aa58fb40b9a194a126b55c49aeea6dbbe", null ],
+      [ "s_populate_bc_direction", "namespacem__boundary__common.html#a352fa827d9dbbfb0be060dedcce86792", null ],
       [ "s_populate_beta_bc_direction", "namespacem__boundary__common.html#a3ff6536d3b88213b0e72542f1b8ff7a4", null ],
       [ "s_populate_beta_buffers", "namespacem__boundary__common.html#a4a97f5b41f720036ac757c0699f3057d", null ],
       [ "s_populate_capillary_bc_direction", "namespacem__boundary__common.html#a3ae990b28166105211eb26fe8360880c", null ],
@@ -478,8 +478,8 @@ var namespaces_dup =
       [ "s_read_serial_boundary_condition_files", "namespacem__boundary__io.html#a6bd453bc00436c7cbb2d823169f9dd10", null ],
       [ "s_write_parallel_boundary_condition_files", "namespacem__boundary__io.html#a1b6a5f4b89c0cc5313f8f448ce1a9b2c", null ],
       [ "s_write_serial_boundary_condition_files", "namespacem__boundary__io.html#ad75052b660e20d0be5fe68c2b0b24f65", null ],
-      [ "mpi_bc_buffer_type", "namespacem__boundary__io.html#a358f0f61cd25c20cda6384220f38214b", null ],
-      [ "mpi_bc_type_type", "namespacem__boundary__io.html#a08a01f94849046589e0337b0068adec0", null ]
+      [ "mpi_bc_buffer_dtype", "namespacem__boundary__io.html#a890789c68973f07b331476206ae32696", null ],
+      [ "mpi_bc_type_dtype", "namespacem__boundary__io.html#af644af216a63e421578f6337a45fe5b1", null ]
     ] ],
     [ "m_boundary_primitives", "namespacem__boundary__primitives.html", [
       [ "f_dir_vel", "namespacem__boundary__primitives.html#a3e5f49cde5d0774da4c67bc8eb91f847", null ],
@@ -774,6 +774,8 @@ var namespaces_dup =
     ] ],
     [ "m_constants", "namespacem__constants.html", [
       [ "acoustic_spatial_support_width", "namespacem__constants.html#a92bc4d3446d8473183e165116932778f", null ],
+      [ "amd_nb_max", "namespacem__constants.html#a669c4a5ffbf2056d7e3abe69fc637d54", null ],
+      [ "amd_num_fluids_max", "namespacem__constants.html#a14f74f232cc47aa4fd64b0eb23617a0d", null ],
       [ "amplifier", "namespacem__constants.html#a1f52e85430eb7f1fba1d46370791e877", null ],
       [ "amr_restart_blk_hdr_ints", "namespacem__constants.html#a2cd21f88269df4b06570f75829611f01", null ],
       [ "amr_restart_blk_own_ints", "namespacem__constants.html#a0a13000152335788d27286e5d59f3e68", null ],
@@ -823,6 +825,7 @@ var namespaces_dup =
       [ "dflt_real", "namespacem__constants.html#a53cf8dfd06fcfa36c018ab624ef988b6", null ],
       [ "dflt_t_guess", "namespacem__constants.html#a347d9c638ece21f6f356c5ba91e6438e", null ],
       [ "dflt_vcfl_dt", "namespacem__constants.html#ae54580d6fa55ec139c1d82f85340dcc4", null ],
+      [ "down_sample_factor", "namespacem__constants.html#a45cca16d29bba982ddedc84cbe3ce510", null ],
       [ "eos_ideal_gas", "namespacem__constants.html#a8a91f8091f40b64128be166719c86f31", null ],
       [ "eos_jwl", "namespacem__constants.html#af2506760b7a459ac115e81de7571a762", null ],
       [ "eos_mie_gruneisen", "namespacem__constants.html#a4bb831a328b355d184ecba8c319b1145", null ],
@@ -899,6 +902,7 @@ var namespaces_dup =
       [ "nnode", "namespacem__constants.html#aa66c5f6942d6776bdc0152bbb26177fd", null ],
       [ "node_coincidence_tol", "namespacem__constants.html#a1c3df7d00df8a34114deda7c7e77c45d", null ],
       [ "num_bc_patches_max", "namespacem__constants.html#a8c2d85f8212ead54a233542e4b44a431", null ],
+      [ "num_dims_max", "namespacem__constants.html#af88a4fa87d262297b5bdf76985ca8f31", null ],
       [ "num_fluids_max", "namespacem__constants.html#a98d57985f5f6603153d9a870aaff08a1", null ],
       [ "num_ib_airfoils_max", "namespacem__constants.html#a00a06abac10f6cb8ad7d7468b0c0b33e", null ],
       [ "num_ib_patches_max_namelist", "namespacem__constants.html#a3088a7ca489e4d8281ad467d9eb5c74b", null ],
@@ -997,13 +1001,15 @@ var namespaces_dup =
       [ "ib_heat_nf", "namespacem__data__output.html#acbbe75efe28691e18856e7ce4c6c4649", null ],
       [ "ib_hist_file", "namespacem__data__output.html#ac5f92d0384c353f333ed05b2b102bf8b", null ],
       [ "icfl_max", "namespacem__data__output.html#acdf5ad3cda28e64c928597b8796c057c", null ],
-      [ "lag_evol_id", "namespacem__data__output.html#a0854e9aecaeaccbd38f66beae209eb1a", null ],
-      [ "lag_stats_id", "namespacem__data__output.html#a84ccf36cfeaba1cc55a76b3ba72cf28a", null ],
-      [ "lag_void_id", "namespacem__data__output.html#aefde5f65c8bb8412c21d084261aaa8aa", null ],
+      [ "lag_evol_unit", "namespacem__data__output.html#a29663d09203716988b9f0868b6a82bd1", null ],
+      [ "lag_stats_unit", "namespacem__data__output.html#aecd9ab980984cf49ad3f573baeeeb028", null ],
+      [ "lag_void_unit", "namespacem__data__output.html#a2d06e5d47ea458a138315301490bb7c6", null ],
       [ "next_write_time", "namespacem__data__output.html#a797860a47f49321ba46e0c5674bde1f4", null ],
+      [ "probe_unit", "namespacem__data__output.html#ab5bb5315680123656a60ae5d9df791ef", null ],
       [ "q_cons_temp_ds", "namespacem__data__output.html#addfc053fb62d4bc8d27a1576330991b4", null ],
       [ "rc_min", "namespacem__data__output.html#a420dff0ba83cd92dc6fb32ee5b26e139", null ],
       [ "rt_clock0", "namespacem__data__output.html#ac8cdc6738abd4125a77abb02f7d6181e", null ],
+      [ "run_info_unit", "namespacem__data__output.html#aea26168df9d5f723f816ddb1e78c6be2", null ],
       [ "tcfl_max", "namespacem__data__output.html#a4bcfd157c5abd538c73b83cc65965c4e", null ],
       [ "vcfl_max", "namespacem__data__output.html#a4566bfca1a62d6dc4a2ae2e390b8be45", null ],
       [ "void_stat_min", "namespacem__data__output.html#a754c5d577e342e50ebcbc55774b32f41", null ]
@@ -1692,6 +1698,7 @@ var namespaces_dup =
       [ "ib_new_vals", "namespacem__ib__patches.html#a2568d2af0a921c1735a653a22bfa0d03", null ]
     ] ],
     [ "m_ib_surface_chem", "namespacem__ib__surface__chem.html", [
+      [ "f_max_abs", "namespacem__ib__surface__chem.html#a70d9128b1a6b9e2129f6d356fcd5dd33", null ],
       [ "s_blend_ghost_species", "namespacem__ib__surface__chem.html#aa0715390bd6d3a43fd0a586cce5fa130", null ],
       [ "s_blend_ghost_temperature", "namespacem__ib__surface__chem.html#ab2363c92507acce06f035b8476d8ec8c", null ],
       [ "s_pick_bath_species", "namespacem__ib__surface__chem.html#a40a60d0465dac73d30011a1d00cfeb88", null ],
@@ -1767,7 +1774,6 @@ var namespaces_dup =
       [ "length_x", "namespacem__icpp__patches.html#a09bfe028b1fc7e71b3656b28b4ee9c14", null ],
       [ "length_y", "namespacem__icpp__patches.html#ab239962eb88b411635c32c5be706c634", null ],
       [ "length_z", "namespacem__icpp__patches.html#a4456287345c7226beb1f7a44e749f948", null ],
-      [ "pid_kind", "namespacem__icpp__patches.html#acbcc2531de161db7dd0c122d9a886b29", null ],
       [ "smooth_coeff", "namespacem__icpp__patches.html#a835e4414da7d62ba6a701e3cfe955032", null ],
       [ "smooth_patch_id", "namespacem__icpp__patches.html#ad871cdbd8745010cb8cb46f13addb1ae", null ],
       [ "x_boundary", "namespacem__icpp__patches.html#ad6dfc7826591d093ce5bfdb96be4efc6", null ],
@@ -1833,7 +1839,6 @@ var namespaces_dup =
       [ "stl_bounding_boxes", "namespacem__model.html#aade7401ea1ee10374b17168b0842d998", null ]
     ] ],
     [ "m_mpi_common", "namespacem__mpi__common.html", [
-      [ "mpi_bcast_time_step_values", "namespacem__mpi__common.html#a98b6d5f758850a2ba16fb7553c055827", null ],
       [ "s_apply_decomposition_policies", "namespacem__mpi__common.html#af0f1fec8c6c9fe2f7c4cd8d5b8594a69", null ],
       [ "s_apply_grid_from_global_dim", "namespacem__mpi__common.html#a60205c097faf19c0240af2eb40b28fee", null ],
       [ "s_check_mpi_file_open", "namespacem__mpi__common.html#a43b25b98517883b9eb717081e80a068e", null ],
@@ -1857,6 +1862,8 @@ var namespaces_dup =
       [ "s_mpi_decompose_computational_domain", "namespacem__mpi__common.html#a942321ec8bf3861601c34366d6406010", null ],
       [ "s_mpi_finalize", "namespacem__mpi__common.html#a50d271a607262a2f55d7a00f7e692e38", null ],
       [ "s_mpi_gather_data", "namespacem__mpi__common.html#a078e1d24059f8545abda443a92575948", null ],
+      [ "s_mpi_gather_time_step_values", "namespacem__mpi__common.html#a5e7118009d82d39fc7521b1f77e7c74f", null ],
+      [ "s_mpi_halo_transfer", "namespacem__mpi__common.html#a38af560331b6394aa6a7d6e39452e867", null ],
       [ "s_mpi_initialize", "namespacem__mpi__common.html#a150d5a63224d7e80c1290d699fbb5855", null ],
       [ "s_mpi_reduce_beta_variables_buffers", "namespacem__mpi__common.html#ac845a1e0f60d597886e89eee6da38bdd", null ],
       [ "s_mpi_reduce_int_sum", "namespacem__mpi__common.html#a4372ad204e9190d55c0cc6f35a4b9acd", null ],
@@ -2098,6 +2105,7 @@ var namespaces_dup =
       [ "mpi_io_p", "namespacem__precision__select.html#a2823609812c944857e9491ea2728815e", null ],
       [ "mpi_io_type", "namespacem__precision__select.html#a5bf02cdf1175e7fe7137a3dbfe4bb30c", null ],
       [ "mpi_p", "namespacem__precision__select.html#a40bfd97e30d4c33e317f21fbfefe8aad", null ],
+      [ "pid_kind", "namespacem__precision__select.html#a58b9947019e89944546c02c6b675f850", null ],
       [ "single_precision", "namespacem__precision__select.html#a8e215e7c91f83ee6dc188b8ab12cd368", null ],
       [ "sp", "namespacem__precision__select.html#a04a3d9dba8fd92244fa307d1c6423622", null ],
       [ "stp", "namespacem__precision__select.html#acd6899441d0c646c22f322e87cfe2c23", null ],
@@ -2160,11 +2168,11 @@ var namespaces_dup =
       [ "dql_prim_dx_n", "namespacem__rhs.html#ac21ba3a7f36ec7cc587b23a2f01e4522", null ],
       [ "dql_prim_dy_n", "namespacem__rhs.html#a509bae5da9c60fe2e9aabb3c05add64b", null ],
       [ "dql_prim_dz_n", "namespacem__rhs.html#a0a85d7dc0166e6fd2b464d9e0eb61db8", null ],
-      [ "dql_rsx_vf", "namespacem__rhs.html#a52f7527179cef035dc3463f6403e98c6", null ],
+      [ "dql_rs_vf", "namespacem__rhs.html#a8ba51e4bc9437d164bfd7f67fe2e688f", null ],
       [ "dqr_prim_dx_n", "namespacem__rhs.html#aeffdc862cefe26e59e374eda1abf5e97", null ],
       [ "dqr_prim_dy_n", "namespacem__rhs.html#ab6aa085a7b397c20f7a3b0692f76906d", null ],
       [ "dqr_prim_dz_n", "namespacem__rhs.html#a06d951ada34ffd709203a701678437ef", null ],
-      [ "dqr_rsx_vf", "namespacem__rhs.html#a45ef8d8e864ad6929520214146fd9ce7", null ],
+      [ "dqr_rs_vf", "namespacem__rhs.html#a3cb3845bd42cdbf679b193ae127f80c6", null ],
       [ "flux_gsrc_n", "namespacem__rhs.html#a1e06afd1d3190259a5341029c21842e9", null ],
       [ "flux_n", "namespacem__rhs.html#ae4c236ac5b4df2d001cc9fa9dc1d032c", null ],
       [ "flux_src_n", "namespacem__rhs.html#a0aa069fc97fb4ae2119fb36ef03e587e", null ],
@@ -2182,22 +2190,22 @@ var namespaces_dup =
       [ "q_cons_qp", "namespacem__rhs.html#a64dfdcee067d1cd3769468314ff1dfb4", null ],
       [ "q_prim_qp", "namespacem__rhs.html#ab05383eb69fcdd1ea1de169e6c8252e1", null ],
       [ "ql_prim", "namespacem__rhs.html#ac20ddcb23484665560b9916ddd7ff2c8", null ],
-      [ "ql_rsx_vf", "namespacem__rhs.html#a6e6ccec0231b7468c6044fcc59f40f65", null ],
+      [ "ql_rs_vf", "namespacem__rhs.html#a079ad4313018431df536284b2439b7b1", null ],
       [ "qr_prim", "namespacem__rhs.html#a554e70ae8c4fa1b4991e50c2db802a4e", null ],
-      [ "qr_rsx_vf", "namespacem__rhs.html#a8768b31da6b12b35edd440fffaea9c20", null ],
+      [ "qr_rs_vf", "namespacem__rhs.html#a57152973452372d93258f52d8f5c6604", null ],
       [ "rhs_hatl_vf", "namespacem__rhs.html#acd722af247d63ecb1ad79854b3502b66", null ],
       [ "rhs_hatr_vf", "namespacem__rhs.html#ae6d05bcdc88a5e87f73c0a4bada81d0f", null ],
       [ "rhs_marks", "namespacem__rhs.html#a6bef297586ac647c0814dcc6b71f0727", null ],
       [ "tau_re_vf", "namespacem__rhs.html#a7e3b4d8f32649ff607c52440009f903f", null ]
     ] ],
     [ "m_riemann_solver_hll", "namespacem__riemann__solver__hll.html", [
-      [ "s_hll_riemann_solver", "namespacem__riemann__solver__hll.html#acac05b9a3126de9ea38b7f9ccc2520ed", null ]
+      [ "s_hll_riemann_solver", "namespacem__riemann__solver__hll.html#a1d3c558380b3bafb1674519978566097", null ]
     ] ],
     [ "m_riemann_solver_hllc", "namespacem__riemann__solver__hllc.html", [
-      [ "s_hllc_riemann_solver", "namespacem__riemann__solver__hllc.html#a6b67c2296198d5d013cf383d578f516c", null ]
+      [ "s_hllc_riemann_solver", "namespacem__riemann__solver__hllc.html#ad02c1070f54519285944270f87626259", null ]
     ] ],
     [ "m_riemann_solver_hlld", "namespacem__riemann__solver__hlld.html", [
-      [ "s_hlld_riemann_solver", "namespacem__riemann__solver__hlld.html#acd1db92bcc408e6d6ab1041b9ab29474", null ],
+      [ "s_hlld_riemann_solver", "namespacem__riemann__solver__hlld.html#a031288ac38f07115f980012b34365b87", null ],
       [ "s_hlld_state", "namespacem__riemann__solver__hlld.html#aafe30709a9d5b50fe2418f85bc5d67cd", null ]
     ] ],
     [ "m_riemann_solver_hypo_hlld", "namespacem__riemann__solver__hypo__hlld.html", [
@@ -2205,16 +2213,16 @@ var namespaces_dup =
       [ "f_hlld_wave_zone", "namespacem__riemann__solver__hypo__hlld.html#a7391125e6469881e275915db09dd254c", null ],
       [ "s_finalize_nc_iface_vel", "namespacem__riemann__solver__hypo__hlld.html#a4dee936b60bf2959e15058da81e49113", null ],
       [ "s_finalize_nc_iface_vel_hatr", "namespacem__riemann__solver__hypo__hlld.html#a0e622d6ed683e0e8e9817f30be0af860", null ],
-      [ "s_hypo_hlld_riemann_solver", "namespacem__riemann__solver__hypo__hlld.html#ac7a0a3b9fd23e3b00a960bbdf668c372", null ],
+      [ "s_hypo_hlld_riemann_solver", "namespacem__riemann__solver__hypo__hlld.html#a275f8156dbc5bc172ec0d7f40647587e", null ],
       [ "g_eff_roundoff_factor", "namespacem__riemann__solver__hypo__hlld.html#a92b57a7f58f2e7ad52370da39729dc55", null ]
     ] ],
     [ "m_riemann_solver_lf", "namespacem__riemann__solver__lf.html", [
-      [ "s_lf_riemann_solver", "namespacem__riemann__solver__lf.html#a7837e1d669e94878dded1b3e6b4659b9", null ]
+      [ "s_lf_riemann_solver", "namespacem__riemann__solver__lf.html#a9e2cd8b527c231c40ed916a69bab7242", null ]
     ] ],
     [ "m_riemann_solvers", "namespacem__riemann__solvers.html", [
       [ "s_finalize_riemann_solvers_module", "namespacem__riemann__solvers.html#a6649906000f121d43833493a8536987a", null ],
       [ "s_initialize_riemann_solvers_module", "namespacem__riemann__solvers.html#adb2da01d113ee9a470616c67a3a8a5da", null ],
-      [ "s_riemann_solver", "namespacem__riemann__solvers.html#a45783fdcd670e18439ed561d677610aa", null ]
+      [ "s_riemann_solver", "namespacem__riemann__solvers.html#a48f4d7a3366c80774e374a10e564850b", null ]
     ] ],
     [ "m_riemann_state", "namespacem__riemann__state.html", [
       [ "f_compute_hllc_star_momentum_flux", "namespacem__riemann__state.html#a8d5b7b8cbf28974e9eaf3f16f5fea941", null ],
@@ -2235,15 +2243,15 @@ var namespaces_dup =
       [ "s_finalize_riemann_solver", "namespacem__riemann__state.html#aa4a8e893633d8b7c01435f5e20b32de3", null ],
       [ "s_finalize_riemann_solver_hatr", "namespacem__riemann__state.html#a2282bce6eb265cbaf74c8d8dba0d5db6", null ],
       [ "s_initialize_riemann_solver", "namespacem__riemann__state.html#a6ebf8da5dce7538019dc2c0840799ba9", null ],
-      [ "s_populate_riemann_states_variables_buffers", "namespacem__riemann__state.html#a579b60e182e8fc49410c6bd525872526", null ],
+      [ "s_populate_riemann_states_variables_buffers", "namespacem__riemann__state.html#a2908e2e5995d40932a0326046dcbb7b5", null ],
       [ "s_split_axis_flux", "namespacem__riemann__state.html#a3daa174e557d767829b5c6cf1f1ef5cb", null ],
       [ "axis_face_split", "namespacem__riemann__state.html#af56f651d28b6f4b813f904e034a85136", null ],
       [ "flux_axis_vf", "namespacem__riemann__state.html#a36c7ee67b9f55248138d2b85cf9a33d1", null ],
-      [ "flux_gsrc_hatr_rsx_vf", "namespacem__riemann__state.html#ae9c52c6ffd531f1e42c2f314e2bd295d", null ],
-      [ "flux_gsrc_rsx_vf", "namespacem__riemann__state.html#ab58d02b4bf6948d0036dfa3dbf77b7f1", null ],
-      [ "flux_hatr_rsx_vf", "namespacem__riemann__state.html#aa98da7e26f4b11723bcdd37ea31ef615", null ],
-      [ "flux_rsx_vf", "namespacem__riemann__state.html#a1e4d5d1c1f3ad312343eb1c260fc4aa1", null ],
-      [ "flux_src_rsx_vf", "namespacem__riemann__state.html#a06c549c958d14d5343f8432da36f7fb3", null ],
+      [ "flux_gsrc_hatr_rs_vf", "namespacem__riemann__state.html#ac912f300bd3941ee1e023ff4dbf1d7d2", null ],
+      [ "flux_gsrc_rs_vf", "namespacem__riemann__state.html#a5d83a0f89ad6e216390e6dd4ca1c629c", null ],
+      [ "flux_hatr_rs_vf", "namespacem__riemann__state.html#af9f63d6098f62a16da1e80179a056c90", null ],
+      [ "flux_rs_vf", "namespacem__riemann__state.html#a824e44d577a0999c74f8aca6230e340a", null ],
+      [ "flux_src_rs_vf", "namespacem__riemann__state.html#aea78d1f858fa424ac328ab44a2b4af71", null ],
       [ "gs_rs", "namespacem__riemann__state.html#a4fdec5f95ec7676d349cf418805ee1f5", null ],
       [ "is1", "namespacem__riemann__state.html#afa0ae2a1960e64216f8176378056d6b7", null ],
       [ "is2", "namespacem__riemann__state.html#a9e5192bd2c8e2ede0d407a6cd87d3ac6", null ],
@@ -2251,12 +2259,12 @@ var namespaces_dup =
       [ "isx", "namespacem__riemann__state.html#a132f207c306398fb767f9c31b1ce5549", null ],
       [ "isy", "namespacem__riemann__state.html#a83283b0ea578ec1a6b865729021fe764", null ],
       [ "isz", "namespacem__riemann__state.html#a096e991d5051cc2bc6250763918db723", null ],
-      [ "mom_sp_rsx_vf", "namespacem__riemann__state.html#a0feec3a719842bc363a47c32d665cdd9", null ],
-      [ "nc_iface_vel_hatr_rsx_vf", "namespacem__riemann__state.html#ac6fb6f558806d46dbec5b3e76ce12f81", null ],
-      [ "nc_iface_vel_rsx_vf", "namespacem__riemann__state.html#a4f7ebb4b33ec4ac75f6dd39cb3b2d91a", null ],
-      [ "re_avg_rsx_vf", "namespacem__riemann__state.html#aded57f0debe2782350f8df5579a6946f", null ],
+      [ "mom_sp_rs_vf", "namespacem__riemann__state.html#ada69e918f37bce20301fe9bb62aec245", null ],
+      [ "nc_iface_vel_hatr_rs_vf", "namespacem__riemann__state.html#a54161d85f6870c3fa8bcf5bff6db5251", null ],
+      [ "nc_iface_vel_rs_vf", "namespacem__riemann__state.html#a92dfe09b9a1cabac64eab812496e8c5e", null ],
+      [ "re_avg_rs_vf", "namespacem__riemann__state.html#a185d879aa0a631329a494c87066991d6", null ],
       [ "res_gs", "namespacem__riemann__state.html#a1fa66a0e53cf68eb2a5fa944dec9a1ea", null ],
-      [ "vel_src_rsx_vf", "namespacem__riemann__state.html#a96301d5e4c55bb8cac6cc19949697dc6", null ]
+      [ "vel_src_rs_vf", "namespacem__riemann__state.html#a9de89e0d6ac7ad841e45c365214fd86e", null ]
     ] ],
     [ "m_sim_helpers", "namespacem__sim__helpers.html", [
       [ "f_compute_filtered_dtheta", "namespacem__sim__helpers.html#aa641aecbabcfd37456c476ac6d8549a8", null ],
@@ -2324,7 +2332,7 @@ var namespaces_dup =
     ] ],
     [ "m_surface_tension", "namespacem__surface__tension.html", [
       [ "f_capillary_face_mom", "namespacem__surface__tension.html#a95b2c35032ca0196259c132252978288", null ],
-      [ "s_compute_capillary_source_flux", "namespacem__surface__tension.html#a94b46e5735373399862a295c907a3f32", null ],
+      [ "s_compute_capillary_source_flux", "namespacem__surface__tension.html#ae0664c7464cc7e0b93c4ad376779ec9e", null ],
       [ "s_compute_capillary_stress_tensor", "namespacem__surface__tension.html#a97314f28f43cfec6d47631416fe23a2e", null ],
       [ "s_finalize_surface_tension_module", "namespacem__surface__tension.html#acfee64be67c2ca10b9e1ed0e759ed517", null ],
       [ "s_get_capillary", "namespacem__surface__tension.html#a57a8d87ff4910eadaabd1b65ced7d8d7", null ],
@@ -2441,7 +2449,7 @@ var namespaces_dup =
       [ "s_compute_fd_gradient", "namespacem__viscous.html#acd9de9c89fd8e78eea15d7eb1f6a6b68", null ],
       [ "s_compute_viscous_stress_cylindrical_boundary", "namespacem__viscous.html#aae94249734e8bf23fa1af7ef74f5290a", null ],
       [ "s_finalize_viscous_module", "namespacem__viscous.html#aa3ef25c06b9615bed453231e9c9d69e9", null ],
-      [ "s_get_viscous", "namespacem__viscous.html#a436acf146b82950f8c287a6697b0e0d9", null ],
+      [ "s_get_viscous", "namespacem__viscous.html#a9f8ca4c5f18accf15a13865e134270c1", null ],
       [ "s_initialize_viscous_module", "namespacem__viscous.html#aa1a81172de199531cec223318c914df9", null ],
       [ "s_reconstruct_cell_boundary_values_visc", "namespacem__viscous.html#a9e91f73ebb7688ef32d7035955078108", null ],
       [ "s_reconstruct_cell_boundary_values_visc_deriv", "namespacem__viscous.html#a81335968d678c62736af280a501977d5", null ],

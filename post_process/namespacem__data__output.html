@@ -181,6 +181,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a342bb45ac15ca3a5da40fc6e2c8434bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a single flow variable field to the formatted database slave and master files for a given time step.  <br /></td></tr>
 <tr class="memitem:a3428b3f36d25677577f2489753165a3c" id="r_a3428b3f36d25677577f2489753165a3c"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a3428b3f36d25677577f2489753165a3c">s_write_amr_to_formatted_database_file</a> (t_step)</td></tr>
 <tr class="memdesc:a3428b3f36d25677577f2489753165a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overlay the AMR refined solution. Each owned fine block is written as an extra rectilinear quadmesh (Silo) or an appended block record (binary), carrying the primitive fields (mixture density, velocities, pressure, volume fractions) at true fine resolution. On rank 0 the Silo block meshes/vars are registered into the /root 'amr_blocks' multimesh and 'amr_<em>' multivars so VisIt/ParaView overlays them on the coarse 'rectilinear_grid'. Guarded by <span class="tt"><a class="el" href="namespacem__global__parameters__common.html#a156fb725a0f2632e07765da6811be58e">amr</a></span> at the caller; a no-op when no fine blocks are present. Binary layout per rank: an integer block count, then per block a header [lo(3), hi(3), m, n, p, nvars], the fine cell boundaries (x_cb, then y_cb/z_cb if active), then per variable a [name, field] record (same convention as the coarse binary variables). </em> <br /></td></tr>
+<tr class="memitem:a698b2e7c027d98043308e7a1a3077b8d" id="r_a698b2e7c027d98043308e7a1a3077b8d"><td class="memItemLeft">impure integer(kind=mpi_offset_kind) function&#160;</td><td class="memItemRight"><a class="el" href="#a698b2e7c027d98043308e7a1a3077b8d">f_lag_restart_data_offset</a> (file_num_procs)</td></tr>
+<tr class="memdesc:a698b2e7c027d98043308e7a1a3077b8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Byte offset of the per-bubble data in a Lagrangian restart file: the header holds the total particle count, time, dt, the rank count, and one particle count per rank.  <br /></td></tr>
+<tr class="memitem:ac76a54aa76afe507d200bed8f2551f6b" id="r_ac76a54aa76afe507d200bed8f2551f6b"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac76a54aa76afe507d200bed8f2551f6b">s_read_lag_restart_header</a> (file_loc, file_tot_part, file_time, file_num_procs, proc_bubble_counts)</td></tr>
+<tr class="memdesc:ac76a54aa76afe507d200bed8f2551f6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the Lagrangian restart header (total particle count, time, dt, rank count, per-rank particle counts) on rank 0 and broadcast it. The dt entry is read to advance past it and is not returned.  <br /></td></tr>
 <tr class="memitem:a8740dbd203f9e9c054ceac628fcb53c2" id="r_a8740dbd203f9e9c054ceac628fcb53c2"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a8740dbd203f9e9c054ceac628fcb53c2">s_write_lag_bubbles_results_to_text</a> (t_step)</td></tr>
 <tr class="memdesc:a8740dbd203f9e9c054ceac628fcb53c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the post-processed results in the folder 'lag_bubbles_data'.  <br /></td></tr>
 <tr class="memitem:a4b51c66195d7d2c5d6b8b504783621f9" id="r_a4b51c66195d7d2c5d6b8b504783621f9"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a4b51c66195d7d2c5d6b8b504783621f9">s_write_lag_bubbles_to_formatted_database_file</a> (t_step)</td></tr>
@@ -217,10 +221,40 @@ Variables</h2></td></tr>
 <tr class="memitem:a9200025029de298307a47699927a60fa" id="r_a9200025029de298307a47699927a60fa"><td class="memItemLeft">integer, private&#160;</td><td class="memItemRight"><a class="el" href="#a9200025029de298307a47699927a60fa">err</a></td></tr>
 <tr class="memitem:aea209641c75a4086efecb5a659631ffa" id="r_aea209641c75a4086efecb5a659631ffa"><td class="memItemLeft">character(len=13), private&#160;</td><td class="memItemRight"><a class="el" href="#aea209641c75a4086efecb5a659631ffa">lag_name</a> = 'lag_bubbles'</td></tr>
 <tr class="memdesc:aea209641c75a4086efecb5a659631ffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the Lagrangian output files and Silo point mesh: lag_bubbles or lag_particles.  <br /></td></tr>
+<tr class="memitem:a9bce0ecd0caeb09ce1d3e91915dcd848" id="r_a9bce0ecd0caeb09ce1d3e91915dcd848"><td class="memItemLeft">integer, private&#160;</td><td class="memItemRight"><a class="el" href="#a9bce0ecd0caeb09ce1d3e91915dcd848">intf_unit</a> = -1</td></tr>
+<tr class="memdesc:a9bce0ecd0caeb09ce1d3e91915dcd848"><td class="mdescLeft">&#160;</td><td class="mdescRight">File unit of intf_data.dat.  <br /></td></tr>
+<tr class="memitem:a03976846f652c4d561c2fc2f0101c730" id="r_a03976846f652c4d561c2fc2f0101c730"><td class="memItemLeft">integer, private&#160;</td><td class="memItemRight"><a class="el" href="#a03976846f652c4d561c2fc2f0101c730">energy_unit</a> = -1</td></tr>
+<tr class="memdesc:a03976846f652c4d561c2fc2f0101c730"><td class="mdescLeft">&#160;</td><td class="mdescRight">File unit of eng_data.dat.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes post-processed grid and flow-variable data to Silo-HDF5 or binary database files. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a698b2e7c027d98043308e7a1a3077b8d" name="a698b2e7c027d98043308e7a1a3077b8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a698b2e7c027d98043308e7a1a3077b8d">&#9670;&#160;</a></span>f_lag_restart_data_offset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure integer(kind=mpi_offset_kind) function m_data_output::f_lag_restart_data_offset </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>file_num_procs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Byte offset of the per-bubble data in a Lagrangian restart file: the header holds the total particle count, time, dt, the rank count, and one particle count per rank. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00991">991</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a698b2e7c027d98043308e7a1a3077b8d_icgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a9f993a6d11fee784f4e0216fc94f2630" name="a9f993a6d11fee784f4e0216fc94f2630"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9f993a6d11fee784f4e0216fc94f2630">&#9670;&#160;</a></span>s_close_binary_database_file()</h2>
 
@@ -238,7 +272,7 @@ Variables</h2></td></tr>
 
 <p>Close a Binary database file and backfill the variable count into its header record (m, n, p, dbvars). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02032">2032</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02033">2033</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -261,7 +295,7 @@ Here is the caller graph for this function:</div>
 
 <p>Close the energy data file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02059">2059</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02060">2060</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -284,7 +318,7 @@ Here is the caller graph for this function:</div>
 
 <p>Close the formatted database slave file and, for the root process, the master file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02017">2017</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02018">2018</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -312,7 +346,7 @@ Here is the caller graph for this function:</div>
 
 <p>Close the interface data file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02052">2052</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02053">2053</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -335,7 +369,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the cell-index bounds for the user-specified partial output domain in each coordinate direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00212">212</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00214">214</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -358,7 +392,7 @@ Here is the caller graph for this function:</div>
 
 <p>Deallocate module arrays and release all data-output resources. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02066">2066</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l02067">2067</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -376,7 +410,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate storage arrays, configure output directories, and count flow variables for formatted database output. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00054">54</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00056">56</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -404,7 +438,7 @@ Here is the caller graph for this function:</div>
 
 <p>Open the energy data file for appending volume-integrated energy budget quantities. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00407">407</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00409">409</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -430,7 +464,7 @@ Here is the caller graph for this function:</div>
 
 <p>Open (or create) the Silo-HDF5 or Binary formatted database slave and master files for a given time step. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00327">327</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00329">329</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -453,11 +487,56 @@ Here is the caller graph for this function:</div>
 
 <p>Open the interface data file for appending extracted interface coordinates. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a3a7e2018fb2d4b7848d9065cf1e00043_icgraph.svg" width="534" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac76a54aa76afe507d200bed8f2551f6b" name="ac76a54aa76afe507d200bed8f2551f6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac76a54aa76afe507d200bed8f2551f6b">&#9670;&#160;</a></span>s_read_lag_restart_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_data_output::s_read_lag_restart_header </td>
+          <td>(</td>
+          <td class="paramtype">character(len=*), intent(in)</td>          <td class="paramname"><span class="paramname"><em>file_loc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(<a class="el" href="#acdeb8b0cf51decddadad9b90af33e18a">out</a>)</td>          <td class="paramname"><span class="paramname"><em>file_tot_part</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(<a class="el" href="#acdeb8b0cf51decddadad9b90af33e18a">out</a>)</td>          <td class="paramname"><span class="paramname"><em>file_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(<a class="el" href="#acdeb8b0cf51decddadad9b90af33e18a">out</a>)</td>          <td class="paramname"><span class="paramname"><em>file_num_procs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(<a class="el" href="#acdeb8b0cf51decddadad9b90af33e18a">out</a>), allocatable</td>          <td class="paramname"><span class="paramname"><em>proc_bubble_counts</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read the Lagrangian restart header (total particle count, time, dt, rank count, per-rank particle counts) on rank 0 and broadcast it. The dt entry is read to advance past it and is not returned. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01005">1005</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_ac76a54aa76afe507d200bed8f2551f6b_icgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -479,7 +558,7 @@ Here is the caller graph for this function:</div>
 
 <p>Overlay the AMR refined solution. Each owned fine block is written as an extra rectilinear quadmesh (Silo) or an appended block record (binary), carrying the primitive fields (mixture density, velocities, pressure, volume fractions) at true fine resolution. On rank 0 the Silo block meshes/vars are registered into the /root 'amr_blocks' multimesh and 'amr_<em>' multivars so VisIt/ParaView overlays them on the coarse 'rectilinear_grid'. Guarded by <span class="tt"><a class="el" href="namespacem__global__parameters__common.html#a156fb725a0f2632e07765da6811be58e">amr</a></span> at the caller; a no-op when no fine blocks are present. Binary layout per rank: an integer block count, then per block a header [lo(3), hi(3), m, n, p, nvars], the fine cell boundaries (x_cb, then y_cb/z_cb if active), then per variable a [name, field] record (same convention as the coarse binary variables). </em></p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00814">814</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00816">816</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -514,7 +593,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute volume-integrated kinetic, potential, and internal energies and write the energy budget to the energy data file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01679">1679</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01680">1680</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -546,7 +625,7 @@ Here is the caller graph for this function:</div>
 <p>Write the computational grid (cell-boundary coordinates) to the formatted database slave and master files. </p>
 <p>DBADDDOPT takes doubles whatever wp is. Allocated explicitly, never by assignment: ifx/ifort default to -assume norealloc_lhs, where assigning to an unallocated allocatable is an error, not an allocation.</p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00419">419</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00421">421</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -577,7 +656,7 @@ Here is the caller graph for this function:</div>
 
 <p>Read IB state and write a Silo point mesh with per-body scalar fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01765">1765</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01766">1766</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -605,7 +684,7 @@ Here is the caller graph for this function:</div>
 
 <p>Convert the binary immersed-boundary state file to per-body formatted text files. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01542">1542</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01543">1543</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -640,7 +719,7 @@ Here is the caller graph for this function:</div>
 
 <p>Write a single IB point-variable to the Silo database slave and master files. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01988">1988</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01989">1989</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -666,7 +745,7 @@ Here is the caller graph for this function:</div>
 
 <p>Extract the volume-fraction interface contour from primitive fields and write the coordinates to the interface data file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01593">1593</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01594">1594</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -692,7 +771,12 @@ Here is the caller graph for this function:</div>
 
 <p>Write the post-processed results in the folder 'lag_bubbles_data'. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00987">987</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01053">1053</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a8740dbd203f9e9c054ceac628fcb53c2_cgraph.svg" width="440" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -718,11 +802,11 @@ Here is the caller graph for this function:</div>
 
 <p>Read Lagrangian bubble restart data and write bubble positions and scalar fields to the Silo database. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01163">1163</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01197">1197</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a4b51c66195d7d2c5d6b8b504783621f9_cgraph.svg" width="458" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a4b51c66195d7d2c5d6b8b504783621f9_cgraph.svg" width="458" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -763,7 +847,7 @@ Here is the caller graph for this function:</div>
 
 <p>Write a single Lagrangian bubble point-variable to the Silo database slave and master files. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01495">1495</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l01496">1496</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -794,7 +878,7 @@ Here is the caller graph for this function:</div>
 <p>Write a single flow variable field to the formatted database slave and master files for a given time step. </p>
 <p>see s_open_formatted_database_file: allocated explicitly for -assume norealloc_lhs</p>
 
-<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00631">631</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00633">633</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -803,7 +887,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a342bb45ac15ca3a5da40fc6e2c8434bd_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__data__output_a342bb45ac15ca3a5da40fc6e2c8434bd_icgraph.svg" width="100%" height="370"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -824,6 +908,32 @@ Here is the caller graph for this function:</div>
 <p>Silo datatype of a real(wp) array (grid coordinates, point meshes and point variables). A &ndash;single build must not declare DB_DOUBLE for wp data: Silo then reads two floats per coordinate and the second half of every array from past its end (garbage, sometimes NaN). </p>
 
 <p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00040">40</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a03976846f652c4d561c2fc2f0101c730" name="a03976846f652c4d561c2fc2f0101c730"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03976846f652c4d561c2fc2f0101c730">&#9670;&#160;</a></span>energy_unit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, private m_data_output::energy_unit = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>File unit of eng_data.dat. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00051">51</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -848,6 +958,32 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00046">46</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a9bce0ecd0caeb09ce1d3e91915dcd848" name="a9bce0ecd0caeb09ce1d3e91915dcd848"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bce0ecd0caeb09ce1d3e91915dcd848">&#9670;&#160;</a></span>intf_unit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, private m_data_output::intf_unit = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>File unit of intf_data.dat. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__data__output_8fpp_8f90_source.html#l00050">50</a> of file <a class="el" href="m__data__output_8fpp_8f90_source.html">m_data_output.fpp.f90</a>.</p>
 
 </div>
 </div>

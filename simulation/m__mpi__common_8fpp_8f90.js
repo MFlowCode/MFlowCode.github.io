@@ -1,6 +1,5 @@
 var m__mpi__common_8fpp_8f90 =
 [
-    [ "m_mpi_common::mpi_bcast_time_step_values", "namespacem__mpi__common.html#a98b6d5f758850a2ba16fb7553c055827", null ],
     [ "m_mpi_common::s_apply_decomposition_policies", "namespacem__mpi__common.html#af0f1fec8c6c9fe2f7c4cd8d5b8594a69", null ],
     [ "m_mpi_common::s_apply_grid_from_global_dim", "namespacem__mpi__common.html#a60205c097faf19c0240af2eb40b28fee", null ],
     [ "m_mpi_common::s_check_mpi_file_open", "namespacem__mpi__common.html#a43b25b98517883b9eb717081e80a068e", null ],
@@ -24,6 +23,8 @@ var m__mpi__common_8fpp_8f90 =
     [ "m_mpi_common::s_mpi_decompose_computational_domain", "namespacem__mpi__common.html#a942321ec8bf3861601c34366d6406010", null ],
     [ "m_mpi_common::s_mpi_finalize", "namespacem__mpi__common.html#a50d271a607262a2f55d7a00f7e692e38", null ],
     [ "m_mpi_common::s_mpi_gather_data", "namespacem__mpi__common.html#a078e1d24059f8545abda443a92575948", null ],
+    [ "m_mpi_common::s_mpi_gather_time_step_values", "namespacem__mpi__common.html#a5e7118009d82d39fc7521b1f77e7c74f", null ],
+    [ "m_mpi_common::s_mpi_halo_transfer", "namespacem__mpi__common.html#a38af560331b6394aa6a7d6e39452e867", null ],
     [ "m_mpi_common::s_mpi_initialize", "namespacem__mpi__common.html#a150d5a63224d7e80c1290d699fbb5855", null ],
     [ "m_mpi_common::s_mpi_reduce_beta_variables_buffers", "namespacem__mpi__common.html#ac845a1e0f60d597886e89eee6da38bdd", null ],
     [ "m_mpi_common::s_mpi_reduce_int_sum", "namespacem__mpi__common.html#a4372ad204e9190d55c0cc6f35a4b9acd", null ],

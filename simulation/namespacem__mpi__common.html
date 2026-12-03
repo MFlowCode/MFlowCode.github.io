@@ -175,8 +175,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:ac5f668590f96ae130c6d2107ca3fb620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set up MPI I/O data views for downsampled (coarsened) parallel file output.  <br /></td></tr>
 <tr class="memitem:a078e1d24059f8545abda443a92575948" id="r_a078e1d24059f8545abda443a92575948"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a078e1d24059f8545abda443a92575948">s_mpi_gather_data</a> (my_vector, counts, gathered_vector, root)</td></tr>
 <tr class="memdesc:a078e1d24059f8545abda443a92575948"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather variable-length real vectors from all MPI ranks onto the root process.  <br /></td></tr>
-<tr class="memitem:a98b6d5f758850a2ba16fb7553c055827" id="r_a98b6d5f758850a2ba16fb7553c055827"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a98b6d5f758850a2ba16fb7553c055827">mpi_bcast_time_step_values</a> (proc_time, time_avg)</td></tr>
-<tr class="memdesc:a98b6d5f758850a2ba16fb7553c055827"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather per-rank time step wall-clock times onto rank 0 for performance reporting.  <br /></td></tr>
+<tr class="memitem:a5e7118009d82d39fc7521b1f77e7c74f" id="r_a5e7118009d82d39fc7521b1f77e7c74f"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a5e7118009d82d39fc7521b1f77e7c74f">s_mpi_gather_time_step_values</a> (proc_time, time_avg)</td></tr>
+<tr class="memdesc:a5e7118009d82d39fc7521b1f77e7c74f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather per-rank time step wall-clock times onto rank 0 for performance reporting.  <br /></td></tr>
 <tr class="memitem:a4d03f5fc95657b6bec1f89221295b0cc" id="r_a4d03f5fc95657b6bec1f89221295b0cc"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a4d03f5fc95657b6bec1f89221295b0cc">s_prohibit_abort</a> (condition, message)</td></tr>
 <tr class="memdesc:a4d03f5fc95657b6bec1f89221295b0cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print a case file error with the prohibited condition and message, then abort execution.  <br /></td></tr>
 <tr class="memitem:aafa6e190520f561711618e47db335187" id="r_aafa6e190520f561711618e47db335187"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aafa6e190520f561711618e47db335187">s_mpi_reduce_stability_criteria_extrema</a> (max_loc, min_loc, bubs_loc, max_glb, min_glb, bubs_glb)</td></tr>
@@ -206,7 +206,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a9e8820cd853294229c309298cb44ad2b" id="r_a9e8820cd853294229c309298cb44ad2b"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9e8820cd853294229c309298cb44ad2b">s_mpi_reduce_min</a> (var_loc)</td></tr>
 <tr class="memdesc:a9e8820cd853294229c309298cb44ad2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce a local real value to its global minimum across all ranks.  <br /></td></tr>
 <tr class="memitem:a2e3bdaffd98ab167782c6f43f182f89e" id="r_a2e3bdaffd98ab167782c6f43f182f89e"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a2e3bdaffd98ab167782c6f43f182f89e">s_mpi_reduce_maxloc</a> (var_loc)</td></tr>
-<tr class="memdesc:a2e3bdaffd98ab167782c6f43f182f89e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce a 2-element variable to its global maximum value with the owning processor rank (MPI_MAXLOC). Reduce a local value to its global maximum with location (rank) across all ranks.  <br /></td></tr>
+<tr class="memdesc:a2e3bdaffd98ab167782c6f43f182f89e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce a 2-element variable to its global maximum value with the owning processor rank (MPI_MAXLOC).  <br /></td></tr>
 <tr class="memitem:a49bd12f2a518477c6526b32515ae0fce" id="r_a49bd12f2a518477c6526b32515ae0fce"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a49bd12f2a518477c6526b32515ae0fce">s_mpi_bcast_icpp_patches</a></td></tr>
 <tr class="memdesc:a49bd12f2a518477c6526b32515ae0fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast the initial condition patch inputs from rank 0 (pre_process and simulation).  <br /></td></tr>
 <tr class="memitem:a04cfc0bdb377a0ce2f9fd478e4bb3807" id="r_a04cfc0bdb377a0ce2f9fd478e4bb3807"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a04cfc0bdb377a0ce2f9fd478e4bb3807">s_mpi_abort</a> (prnt, code)</td></tr>
@@ -219,6 +219,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a50d271a607262a2f55d7a00f7e692e38"><td class="mdescLeft">&#160;</td><td class="mdescRight">The subroutine finalizes the MPI execution environment.  <br /></td></tr>
 <tr class="memitem:a8c037ba2780709c25f5f904e47641479" id="r_a8c037ba2780709c25f5f904e47641479"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8c037ba2780709c25f5f904e47641479">s_mpi_sendrecv_variables_buffers</a> (q_comm, mpi_dir, pbc_loc, nvar, pb_in, mv_in, q_t_sf)</td></tr>
 <tr class="memdesc:a8c037ba2780709c25f5f904e47641479"><td class="mdescLeft">&#160;</td><td class="mdescRight">The goal of this procedure is to populate the buffers of the cell-average conservative variables by communicating with the neighboring processors.  <br /></td></tr>
+<tr class="memitem:a38af560331b6394aa6a7d6e39452e867" id="r_a38af560331b6394aa6a7d6e39452e867"><td class="memItemLeft">impure subroutine, private&#160;</td><td class="memItemRight"><a class="el" href="#a38af560331b6394aa6a7d6e39452e867">s_mpi_halo_transfer</a> (sbuf, rbuf, nt, cnt, dsts, srcs, stags, rtags)</td></tr>
+<tr class="memdesc:a38af560331b6394aa6a7d6e39452e867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post every receive, then every send, of one halo exchange (side t uses buffer elements (t-1)*cnt onward) and wait.  <br /></td></tr>
 <tr class="memitem:ac845a1e0f60d597886e89eee6da38bdd" id="r_ac845a1e0f60d597886e89eee6da38bdd"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac845a1e0f60d597886e89eee6da38bdd">s_mpi_reduce_beta_variables_buffers</a> (q_comm, kahan_comp, mpi_dir, pbc_loc, nvar)</td></tr>
 <tr class="memdesc:ac845a1e0f60d597886e89eee6da38bdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The goal of this procedure is to populate the buffers of the cell-average conservative variables by communicating with the neighboring processors.  <br /></td></tr>
 <tr class="memitem:a942321ec8bf3861601c34366d6406010" id="r_a942321ec8bf3861601c34366d6406010"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a942321ec8bf3861601c34366d6406010">s_mpi_decompose_computational_domain</a> (write_silo_ghost_offsets, adjust_local_domains, output_offsets, local_domains)</td></tr>
@@ -253,36 +255,6 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MPI communication layer: domain decomposition, halo exchange, reductions, and parallel I/O setup. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
-<a id="a98b6d5f758850a2ba16fb7553c055827" name="a98b6d5f758850a2ba16fb7553c055827"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a98b6d5f758850a2ba16fb7553c055827">&#9670;&#160;</a></span>mpi_bcast_time_step_values()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">impure subroutine m_mpi_common::mpi_bcast_time_step_values </td>
-          <td>(</td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(0:<a class="el" href="namespacem__global__parameters.html#aafb65952c33f1c363d1040bde29734ea">num_procs</a> - 1), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>proc_time</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>time_avg</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Gather per-rank time step wall-clock times onto rank 0 for performance reporting. </p>
-
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00805">805</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__mpi__common_a98b6d5f758850a2ba16fb7553c055827_icgraph.svg" width="550" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="af0f1fec8c6c9fe2f7c4cd8d5b8594a69" name="af0f1fec8c6c9fe2f7c4cd8d5b8594a69"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af0f1fec8c6c9fe2f7c4cd8d5b8594a69">&#9670;&#160;</a></span>s_apply_decomposition_policies()</h2>
 
@@ -342,7 +314,7 @@ Here is the caller graph for this function:</div>
 
 <p>Apply executable-configured output and local-domain policies after the shared Cartesian decomposition. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03691">3691</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03708">3708</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -432,7 +404,7 @@ Here is the caller graph for this function:</div>
 
 <p>Populate the local cell-boundary, cell-center, and cell-width arrays in one direction directly from the global cell-boundary array. This guarantees that every rank sees bitwise-identical values at any shared physical cell or boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03810">3810</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03827">3827</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -462,7 +434,7 @@ Here is the caller graph for this function:</div>
 
 <p>Abort naming the file if MPI_FILE_OPEN failed. File errors default to MPI_ERRORS_RETURN, so an unchecked failure carries on with an invalid handle and crashes somewhere unrelated. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01296">1296</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01292">1292</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -490,7 +462,7 @@ Here is the caller graph for this function:</div>
 
 <p>Module deallocation and/or disassociation procedures. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03888">3888</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03905">3905</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -520,7 +492,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize the module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00463">463</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -575,7 +547,7 @@ Here is the caller graph for this function:</div>
 
 <p>Set up MPI I/O data views and variable pointers for parallel file output. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00652">652</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00649">649</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -620,7 +592,7 @@ Here is the caller graph for this function:</div>
 
 <p>Set up MPI I/O data views for downsampled (coarsened) parallel file output. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00735">735</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00732">732</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -650,7 +622,7 @@ Here is the caller graph for this function:</div>
 
 <p>The subroutine terminates the MPI execution environment. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01266">1266</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01262">1262</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -680,7 +652,7 @@ Here is the caller graph for this function:</div>
 
 <p>In-place elementwise max-reduction of a real array across all ranks: each element is written (identically) by its owner(s) and sentinel-low elsewhere, so MAX recovers the global array. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01049">1049</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01046">1046</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -710,7 +682,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local integer value to its global maximum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00968">968</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00965">965</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -740,7 +712,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local integer value to its global minimum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00952">952</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00949">949</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -770,7 +742,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local integer value to its global sum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00936">936</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00933">933</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -795,7 +767,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce an integer(8) array to its element-wise global sum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00984">984</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00981">981</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -820,7 +792,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local real value to its global maximum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01032">1032</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01029">1029</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -850,7 +822,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local real value to its global minimum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01000">1000</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00997">997</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -880,7 +852,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local real vector to its elementwise global minimum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01016">1016</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01013">1013</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -905,7 +877,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local real value to its global sum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00899">899</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00896">896</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -945,7 +917,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce an array of vectors to their global sums across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00915">915</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00912">912</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -968,7 +940,7 @@ Here is the caller graph for this function:</div>
 
 <p>Halts all processes until all have reached barrier. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01313">1313</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01309">1309</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -991,7 +963,7 @@ Here is the caller graph for this function:</div>
 
 <p>Broadcast the initial condition patch inputs from rank 0 (pre_process and simulation). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01099">1099</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01095">1095</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1027,7 +999,7 @@ Here is the caller graph for this function:</div>
 <p>The purpose of this procedure is to optimally decompose the computational domain among the available processors. This is performed by attempting to award each processor, in each of the coordinate directions, approximately the same number of cells, and then recomputing the affected global parameters. </p>
 <p>Non-optimal number of processors in the x-, y- and z-directions</p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03309">3309</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03326">3326</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1050,7 +1022,7 @@ Here is the call graph for this function:</div>
 
 <p>The subroutine finalizes the MPI execution environment. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01324">1324</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01320">1320</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1094,7 +1066,105 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00772">772</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00769">769</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a5e7118009d82d39fc7521b1f77e7c74f" name="a5e7118009d82d39fc7521b1f77e7c74f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e7118009d82d39fc7521b1f77e7c74f">&#9670;&#160;</a></span>s_mpi_gather_time_step_values()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_mpi_common::s_mpi_gather_time_step_values </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(0:<a class="el" href="namespacem__global__parameters.html#aafb65952c33f1c363d1040bde29734ea">num_procs</a> - 1), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>proc_time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>time_avg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gather per-rank time step wall-clock times onto rank 0 for performance reporting. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00802">802</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__mpi__common_a5e7118009d82d39fc7521b1f77e7c74f_icgraph.svg" width="536" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a38af560331b6394aa6a7d6e39452e867" name="a38af560331b6394aa6a7d6e39452e867"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38af560331b6394aa6a7d6e39452e867">&#9670;&#160;</a></span>s_mpi_halo_transfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, private m_mpi_common::s_mpi_halo_transfer </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(0:*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>sbuf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(0:*), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>rbuf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cnt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dsts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>srcs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>stags</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rtags</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Post every receive, then every send, of one halo exchange (side t uses buffer elements (t-1)*cnt onward) and wait. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l02734">2734</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__mpi__common_a38af560331b6394aa6a7d6e39452e867_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -1112,7 +1182,7 @@ Here is the call graph for this function:</div>
 
 <p>Initialize the MPI execution environment and query the number of processors and local rank. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00613">613</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00610">610</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1160,7 +1230,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l02745">2745</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l02762">2762</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1185,7 +1255,7 @@ Here is the call graph for this function:</div>
 
 <p>Reduce a local integer value to its global sum across all MPI ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00883">883</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00880">880</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1209,9 +1279,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Reduce a 2-element variable to its global maximum value with the owning processor rank (MPI_MAXLOC). Reduce a local value to its global maximum with location (rank) across all ranks. </p>
+<p>Reduce a 2-element variable to its global maximum value with the owning processor rank (MPI_MAXLOC). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01082">1082</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01078">1078</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1232,7 +1302,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reduce a local real value to its global minimum across all ranks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01063">1063</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01060">1060</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1277,7 +1347,7 @@ Here is the caller graph for this function:</div>
 
 <p>The goal of this subroutine is to determine the global extrema of the stability criteria in the computational domain. This is performed by sifting through the local extrema of each stability criterion. Note that each of the local extrema is from a single process, within its assigned section of the computational domain. Finally, note that the global extrema values are only bookkept on the rank 0 processor. <span class="tt">max_loc</span>/<span class="tt">max_glb</span> hold the max-reduced criteria (ICFL, VCFL, CCFL, TCFL) and <span class="tt">min_loc</span>/<span class="tt">min_glb</span> hold the min-reduced criteria (Rc). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00839">839</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00836">836</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1327,7 +1397,7 @@ Here is the caller graph for this function:</div>
 
 <p>The goal of this procedure is to populate the buffers of the grid variables by communicating with the neighboring processors. Note that only the buffers of the cell-width distributions are handled in such a way. This is because the buffers of cell-boundary locations may be calculated directly from those of the cell-width distributions. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03755">3755</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l03772">3772</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1377,11 +1447,11 @@ Here is the caller graph for this function:</div>
 
 <p>The goal of this procedure is to populate the buffers of the cell-average conservative variables by communicating with the neighboring processors. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01336">1336</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l01332">1332</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__mpi__common_a8c037ba2780709c25f5f904e47641479_cgraph.svg" width="414" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__mpi__common_a8c037ba2780709c25f5f904e47641479_cgraph.svg" width="414" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1412,7 +1482,7 @@ Here is the caller graph for this function:</div>
 
 <p>Print a case file error with the prohibited condition and message, then abort execution. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00819">819</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00816">816</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1434,7 +1504,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00417">417</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1460,7 +1530,7 @@ Here is the call graph for this function:</div>
 
 <p>Primitive variable receive buffer for halo exchange Variables for EL bubbles communication. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00408">408</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1486,7 +1556,7 @@ Here is the call graph for this function:</div>
 
 <p>Primitive variable send buffer for halo exchange. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00410">410</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00406">406</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1502,7 +1572,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00409">409</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1518,7 +1588,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00410">410</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1542,7 +1612,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00461">461</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00457">457</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1558,7 +1628,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00447">447</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00443">443</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1576,7 +1646,7 @@ Here is the call graph for this function:</div>
 
 <p>Most beta fields exchanged at once; sizes the beta halo. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1594,7 +1664,7 @@ Here is the call graph for this function:</div>
 
 <p>q_beta indices to communicate, set by s_populate_beta_buffers </p>
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00416">416</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1618,7 +1688,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00462">462</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00458">458</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1642,7 +1712,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__mpi__common_8fpp_8f90_source.html#l00392">392</a> of file <a class="el" href="m__mpi__common_8fpp_8f90_source.html">m_mpi_common.fpp.f90</a>.</p>
 
 </div>
 </div>

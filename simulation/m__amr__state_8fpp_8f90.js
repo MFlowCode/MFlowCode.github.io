@@ -29,6 +29,7 @@ var m__amr__state_8fpp_8f90 =
     [ "m_amr_state::s_amr_view_pbmv", "namespacem__amr__state.html#afb96f1ac12def401e3b089ce24617880", null ],
     [ "s_bind", "m__amr__state_8fpp_8f90.html#a6f6336b89dd6942cc72f06d74a78ff54", null ],
     [ "m_amr_state::s_build_level_coords", "namespacem__amr__state.html#a7ab271d90d152833b79abba213803fb2", null ],
+    [ "m_amr_state::s_get_amr_num_cells", "namespacem__amr__state.html#ab26a0e8e43352a25e23e83844a8b2ec5", null ],
     [ "m_amr_state::amr_band_freg", "namespacem__amr__state.html#a060167dc9474dbd406cc5a32e47e8f73", null ],
     [ "m_amr_state::amr_band_migrate", "namespacem__amr__state.html#aaef9712200dec4c1c811a499d59df6f3", null ],
     [ "m_amr_state::amr_band_parent_fill", "namespacem__amr__state.html#a077b66e31dfc9d68d8d0dbeaedb3cbcf", null ],

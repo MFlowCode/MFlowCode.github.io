@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_shock_tubes.html','',''); });
   <div class="headertitle"><div class="title">Shock Tubes and the Shu-Osher Problem </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md902"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md903"></a>
 1D Riemann problems against the exact solution, and the Shu-Osher problem</h1>
 <p><b>Status:</b> validated (Sod, Lax, 123 with WENO, TENO and MUSCL; Shu-Osher compared to a converged reference); partially validated for IGR (Sod and Lax only). <b>Code:</b> <span class="tt">master</span> at 5838b641c. <b>Examples:</b> <span class="tt">examples/1D_sod_convergence</span>, <span class="tt">examples/1D_sodshocktube</span>, <span class="tt">examples/1D_laxshocktube</span>, <span class="tt">examples/1D_shuosher_*</span>. <b>Last run:</b> 2026-11-25.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md903"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md904"></a>
 Purpose</h2>
 <p>Shock tubes are the basic check of a shock-capturing scheme. Since the exact solution of the Riemann problem is known, the error of the shock, contact and rarefaction can be measured, not only seen. This page checks the single-fluid ideal-gas model (<span class="tt">model_eqns = 2</span>, one fluid) with each reconstruction and Riemann solver, using the exact solution. A converged reference serves to check the shock-entropy-wave interaction of Shu and Osher.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md904"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md905"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -184,9 +184,9 @@ Setup</h2>
 <td class="markdownTableBodyLeft">Hardware  </td><td class="markdownTableBodyLeft">GNU 13.3, CPU, one rank; the A100 rows below are NVHPC 25.11, OpenACC  </td></tr>
 </table>
 <p><span class="tt">riemann_exact.py</span> reproduces the star states of Toro's table 4.2 (Sod: p* = 0.30313, u* = 0.92745; 123: p* = 0.00189, u* = 0).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md905"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md906"></a>
 Results</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md906"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md907"></a>
 Grid convergence (WENO5-M, HLLC)</h3>
 <p>The table gives the L1 density error, with the observed order between successive grids in parentheses.</p>
 <table class="markdownTable">
@@ -204,7 +204,7 @@ Grid convergence (WENO5-M, HLLC)</h3>
 <td class="markdownTableBodyRight">2048  </td><td class="markdownTableBodyRight">2.18e-4 (0.94)  </td><td class="markdownTableBodyRight">9.23e-4 (0.98)  </td><td class="markdownTableBodyRight">6.82e-4 (0.64)  </td></tr>
 </table>
 <p>The order of the L1 error is at most one for a solution with discontinuities, where the shock and the contact are each smeared over a few cells. In the 123 problem, which converges more slowly (0.5 to 0.65), the error sits at the centre, where the two rarefactions leave a near-vacuum ( \(\rho\) = 0.022, p = 0.0019). The density there shows the usual dip of shock-capturing schemes. The velocity error of this problem is the largest of the three (L1 4.0e-3 at 2048 cells, compared to 3.0e-4 for Sod).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md907"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md908"></a>
 Reconstruction and Riemann solver (Sod)</h3>
 <p>L1 density error at 512 and 2048 cells, and the order from 1024 to 2048:</p>
 <table class="markdownTable">
@@ -234,7 +234,7 @@ Reconstruction and Riemann solver (Sod)</h3>
 <td class="markdownTableBodyLeft">IGR, order 3  </td><td class="markdownTableBodyRight">5.02e-3  </td><td class="markdownTableBodyRight">1.37e-3  </td><td class="markdownTableBodyRight">0.95  </td></tr>
 </table>
 <p>For a fixed grid, the error decreases with increasing order of the reconstruction up to fifth order. Seventh order gains little because the discontinuities set the error. For 2048 cells, the errors of HLL and Lax-Friedrichs, which do not resolve the contact, are 4 % and 19 % above that of HLLC, respectively. For Lax with IGR (order 5), the error is 6.45e-3 at 512 cells and 1.95e-3 at 2048 (2.1 times the WENO5-M error).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md908"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md909"></a>
 The examples as shipped</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -244,10 +244,10 @@ The examples as shipped</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft"><span class="tt">1D_laxshocktube</span> (WENO5-M, HLLC)  </td><td class="markdownTableBodyRight">201  </td><td class="markdownTableBodyRight">0.14  </td><td class="markdownTableBodyRight">9.08e-3  </td><td class="markdownTableBodyRight">1.26e-2  </td><td class="markdownTableBodyRight">1.34e-2  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md909"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md910"></a>
 CPU and GPU</h3>
 <p>On an A100 (NVHPC 25.11, OpenACC, <span class="tt">parallel_io = T</span>), the L1 errors of Sod, Lax and 123 at 1024 cells, of IGR Sod at 1024 and of both examples above agree with the GNU CPU values to all printed digits. The final densities differ by at most 1.4e-9 of the maximum (4e-10 for Sod and Lax, 1e-12 and below for the examples and IGR).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md910"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md911"></a>
 Shu-Osher problem</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -277,14 +277,14 @@ Shu-Osher problem</h2>
 </table>
 <p>For WENO5-Z, the grid sweep gives errors of 7.19e-1 (143 cells), 3.47e-1 (286), 9.69e-2 (572) and 5.92e-2 (1144). The error decreases quickly once the post-shock waves are resolved (about 500 cells) and at order 0.7 afterwards, where the shock and the remaining wave error compete. The WENO5-Z runs that check the reference itself, at 2288, 4004 and 8008 cells, differ from it by 3.83e-2, 1.70e-2 and 6.23e-3 (order 1.45). Thus, the error of the reference is about 2.5e-3, under 4 % of the errors at 1001 cells.</p>
 <p>At 572 and 1144 cells, WENO5-Z puts the steepest density jump (the shock, x = 7.39) in the same cell as the reference. For 1001 cells, WENO5-Z is the most accurate and TENO7 with <span class="tt">teno_CT = 1e-9</span> is the least accurate. TENO7 is also the least robust to round-off: the CPU and the A100 final densities differ by up to 0.10 (in the cells next to the shock and in the waves; 5e-4 after 200 steps). Its L1 error is 1.23e-1 on the CPU and 1.29e-1 on the A100. TENO5 behaves the same way at a smaller scale (densities differ by 1.1e-2; L1 8.871e-2 and 8.864e-2). Between the CPU and the A100, WENO5-JS and WENO5-Z agree to 5e-12 and the 16016-cell reference agrees to 3e-9.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md911"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md912"></a>
 Assessment</h2>
 <ul>
 <li>For every reconstruction and Riemann solver, the exact-solution errors of all three Riemann problems decrease at the order expected of discontinuous solutions and are the same on the CPU and the A100.</li>
 <li>The ordering of the schemes is as expected. For 2048 cells, first-order WENO1 is 13 times and MUSCL-minmod 2.7 times less accurate than WENO5. HLLC is the most accurate of the three Riemann solvers.</li>
 <li>For their default 1001 cells, the Shu-Osher examples agree with a converged reference to 6.5e-2 to 1.2e-1 (L1 over a domain of length 10).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md912"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md913"></a>
 Known limitations</h2>
 <ul>
 <li><b>IGR has no 1D path</b> (<a href="https://github.com/MFlowCode/MFC/issues/2463">#2463</a>): the validator refuses <span class="tt">igr = T</span> with <span class="tt">n = 0</span>. The IGR rows use a 2D strip of 8 cells in y (periodic) with <span class="tt">elliptic_smoothing</span> (10 iterations), without which the Sod strip gives NaN within 10 steps. For <span class="tt">alf_factor = 10</span>, its error is 6 to 7 times that of WENO5-M (the regularization widens the shock over several cells), and its order of convergence is the same. The 123 problem fails with IGR (NaN, also with <span class="tt">igr_pres_lim</span>).</li>
@@ -292,7 +292,7 @@ Known limitations</h2>
 <li>On the Shu-Osher problem, TENO5 and TENO7 are sensitive to round-off at the shock, where the CPU and A100 runs differ by 1e-2 to 1e-1 in density (see above). The cause is presumably the sharp stencil cut-off (<span class="tt">teno_CT</span>) and was not investigated further.</li>
 <li>Only ideal gas and one fluid are checked here, not multi-fluid shock tubes or stiffened gases.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md913"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md914"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/1D_sod_convergence/case.py -t pre_process simulation -n 1 -- -N 512 --problem lax</div>
 <div class="line">python3 examples/1D_sod_convergence/check_riemann.py &lt;run 128&gt; &lt;run 256&gt; ... &lt;run 2048&gt;</div>

@@ -584,7 +584,7 @@ How to Add an Equation of State</h3>
 How to Add a Test Case</h3>
 <p><b>Step 1: Choose how to define it</b></p>
 <ul>
-<li><b>A new example:</b> every <span class="tt">examples/&lt;name&gt;/case.py</span> becomes a test automatically (<span class="tt">foreach_example</span> in <span class="tt">toolchain/mfc/test/cases.py</span>) unless listed in its <span class="tt">casesToSkip</span>. Start from a working case such as <span class="tt">examples/1D_sodshocktube/case.py</span>.</li>
+<li><b>A new example:</b> every <span class="tt">examples/&lt;name&gt;/case.py</span> becomes a test automatically (<span class="tt">foreach_example</span> in <span class="tt">toolchain/mfc/test/cases.py</span>) unless listed in its <span class="tt">cases_to_skip</span>. Start from a working case such as <span class="tt">examples/1D_sodshocktube/case.py</span>.</li>
 <li><b>A variation:</b> inside an <span class="tt">alter_*</span> function called from <span class="tt">list_cases()</span> in <span class="tt">toolchain/mfc/test/cases.py</span>, layer parameters on the stack. <span class="tt">define_case_d</span> builds the case from <span class="tt">BASE_CFG</span> plus every pushed mod:</li>
 </ul>
 <div class="fragment"><div class="line">stack.push(<span class="stringliteral">&quot;my_feature&quot;</span>, {<span class="stringliteral">&quot;my_param&quot;</span>: value})</div>
@@ -684,7 +684,7 @@ Working with the Precision System</h3>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md126"></a>
 How to Extend MPI Halo Exchange</h3>
-<p>Halo exchange is <span class="tt">s_mpi_sendrecv_variables_buffers</span> in <span class="tt">src/common/m_mpi_common.fpp</span>.</p>
+<p>Halo exchange is <span class="tt">s_mpi_sendrecv_variables_buffers</span> in <span class="tt">src/common/m_mpi_common.fpp</span>. With <span class="tt">pbc_loc = -1</span> or <span class="tt">1</span> it fills one side as a global shift; with <span class="tt">pbc_loc = 0</span> it exchanges with both neighbours of a direction at once (<span class="tt">s_populate_variables_buffers</span> uses this). Side <span class="tt">t</span> packs into <span class="tt">buff_send</span>/<span class="tt">buff_recv</span> from <span class="tt">boff = (t - 1)*buffer_count</span>; the buffers are allocated twice the largest face.</p>
 <p>To add new data to the halo exchange:</p>
 <p><b>Step 1: Update buffer sizing</b> (<span class="tt">src/common/m_mpi_common.fpp</span>)</p>
 <p><span class="tt">v_size</span> determines how many variables are packed per cell and is set in two places that must agree, namely at initialization (sizes <span class="tt">halo_size</span> and the buffers) and per call in <span class="tt">s_mpi_sendrecv_variables_buffers</span>, together with <span class="tt">buffer_counts</span>. Add a branch to both:</p>
@@ -696,18 +696,15 @@ How to Extend MPI Halo Exchange</h3>
 <div class="line"><span class="keywordflow">do</span> l = 0, p</div>
 <div class="line">    <span class="keywordflow">do</span> k = 0, n</div>
 <div class="line">        <span class="keywordflow">do</span> j = 0, buff_size - 1</div>
-<div class="line">            r = nvar + v_size*(j + buff_size*(k + (n + 1)*l))</div>
+<div class="line">            r = boff + nvar + v_size*(j + buff_size*(k + (n + 1)*l))</div>
 <div class="line">            buff_send(r) = real(my_data%sf(j + pack_offset, k, l), kind=wp)</div>
 <div class="line"><span class="keywordflow">        end do</span></div>
 <div class="line"><span class="keywordflow">    end do</span></div>
 <div class="line"><span class="keywordflow">end do</span></div>
 <div class="line">$:end_gpu_parallel_loop()</div>
 </div><!-- fragment --><p><b>Step 3: GPU data coherence</b></p>
-<p>For non-RDMA MPI, add host/device transfers around the MPI call:</p>
-<div class="fragment"><div class="line">$:gpu_update(host=<span class="stringliteral">&#39;[buff_send]&#39;</span>)       <span class="comment">! GPU -&gt; CPU before send</span></div>
-<div class="line"><span class="keyword">call </span>mpi_sendrecv(buff_send, ..., buff_recv, ..., ierr)</div>
-<div class="line">$:gpu_update(device=<span class="stringliteral">&#39;[buff_recv]&#39;</span>)     ! cpu -&gt; gpu after receive</div>
-</div><!-- fragment --><p><b>Step 4: Add unpack loop</b> mirroring the pack loop with <span class="tt">unpack_offset</span>.</p>
+<p>The pack and unpack loops run inside <span class="tt">do t = 1, nt</span> (one pass per side). The existing transfer copies only the sent elements between host and device for non-RDMA MPI and posts every receive and send in <span class="tt">s_mpi_halo_transfer</span>, so new fields need no change there.</p>
+<p><b>Step 4: Add unpack loop</b> mirroring the pack loop with <span class="tt">unpack_offset</span>.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 How to Add a Post-Processing Output Variable</h3>
 <p>Post-processing derived variables live in <span class="tt">src/post_process/m_derived_variables.fpp</span>.</p>
@@ -861,7 +858,7 @@ Code Review and Merge</h2>
 <li>A maintainer will merge your PR once all reviews are approved and CI is green</li>
 </ul>
 <p>If your PR is large or architectural, consider opening an issue first to discuss the approach.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
