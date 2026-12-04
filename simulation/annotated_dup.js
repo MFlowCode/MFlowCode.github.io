@@ -7,7 +7,8 @@ var annotated_dup =
       [ "t_amr_restart_catalog", "structm__amr__restart__io_1_1t__amr__restart__catalog.html", "structm__amr__restart__io_1_1t__amr__restart__catalog" ]
     ] ],
     [ "m_amr_state", "namespacem__amr__state.html", [
-      [ "t_level", "structm__amr__state_1_1t__level.html", "structm__amr__state_1_1t__level" ]
+      [ "t_level", "structm__amr__state_1_1t__level.html", "structm__amr__state_1_1t__level" ],
+      [ "t_amr_retired", "structm__amr__state_1_1t__amr__retired.html", "structm__amr__state_1_1t__amr__retired" ]
     ] ],
     [ "m_amr_wave", "namespacem__amr__wave.html", [
       [ "t_amr_wave_side", "structm__amr__wave_1_1t__amr__wave__side.html", "structm__amr__wave_1_1t__amr__wave__side" ],
