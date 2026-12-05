@@ -455,7 +455,7 @@ Example: Non-Dimensionalizing a Bubble Case</h4>
 <p class="formulaDsp">
 \[p_I = \frac{z_2\,p_1 + z_1\,p_2}{z_1 + z_2}, \qquad z_i = \rho_i\,c_i\]
 </p>
-<p>Infinite pressure relaxation is applied at each Runge-Kutta stage to drive toward pressure equilibrium.</p>
+<p>Infinite pressure relaxation is applied at each Runge-Kutta stage to drive toward pressure equilibrium. It solves \(\sum_k \alpha_k \rho_k / \rho_k^s(p) = 1\) by Newton's method, where \(\rho_k^s(p)\) is phase \(k\)'s density on its isentrope at \(p\). For a state-dependent equation of state (<span class="tt">mie_gruneisen</span>, <span class="tt">jwl</span>, <span class="tt">vinet</span>), \(\rho_k^s\) is itself found by an inner Newton iteration on the isentrope (closed form for a reference curve that is an isentrope with constant \(\Gamma_G\), RK4-integrated otherwise). The inner iteration stops when a step changes the density by at most \(10^4\) machine epsilon of itself, limits each step to a factor 1.5 in density, and is capped at 16 iterations. A cell in which either iteration stops on its cap keeps the last iterate and is counted, and the run ends with one line giving the count and the worst residual. A non-positive or non-finite phasic density stops the run.</p>
 <p><b>Mixture speed of sound:</b></p>
 <p class="formulaDsp">
 \[c^2 = \sum_k Y_k\,c_k^2\]
@@ -1226,7 +1226,7 @@ Strang Splitting (<a class="el" href="citelist.html#CITEREF_strang68">[96]</a>) 
 \[\alpha_k \leftarrow \frac{\alpha_k}{\sum_j \alpha_j}\]
 </p>
 <p><b>Advective flux limiting</b> is based on the local volume fraction gradient \(\chi\) and is used to prevent spurious oscillations near material interfaces.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

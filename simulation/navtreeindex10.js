@@ -1,5 +1,8 @@
 var NAVTREEINDEX10 =
 {
+"namespacem__icpp__patches.html#a835e4414da7d62ba6a701e3cfe955032":[1,0,59,30],
+"namespacem__icpp__patches.html#a900feb707a29b127d23e1d74f18b2d91":[1,0,59,34],
+"namespacem__icpp__patches.html#a9912585d5233ceb0bd47a02a255a30a1":[1,0,59,25],
 "namespacem__icpp__patches.html#a9bcac69ee447e98772d2a48ae9559ad8":[1,0,59,10],
 "namespacem__icpp__patches.html#aa300c41f4b1ebad05e3af241c213e844":[1,0,59,18],
 "namespacem__icpp__patches.html#ab239962eb88b411635c32c5be706c634":[1,0,59,28],
@@ -246,8 +249,5 @@ var NAVTREEINDEX10 =
 "namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7":[1,0,67,0],
 "namespacem__patch__geometries.html":[1,0,68],
 "namespacem__patch__geometries.html#a057b01b6ea14457a8c272602d0cda0ba":[1,0,68,5],
-"namespacem__patch__geometries.html#a0b3cd1025748202bf7f032b2d36b5307":[1,0,68,4],
-"namespacem__patch__geometries.html#a488e8317d848547d5652b53bafabd1fa":[1,0,68,1],
-"namespacem__patch__geometries.html#a4f236151439e8fe80d81a54b3300dd12":[1,0,68,2],
-"namespacem__patch__geometries.html#ab0f3cc8c28684e5296363abedd9639a2":[1,0,68,6]
+"namespacem__patch__geometries.html#a0b3cd1025748202bf7f032b2d36b5307":[1,0,68,4]
 };

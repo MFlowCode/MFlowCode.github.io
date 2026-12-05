@@ -203,8 +203,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a54f9a6cbd744b112c24b6a9a03a4fb21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temperature of phase i at (rho, p): the stiffened-gas relation, or T_ref(rho) + (e - e_ref)/c_v.  <br /></td></tr>
 <tr class="memitem:a6b500f8e9ecd66d959832fa94d61b528" id="r_a6b500f8e9ecd66d959832fa94d61b528"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a6b500f8e9ecd66d959832fa94d61b528">s_phase_density</a> (pres, t, i, rho)</td></tr>
 <tr class="memdesc:a6b500f8e9ecd66d959832fa94d61b528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Density of phase i at (p, T), the inverse of s_phase_temperature (constant-coefficient EOS only).  <br /></td></tr>
-<tr class="memitem:a15f503de267bd44e1f964bd6f259f8d3" id="r_a15f503de267bd44e1f964bd6f259f8d3"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a15f503de267bd44e1f964bd6f259f8d3">s_phase_density_on_isentrope</a> (i, rho_from, p_from, p_to, rho_to, c2_to)</td></tr>
-<tr class="memdesc:a15f503de267bd44e1f964bd6f259f8d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Density of phase i on the isentrope through (rho_from, p_from) at p_to, and c^2 there: Newton on the pressure integrator, whose slope is c^2. The relaxation's own Newton wraps this, so a few steps suffice.  <br /></td></tr>
+<tr class="memitem:ab4b4ad16d53d20981368921bee47ceac" id="r_ab4b4ad16d53d20981368921bee47ceac"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab4b4ad16d53d20981368921bee47ceac">s_phase_density_on_isentrope</a> (i, rho_from, p_from, p_to, rho_to, c2_to, resid_to)</td></tr>
+<tr class="memdesc:ab4b4ad16d53d20981368921bee47ceac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Density of phase i on the isentrope through (rho_from, p_from) at p_to, and c^2 there: Newton on the pressure integrator, whose slope is c^2. It stops once a step moves the density by at most eos_isentrope_rtol of itself, and resid_to returns that last relative step. A step is held to a factor 1.5 in density, which keeps the iterate positive and off a Hugoniot pole. On the cap (eos_isentrope_max_iter) the last iterate is returned, with resid_to above the tolerance, for the caller to report; a non-finite step is not clamped, so it surfaces as a NaN density and resid_to.  <br /></td></tr>
 <tr class="memitem:aac17fcc6570dc921e08bcd5f9b75b7c7" id="r_aac17fcc6570dc921e08bcd5f9b75b7c7"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aac17fcc6570dc921e08bcd5f9b75b7c7">s_phase_internal_energy</a> (pres, alpha, alpha_rho, i, e_phase)</td></tr>
 <tr class="memdesc:aac17fcc6570dc921e08bcd5f9b75b7c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal energy per unit volume of phase i at pressure pres: alpha (Gamma p + Pi) + alpha_rho qv, with the coefficients at the phase's own density.  <br /></td></tr>
 <tr class="memitem:a2d96823e278e783419d013e9f0ec5d87" id="r_a2d96823e278e783419d013e9f0ec5d87"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a2d96823e278e783419d013e9f0ec5d87">s_phase_bulk_modulus</a> (pres, alpha, alpha_rho, i, blkmod)</td></tr>
@@ -256,7 +256,7 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Isentropic bulk modulus. Takes coefficients rather than a fluid index, so a mixture - whose effective gamma and pi_inf come from s_compute_mixture_coefficients - is the same call as a single fluid. Elastic callers add their own shear term. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01940">1940</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01950">1950</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -553,7 +553,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pressure of a stiffened gas from its internal energy density - the inverse of s_compute_energy. Callers subtract the kinetic, magnetic and elastic energy first; none of those are equation-of-state terms. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01892">1892</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01902">1902</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -588,7 +588,7 @@ Here is the caller graph for this function:</div>
 
 <p>Relativistic specific enthalpy, h = 1 + (Gamma + 1)p/rho. Ideal gas only: the stiffness does not appear, so a fluid with a nonzero pi_inf is not represented here (the validator refuses that combination). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01988">1988</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01998">1998</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -683,7 +683,7 @@ Here is the caller graph for this function:</div>
 
 <p>Mixture coefficients of one state. Under bubbles_euler with num_fluids == 1 the sole advection slot aliases the void fraction (eqn_idxalf == eqn_idxadvend), so alpha is not a composition there and the coefficients are the liquid's. Clipping stays with callers; it differs between solvers and cannot coincide with that case, as mpp_lim requires num_fluids &gt; 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02037">2037</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02047">2047</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -748,7 +748,7 @@ Here is the caller graph for this function:</div>
 
 <p>Time derivative of the mixture coefficients, mirroring s_compute_mixture_coefficients. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02126">2126</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02136">2136</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -803,7 +803,7 @@ Here is the call graph for this function:</div>
 
 <p>Speed of sound of a thermodynamic state. Enthalpy is not an argument: for a real state H, |u|^2 and qv all cancel out of c^2 = ((Gamma + 1)p + Pi)/(Gamma rho). Averaged states, whose enthalpy is a free input, use the _avg variant. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02210">2210</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02220">2220</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -883,7 +883,7 @@ Here is the caller graph for this function:</div>
 
 <p>Speed of sound of an interface-averaged state. An average of two states is not a state - its enthalpy is not the one its pressure and density imply - so the caller supplies H, |u|^2 and qv. Only the enthalpy-reading branches differ from s_compute_speed_of_sound; keep the condition below in step with the branch list there. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02341">2341</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l02351">2351</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1095,7 +1095,7 @@ Here is the caller graph for this function:</div>
 
 <p>Bulk modulus rho c^2 of phase i at pressure pres: f_bulk_modulus for a constant-coefficient fluid, bit for bit, minus the reference-curve terms rho (dPi/drho + p dGamma/drho)/Gamma otherwise. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01841">1841</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01851">1851</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1262,8 +1262,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a15f503de267bd44e1f964bd6f259f8d3" name="a15f503de267bd44e1f964bd6f259f8d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15f503de267bd44e1f964bd6f259f8d3">&#9670;&#160;</a></span>s_phase_density_on_isentrope()</h2>
+<a id="ab4b4ad16d53d20981368921bee47ceac" name="ab4b4ad16d53d20981368921bee47ceac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4b4ad16d53d20981368921bee47ceac">&#9670;&#160;</a></span>s_phase_density_on_isentrope()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1296,18 +1296,23 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>c2_to</em></span>&#160;)</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>c2_to</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(out)</td>          <td class="paramname"><span class="paramname"><em>resid_to</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Density of phase i on the isentrope through (rho_from, p_from) at p_to, and c^2 there: Newton on the pressure integrator, whose slope is c^2. The relaxation's own Newton wraps this, so a few steps suffice. </p>
+<p>Density of phase i on the isentrope through (rho_from, p_from) at p_to, and c^2 there: Newton on the pressure integrator, whose slope is c^2. It stops once a step moves the density by at most eos_isentrope_rtol of itself, and resid_to returns that last relative step. A step is held to a factor 1.5 in density, which keeps the iterate positive and off a Hugoniot pole. On the cap (eos_isentrope_max_iter) the last iterate is returned, with resid_to above the tolerance, for the caller to report; a non-finite step is not clamped, so it surfaces as a NaN density and resid_to. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01741">1741</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01744">1744</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__eos_a15f503de267bd44e1f964bd6f259f8d3_cgraph.svg" width="100%" height="523"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__eos_ab4b4ad16d53d20981368921bee47ceac_cgraph.svg" width="100%" height="523"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1348,7 +1353,7 @@ Here is the call graph for this function:</div>
 
 <p>Internal energy per unit volume of phase i at pressure pres: alpha (Gamma p + Pi) + alpha_rho qv, with the coefficients at the phase's own density. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01790">1790</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__eos_8fpp_8f90_source.html#l01800">1800</a> of file <a class="el" href="m__eos_8fpp_8f90_source.html">m_eos.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

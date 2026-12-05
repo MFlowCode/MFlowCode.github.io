@@ -248,7 +248,7 @@ Feature Compatibility</h3>
 </table>
 <ul>
 <li><span class="tt">run_time_info</span> generates a text file that includes run-time information including the CFL number(s) at each time-step.</li>
-<li><span class="tt">rdma_mpi</span> optimizes data transfers between GPUs using Remote Direct Memory Access (RDMA). The underlying MPI implementation and communication infrastructure must support this feature, detecting GPU pointers and performing RDMA accordingly. It defaults to <span class="tt">F</span>, except for GPU runs with the Frontier templates (<span class="tt">./mfc.sh run -c frontier</span> or <span class="tt">-c frontier_amd</span>), which default to <span class="tt">T</span>; setting <span class="tt">rdma_mpi</span> in the case overrides either (see <a class="el" href="running.html" title="Running">Running</a>).</li>
+<li><span class="tt">rdma_mpi</span> optimizes data transfers between GPUs using Remote Direct Memory Access (RDMA). The underlying MPI implementation and communication infrastructure must support this feature, detecting GPU pointers and performing RDMA accordingly. It defaults to <span class="tt">F</span>, except for GPU runs with the Frontier templates (<span class="tt">./mfc.sh run -c frontier</span> or <span class="tt">-c frontier_cce</span>), which default to <span class="tt">T</span>; setting <span class="tt">rdma_mpi</span> in the case overrides either (see <a class="el" href="running.html" title="Running">Running</a>).</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="sec-computational-domain"></a>
 2. Computational Domain</h3>
@@ -1052,9 +1052,9 @@ Adaptive Time-Stepping</h4>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyRight"><span class="tt">schlieren_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Add the numerical schlieren to the database  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight"><span class="tt">qm_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Add the Q-criterion to the database  </td></tr>
+<td class="markdownTableBodyRight"><span class="tt">qm_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Add the Q-criterion to the database (3D Cartesian only)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyRight"><span class="tt">liutex_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Add the Liutex to the database  </td></tr>
+<td class="markdownTableBodyRight"><span class="tt">liutex_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Add the Liutex to the database (3D Cartesian only)  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyRight"><span class="tt">cf_wrt</span>  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyLeft">Write color function field  </td></tr>
 <tr class="markdownTableRowEven">
@@ -1792,11 +1792,13 @@ Mean gas temperature source (thermostat)</h4>
 <li><span class="tt">bc_z%beg = bc_z%end = -1</span> enables periodic boundary conditions in the azimuthal direction</li>
 <li><span class="tt">z_domain%beg = 0</span> sets the azimuthal starting point to 0</li>
 <li><span class="tt">z_domain%end = 2*math.pi</span> to set the azimuthal ending point to \(2\pi\) (note, requires <span class="tt">import math</span> in the case file)</li>
+<li><span class="tt">y_domain%beg = 0</span> starts the radial direction at the axis (annular 3D domains are not supported)</li>
 </ul>
 <p>When <span class="tt">cyl_coord = 'T'</span> is set in 2D, the following constraints must be met:</p>
 <ul>
 <li><span class="tt">bc_y%beg = -2</span> to enable reflective boundary conditions</li>
 </ul>
+<p>With <span class="tt">cyl_coord = 'T'</span> in either dimension, these are rejected because their geometric terms are not implemented: <span class="tt">mhd</span>, <span class="tt">synthetic_turbulence</span>, <span class="tt">ib_force_wrt</span>, moving immersed boundaries, two-way coupled <span class="tt">bubbles_lagrange</span>, <span class="tt">qm_wrt</span>, <span class="tt">liutex_wrt</span> and <span class="tt">sim_data</span>. In 3D, <span class="tt">ib</span> and <span class="tt">bubbles_lagrange</span> are also rejected.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 17. Chemistry</h3>
 <table class="markdownTable">
@@ -2199,7 +2201,7 @@ Primitive Variables Ordering</h3>
 <td class="markdownTableBodyNone">hypoelastic variables  </td><td class="markdownTableBodyNone">N/A  </td></tr>
 </table>
 <p>The above variables correspond to optional physics.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

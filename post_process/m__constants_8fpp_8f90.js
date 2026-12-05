@@ -54,6 +54,8 @@ var m__constants_8fpp_8f90 =
     [ "m_constants::dflt_vcfl_dt", "namespacem__constants.html#ae54580d6fa55ec139c1d82f85340dcc4", null ],
     [ "m_constants::down_sample_factor", "namespacem__constants.html#a45cca16d29bba982ddedc84cbe3ce510", null ],
     [ "m_constants::eos_ideal_gas", "namespacem__constants.html#a8a91f8091f40b64128be166719c86f31", null ],
+    [ "m_constants::eos_isentrope_max_iter", "namespacem__constants.html#ab55185fdcc32956d85e1c768e2fe6ef8", null ],
+    [ "m_constants::eos_isentrope_rtol", "namespacem__constants.html#ae813049947ab0ad82a8bb2a2f5616732", null ],
     [ "m_constants::eos_jwl", "namespacem__constants.html#af2506760b7a459ac115e81de7571a762", null ],
     [ "m_constants::eos_mie_gruneisen", "namespacem__constants.html#a4bb831a328b355d184ecba8c319b1145", null ],
     [ "m_constants::eos_rk4_steps", "namespacem__constants.html#a4c7d68035e52fb7d5f838c652e5de46b", null ],

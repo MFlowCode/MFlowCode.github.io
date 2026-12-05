@@ -251,7 +251,7 @@ Environment Setup</h3>
 </div><!-- fragment --><p><b>AMD systems:</b> </p><div class="fragment"><div class="line">module load rocm amdflang</div>
 <div class="line"># Or use MFC&#39;s module loader (Frontier, amdflang; `-c fcce` for Cray CCE):</div>
 <div class="line">source ./mfc.sh load -c f -m g</div>
-</div><!-- fragment --><p>On Frontier, <span class="tt">./mfc.sh run -c frontier</span> and <span class="tt">-c frontier_amd</span> GPU runs use GPU-aware MPI (<span class="tt">rdma_mpi = T</span>) unless the case sets <span class="tt">rdma_mpi</span>. Other systems default to <span class="tt">rdma_mpi = F</span>, which stages halos through host memory.</p>
+</div><!-- fragment --><p>On Frontier, <span class="tt">./mfc.sh run -c frontier</span> (AMD flang) and <span class="tt">-c frontier_cce</span> (Cray CCE) GPU runs use GPU-aware MPI (<span class="tt">rdma_mpi = T</span>) unless the case sets <span class="tt">rdma_mpi</span>. Other systems default to <span class="tt">rdma_mpi = F</span>, which stages halos through host memory.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md741"></a>
 Verifying GPU Detection</h3>
 <p>Check that GPUs are visible before running:</p>
@@ -337,7 +337,7 @@ Examples</h3>
 Computer Templates</h3>
 <p>MFC includes pre-configured templates in <span class="tt">toolchain/templates/</span> for many clusters. Use <span class="tt">-c &lt;name&gt;</span> to select one:</p>
 <div class="fragment"><div class="line">./mfc.sh run case.py -e batch -c phoenix   # Georgia Tech Phoenix</div>
-<div class="line">./mfc.sh run case.py -e batch -c frontier  # OLCF Frontier</div>
+<div class="line">./mfc.sh run case.py -e batch -c frontier  # OLCF Frontier (AMD flang; Cray CCE is frontier_cce)</div>
 <div class="line">./mfc.sh run case.py -e batch -c delta     # NCSA Delta</div>
 </div><!-- fragment --><p>If no template exists for your cluster, use <span class="tt">-c default</span> and customize as needed, or contribute a new template.</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md751"></a>
@@ -451,7 +451,7 @@ Example Runs</h2>
 </ul>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_shockbubble/case.py -e batch \</div>
 <div class="line">               -N 2 -n 4 -t simulation -a &lt;redacted&gt; -c frontier</div>
-</div><!-- fragment --><div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-01</div> </div></div><!-- contents -->
+</div><!-- fragment --><div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -436,8 +436,9 @@ Boundary Condition Compatibility</h3>
 <li><code class="f90l">bc_y%</code><code class="f90r">beg</code> must be -14 (BC_AXIS) for 3D cylindrical coordinates (<span class="tt">p</span> &gt; 0)</li>
 <li><code class="f90l">bc_y%</code><code class="f90r">end</code> must be between -1 and -17</li>
 <li><code class="f90l">bc_y%</code><code class="f90r">end</code> must not be -14 (BC_AXIS)</li>
-<li><code class="f90l">bc_z%</code><code class="f90r">beg</code> must be -1 (periodic) or -2 (reflective) for 3D cylindrical coordinates</li>
-<li><code class="f90l">bc_z%</code><code class="f90r">end</code> must be -1 (periodic) or -2 (reflective) for 3D cylindrical coordinates</li>
+<li><code class="f90l">bc_z%</code><code class="f90r">beg</code> and <code class="f90l">bc_z%</code><code class="f90r">end</code> must be -1 (periodic) for 3D cylindrical coordinates</li>
+<li><span class="tt">z_domain</span> must be [0, 2*pi] for 3D cylindrical coordinates</li>
+<li><code class="f90l">y_domain%</code><code class="f90r">beg</code> must be 0 (the axis) for 3D cylindrical coordinates; annular domains are not supported</li>
 </ul>
 <hr  />
 <h2 class="doxsection"><a class="anchor" id="autotoc_md683"></a>
@@ -487,6 +488,8 @@ Euler-Lagrange Bubble Model</h3>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
+<li><span class="tt">bubbles_lagrange</span> does not support 3D cylindrical coordinates</li>
+<li><span class="tt">bubbles_lagrange</span> with two-way coupling does not support cylindrical coordinates</li>
 <li><span class="tt">bubbles_lagrange</span> accepts 2D and 3D simulations only</li>
 <li><span class="tt">file_per_process</span> must be false for <span class="tt">bubbles_lagrange</span></li>
 <li>The 6-equation flow model does not support <span class="tt">bubbles_lagrange</span></li>
@@ -518,6 +521,7 @@ Magnetohydrodynamics (MHD)</h3>
 <li><span class="tt">relativity</span> requires <span class="tt">mhd</span> to be enabled</li>
 <li><span class="tt">relativity</span> assumes an ideal gas; <code class="f90l">fluid_pp(1)%</code><code class="f90r">pi_inf</code> must be 0</li>
 <li><span class="tt">Bx0</span> must not be set if MHD is not enabled</li>
+<li>MHD does not support cylindrical coordinates: the B-field geometric terms and axis treatment are missing (#2590)</li>
 <li><span class="tt">Bx0</span> must be set in 1D MHD simulations</li>
 <li><span class="tt">Bx0</span> must not be set in 2D/3D MHD simulations</li>
 </ul>
@@ -672,6 +676,7 @@ Synthetic Turbulence Forcing</h3>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
+<li><span class="tt">synthetic_turbulence</span> requires Cartesian coordinates (#2600)</li>
 <li><span class="tt">num_turbulent_sources</span> must be &gt; 0 when <span class="tt">synthetic_turbulence</span> is enabled</li>
 <li><span class="tt">num_turbulent_sources</span> must be &lt;= <span class="tt">num_turb_sources_max</span> (<span class="tt">num_turb_sources_max</span> in m_constants.fpp)</li>
 <li><span class="tt">turb_pos(i,d)</span> must be specified for all <span class="tt">num_dims</span> when <span class="tt">synthetic_turbulence</span> is enabled</li>
@@ -1006,7 +1011,7 @@ Euler-Lagrange Particle Model</h3>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> must be positive if given</li>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> needs <code class="f90l">fluid_pp(fluid)%</code><code class="f90r">cv</code> &gt; 0: Sutherland's law uses the temperature <span class="tt">p</span>/(rho cv (gamma - 1)) in K</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-05</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

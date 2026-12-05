@@ -187,8 +187,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a977f09bf86f219050a313e91f50631a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrapolate QBMM bubble pressure and mass-vapor variables into ghost cells by copying boundary values.  <br /></td></tr>
 <tr class="memitem:a55342895e5e8de409f6c701463f97b01" id="r_a55342895e5e8de409f6c701463f97b01"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a55342895e5e8de409f6c701463f97b01">s_color_function_periodic</a> (c_divs, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
 <tr class="memdesc:a55342895e5e8de409f6c701463f97b01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply periodic boundary conditions to the color function and its divergence fields.  <br /></td></tr>
-<tr class="memitem:a99d77a99c6bbc0951fb6f1c9226f0bb6" id="r_a99d77a99c6bbc0951fb6f1c9226f0bb6"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a99d77a99c6bbc0951fb6f1c9226f0bb6">s_color_function_reflective</a> (c_divs, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
-<tr class="memdesc:a99d77a99c6bbc0951fb6f1c9226f0bb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply reflective boundary conditions to the color function and its divergence fields.  <br /></td></tr>
+<tr class="memitem:a059280fe5f9df8c8f57527e0f7fc4d53" id="r_a059280fe5f9df8c8f57527e0f7fc4d53"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a059280fe5f9df8c8f57527e0f7fc4d53">s_mirror_into_ghost_cells</a> (sf, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, sgn, off)</td></tr>
+<tr class="memdesc:a059280fe5f9df8c8f57527e0f7fc4d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirror a field into the ghost cells, times sgn: about the domain face (off = 1, a symmetry plane or ghost-cell wall) or about the boundary cell's center (off = 0, where a characteristic wall sits).  <br /></td></tr>
+<tr class="memitem:a3eb5bea44bc5de8eb054d36617580fa8" id="r_a3eb5bea44bc5de8eb054d36617580fa8"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3eb5bea44bc5de8eb054d36617580fa8">s_color_function_reflective</a> (c_divs, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, off)</td></tr>
+<tr class="memdesc:a3eb5bea44bc5de8eb054d36617580fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflect the color function's gradient and its magnitude into the ghost cells (a 90 degree contact angle): the wall-normal component changes sign. off as in s_mirror_into_ghost_cells.  <br /></td></tr>
 <tr class="memitem:ae18204f041ac1ddafadba998425ffd9b" id="r_ae18204f041ac1ddafadba998425ffd9b"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae18204f041ac1ddafadba998425ffd9b">s_color_function_ghost_cell_extrapolation</a> (c_divs, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
 <tr class="memdesc:ae18204f041ac1ddafadba998425ffd9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrapolate the color function and its divergence into ghost cells by copying boundary values.  <br /></td></tr>
 <tr class="memitem:a1df8340a86cd79d488d6675186d59321" id="r_a1df8340a86cd79d488d6675186d59321"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a1df8340a86cd79d488d6675186d59321">s_scalar_periodic</a> (scalar_sf, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
@@ -360,7 +362,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02353">2353</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02362">2362</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -408,7 +410,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02244">2244</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02253">2253</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -456,7 +458,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02443">2443</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02452">2452</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -496,7 +498,7 @@ Here is the caller graph for this function:</div>
 
 <p>Extrapolate the color function and its divergence into ghost cells by copying boundary values. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01921">1921</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01930">1930</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -540,8 +542,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a99d77a99c6bbc0951fb6f1c9226f0bb6" name="a99d77a99c6bbc0951fb6f1c9226f0bb6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99d77a99c6bbc0951fb6f1c9226f0bb6">&#9670;&#160;</a></span>s_color_function_reflective()</h2>
+<a id="a3eb5bea44bc5de8eb054d36617580fa8" name="a3eb5bea44bc5de8eb054d36617580fa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eb5bea44bc5de8eb054d36617580fa8">&#9670;&#160;</a></span>s_color_function_reflective()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -569,14 +571,24 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>off</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Apply reflective boundary conditions to the color function and its divergence fields. </p>
+<p>Reflect the color function's gradient and its magnitude into the ghost cells (a 90 degree contact angle): the wall-normal component changes sign. off as in s_mirror_into_ghost_cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01807">1807</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01877">1877</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a3eb5bea44bc5de8eb054d36617580fa8_cgraph.svg" width="458" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -702,6 +714,61 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_ad26198443f21dd0000bd07e68168e697_icgraph.svg" width="438" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a059280fe5f9df8c8f57527e0f7fc4d53" name="a059280fe5f9df8c8f57527e0f7fc4d53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059280fe5f9df8c8f57527e0f7fc4d53">&#9670;&#160;</a></span>s_mirror_into_ghost_cells()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_boundary_primitives::s_mirror_into_ghost_cells </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>sf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_dir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_loc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>sgn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>off</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mirror a field into the ghost cells, times sgn: about the domain face (off = 1, a symmetry plane or ghost-cell wall) or about the boundary cell's center (off = 0, where a characteristic wall sits). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01808">1808</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a059280fe5f9df8c8f57527e0f7fc4d53_icgraph.svg" width="458" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -915,7 +982,7 @@ Here is the caller graph for this function:</div>
 
 <p>Extrapolate a scalar field into ghost cells by copying boundary values. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02167">2167</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02176">2176</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -955,7 +1022,7 @@ Here is the caller graph for this function:</div>
 
 <p>Apply periodic boundary conditions to a scalar field by copying values from the opposite domain boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02011">2011</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02020">2020</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -995,7 +1062,7 @@ Here is the caller graph for this function:</div>
 
 <p>Apply reflective boundary conditions to a scalar field by mirroring values across the boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02089">2089</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02098">2098</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>

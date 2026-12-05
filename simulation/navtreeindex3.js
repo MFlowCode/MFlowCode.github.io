@@ -245,9 +245,9 @@ var NAVTREEINDEX3 =
 "namespacem__boundary__io.html#ad75052b660e20d0be5fe68c2b0b24f65":[1,0,23,7],
 "namespacem__boundary__io.html#af644af216a63e421578f6337a45fe5b1":[1,0,23,9],
 "namespacem__boundary__primitives.html":[1,0,24],
-"namespacem__boundary__primitives.html#a05ca273856b144071a18d55dc2e31ed1":[1,0,24,17],
-"namespacem__boundary__primitives.html#a0eb42fcb3d8506588ac125a2cb2becca":[1,0,24,20],
-"namespacem__boundary__primitives.html#a1df8340a86cd79d488d6675186d59321":[1,0,24,15],
-"namespacem__boundary__primitives.html#a236eb952c19c103a13abd6fa558d35af":[1,0,24,4],
-"namespacem__boundary__primitives.html#a2f2f9bfcf2aa3cdcebe112fa902c9ac1":[1,0,24,21]
+"namespacem__boundary__primitives.html#a059280fe5f9df8c8f57527e0f7fc4d53":[1,0,24,11],
+"namespacem__boundary__primitives.html#a05ca273856b144071a18d55dc2e31ed1":[1,0,24,18],
+"namespacem__boundary__primitives.html#a0eb42fcb3d8506588ac125a2cb2becca":[1,0,24,21],
+"namespacem__boundary__primitives.html#a1df8340a86cd79d488d6675186d59321":[1,0,24,16],
+"namespacem__boundary__primitives.html#a236eb952c19c103a13abd6fa558d35af":[1,0,24,4]
 };

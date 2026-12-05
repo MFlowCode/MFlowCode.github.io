@@ -1,5 +1,10 @@
 var NAVTREEINDEX18 =
 {
+"structm__nvtx_1_1nvtxeventattributes.html#a420eb146e93e94d3ea83b4e76df49bbd":[1,0,65,0,4],
+"structm__nvtx_1_1nvtxeventattributes.html#a420eb146e93e94d3ea83b4e76df49bbd":[2,0,9,0,4],
+"structm__nvtx_1_1nvtxeventattributes.html#a6c0adfd6fef5a8a05ec816b92fe759a6":[1,0,65,0,7],
+"structm__nvtx_1_1nvtxeventattributes.html#a6c0adfd6fef5a8a05ec816b92fe759a6":[2,0,9,0,7],
+"structm__nvtx_1_1nvtxeventattributes.html#a6c3d2c3996f7c755fe5fc92ab083744d":[1,0,65,0,2],
 "structm__nvtx_1_1nvtxeventattributes.html#a6c3d2c3996f7c755fe5fc92ab083744d":[2,0,9,0,2],
 "structm__nvtx_1_1nvtxeventattributes.html#a7c3eba9cbe321391a4edbefb4929710a":[1,0,65,0,6],
 "structm__nvtx_1_1nvtxeventattributes.html#a7c3eba9cbe321391a4edbefb4929710a":[2,0,9,0,6],
