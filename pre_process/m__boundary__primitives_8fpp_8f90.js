@@ -6,6 +6,7 @@ var m__boundary__primitives_8fpp_8f90 =
     [ "m_boundary_primitives::s_beta_extrapolation", "namespacem__boundary__primitives.html#ab4cccbeaf9ef7a2173ad5ce7d98ff5f7", null ],
     [ "m_boundary_primitives::s_beta_periodic", "namespacem__boundary__primitives.html#a236eb952c19c103a13abd6fa558d35af", null ],
     [ "m_boundary_primitives::s_beta_reflective", "namespacem__boundary__primitives.html#aa9ec6aa478cf93ee3837f332341c10a0", null ],
+    [ "m_boundary_primitives::s_color_function_axis", "namespacem__boundary__primitives.html#abb5e5a7d3e4d87d7043825ddeb240f09", null ],
     [ "m_boundary_primitives::s_color_function_ghost_cell_extrapolation", "namespacem__boundary__primitives.html#ae18204f041ac1ddafadba998425ffd9b", null ],
     [ "m_boundary_primitives::s_color_function_periodic", "namespacem__boundary__primitives.html#a55342895e5e8de409f6c701463f97b01", null ],
     [ "m_boundary_primitives::s_color_function_reflective", "namespacem__boundary__primitives.html#a3eb5bea44bc5de8eb054d36617580fa8", null ],
@@ -20,7 +21,9 @@ var m__boundary__primitives_8fpp_8f90 =
     [ "m_boundary_primitives::s_scalar_reflective", "namespacem__boundary__primitives.html#aca7c5cc16621aae3f6902d23952c0c2f", null ],
     [ "m_boundary_primitives::s_slip_wall", "namespacem__boundary__primitives.html#a05ca273856b144071a18d55dc2e31ed1", null ],
     [ "m_boundary_primitives::s_symmetry", "namespacem__boundary__primitives.html#af5f3a62e2d024e5e307ba669dcbfeb49", null ],
+    [ "m_boundary_primitives::s_wall_swirl_pressure", "namespacem__boundary__primitives.html#a2ad239734d229207409fc5605779a3f0", null ],
     [ "m_boundary_primitives::bc_buffers", "namespacem__boundary__primitives.html#a5a16ad022cc238854bb910adc2a65351", null ],
     [ "m_boundary_primitives::bc_vel_ramp", "namespacem__boundary__primitives.html#a0eb42fcb3d8506588ac125a2cb2becca", null ],
+    [ "m_boundary_primitives::bc_wall_swirl_p", "namespacem__boundary__primitives.html#af5ff1932b1331f5c805e6db3f96aa627", null ],
     [ "m_boundary_primitives::dirichlet_from_buffers", "namespacem__boundary__primitives.html#a2f2f9bfcf2aa3cdcebe112fa902c9ac1", null ]
 ];

@@ -25,7 +25,6 @@ var structm__derived__types_1_1ic__patch__parameters =
     [ "modal_r_min", "structm__derived__types_1_1ic__patch__parameters.html#a464e9b4f53ff52007ed92f22360ff0c2", null ],
     [ "modal_use_exp_form", "structm__derived__types_1_1ic__patch__parameters.html#a559122145386c711654fdf7d87f7195e", null ],
     [ "model_id", "structm__derived__types_1_1ic__patch__parameters.html#a479407a1ae811d78a90f649e717e8b2a", null ],
-    [ "non_axis_sym", "structm__derived__types_1_1ic__patch__parameters.html#a49998b4b26dbc45fc65b4b66b1c8336c", null ],
     [ "normal", "structm__derived__types_1_1ic__patch__parameters.html#a3f13caa30aa19b76144013e254baf29b", null ],
     [ "p0", "structm__derived__types_1_1ic__patch__parameters.html#a35eda7f382308b26591bacfd040e9409", null ],
     [ "pi_inf", "structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c", null ],

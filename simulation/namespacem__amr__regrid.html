@@ -170,7 +170,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ab672c09f225031bab34976800d83e60b" id="r_ab672c09f225031bab34976800d83e60b"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ab672c09f225031bab34976800d83e60b">s_amr_check_box_caps</a> (boxes, nboxes, box_level)</td></tr>
 <tr class="memdesc:ab672c09f225031bab34976800d83e60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort if a box exceeds its level's slot cap, amr_maxc_fit/amr_ref_ratio**(lev-1) coarse cells (it would overrun the fine coord arrays); floor of 1 as in s_amr_tile_box.  <br /></td></tr>
 <tr class="memitem:a121a43dc8e9346f63e240f1076392f6a" id="r_a121a43dc8e9346f63e240f1076392f6a"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a121a43dc8e9346f63e240f1076392f6a">s_amr_check_box_disjoint</a> (boxes, nboxes, box_level)</td></tr>
-<tr class="memdesc:a121a43dc8e9346f63e240f1076392f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort if two same-level boxes overlap (the overlap carry-forward and exchange plans assume disjointness). All levels share the coarse index space; an x-lo sweep keeps it cheap.  <br /></td></tr>
+<tr class="memdesc:a121a43dc8e9346f63e240f1076392f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort if two same-level boxes overlap (the overlap carry-forward and exchange plans assume disjointness). All levels share the coarse index space.  <br /></td></tr>
+<tr class="memitem:a45602688be784d7af11397600cd2f037" id="r_a45602688be784d7af11397600cd2f037"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a45602688be784d7af11397600cd2f037">s_amr_near_pairs</a> (alo, ahi, blo, bhi, g, same, pa, pb, npr)</td></tr>
+<tr class="memdesc:a45602688be784d7af11397600cd2f037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pairs (pa(q) in set a, pb(q) in set b) whose boxes come within g cells in every active dimension (max lo - min hi &lt;= g; g = 0 is overlap), found by binning b by lo on a grid at least as wide as the largest extent + g: O(boxes) for any layout. same: a and b are one set, each unordered pair once with pb &lt; pa.  <br /></td></tr>
 <tr class="memitem:a040f169b0d001206c83b64d72f5033be" id="r_a040f169b0d001206c83b64d72f5033be"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a040f169b0d001206c83b64d72f5033be">s_amr_compute_lag_supp</a> (pad_cells)</td></tr>
 <tr class="memdesc:a040f169b0d001206c83b64d72f5033be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collectively recompute the global bubble- or particle-cloud exclusion bbox, padded by pad_cells; lag_supp_on = false when no rank holds one.  <br /></td></tr>
 <tr class="memitem:a2c93c552219065cb1bd075f441296d70" id="r_a2c93c552219065cb1bd075f441296d70"><td class="memItemLeft">pure logical function&#160;</td><td class="memItemRight"><a class="el" href="#a2c93c552219065cb1bd075f441296d70">f_in_lag_support</a> (gi, gj, gk)</td></tr>
@@ -192,7 +194,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ac43bfca1b0097442b93e75ac07e1d328" id="r_ac43bfca1b0097442b93e75ac07e1d328"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac43bfca1b0097442b93e75ac07e1d328">s_amr_regrid_dormant_seed</a> (boxes, nboxes)</td></tr>
 <tr class="memdesc:ac43bfca1b0097442b93e75ac07e1d328"><td class="mdescLeft">&#160;</td><td class="mdescRight">One coarse cell at the domain center, which shaping pads into the dormant block that replaces the hierarchy.  <br /></td></tr>
 <tr class="memitem:a1e62ece542e47e9473c40b1a71f98d6e" id="r_a1e62ece542e47e9473c40b1a71f98d6e"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a1e62ece542e47e9473c40b1a71f98d6e">s_amr_regrid_snap_boxes</a> (boxes, nboxes, box_level)</td></tr>
-<tr class="memdesc:a1e62ece542e47e9473c40b1a71f98d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hysteresis (amr_snap &gt; 0): a box within amr_snap cells per face of a live same-level block takes that block's box. All-or-none: the snapped set must stay disjoint, compatible and properly nested (f_amr_nested), else the fresh boxes stand.  <br /></td></tr>
+<tr class="memdesc:a1e62ece542e47e9473c40b1a71f98d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hysteresis (amr_snap &gt; 0): a box within amr_snap cells per face of a live same-level block takes that block's box (the lowest such block). All-or-none: the snapped set must stay disjoint, compatible and properly nested (f_amr_nested), else the fresh boxes stand. Candidates come from s_amr_near_pairs, so the cost is O(boxes), not boxes times blocks.  <br /></td></tr>
 <tr class="memitem:af278ab5cd7db5bc4c372ea087367115b" id="r_af278ab5cd7db5bc4c372ea087367115b"><td class="memItemLeft">pure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#af278ab5cd7db5bc4c372ea087367115b">s_amr_box_carve</a> (box, glo, ghi, gap, out, <a class="el" href="namespacem__global__parameters__common.html#adab5f545b60570ef641e3e7044830ca2">n</a>)</td></tr>
 <tr class="memdesc:af278ab5cd7db5bc4c372ea087367115b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append to out(n+1:) the pieces of <span class="tt">box</span> that stay <span class="tt">gap</span> empty cells clear of [glo:ghi] and of each other, cutting dim by dim; the part inside the block's span is dropped. The caller guarantees <span class="tt">box</span> overlaps the gap-grown block.  <br /></td></tr>
 <tr class="memitem:ad9b142d63d1eefcec3ab0280c747a2fc" id="r_ad9b142d63d1eefcec3ab0280c747a2fc"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad9b142d63d1eefcec3ab0280c747a2fc">s_amr_check_boxes_agree</a> (boxes, nboxes)</td></tr>
@@ -223,7 +225,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a2f8fb389e30e30bd310ae5a87b59b82d" id="r_a2f8fb389e30e30bd310ae5a87b59b82d"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a2f8fb389e30e30bd310ae5a87b59b82d">s_amr_commit_boxes</a> (boxes, nboxes, box_level)</td></tr>
 <tr class="memdesc:a2f8fb389e30e30bd310ae5a87b59b82d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit the new regions, levels and owners, after checking proper nesting.  <br /></td></tr>
 <tr class="memitem:a1be15dc77c1d7dcb1214a1c89ac343bf" id="r_a1be15dc77c1d7dcb1214a1c89ac343bf"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a1be15dc77c1d7dcb1214a1c89ac343bf">s_amr_migrate_old_blocks</a> (boxes, nboxes, box_level, old_np, old_ilo, old_chi, old_owner, old_level, old_owns)</td></tr>
-<tr class="memdesc:a1be15dc77c1d7dcb1214a1c89ac343bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cross-rank migration as one wave: each old owner ships the bounding box of its overlaps to every other rank owning an overlapping new block of the same level. Both sides enumerate old blocks ascending, so the transfers line up; received windows stay in amr_mig_rq. No-op at np=1.  <br /></td></tr>
+<tr class="memdesc:a1be15dc77c1d7dcb1214a1c89ac343bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cross-rank migration as one wave: each old owner ships the bounding box of its overlaps to every other rank owning an overlapping new block of the same level. Both sides enumerate old blocks ascending, so the transfers line up; received windows stay in amr_mig_rq. An owner scans all new blocks, every other rank only its own: O(global blocks) per rank, not their square. No-op at np=1.  <br /></td></tr>
 <tr class="memitem:a5ee9d84c81acafca2f452fd681373ef8" id="r_a5ee9d84c81acafca2f452fd681373ef8"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a5ee9d84c81acafca2f452fd681373ef8">s_amr_regrid_stash_migrate</a> (boxes, nboxes, box_level, old_np, old_ilo, old_ext, old_level, old_owns)</td></tr>
 <tr class="memdesc:a5ee9d84c81acafca2f452fd681373ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Regrid phase 5: stash the old block set, commit the new one, and migrate stashed old blocks point-to-point to the ranks owning overlapping new blocks.  <br /></td></tr>
 <tr class="memitem:a938d6df0d1c238c1e5a9d3daae67a2ba" id="r_a938d6df0d1c238c1e5a9d3daae67a2ba"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a938d6df0d1c238c1e5a9d3daae67a2ba">s_amr_plan_rebuild_visits</a> (boxes, nboxes, old_np, old_ilo, old_ext, old_level, vpos, last_use, held, nh)</td></tr>
@@ -279,7 +281,7 @@ Variables</h2></td></tr>
 
 <p>True iff global level-0 cell (gi, gj, gk) lies inside the Lagrangian-cloud exclusion bbox. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00521">521</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00581">581</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -337,7 +339,7 @@ Here is the caller graph for this function:</div>
 
 <p>Append to out(n+1:) the pieces of <span class="tt">box</span> that stay <span class="tt">gap</span> empty cells clear of [glo:ghi] and of each other, cutting dim by dim; the part inside the block's span is dropped. The caller guarantees <span class="tt">box</span> overlaps the gap-grown block. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00775">775</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00844">844</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -395,7 +397,7 @@ Here is the caller graph for this function:</div>
 
 <p>Overwrite the freshly prolonged slot ks with the overlapping old blocks of its level: from the migration pool when another rank owned them, else from the local stash. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01510">1510</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01605">1605</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -453,7 +455,7 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 3a (IB): tile the boxes around the immersed bodies. Each body (bbox + margin; close bodies share one) owns a block; boxes give up that block plus a gap ring, the remainder tiles to &lt;= amr_maxc_fit, and body blocks are appended last. The ring keeps body blocks off other blocks, since the seam halo and reflux need exact-match transverse faces. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00943">943</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01012">1012</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -501,7 +503,7 @@ Here is the caller graph for this function:</div>
 
 <p>Abort if a box exceeds its level's slot cap, amr_maxc_fit/amr_ref_ratio**(lev-1) coarse cells (it would overrun the fine coord arrays); floor of 1 as in s_amr_tile_box. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00447">447</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -547,13 +549,13 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Abort if two same-level boxes overlap (the overlap carry-forward and exchange plans assume disjointness). All levels share the coarse index space; an x-lo sweep keeps it cheap. </p>
+<p>Abort if two same-level boxes overlap (the overlap carry-forward and exchange plans assume disjointness). All levels share the coarse index space. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00473">473</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a121a43dc8e9346f63e240f1076392f6a_cgraph.svg" width="396" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a121a43dc8e9346f63e240f1076392f6a_cgraph.svg" width="600" height="155"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -592,7 +594,7 @@ Here is the caller graph for this function:</div>
 
 <p>Abort if ranks hold different box lists (each rank sees only nearby IB bodies; a mismatch hangs the ownership collectives). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00800">800</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00869">869</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -615,11 +617,11 @@ Here is the caller graph for this function:</div>
 
 <p>Abort on same-level seam topologies no halo reconciles: partial-transverse face adjacency or box intersection (both arise only from IB body-bbox expansion). Each rank tests its own blocks against all blocks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00405">405</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00404">404</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a8c72cddc819b83451c9e62c22d038de8_cgraph.svg" width="432" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a8c72cddc819b83451c9e62c22d038de8_cgraph.svg" width="410" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -658,7 +660,7 @@ Here is the caller graph for this function:</div>
 
 <p>Clip a box clear of the bubble-cloud support. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00559">559</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00619">619</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -711,7 +713,7 @@ Here is the caller graph for this function:</div>
 
 <p>Clip a box (global indices) clear of one support bbox along the axis/side keeping the most extent (ties: lower axis, begin side); may empty it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00535">535</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00595">595</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -759,7 +761,7 @@ Here is the caller graph for this function:</div>
 
 <p>Commit the new regions, levels and owners, after checking proper nesting. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01367">1367</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01436">1436</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -793,7 +795,7 @@ Here is the caller graph for this function:</div>
 
 <p>Collectively recompute the global bubble- or particle-cloud exclusion bbox, padded by pad_cells; lag_supp_on = false when no rank holds one. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00503">503</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00563">563</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -861,7 +863,7 @@ Here is the caller graph for this function:</div>
 
 <p>One margin-padded box (glo:ghi) and body extent (clo:chi) per immersed body, identical on every rank. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00834">834</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00903">903</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -909,7 +911,7 @@ Here is the caller graph for this function:</div>
 
 <p>This rank's tagged cells as global level-0 coordinates; rank interiors are disjoint, so a SUM reduction counts each cell once. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00569">569</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00629">629</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -972,7 +974,7 @@ Here is the caller graph for this function:</div>
 
 <p>Fold body group j into group i (bbox and body-extent unions) and move the last group into slot j. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00822">822</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00891">891</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1040,7 +1042,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pack fine window [l, h] of an owned old block's stash (device store) into its wire slice buf; gi fastest, then gj, gk, ii. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01071">1071</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01140">1140</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1098,7 +1100,7 @@ Here is the caller graph for this function:</div>
 
 <p>Fine-index window [flo, fhi] in level-1 old block ilo's stash of the coarse box [wlo, whi] (0:0 in collapsed dims). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01125">1125</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01194">1194</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1169,18 +1171,96 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Cross-rank migration as one wave: each old owner ships the bounding box of its overlaps to every other rank owning an overlapping new block of the same level. Both sides enumerate old blocks ascending, so the transfers line up; received windows stay in amr_mig_rq. No-op at np=1. </p>
+<p>Cross-rank migration as one wave: each old owner ships the bounding box of its overlaps to every other rank owning an overlapping new block of the same level. Both sides enumerate old blocks ascending, so the transfers line up; received windows stay in amr_mig_rq. An owner scans all new blocks, every other rank only its own: O(global blocks) per rank, not their square. No-op at np=1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01398">1398</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01468">1468</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a1be15dc77c1d7dcb1214a1c89ac343bf_cgraph.svg" width="380" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a1be15dc77c1d7dcb1214a1c89ac343bf_cgraph.svg" width="380" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a1be15dc77c1d7dcb1214a1c89ac343bf_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a45602688be784d7af11397600cd2f037" name="a45602688be784d7af11397600cd2f037"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45602688be784d7af11397600cd2f037">&#9670;&#160;</a></span>s_amr_near_pairs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr_regrid::s_amr_near_pairs </td>
+          <td>(</td>
+          <td class="paramtype">integer, dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>alo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ahi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>blo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bhi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>same</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>pa</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, dimension(:), intent(out), allocatable</td>          <td class="paramname"><span class="paramname"><em>pb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>npr</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pairs (pa(q) in set a, pb(q) in set b) whose boxes come within g cells in every active dimension (max lo - min hi &lt;= g; g = 0 is overlap), found by binning b by lo on a grid at least as wide as the largest extent + g: O(boxes) for any layout. same: a and b are one set, each unordered pair once with pb &lt; pa. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00497">497</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a45602688be784d7af11397600cd2f037_cgraph.svg" width="375" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a45602688be784d7af11397600cd2f037_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1259,7 +1339,7 @@ Here is the caller graph for this function:</div>
 
 <p>Overwrite the new block's prolonged cons with the covering old block's stashed detail (old fine index = new + sh) over the old window [l, h], from store column vold or the received wire slice buf. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01190">1190</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01259">1259</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1340,7 +1420,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01260">1260</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01329">1329</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1418,7 +1498,7 @@ Here is the caller graph for this function:</div>
 
 <p>Visit order of the owned new boxes (level-major, vpos) and, per held old slot, the last visit that reads it (last_use). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01477">1477</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01572">1572</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1444,7 +1524,7 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid: tag by density gradient, cluster, shape, nest and rebuild the slots, carrying old data into the overlaps. Called between steps; no-op if nothing is tagged or the box set is unchanged. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00598">598</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00658">658</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1497,7 +1577,7 @@ Here is the caller graph for this function:</div>
 
 <p>True iff the box set and levels equal the live slots (a rebuild would reproduce them). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01052">1052</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01121">1121</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1545,7 +1625,7 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 2: cluster this rank's tags (rank-invariant, via signature reductions) into separated boxes; nboxes = 0 if nothing is tagged. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00694">694</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00756">756</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1588,7 +1668,7 @@ Here is the caller graph for this function:</div>
 
 <p>One coarse cell at the domain center, which shaping pads into the dormant block that replaces the hierarchy. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00711">711</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00773">773</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1651,11 +1731,11 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 6: build each new slot level by level (prolong from the coarse/parent patch, overwrite the overlap from covering stashed old blocks), then reconcile the slot pool, rebuild the fine IB state and re-check the seam topology. Old-only slots are freed after their last reader so device memory does not peak. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01549">1549</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01644">1644</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a27485614998dc36424d10bff6246e3c9_cgraph.svg" width="640" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a27485614998dc36424d10bff6246e3c9_cgraph.svg" width="618" height="264"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1694,7 +1774,7 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 3: pad and clamp each box, clip it clear of the bubble support, then tile oversized boxes (IB: after carving out the body blocks). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00999">999</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01068">1068</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1740,9 +1820,14 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Hysteresis (amr_snap &gt; 0): a box within amr_snap cells per face of a live same-level block takes that block's box. All-or-none: the snapped set must stay disjoint, compatible and properly nested (f_amr_nested), else the fresh boxes stand. </p>
+<p>Hysteresis (amr_snap &gt; 0): a box within amr_snap cells per face of a live same-level block takes that block's box (the lowest such block). All-or-none: the snapped set must stay disjoint, compatible and properly nested (f_amr_nested), else the fresh boxes stand. Candidates come from s_amr_near_pairs, so the cost is O(boxes), not boxes times blocks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00726">726</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00789">789</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a1e62ece542e47e9473c40b1a71f98d6e_cgraph.svg" width="583" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1810,11 +1895,11 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 5: stash the old block set, commit the new one, and migrate stashed old blocks point-to-point to the ranks owning overlapping new blocks. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01458">1458</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01553">1553</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a5ee9d84c81acafca2f452fd681373ef8_cgraph.svg" width="594" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__regrid_a5ee9d84c81acafca2f452fd681373ef8_cgraph.svg" width="594" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1858,7 +1943,7 @@ Here is the caller graph for this function:</div>
 
 <p>Regrid phase 1: density-gradient tag field, skipping the global boundary cells; tags over the bubble-cloud support are suppressed. sidx = this rank's global start offsets. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00668">668</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00730">730</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1906,7 +1991,7 @@ Here is the caller graph for this function:</div>
 
 <p>Print the share of the base domain covered by each level's boxes (rank 0, rank_time_wrt). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00649">649</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00711">711</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1964,7 +2049,7 @@ Here is the caller graph for this function:</div>
 
 <p>Separate body groups that face each other across &lt; gap empty cells or overlap, reject groups over the block cap, and order them canonically. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00873">873</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00942">942</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2017,7 +2102,7 @@ Here is the caller graph for this function:</div>
 
 <p>Device cons-&gt;stor stash copy of one owned old block's fine interior (the store is device-authoritative; no host staging). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01136">1136</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01205">1205</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2080,7 +2165,7 @@ Here is the caller graph for this function:</div>
 
 <p>Record the live slots' fine interiors on the device and the old block set (old_*; old_chi = replicated coarse hi corner). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01335">1335</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l01404">1404</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2117,7 +2202,7 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="#a2365cfeaa04423ad208413374c62bdc6" title="amr_mig_win(:,old block) = payload start in amr_mig_rq, fine window lo(3), hi(3) (start 0 = none)">amr_mig_win(:,old block)</a> = payload start in amr_mig_rq, fine window lo(3), hi(3) (start 0 = none) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00399">399</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00398">398</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2141,7 +2226,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2167,7 +2252,7 @@ Here is the caller graph for this function:</div>
 
 <p>Padded global coarse-index bbox of the Lagrangian bubble cloud; blocks and regrid boxes stay clear of it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2191,7 +2276,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__regrid_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__regrid_8fpp_8f90_source.html">m_amr_regrid.fpp.f90</a>.</p>
 
 </div>
 </div>

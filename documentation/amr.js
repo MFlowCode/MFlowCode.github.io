@@ -9,6 +9,9 @@ var amr =
       [ "Parameters", "amr.html#amr-parameters", null ],
       [ "Example", "amr.html#amr-example", null ],
       [ "When AMR pays", "amr.html#amr-payoff", null ],
+      [ "Scaling to many GPUs", "amr.html#amr-scaling", [
+        [ "Comparison with other AMR codes", "amr.html#amr-scaling-codes", null ]
+      ] ],
       [ "Limitations", "amr.html#amr-limitations", [
         [ "Modules", "amr_implementation.html#autotoc_md1", null ],
         [ "Index spaces", "amr_implementation.html#autotoc_md2", null ],

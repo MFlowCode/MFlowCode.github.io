@@ -50,7 +50,6 @@ var m__global__parameters_8fpp_8f90 =
     [ "m_global_parameters::nglobal", "namespacem__global__parameters.html#afdeeb5a77c2db5d602e79f7fd4bd26d8", null ],
     [ "m_global_parameters::nidx", "namespacem__global__parameters.html#a25fa112555d59d62338595e84c81d7e8", null ],
     [ "m_global_parameters::nmom", "namespacem__global__parameters.html#ac3fd452ac5e7b6b4a094dccb59ea476b", null ],
-    [ "m_global_parameters::non_axis_sym", "namespacem__global__parameters.html#a35b233c1a1324bdcd462ac3a1bb8bd45", null ],
     [ "m_global_parameters::num_procs", "namespacem__global__parameters.html#aafb65952c33f1c363d1040bde29734ea", null ],
     [ "m_global_parameters::omegan", "namespacem__global__parameters.html#addf7564fc01940adad44defd2c6b65ba", null ],
     [ "m_global_parameters::p0ref", "namespacem__global__parameters.html#a09c7e736980589a2a963352638771622", null ],

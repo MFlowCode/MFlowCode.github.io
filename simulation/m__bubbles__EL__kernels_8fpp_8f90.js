@@ -2,7 +2,7 @@ var m__bubbles__EL__kernels_8fpp_8f90 =
 [
     [ "m_bubbles_el_kernels::f_get_bubble_force", "namespacem__bubbles__el__kernels.html#a5980cb7ae9d244e429f1439e1ed554b1", null ],
     [ "m_bubbles_el_kernels::f_interpolate_velocity", "namespacem__bubbles__el__kernels.html#a6fbc81b3aabd30c2456ed9c3c9998afa", null ],
-    [ "m_bubbles_el_kernels::s_applygaussian", "namespacem__bubbles__el__kernels.html#a3a80d447e147039f919771f64753c7c6", null ],
+    [ "m_bubbles_el_kernels::s_applygaussian", "namespacem__bubbles__el__kernels.html#a946229bd261b5b3d6d8c95237ae9246a", null ],
     [ "m_bubbles_el_kernels::s_build_cell_list", "namespacem__bubbles__el__kernels.html#a0eaa56538bf2c88d1b5cc39e1abe631d", null ],
     [ "m_bubbles_el_kernels::s_compute_pressure_gradients", "namespacem__bubbles__el__kernels.html#a57615c545545eb6e53e41c6af963b4eb", null ],
     [ "m_bubbles_el_kernels::s_compute_stddsv", "namespacem__bubbles__el__kernels.html#ab520e33e8f83634d629331a30fe04ddf", null ],

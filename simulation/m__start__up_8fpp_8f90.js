@@ -20,10 +20,13 @@ var m__start__up_8fpp_8f90 =
     [ "m_start_up::s_read_lag_input", "namespacem__start__up.html#a6722d5f6a0eeb4860715d51d4381efd3", null ],
     [ "m_start_up::s_read_lag_restart", "namespacem__start__up.html#a4b97bd743beb307ebaa1df25c774f940", null ],
     [ "m_start_up::s_read_parallel_data_files", "namespacem__start__up.html#a3226ddf0c64cff078579641fda52781d", null ],
+    [ "m_start_up::s_read_restart_time", "namespacem__start__up.html#a4eaa94725da7f63487f0ef670e115532", null ],
     [ "m_start_up::s_read_serial_data_files", "namespacem__start__up.html#a1bf604b2afd7b81737153114d92e7c80", null ],
     [ "m_start_up::s_resolve_ib_mass_relax", "namespacem__start__up.html#aba8c2cd9cca47504df72389eaa934608", null ],
     [ "m_start_up::s_save_data", "namespacem__start__up.html#a47ade6ffcd98aafcccf10910f626142d", null ],
     [ "m_start_up::s_save_performance_metrics", "namespacem__start__up.html#a39b74a3be1912601a03c3190b6dbf5b3", null ],
+    [ "m_start_up::s_set_restart_time", "namespacem__start__up.html#aa0848afaa5ff069c6389ec4f36d2628c", null ],
+    [ "m_start_up::s_write_restart_time", "namespacem__start__up.html#a811033cb43cce26f3d507135d22100f9", null ],
     [ "m_start_up::amr_fresh_start", "namespacem__start__up.html#a41557e3492f88d3eef50473d5f311448", null ],
     [ "m_start_up::dt_init", "namespacem__start__up.html#a7fae29ca4b4772f23e7d68568f49c752", null ],
     [ "m_start_up::q_cons_temp", "namespacem__start__up.html#a5ff0195ab839246aa31217659f44f8d3", null ]

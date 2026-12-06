@@ -1,7 +1,9 @@
 var m__surface__tension_8fpp_8f90 =
 [
     [ "m_surface_tension::f_capillary_face_mom", "namespacem__surface__tension.html#a95b2c35032ca0196259c132252978288", null ],
-    [ "m_surface_tension::s_compute_capillary_axis_source", "namespacem__surface__tension.html#ad5a1f3c982ac0fff9311fd3d2a93b7bd", null ],
+    [ "m_surface_tension::f_dw_diff", "namespacem__surface__tension.html#ae8d86a6c8fe88ccd2e717f13d002a164", null ],
+    [ "m_surface_tension::f_face_wt_y", "namespacem__surface__tension.html#a7386c0db44fa50e811b9cee88cd6669c", null ],
+    [ "m_surface_tension::s_compute_capillary_axis_source", "namespacem__surface__tension.html#a77b3d6bcc3d62be27138437e278e9255", null ],
     [ "m_surface_tension::s_compute_capillary_hoop_source", "namespacem__surface__tension.html#a136f2cf86744d346e71fdca4efdbb65a", null ],
     [ "m_surface_tension::s_compute_capillary_source_flux", "namespacem__surface__tension.html#ae0664c7464cc7e0b93c4ad376779ec9e", null ],
     [ "m_surface_tension::s_compute_capillary_stress_tensor", "namespacem__surface__tension.html#a97314f28f43cfec6d47631416fe23a2e", null ],

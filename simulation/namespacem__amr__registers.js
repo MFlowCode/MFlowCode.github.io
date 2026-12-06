@@ -48,6 +48,7 @@ var namespacem__amr__registers =
     [ "amr_rk_w", "namespacem__amr__registers.html#a850e7202556ee6ccce8e7ddfc40f13d4", null ],
     [ "areal", "namespacem__amr__registers.html#a0703230be2b48238e00346811646375d", null ],
     [ "bcap", "namespacem__amr__registers.html#a543d1912119e250cd5d4c3cb98bff9da", null ],
+    [ "bcap_hi", "namespacem__amr__registers.html#a76123b7473bdb13f3c7b52f5407d17b4", null ],
     [ "bmax", "namespacem__amr__registers.html#acc299ada9f3a825b7d6d5d992a7f5ce6", null ],
     [ "creg", "namespacem__amr__registers.html#a5df7ee03a933cc24c1b4e8edc44a131e", null ],
     [ "freg", "namespacem__amr__registers.html#a9c1c4fe301a4f4f97cd9fead2d9d47b1", null ],

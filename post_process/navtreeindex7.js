@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structm__derived__types_1_1ic__patch__parameters.html#ac7dd180a79d14067de1cd3930779339d":[2,0,2,33,39],
 "structm__derived__types_1_1ic__patch__parameters.html#ac9ef6fb398e78d6e9a578126e3650473":[1,0,13,33,13],
 "structm__derived__types_1_1ic__patch__parameters.html#ac9ef6fb398e78d6e9a578126e3650473":[2,0,2,33,13],
 "structm__derived__types_1_1ic__patch__parameters.html#aceceff8e2b0f952eff39f5be4dce0886":[1,0,13,33,18],
@@ -8,14 +9,14 @@ var NAVTREEINDEX7 =
 "structm__derived__types_1_1ic__patch__parameters.html#ad1673e83e0a7767f27992aa32ab9b6e0":[2,0,2,33,17],
 "structm__derived__types_1_1ic__patch__parameters.html#aeea0895f2f8542f5d74ca22f2b3fe807":[1,0,13,33,20],
 "structm__derived__types_1_1ic__patch__parameters.html#aeea0895f2f8542f5d74ca22f2b3fe807":[2,0,2,33,20],
-"structm__derived__types_1_1ic__patch__parameters.html#aef7ef14d93a66bf0e9517bb79a7ebd6f":[1,0,13,33,43],
-"structm__derived__types_1_1ic__patch__parameters.html#aef7ef14d93a66bf0e9517bb79a7ebd6f":[2,0,2,33,43],
-"structm__derived__types_1_1ic__patch__parameters.html#af41122642eb769c1ee86a22055e0b139":[1,0,13,33,42],
-"structm__derived__types_1_1ic__patch__parameters.html#af41122642eb769c1ee86a22055e0b139":[2,0,2,33,42],
-"structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c":[1,0,13,33,28],
-"structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c":[2,0,2,33,28],
-"structm__derived__types_1_1ic__patch__parameters.html#af74ef04647d9957b08f3c6f01b8ce3ee":[1,0,13,33,44],
-"structm__derived__types_1_1ic__patch__parameters.html#af74ef04647d9957b08f3c6f01b8ce3ee":[2,0,2,33,44],
+"structm__derived__types_1_1ic__patch__parameters.html#aef7ef14d93a66bf0e9517bb79a7ebd6f":[1,0,13,33,42],
+"structm__derived__types_1_1ic__patch__parameters.html#aef7ef14d93a66bf0e9517bb79a7ebd6f":[2,0,2,33,42],
+"structm__derived__types_1_1ic__patch__parameters.html#af41122642eb769c1ee86a22055e0b139":[1,0,13,33,41],
+"structm__derived__types_1_1ic__patch__parameters.html#af41122642eb769c1ee86a22055e0b139":[2,0,2,33,41],
+"structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c":[1,0,13,33,27],
+"structm__derived__types_1_1ic__patch__parameters.html#af44c2ae97b7e04eb71578f71f7ead51c":[2,0,2,33,27],
+"structm__derived__types_1_1ic__patch__parameters.html#af74ef04647d9957b08f3c6f01b8ce3ee":[1,0,13,33,43],
+"structm__derived__types_1_1ic__patch__parameters.html#af74ef04647d9957b08f3c6f01b8ce3ee":[2,0,2,33,43],
 "structm__derived__types_1_1idx__bounds__info.html":[1,0,13,14],
 "structm__derived__types_1_1idx__bounds__info.html":[2,0,2,14],
 "structm__derived__types_1_1idx__bounds__info.html#abcf3d5c204140e7c8de98490c8801652":[1,0,13,14,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structm__derived__types_1_1particle__lagrange__parameters.html#acf2c74cf8255e8b21beebbe2980771a2":[2,0,2,51,4],
 "structm__derived__types_1_1particle__lagrange__parameters.html#ae8133c88a862790f47f81c9cd8bd731e":[1,0,13,51,7],
 "structm__derived__types_1_1particle__lagrange__parameters.html#ae8133c88a862790f47f81c9cd8bd731e":[2,0,2,51,7],
-"structm__derived__types_1_1particle__lagrange__parameters.html#aefbe713bed78418732e100e2ab4e768d":[1,0,13,51,8],
-"structm__derived__types_1_1particle__lagrange__parameters.html#aefbe713bed78418732e100e2ab4e768d":[2,0,2,51,8]
+"structm__derived__types_1_1particle__lagrange__parameters.html#aefbe713bed78418732e100e2ab4e768d":[1,0,13,51,8]
 };

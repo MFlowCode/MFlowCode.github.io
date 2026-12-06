@@ -185,6 +185,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a2908e2e5995d40932a0326046dcbb7b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate the left and right Riemann state variable buffers based on boundary conditions.  <br /></td></tr>
 <tr class="memitem:a3daa174e557d767829b5c6cf1f1ef5cb" id="r_a3daa174e557d767829b5c6cf1f1ef5cb"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3daa174e557d767829b5c6cf1f1ef5cb">s_split_axis_flux</a> (sgn)</td></tr>
 <tr class="memdesc:a3daa174e557d767829b5c6cf1f1ef5cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add sgn times the r-face 0 source flux to flux_axis_vf on a rank holding the cylindrical axis. Calls with sgn = -1 and +1 around a flux contribution isolate it.  <br /></td></tr>
+<tr class="memitem:ae8427ded84756f6054814891a3eed340" id="r_ae8427ded84756f6054814891a3eed340"><td class="memItemLeft">logical function&#160;</td><td class="memItemRight"><a class="el" href="#ae8427ded84756f6054814891a3eed340">f_cyl_axis</a> ()</td></tr>
+<tr class="memdesc:ae8427ded84756f6054814891a3eed340"><td class="mdescLeft">&#160;</td><td class="mdescRight">True on a rank whose bottom y edge is the axis of a cylindrical grid (as <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a>'s axis treatment).  <br /></td></tr>
 <tr class="memitem:a6ebf8da5dce7538019dc2c0840799ba9" id="r_a6ebf8da5dce7538019dc2c0840799ba9"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6ebf8da5dce7538019dc2c0840799ba9">s_initialize_riemann_solver</a> (norm_dir)</td></tr>
 <tr class="memdesc:a6ebf8da5dce7538019dc2c0840799ba9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set up the chosen Riemann solver algorithm for the current direction.  <br /></td></tr>
 <tr class="memitem:a75bf2b3fc38b2539f3505401caff0b2c" id="r_a75bf2b3fc38b2539f3505401caff0b2c"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a75bf2b3fc38b2539f3505401caff0b2c">s_compute_cylindrical_viscous_source_flux</a> (vell_vf, dvell_dx_vf, dvell_dy_vf, dvell_dz_vf, velr_vf, dvelr_dx_vf, dvelr_dy_vf, dvelr_dz_vf, q_prim_vf, norm_dir)</td></tr>
@@ -319,11 +321,39 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03507">3507</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03519">3519</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_a8d5b7b8cbf28974e9eaf3f16f5fea941_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ae8427ded84756f6054814891a3eed340" name="ae8427ded84756f6054814891a3eed340"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8427ded84756f6054814891a3eed340">&#9670;&#160;</a></span>f_cyl_axis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">logical function m_riemann_state::f_cyl_axis</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True on a rank whose bottom y edge is the axis of a cylindrical grid (as <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a>'s axis treatment). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l02258">2258</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_ae8427ded84756f6054814891a3eed340_cgraph.svg" width="159" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_ae8427ded84756f6054814891a3eed340_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -663,7 +693,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute bulk stress tensor components (diagonal only). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03269">3269</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03281">3281</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -703,7 +733,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute shear stress tensor components. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03225">3225</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03237">3237</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -869,7 +899,7 @@ Here is the caller graph for this function:</div>
 <p>Compute Cartesian viscous source flux contributions for momentum and energy. </p>
 <p>Constant bound: amdflang heap-allocates a runtime-sized kernel private on every thread</p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03018">3018</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03030">3030</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1053,11 +1083,11 @@ Here is the caller graph for this function:</div>
 <p>Shear stress vector ( \(\sigma_{N1}, \sigma_{N2}, \sigma_{N3}\)) on N-face (grid directions).</p>
 <p>Constant bound: amdflang heap-allocates a runtime-sized kernel private on every thread</p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l02694">2694</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l02701">2701</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_a75bf2b3fc38b2539f3505401caff0b2c_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_a75bf2b3fc38b2539f3505401caff0b2c_cgraph.svg" width="100%" height="464"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1144,7 +1174,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03397">3397</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03409">3409</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1174,7 +1204,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the shear and volume Reynolds numbers of one Riemann state by inverse-weighting the fluid Reynolds numbers with the volume fractions. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03307">3307</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03319">3319</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1248,7 +1278,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_ab8496bf5a3857e392a7b61b46c25fd1b_cgraph.svg" width="100%" height="522"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__riemann__state_ab8496bf5a3857e392a7b61b46c25fd1b_cgraph.svg" width="100%" height="592"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1289,7 +1319,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reshape and copy the Riemann-solver flux buffers back to the physical-space output arrays for the selected sweep direction, finalizing the Riemann solve. Two variants are emitted from one template so the shared unpermute logic cannot drift apart: the plain routine also copies the advection flux_src set and the grid_geometry==3 z-sweep geometric source flux, while the _hatR variant unpermutes the hat_R-anchored flux_hatR_rs* set of the fused dual-pass HLLD solve (called between the two RHS assemblies) and is a strict subset: flux_src is anchor-independent (already finalized with the hat_L set) and its geometric source flux only exists for the axisymmetric y-sweep. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03569">3569</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l03581">3581</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1322,7 +1352,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l04128">4128</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l04140">4140</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1343,7 +1373,7 @@ Here is the caller graph for this function:</div>
 
 <p>Set up the chosen Riemann solver algorithm for the current direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l02258">2258</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__riemann__state_8fpp_8f90_source.html#l02265">2265</a> of file <a class="el" href="m__riemann__state_8fpp_8f90_source.html">m_riemann_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

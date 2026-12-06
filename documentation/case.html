@@ -348,8 +348,6 @@ Feature Compatibility</h3>
 <td class="markdownTableBodyRight"><span class="tt">p0</span> *  </td><td class="markdownTableBodyCenter">Real  </td><td class="markdownTableBodyCenter">Not Supported  </td><td class="markdownTableBodyLeft">Euler-Euler bubbles, <span class="tt">polytropic = F</span>, no QBMM: initial bubble gas pressure  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyRight"><span class="tt">m0</span> *  </td><td class="markdownTableBodyCenter">Real  </td><td class="markdownTableBodyCenter">Not Supported  </td><td class="markdownTableBodyLeft">Euler-Euler bubbles, <span class="tt">polytropic = F</span>, no QBMM: initial vapor mass in a bubble  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyRight"><span class="tt">non_axis_sym</span> *  </td><td class="markdownTableBodyCenter">Logical  </td><td class="markdownTableBodyCenter">Not Supported  </td><td class="markdownTableBodyLeft">Read and broadcast but not used by any patch  </td></tr>
 </table>
 <p>*: These parameters should be prepended with <span class="tt">patch_icpp(j)%</span> where $j$ is the patch index.</p>
 <p>The table lists the patch parameters, which define the geometries and physical parameters of the fluid components (patches) in the initial condition. Note that the patches must fill the domain completely. The code outputs an error message when a region of the domain is left empty.</p>
@@ -970,7 +968,7 @@ Boundary Condition Patches</h4>
 <li><span class="tt">-16</span> no-slip wall</li>
 <li><span class="tt">-17</span> Dirichlet</li>
 </ul>
-<p>Line segments along each domain edge are supported for 2D simulations. Squares and circles on each face are supported for 3D simulations.</p>
+<p>Line segments along each domain edge are supported for 2D simulations. Squares and circles on each face are supported for 3D simulations. With <span class="tt">cyl_coord = 'T'</span> in 3D, a circle on an x face takes its centroid in Cartesian y and z (y = r sin(theta), z = r cos(theta), as for the initial-condition patches). On the wall r = R (<span class="tt">dir = 2</span>, <span class="tt">loc = 1</span>) it takes <span class="tt">centroid(1)</span> = x and <span class="tt">centroid(3)</span> = theta, and measures theta as arc length R (theta - theta_c). A patch on the axis face (<span class="tt">dir = 2</span>, <span class="tt">loc = -1</span>) is rejected, in 2D axisymmetric runs too.</p>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
 Constant Time-Stepping</h4>
 <ul>
@@ -1126,7 +1124,7 @@ Adaptive Time-Stepping</h4>
 <ul>
 <li><span class="tt">format</span> specifies the choice of the file format of data file outputted by MFC by an integer of 1 and 2, where <span class="tt">format = 1</span> and <span class="tt">2</span> correspond to Silo-HDF5 format and binary format, respectively, both of which are supported by <span class="tt">./mfc.sh viz</span> (see <a class="el" href="visualization.html" title="Flow Visualization">Flow Visualization</a>). Silo-HDF5 requires the h5py Python package; binary has no extra dependencies.</li>
 <li><span class="tt">precision</span> specifies the choice of the floating-point format of the data file outputted by MFC by an integer of 1 and 2, where <span class="tt">precision = 1</span> and <span class="tt">2</span> correspond to single-precision and double-precision formats, respectively.</li>
-<li><span class="tt">parallel_io</span> activates parallel input/output (I/O) of data files. It is highly recommended to activate this option in a parallel environment. When parallel I/O is active, MFC inputs and outputs a single file throughout pre-process, simulation, and post-process, regardless of the number of processors used. Parallel I/O enables the use of different numbers of processors in each process (e.g., simulation data generated using 1000 processors can be post-processed using a single processor).</li>
+<li><span class="tt">parallel_io</span> activates parallel input/output (I/O) of data files. It is highly recommended to activate this option in a parallel environment. With Cray MPICH, new files are striped over all Lustre OSTs (the MPI-IO hint striping_factor = -1), replacing the directory's or site's layout. When parallel I/O is active, MFC inputs and outputs a single file throughout pre-process, simulation, and post-process, regardless of the number of processors used. Parallel I/O enables the use of different numbers of processors in each process (e.g., simulation data generated using 1000 processors can be post-processed using a single processor).</li>
 <li><span class="tt">file_per_process</span> deactivates shared file MPI-IO and activates file per process MPI-IO. The default behavior is to use a shared file. File per process is useful when running on &gt;10K ranks. If <span class="tt">file_per_process</span> is true, then pre_process, simulation, and post_process must be run with the same number of ranks.</li>
 <li><span class="tt">cons_vars_wrt</span> and <span class="tt">prim_vars_wrt</span> activate the output of conservative and primitive state variables into the database.</li>
 <li><span class="tt">[variable's name]_wrt</span> activates the output of each specified variable into the database.</li>
@@ -1798,7 +1796,14 @@ Mean gas temperature source (thermostat)</h4>
 <ul>
 <li><span class="tt">bc_y%beg = -2</span> to enable reflective boundary conditions</li>
 </ul>
-<p>With <span class="tt">cyl_coord = 'T'</span> in either dimension, these are rejected because their geometric terms are not implemented: <span class="tt">mhd</span>, <span class="tt">synthetic_turbulence</span>, <span class="tt">ib_force_wrt</span>, moving immersed boundaries, two-way coupled <span class="tt">bubbles_lagrange</span>, <span class="tt">qm_wrt</span>, <span class="tt">liutex_wrt</span> and <span class="tt">sim_data</span>. In 3D, <span class="tt">ib</span> and <span class="tt">bubbles_lagrange</span> are also rejected.</p>
+<p>With <span class="tt">cyl_coord = 'T'</span> in either dimension, these are rejected because their geometric terms are not implemented: <span class="tt">mhd</span>, <span class="tt">synthetic_turbulence</span>, <span class="tt">ib_force_wrt</span>, moving immersed boundaries, <span class="tt">qm_wrt</span>, <span class="tt">liutex_wrt</span> and <span class="tt">sim_data</span>. In 3D, <span class="tt">ib</span> and <span class="tt">bubbles_lagrange</span> are also rejected.</p>
+<p>Also rejected with <span class="tt">cyl_coord = 'T'</span>:</p>
+<ul>
+<li><span class="tt">bf_y</span> and <span class="tt">bf_z</span>: in cylindrical coordinates they would be a uniform radial or azimuthal acceleration (singular at the axis), not a Cartesian gravity. <span class="tt">bf_x</span>, along the axis, is allowed.</li>
+<li><span class="tt">mixlayer_vel_profile</span> and <span class="tt">mixlayer_perturb</span>: the temporal mixing layer is planar about <span class="tt">y = 0</span>.</li>
+<li>In 2D (axisymmetric), <span class="tt">recon_type = 2</span> (MUSCL): its slopes ignore the grid spacing, so the half-width axis cell gets a wrong slope. Use WENO.</li>
+<li>In 3D, <span class="tt">simplex_perturb</span>: the noise is evaluated in \((x, r, \theta)\), so it is multivalued at the axis.</li>
+</ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 17. Chemistry</h3>
 <table class="markdownTable">
@@ -1900,7 +1905,7 @@ Mean gas temperature source (thermostat)</h4>
 <li>Supported only with <span class="tt">riemann_solver = 1</span> (HLL) or <span class="tt">riemann_solver = 2</span> (HLLC).</li>
 <li>The HB parameters (<span class="tt">K</span>, <span class="tt">nn</span>, <span class="tt">tau0</span>, <span class="tt">hb_m</span>, <span class="tt">mu_min</span>, <span class="tt">mu_max</span>, <span class="tt">mu_bulk</span>) may only be set on a fluid with <span class="tt">non_newtonian = T</span>. The validator rejects them otherwise.</li>
 <li>All HB parameters are non-dimensional (scaled by \(\rho_{\rm ref} U_{\rm ref} L_{\rm ref}\)), so that \(1/\mu_{\rm eff}\) equals the local effective Reynolds number.</li>
-<li>For cylindrical geometry (<span class="tt">cyl_coord = T</span>), the shear rate uses the grid-direction strain components; curvature corrections to \(\dot\gamma\) are not yet included.</li>
+<li>For cylindrical geometry (<span class="tt">cyl_coord = T</span>), the shear rate uses the cylindrical strain-rate tensor, including the hoop strain \(u_r/r\) and, in 3D, the \(1/r\) metric terms of the azimuthal derivatives and \(-u_\theta/r\) in \(D_{r\theta}\).</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 20. GPU Performance (NVIDIA UVM)</h3>
@@ -2201,7 +2206,7 @@ Primitive Variables Ordering</h3>
 <td class="markdownTableBodyNone">hypoelastic variables  </td><td class="markdownTableBodyNone">N/A  </td></tr>
 </table>
 <p>The above variables correspond to optional physics.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-05</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -254,7 +254,7 @@ Checking a feature</h2>
 <p>A switch joins <span class="tt">AMR_VETTED_FLAGS</span> once a case that uses it passes this check and an AMR test covers it.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Instrumentation</h2>
-<p><span class="tt">rank_time_wrt = T</span> brackets the step phases (<span class="tt">PH_*</span> in <span class="tt">m_phase_timing</span>) with device-synchronizing timers and prints mean, max and imbalance per phase as well as the block-balance report at each regrid. The brackets return immediately when the switch is off.</p>
+<p><span class="tt">rank_time_wrt = T</span> brackets the step phases (<span class="tt">PH_*</span> in <span class="tt">m_phase_timing</span>) with device-synchronizing timers and prints mean, max and imbalance per phase as well as the block-balance report at each regrid. Regrid's rows split it into halo, tag, cluster (bisect <span class="tt">cl.bis</span>, union <span class="tt">cl.uni</span>, merge <span class="tt">cl.mrg</span>), shape, checks (<span class="tt">rg.chk</span>: nest, snap, caps, disjointness), owners, migration, build and reconcile. The brackets return immediately when the switch is off.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Invariants and traps</h2>
 <ul>
@@ -264,7 +264,7 @@ Invariants and traps</h2>
 <li>Changing <span class="tt">amr_buf</span>, which sets the tag padding and also enters the box-merge distance, changes the box topology.</li>
 <li>The rank-to-GPU map is <span class="tt">mod(local_rank, ndevices)</span>. The <span class="tt">rocm-smi</span> numbering need not match.</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

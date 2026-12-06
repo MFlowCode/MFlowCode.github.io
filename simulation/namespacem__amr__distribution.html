@@ -327,7 +327,7 @@ Here is the caller graph for this function:</div>
 
 <p>Owner rank of block k by binary search of its Morton key in its level's cut <a class="el" href="namespacem__amr__state.html#a4a9c9528823eb4a1f50e105d1d28c9ee" title="(0:num_procs-1, 1:amr_max_level) SFC Morton-key upper bound per rank, one independent cost-weighted c...">amr_fine_cut(:, level)</a>; reproduces s_amr_assign_block_owners' assignment exactly. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01061">1061</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01095">1095</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -402,7 +402,7 @@ Here is the caller graph for this function:</div>
 
 <p>Tile size for the level-1 regrid boxes: from amr_maxc_fit, shrink one cell in one dimension at a time (in turn, not below amr_rank_tile_min) until there is at least one tile per rank, P = min(num_procs, amr_max_blocks), so a small refined region gives every rank work while blocks stay as large as that allows. A size is skipped if its tile count overflows the block pool or a box would leave a last tile narrower than the seam halo (buff_size fine cells); if none reaches P, the valid size with the most tiles; if no size is valid, the size the unguarded rule picks. amr_maxc_fit as is with amr_max_grid_size set or on one rank. Replicated input: rank-invariant. (Choosing the size that best balances ceil(n/P)*P/n was 8 % slower at 128 MI250X ranks: more, smaller blocks.). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01187">1187</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01221">1221</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -423,7 +423,7 @@ Here is the caller graph for this function:</div>
 
 <p>Install a recorded owner table instead of recomputing it (restart at the writer's rank count): the cost weights read live state (body markers) that differs between the regrid before the write and the restart. Each level's cut is the running max Morton key of each rank's blocks; s_amr_validate_owner rejects a table not contiguous in that order (unless amr_place_owner). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l00965">965</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l00999">999</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -449,7 +449,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l00913">913</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l00947">947</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -528,7 +528,7 @@ Here is the caller graph for this function:</div>
 
 <p>Margin-padded global coarse-index bounding box of immersed body i. Reads the body's live centroid and orientation, so a moving body's box tracks it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01121">1121</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01155">1155</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -613,7 +613,7 @@ Here is the caller graph for this function:</div>
 
 <p>Set this rank's intersection of box lo:hi with its subdomain (amr_isect_lo/hi) and whether it holds fine cells (amr_rank_owns_block: nonempty in all active dims). Call with the coarse grid state in m/n/p, never inside the fine advance. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01097">1097</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01131">1131</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -696,7 +696,7 @@ Here is the caller graph for this function:</div>
 
 <p>Expand a candidate regrid box (global indices) to fully contain every immersed body it overlaps, with a margin; aborts if a body exceeds the per-rank block cap. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01153">1153</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01187">1187</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -719,7 +719,7 @@ Here is the call graph for this function:</div>
 
 <p>Note each level's per-rank block high-water mark and the share of its store column each block's fine cells fill (rank 0, rank_time_wrt) for the end-of-run memory table. The column includes the ghost layers, so a block at the size cap fills less than 1. Called from s_amr_reconcile_slots, which every layout change passes through. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l00991">991</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01025">1025</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -945,7 +945,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank r's coarse interior box (global, no ghosts) from s_amr_rank_decomp; restriction targets are identified by interior overlap alone. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01108">1108</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01142">1142</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1084,7 +1084,7 @@ Here is the caller graph for this function:</div>
 
 <p>Per-level and total load-balance report (rank 0, rank_time_wrt): max/mean assigned block weight over ranks (1 = perfect). no_blocks_ranks is the granularity floor of a level with fewer boxes than ranks, not idleness. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01015">1015</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01049">1049</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1230,7 +1230,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01242">1242</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01276">1276</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1276,7 +1276,7 @@ Here is the caller graph for this function:</div>
 
 <p>Guard: the SFC cut-point accessor must reproduce the stored owner table exactly. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01083">1083</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__distribution_8fpp_8f90_source.html#l01117">1117</a> of file <a class="el" href="m__amr__distribution_8fpp_8f90_source.html">m_amr_distribution.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

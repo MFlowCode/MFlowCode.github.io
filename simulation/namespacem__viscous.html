@@ -167,13 +167,16 @@ $(function(){initNavTree('namespacem__viscous.html','',''); });
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:aa1a81172de199531cec223318c914df9" id="r_aa1a81172de199531cec223318c914df9"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aa1a81172de199531cec223318c914df9">s_initialize_viscous_module</a></td></tr>
 <tr class="memdesc:aa1a81172de199531cec223318c914df9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the viscous module.  <br /></td></tr>
-<tr class="memitem:a6fadb6156833127ecc7ec19a23ba37e9" id="r_a6fadb6156833127ecc7ec19a23ba37e9"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6fadb6156833127ecc7ec19a23ba37e9">s_compute_axis_inv_re</a> (grad_x_vf, grad_y_vf, grad_z_vf, alpha_visc, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, re_visc)</td></tr>
-<tr class="memdesc:a6fadb6156833127ecc7ec19a23ba37e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute viscous stress tensor near cylindrical axis, avoiding 1/r singularity at y_cb(-1)=0 Inverse Reynolds numbers of the mixture at one cell. Non-Newtonian fluids need the local shear rate, which comes from the velocity gradients; Newtonian ones reduce to the volume-fraction-weighted harmonic mean.  <br /></td></tr>
+<tr class="memitem:ac47ba4b791849a3231a4a263888e26cc" id="r_ac47ba4b791849a3231a4a263888e26cc"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ac47ba4b791849a3231a4a263888e26cc">s_compute_axis_inv_re</a> (q_prim_vf, grad_x_vf, grad_y_vf, grad_z_vf, alpha_visc, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, re_visc)</td></tr>
+<tr class="memdesc:ac47ba4b791849a3231a4a263888e26cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse Reynolds numbers of the mixture at one cell of a cylindrical grid. Non-Newtonian fluids need the local shear rate, from the cylindrical strain-rate tensor (z ~ theta, its derivatives per radian); Newtonian ones reduce to the volume-fraction-weighted harmonic mean.  <br /></td></tr>
 <tr class="memitem:aae94249734e8bf23fa1af7ef74f5290a" id="r_aae94249734e8bf23fa1af7ef74f5290a"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aae94249734e8bf23fa1af7ef74f5290a">s_compute_viscous_stress_cylindrical_boundary</a> (q_prim_vf, grad_x_vf, grad_y_vf, grad_z_vf, tau_re_vf, ix, iy, iz)</td></tr>
+<tr class="memdesc:aae94249734e8bf23fa1af7ef74f5290a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute viscous stress tensor near cylindrical axis, avoiding 1/r singularity at y_cb(-1)=0.  <br /></td></tr>
 <tr class="memitem:a1ed7e310f9836ecb760a6b1294601eb0" id="r_a1ed7e310f9836ecb760a6b1294601eb0"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a1ed7e310f9836ecb760a6b1294601eb0">s_compute_axisym_viscous_hoop</a> (q_prim_vf, grad_x_vf, grad_y_vf, grad_z_vf, rhs_vf)</td></tr>
 <tr class="memdesc:a1ed7e310f9836ecb760a6b1294601eb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">2D axisymmetric hoop stress: adds -tau_theta_theta/r to the radial momentum at every cell, with tau_theta_theta = 2 mu u_r/r  <br /></td></tr>
 <tr class="memitem:a9f8ca4c5f18accf15a13865e134270c1" id="r_a9f8ca4c5f18accf15a13865e134270c1"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a9f8ca4c5f18accf15a13865e134270c1">s_get_viscous</a> (ql_prim_rs_vf, dql_prim_dx_n, dql_prim_dy_n, dql_prim_dz_n, ql_prim, qr_prim_rs_vf, dqr_prim_dx_n, dqr_prim_dy_n, dqr_prim_dz_n, qr_prim, q_prim_qp, dq_prim_dx_qp, dq_prim_dy_qp, dq_prim_dz_qp, ix, iy, iz)</td></tr>
 <tr class="memdesc:a9f8ca4c5f18accf15a13865e134270c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes viscous terms.  <br /></td></tr>
+<tr class="memitem:a474541f67dd1a7cdaef9019db0e2d2ed" id="r_a474541f67dd1a7cdaef9019db0e2d2ed"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a474541f67dd1a7cdaef9019db0e2d2ed">s_cyl_axis_gradients</a> (q_vf, dq_dy, dql_dx_f, dqr_dx_f, dql_dx_c, dqr_dx_c, dql_dy_f, dqr_dy_f)</td></tr>
+<tr class="memdesc:a474541f67dd1a7cdaef9019db0e2d2ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cylindrical axis: replace the cell-centred radial gradient at cells -1..1 by the distance-weighted central difference (exact for quadratics) across the axis, whose ghost cells hold the reflected (2D) or opposite-theta (3D) flow; the weno_Re_flux gradient from reconstructed face values is first order there, and so is the plain difference in 2D, whose cell 0 is half-width (r = 0 to dy/2). In 2D with weno_Re_flux = F also evaluate the gradients on the r = dy/2 face at the face: the normal one from the quadratic through cells -1..1, the axial one interpolated between cells 0 and 1.  <br /></td></tr>
 <tr class="memitem:a9e91f73ebb7688ef32d7035955078108" id="r_a9e91f73ebb7688ef32d7035955078108"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9e91f73ebb7688ef32d7035955078108">s_reconstruct_cell_boundary_values_visc</a> (v_vf, vl_x, vr_x, norm_dir, vl_prim_vf, vr_prim_vf, ix, iy, iz)</td></tr>
 <tr class="memdesc:a9e91f73ebb7688ef32d7035955078108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstruct left and right cell-boundary values of viscous primitive variables. Keep in sync with s_reconstruct_cell_boundary_values_visc_deriv.  <br /></td></tr>
 <tr class="memitem:a81335968d678c62736af280a501977d5" id="r_a81335968d678c62736af280a501977d5"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a81335968d678c62736af280a501977d5">s_reconstruct_cell_boundary_values_visc_deriv</a> (v_vf, vl_x, vr_x, norm_dir, vl_prim_vf, vr_prim_vf, ix, iy, iz)</td></tr>
@@ -272,7 +275,7 @@ Variables</h2></td></tr>
 
 <p>Compute cell-average spatial derivatives via the scalar divergence theorem. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02944">2944</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03093">3093</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -337,7 +340,7 @@ Here is the caller graph for this function:</div>
 
 <p>With weno_Re_flux next to an immersed body, replace the WENO velocity gradient on the faces of direction id within ib_visc_band cells of a body cell by the compact one of weno_Re_flux = F: the normal difference across the face, and the mean of the two cells' central tangential differences. Ghost values extend the flow only a layer or two deep (the mirror leaves a kink at the wall), and the gradient stencil of weno_Re_flux, about five cells wide, carries that into the fluid faces next to the wall. The face j+1/2 is read by the viscous flux from dqR(j) and dqL(j+1), so both are set. On an AMR fine frame the markers (ib_markers_fine) hold the frame's interior only; cells outside it read as fluid (bodies sit inside their blocks). The near-body cell mask ib_near is built at id = 1, the first direction of every RHS, and serves all directions and velocity components. The differences are written out per direction so that a coordinate array that does not exist (z_cc in 2D) is never touched. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03737">3737</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03887">3887</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -377,7 +380,7 @@ Here is the caller graph for this function:</div>
 
 <p>One velocity component of s_compact_normal_viscous_gradients; cc holds the cell centres along id. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03986">3986</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l04136">4136</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -437,7 +440,7 @@ Here is the caller graph for this function:</div>
 
 <p>weno_Re_flux_compact: set the face-normal velocity gradient (direction id) on every face to the difference across the face. The WENO chain (face values, cell gradient, reconstructed gradient, face mean) has zero damping at the checkerboard wavenumber, which leaves a no-slip wall's odd-mirror forcing undamped. The face j+1/2 is read by the viscous flux from dqR(j) and dqL(j+1), so both are set. Tangential gradients are unchanged. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03970">3970</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l04120">4120</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -446,8 +449,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="a6fadb6156833127ecc7ec19a23ba37e9" name="a6fadb6156833127ecc7ec19a23ba37e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fadb6156833127ecc7ec19a23ba37e9">&#9670;&#160;</a></span>s_compute_axis_inv_re()</h2>
+<a id="ac47ba4b791849a3231a4a263888e26cc" name="ac47ba4b791849a3231a4a263888e26cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac47ba4b791849a3231a4a263888e26cc">&#9670;&#160;</a></span>s_compute_axis_inv_re()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -455,6 +458,11 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">subroutine m_viscous::s_compute_axis_inv_re </td>
           <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a64d11fd6634dff139506a5b1ecd70a91">num_dims</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>grad_x_vf</em></span>, </td>
         </tr>
         <tr>
@@ -495,13 +503,13 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute viscous stress tensor near cylindrical axis, avoiding 1/r singularity at y_cb(-1)=0 Inverse Reynolds numbers of the mixture at one cell. Non-Newtonian fluids need the local shear rate, which comes from the velocity gradients; Newtonian ones reduce to the volume-fraction-weighted harmonic mean. </p>
+<p>Inverse Reynolds numbers of the mixture at one cell of a cylindrical grid. Non-Newtonian fluids need the local shear rate, from the cylindrical strain-rate tensor (z ~ theta, its derivatives per radian); Newtonian ones reduce to the volume-fraction-weighted harmonic mean. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00555">555</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00556">556</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_a6fadb6156833127ecc7ec19a23ba37e9_icgraph.svg" width="426" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_ac47ba4b791849a3231a4a263888e26cc_icgraph.svg" width="426" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -545,7 +553,7 @@ Here is the caller graph for this function:</div>
 <li>(mu_b - 2 mu/3) div(u) from cell-centred gradients (3D takes it from theta faces) </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l01186">1186</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l01190">1190</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -585,7 +593,7 @@ Here is the call graph for this function:</div>
 
 <p>Computes the scalar gradient fields via finite differences. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03171">3171</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l03320">3320</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -643,11 +651,73 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00654">654</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p>Compute viscous stress tensor near cylindrical axis, avoiding 1/r singularity at y_cb(-1)=0. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00658">658</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_aae94249734e8bf23fa1af7ef74f5290a_cgraph.svg" width="426" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a474541f67dd1a7cdaef9019db0e2d2ed" name="a474541f67dd1a7cdaef9019db0e2d2ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a474541f67dd1a7cdaef9019db0e2d2ed">&#9670;&#160;</a></span>s_cyl_axis_gradients()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_viscous::s_cyl_axis_gradients </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dq_dy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dql_dx_f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dqr_dx_f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dql_dx_c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dqr_dx_c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dql_dy_f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="#a77381e5e4b644064f69d9b306edc6913">iv</a>%beg:iv%end), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>dqr_dy_f</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cylindrical axis: replace the cell-centred radial gradient at cells -1..1 by the distance-weighted central difference (exact for quadratics) across the axis, whose ghost cells hold the reflected (2D) or opposite-theta (3D) flow; the weno_Re_flux gradient from reconstructed face values is first order there, and so is the plain difference in 2D, whose cell 0 is half-width (r = 0 to dy/2). In 2D with weno_Re_flux = F also evaluate the gradients on the r = dy/2 face at the face: the normal one from the quadratic through cells -1..1, the axial one interpolated between cells 0 and 1. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02476">2476</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_a474541f67dd1a7cdaef9019db0e2d2ed_icgraph.svg" width="414" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -666,7 +736,7 @@ Here is the call graph for this function:</div>
 
 <p>Finalize the viscous module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l04047">4047</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l04197">4197</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -766,11 +836,11 @@ Here is the call graph for this function:</div>
 
 <p>Computes viscous terms. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l01292">1292</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l01296">1296</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_a9f8ca4c5f18accf15a13865e134270c1_cgraph.svg" width="456" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__viscous_a9f8ca4c5f18accf15a13865e134270c1_cgraph.svg" width="456" height="264"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -789,7 +859,7 @@ Here is the call graph for this function:</div>
 
 <p>Initialize the viscous module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00445">445</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00446">446</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -854,7 +924,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reconstruct left and right cell-boundary values of viscous primitive variables. Keep in sync with s_reconstruct_cell_boundary_values_visc_deriv. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02465">2465</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02614">2614</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -919,7 +989,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reconstruct left and right cell-boundary values of viscous primitive variable derivatives. Keep in sync with s_reconstruct_cell_boundary_values_visc. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02706">2706</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l02855">2855</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -938,7 +1008,7 @@ Here is the caller graph for this function:</div>
 
 <p>ib_visc_compact: 1 at cells within ib_visc_band cells of a body cell, set once per RHS (s_compact_ib_viscous_gradients) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -956,7 +1026,7 @@ Here is the caller graph for this function:</div>
 
 <p>Faces within this many cells of an immersed-boundary cell take the compact velocity gradient. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00425">425</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -972,7 +1042,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -988,7 +1058,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1004,7 +1074,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1020,7 +1090,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1036,7 +1106,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00410">410</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__viscous_8fpp_8f90_source.html#l00411">411</a> of file <a class="el" href="m__viscous_8fpp_8f90_source.html">m_viscous.fpp.f90</a>.</p>
 
 </div>
 </div>

@@ -63,7 +63,7 @@ var searchData=
   ['gpu_20weak_20scaling_60',['GPU weak scaling',['../expectedPerformance.html#autotoc_md506',1,'']]],
   ['gpu_5froutine_20device_20helpers_61',['Writing GPU_ROUTINE Device Helpers',['../gpuParallelization.html#autotoc_md543',1,'']]],
   ['gpuparallelization_2emd_62',['gpuParallelization.md',['../gpuParallelization_8md.html',1,'']]],
-  ['gpus_63',['GPUs',['../running.html#autotoc_md744',1,'AMD GPUs'],['../gpuParallelization.html#autotoc_md546',1,'Debugging Tools and Tips for GPUs'],['../running.html#autotoc_md743',1,'NVIDIA GPUs'],['../running.html#autotoc_md736',1,'Running on GPUs'],['../running.html#autotoc_md738',1,'Running on GPUs']]],
+  ['gpus_63',['GPUs',['../running.html#autotoc_md744',1,'AMD GPUs'],['../gpuParallelization.html#autotoc_md546',1,'Debugging Tools and Tips for GPUs'],['../running.html#autotoc_md743',1,'NVIDIA GPUs'],['../running.html#autotoc_md736',1,'Running on GPUs'],['../running.html#autotoc_md738',1,'Running on GPUs'],['../amr.html#amr-scaling',1,'Scaling to many GPUs']]],
   ['gradient_20forcing_64',['Mean Pressure Gradient Forcing',['../physics_constraints.html#autotoc_md696',1,'']]],
   ['gradient_20forcing_65',['Mean pressure gradient forcing',['../case.html#autotoc_md40',1,'']]],
   ['green_20decay_66',['Isentropic Vortex Order of Accuracy and Taylor-Green Decay',['../validation_vortex_order.html',1,'validation-gas-dynamics']]],

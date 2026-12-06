@@ -57,24 +57,24 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"m__reactive__burn_8fpp_8f90_source.html",
-"namespacem__amr__nest.html#a8c84bc31ced2b97d40081a4f26990980",
-"namespacem__amr__state.html#a82a216b70a55c2abc66beb4a616aada5",
-"namespacem__boundary__primitives.html#a2f2f9bfcf2aa3cdcebe112fa902c9ac1",
-"namespacem__compute__levelset.html#a0e6b4900aa4a5fb7b36c59907f76bf54",
-"namespacem__data__output.html#acdf5ad3cda28e64c928597b8796c057c",
-"namespacem__global__parameters.html#a75b70db5c274efb6ca4be60c0a53e01b",
-"namespacem__global__parameters__common.html#a75da4af92905764aac80400d6504f450",
-"namespacem__ib__surface__chem.html#ab2363c92507acce06f035b8476d8ec8c",
-"namespacem__icpp__patches.html#a835e4414da7d62ba6a701e3cfe955032",
-"namespacem__patch__geometries.html#a488e8317d848547d5652b53bafabd1fa",
-"namespacem__species__bounds.html#a097fedef9c355865413c17ec540713ae",
-"namespacemembers_vars_n.html",
-"structm__derived__types_1_1bubbles__lagrange__parameters.html#ad9dddbe01a1c922bf2b5d5bc7486cd5e",
-"structm__derived__types_1_1ib__patch__parameters.html#a8ee5100dc887219f927f276c47af5d42",
-"structm__derived__types_1_1int__bounds__info.html#a9900712062c49d821967e73a353516e2",
-"structm__derived__types_1_1physical__parameters.html#a7ff8f76e3b412a00237f79bf14178423",
-"structm__nvtx_1_1nvtxeventattributes.html#a420eb146e93e94d3ea83b4e76df49bbd"
+"m__qbmm_8fpp_8f90_source.html",
+"namespacem__amr__nest.html#a8c62658b0f3c979f8434647686f48978",
+"namespacem__amr__state.html#a7f6ad00850a44b8aaeadb7908ffb1aa0",
+"namespacem__boundary__primitives.html#a05ca273856b144071a18d55dc2e31ed1",
+"namespacem__compute__cbc.html#a8cdb3e3a1e18611c6a46214e48df934d",
+"namespacem__data__output.html#ab5bb5315680123656a60ae5d9df791ef",
+"namespacem__global__parameters.html#a6a9cebf781de5d5e0c66b391f2d3b067",
+"namespacem__global__parameters__common.html#a6f1a7f755fcb3f1cbe7f940a82b1e848",
+"namespacem__ib__surface__chem.html#a13f529ebac6439eee64ae71659b93c1f",
+"namespacem__icpp__patches.html#a4ba20b95a9c875dee930b99f13fe6d81",
+"namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d",
+"namespacem__sim__helpers.html#a2a1d9c9166a69afe506660039b1d8df7",
+"namespacemembers_r.html",
+"structm__derived__types_1_1bubbles__lagrange__parameters.html#a54e9ae35397e42006e1283d57554a62e",
+"structm__derived__types_1_1ib__patch__parameters.html#a5b8a5c459fa0b4ab6f28b210be8f1ec9",
+"structm__derived__types_1_1int__bounds__info.html#a28ab6c67f4184eaa7ec02f14fde5d169",
+"structm__derived__types_1_1physical__parameters.html#a57c24082056bd7924df53fdca07cb5c1",
+"structm__ibm_1_1wall__fill.html#afd895b2e6eeb92be9b4578df0759fb26"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
