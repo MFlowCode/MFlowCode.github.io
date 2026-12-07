@@ -6,6 +6,7 @@ var namespacem__amr__state =
     [ "f_amr_col_bytes", "namespacem__amr__state.html#a203d605cebf540f2daf50764b97faae2", null ],
     [ "f_amr_cons_ok", "namespacem__amr__state.html#ab79af0cb6714e862f5b6a24ae3503faf", null ],
     [ "f_amr_cpat_mar", "namespacem__amr__state.html#a4746bf5fd078bec44a9214d839816c65", null ],
+    [ "f_amr_level_pad", "namespacem__amr__state.html#ac28ca2b7cf0c16ba1f96cd386ee359e6", null ],
     [ "f_amr_lin", "namespacem__amr__state.html#aa06d07aaf3f2e05098e3a665530c5481", null ],
     [ "f_amr_mg_mu_frac_max", "namespacem__amr__state.html#a82f199a391c7205cf77e8187fe350189", null ],
     [ "f_amr_parent_block", "namespacem__amr__state.html#a609bec9589a9d150b77cd69fe7b936de", null ],

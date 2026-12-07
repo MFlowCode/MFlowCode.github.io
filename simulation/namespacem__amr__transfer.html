@@ -200,7 +200,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a9a94e0f0ceb978f57c087cb713b53f6f" id="r_a9a94e0f0ceb978f57c087cb713b53f6f"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9a94e0f0ceb978f57c087cb713b53f6f">s_prolong_one_var</a> (qc, loc, ivar)</td></tr>
 <tr class="memdesc:a9a94e0f0ceb978f57c087cb713b53f6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conservative prolongation of one variable from the patch qc into the fine interior: minmod-limited linear, or the ghost fill's limited quartic with amr_prolong = 2.  <br /></td></tr>
 <tr class="memitem:a50621504577aa05d23788e0bd3f077df" id="r_a50621504577aa05d23788e0bd3f077df"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a50621504577aa05d23788e0bd3f077df">s_prolong_guard</a> (qc, loc)</td></tr>
-<tr class="memdesc:a50621504577aa05d23788e0bd3f077df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quartic safety net (amr_prolong = 2): a parent whose children leave the admissible state (non-positive density or internal energy) is re-prolonged minmod-limited linear in every variable.  <br /></td></tr>
+<tr class="memdesc:a50621504577aa05d23788e0bd3f077df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positivity safety net: a parent whose children leave the admissible state (non-positive density or internal energy) is re-prolonged minmod-limited linear (amr_prolong = 2) and, if still inadmissible, every child takes the parent state.  <br /></td></tr>
 <tr class="memitem:a0d76c7d75f2b0eb9ffed726405ad48e6" id="r_a0d76c7d75f2b0eb9ffed726405ad48e6"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a0d76c7d75f2b0eb9ffed726405ad48e6">s_interpolate_coarse_to_fine</a> ()</td></tr>
 <tr class="memdesc:a0d76c7d75f2b0eb9ffed726405ad48e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conservative prolongation: fill amr_fine interior from coarse (minmod-limited linear, or quartic with amr_prolong = 2); symmetric child offsets make the children average to the coarse value. Multi-fluid volume fractions take the sum- preserving closure path.  <br /></td></tr>
 <tr class="memitem:a5b83f4b1d2ee3400fda6004443a9e0ae" id="r_a5b83f4b1d2ee3400fda6004443a9e0ae"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a5b83f4b1d2ee3400fda6004443a9e0ae">s_prolong_alphas_closure</a> (qc, loc)</td></tr>
@@ -326,7 +326,7 @@ Here is the caller graph for this function:</div>
 
 <p>Build the static multi-level hierarchy (amr_regrid_int = 0): for each level 2..amr_max_level nest one block inside the previous level's block (level 2 inside level-1 block 1) by a fixed geometric inset, prolong the parent state into it and keep it persistent. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01830">1830</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01863">1863</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -877,7 +877,7 @@ Here is the call graph for this function:</div>
 <p>Multi-level reflux: apply the Berger-Colella C/F flux correction from the current level&gt;=2 block into its parent block's cells just outside the block footprint, in the parent-fine frame (mirror of the L0 s_amr_apply_reflux targeted at the parent; "the coarse" is level l-1). State form: q_parent(outside) += dt*(F_coarse - Fbar_fine)/dxf on the low face and += dt*(Fbar_fine - F_coarse)/dxf on the high face, where Fbar_fine is the child-averaged fine register. creg/freg key off this block's slot. Per-face parent-fine dx (stretched-grid safe). </p>
 <p>The parent's owner applies: it holds the parent field and the parent-side creg (captured over its own advance). Only freg crosses the wire, and only when the two owners differ. Both participants must reach this routine or the P2P pair deadlocks (cf. the restrict). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02145">2145</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02178">2178</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -955,7 +955,7 @@ Here is the caller graph for this function:</div>
 
 <p>Device-native restriction of the fine block (flat store) to coarse averages over the covered cells [bl:bh] (global; block origin rlo, ratio rr); child-sum order ddk, ddj, ddi, /nchild. One body for two destinations so results match bit-for-bit: a parent block in the flat store (<span class="tt">_st</span>, local origin o) or the wire buffer buf (<span class="tt">_wire</span>; ci fastest, then cj, ck, i; wp). Never push the whole coarse array to the device. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02212">2212</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02245">2245</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1011,7 +1011,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02291">2291</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02324">2324</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1037,7 +1037,7 @@ Here is the caller graph for this function:</div>
 
 <p>Restrict every level into its parent, finest first, with no reflux: for a cell-local update of the fine blocks made after the step's fold (phase-change relaxation). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01944">1944</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01977">1977</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1085,7 +1085,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rest of the level-1 restrict wave (receives posted): owned-block overwrite, send packs and received unpacks as one launch each over slab rows. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02077">2077</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02110">2110</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1124,7 +1124,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level-1 -&gt; L0 covered-cell scatter as one wave: every owned level-1 block's covered slabs ship to each listed coarse owner in one message per peer; the owner-local overwrite stays per block during the pack walk. The receiver plan (my interior x region(k) over level-1 blocks I do not own) equals the sender's list membership. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02031">2031</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02064">2064</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1163,7 +1163,7 @@ Here is the caller graph for this function:</div>
 
 <p>One per-level wave of the split-ownership level&gt;=2 child-&gt;parent restrict folds. Co-located folds run inline on the child owner; cross-rank folds ship the parent-frame covered box, one message per (child-owner, parent-owner) peer. Both sides walk the same block list ascending with per-peer running offsets. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01963">1963</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01996">1996</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1198,7 +1198,7 @@ Here is the caller graph for this function:</div>
 
 <p>Lock-step restrict fold as plan-based waves : per level, finest first, the split-ownership child-&gt;parent folds (s_amr_restrict_parent_wave) then the per-box reflux-to-parent applies (freg already exchanged by s_amr_freg_wave); then the level-1 -&gt; L0 scatter (s_amr_restrict_l1_wave). Both sides derive identical transfer lists from replicated metadata; one rank has no peers. Within a level the covered targets are disjoint. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01922">1922</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01955">1955</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1246,7 +1246,7 @@ Here is the call graph for this function:</div>
 
 <p>Sibling-seam face weights for level&gt;=2 block kb under parent pblk: 0 on a face shared with a same-parent sibling tile (fine-fine; refluxing there double-writes) and on a face on the parent's edge (a seam with a child of the neighbouring parent, f_amr_nested; the outside cell is not the parent's), 1 otherwise. Uses replicated metadata only, and both the reflux apply and the freg wire-skip call it, so shipped and consumed faces agree. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02111">2111</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l02144">2144</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1281,7 +1281,7 @@ Here is the caller graph for this function:</div>
 
 <p>Sync level lev &gt;= 2 into its parents: restrict its blocks into the covered parent cells, then state-reflux each into its parent (step-integral fluxes scaled by dt_reflux; 1 when registers carry dt). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01881">1881</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01914">1914</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1309,7 +1309,7 @@ Here is the caller graph for this function:</div>
 
 <p>Conservative prolongation: fill amr_fine interior from coarse (minmod-limited linear, or quartic with amr_prolong = 2); symmetric child offsets make the children average to the coarse value. Multi-fluid volume fractions take the sum- preserving closure path. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01567">1567</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01600">1600</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1340,7 +1340,7 @@ Here is the caller graph for this function:</div>
 
 <p>Disblock prolongation. Guard: no-op unless amr. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01789">1789</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01822">1822</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1378,7 +1378,7 @@ Here is the call graph for this function:</div>
 
 <p>Sum-preserving volume-fraction prolongation (num_fluids &gt; 1): fluids advbeg..advend-1 are interpolated with minmod slopes under a shared per-cell limiter switch and clamped to [0,1]; the last fluid closes alpha_n = 1 - sum(others). For &gt;2 fluids residual closure undershoot is handled by mpp_lim. Index mapping as s_prolong_one_var. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01593">1593</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01626">1626</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1419,7 +1419,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Quartic safety net (amr_prolong = 2): a parent whose children leave the admissible state (non-positive density or internal energy) is re-prolonged minmod-limited linear in every variable. </p>
+<p>Positivity safety net: a parent whose children leave the admissible state (non-positive density or internal energy) is re-prolonged minmod-limited linear (amr_prolong = 2) and, if still inadmissible, every child takes the parent state. </p>
 
 <p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01451">1451</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
@@ -1518,7 +1518,7 @@ Here is the caller graph for this function:</div>
 
 <p>Species prolongation closure (chemistry): each rho*Y_k is minmod-prolonged and clamped non-negative, then rescaled so sum_k(rho*Y_k) equals the prolonged continuity density. Index mapping as s_prolong_one_var; cont is prolonged before this runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01700">1700</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__transfer_8fpp_8f90_source.html#l01733">1733</a> of file <a class="el" href="m__amr__transfer_8fpp_8f90_source.html">m_amr_transfer.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

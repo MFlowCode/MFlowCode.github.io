@@ -183,122 +183,122 @@ var NAVTREE =
     [ "Performance", "expectedPerformance.html", null ],
     [ "Getting Started", "getting-started.html", null ],
     [ "GPU Parallelization", "gpuParallelization.html", [
-      [ "Debugging Tools and Tips for GPUs", "gpuParallelization.html#autotoc_md546", [
-        [ "Macro API Documentation", "gpuParallelization.html#autotoc_md531", [
-          [ "Data Type Meanings", "gpuParallelization.html#autotoc_md532", null ],
-          [ "Data Flow", "gpuParallelization.html#autotoc_md533", null ],
-          [ "Computation Macros", "gpuParallelization.html#autotoc_md535", null ],
-          [ "Data Control Macros", "gpuParallelization.html#autotoc_md537", null ],
-          [ "Synchronization Macros", "gpuParallelization.html#autotoc_md539", null ],
-          [ "Miscellaneous Macros", "gpuParallelization.html#autotoc_md541", null ]
+      [ "Debugging Tools and Tips for GPUs", "gpuParallelization.html#autotoc_md552", [
+        [ "Macro API Documentation", "gpuParallelization.html#autotoc_md537", [
+          [ "Data Type Meanings", "gpuParallelization.html#autotoc_md538", null ],
+          [ "Data Flow", "gpuParallelization.html#autotoc_md539", null ],
+          [ "Computation Macros", "gpuParallelization.html#autotoc_md541", null ],
+          [ "Data Control Macros", "gpuParallelization.html#autotoc_md543", null ],
+          [ "Synchronization Macros", "gpuParallelization.html#autotoc_md545", null ],
+          [ "Miscellaneous Macros", "gpuParallelization.html#autotoc_md547", null ]
         ] ],
-        [ "Writing GPU_ROUTINE Device Helpers", "gpuParallelization.html#autotoc_md543", null ],
-        [ "Module boundaries and NVHPC inlining", "gpuParallelization.html#autotoc_md544", null ],
-        [ "OpenMP tools", "gpuParallelization.html#autotoc_md547", null ],
-        [ "Cray Compiler Tools", "gpuParallelization.html#autotoc_md548", [
-          [ "Cray General Options", "gpuParallelization.html#autotoc_md549", null ],
-          [ "Cray OpenACC Options", "gpuParallelization.html#autotoc_md550", null ]
+        [ "Writing GPU_ROUTINE Device Helpers", "gpuParallelization.html#autotoc_md549", null ],
+        [ "Module boundaries and NVHPC inlining", "gpuParallelization.html#autotoc_md550", null ],
+        [ "OpenMP tools", "gpuParallelization.html#autotoc_md553", null ],
+        [ "Cray Compiler Tools", "gpuParallelization.html#autotoc_md554", [
+          [ "Cray General Options", "gpuParallelization.html#autotoc_md555", null ],
+          [ "Cray OpenACC Options", "gpuParallelization.html#autotoc_md556", null ]
         ] ],
-        [ "NVHPC Compiler Options", "gpuParallelization.html#autotoc_md551", [
-          [ "NVHPC General Options", "gpuParallelization.html#autotoc_md552", null ],
-          [ "NVHPC OpenACC Options", "gpuParallelization.html#autotoc_md553", null ],
-          [ "NVHPC OpenMP Options", "gpuParallelization.html#autotoc_md554", null ]
+        [ "NVHPC Compiler Options", "gpuParallelization.html#autotoc_md557", [
+          [ "NVHPC General Options", "gpuParallelization.html#autotoc_md558", null ],
+          [ "NVHPC OpenACC Options", "gpuParallelization.html#autotoc_md559", null ],
+          [ "NVHPC OpenMP Options", "gpuParallelization.html#autotoc_md560", null ]
         ] ],
-        [ "AMD flang (amdflang) Known Issues", "gpuParallelization.html#autotoc_md555", [
-          [ "Whole-image device codegen instability (worked around in the build)", "gpuParallelization.html#autotoc_md556", null ],
-          [ "Contended atomics and launch cost (measured on MI300A, AFAR 24.3)", "gpuParallelization.html#autotoc_md557", null ],
-          [ "Target regions inside Fortran BLOCK constructs are silently dropped", "gpuParallelization.html#autotoc_md558", null ],
-          [ "Device heap allocations in kernels", "gpuParallelization.html#autotoc_md559", null ]
+        [ "AMD flang (amdflang) Known Issues", "gpuParallelization.html#autotoc_md561", [
+          [ "Whole-image device codegen instability (worked around in the build)", "gpuParallelization.html#autotoc_md562", null ],
+          [ "Contended atomics and launch cost (measured on MI300A, AFAR 24.3)", "gpuParallelization.html#autotoc_md563", null ],
+          [ "Target regions inside Fortran BLOCK constructs are silently dropped", "gpuParallelization.html#autotoc_md564", null ],
+          [ "Device heap allocations in kernels", "gpuParallelization.html#autotoc_md565", null ]
         ] ],
         [ "Silent-Failure Traps", "gpuParallelization.html#silent-failure-traps", null ],
-        [ "Compiler Documentation", "gpuParallelization.html#autotoc_md561", null ]
+        [ "Compiler Documentation", "gpuParallelization.html#autotoc_md567", null ]
       ] ]
     ] ],
     [ "Immersed Boundaries", "ibm.html", null ],
     [ "Papers", "papers.html", null ],
     [ "Case Parameters", "parameters.html", null ],
     [ "Physics Constraints", "physics_constraints.html", [
-      [ "Physics Constraints Reference", "physics_constraints.html#autotoc_md654", [
-        [ "Thermodynamic Constraints", "physics_constraints.html#autotoc_md656", [
-          [ "Stiffened EOS Positivity", "physics_constraints.html#autotoc_md657", null ],
-          [ "Initial States Inside a State-Dependent Equation of State", "physics_constraints.html#autotoc_md658", null ],
-          [ "Equation of State Selector", "physics_constraints.html#autotoc_md659", null ],
-          [ "EOS Parameter Sanity (Transformed Gamma)", "physics_constraints.html#autotoc_md660", null ],
-          [ "Patch Initial Condition Constraints", "physics_constraints.html#autotoc_md661", null ]
+      [ "Physics Constraints Reference", "physics_constraints.html#autotoc_md661", [
+        [ "Thermodynamic Constraints", "physics_constraints.html#autotoc_md663", [
+          [ "Stiffened EOS Positivity", "physics_constraints.html#autotoc_md664", null ],
+          [ "Initial States Inside a State-Dependent Equation of State", "physics_constraints.html#autotoc_md665", null ],
+          [ "Equation of State Selector", "physics_constraints.html#autotoc_md666", null ],
+          [ "EOS Parameter Sanity (Transformed Gamma)", "physics_constraints.html#autotoc_md667", null ],
+          [ "Patch Initial Condition Constraints", "physics_constraints.html#autotoc_md668", null ]
         ] ],
-        [ "Mixture Constraints", "physics_constraints.html#autotoc_md663", [
-          [ "Volume Fraction Sum", "physics_constraints.html#autotoc_md664", null ],
-          [ "Alpha-Rho Consistency", "physics_constraints.html#autotoc_md665", null ]
+        [ "Mixture Constraints", "physics_constraints.html#autotoc_md670", [
+          [ "Volume Fraction Sum", "physics_constraints.html#autotoc_md671", null ],
+          [ "Alpha-Rho Consistency", "physics_constraints.html#autotoc_md672", null ]
         ] ],
-        [ "Domain and Geometry", "physics_constraints.html#autotoc_md667", [
-          [ "Domain Bounds", "physics_constraints.html#autotoc_md668", null ],
-          [ "Dimensionality", "physics_constraints.html#autotoc_md669", null ],
-          [ "Domain Extents Specified", "physics_constraints.html#autotoc_md670", null ],
-          [ "Patch Within Domain", "physics_constraints.html#autotoc_md671", null ]
+        [ "Domain and Geometry", "physics_constraints.html#autotoc_md674", [
+          [ "Domain Bounds", "physics_constraints.html#autotoc_md675", null ],
+          [ "Dimensionality", "physics_constraints.html#autotoc_md676", null ],
+          [ "Domain Extents Specified", "physics_constraints.html#autotoc_md677", null ],
+          [ "Patch Within Domain", "physics_constraints.html#autotoc_md678", null ]
         ] ],
-        [ "Velocity and Dimensional Consistency", "physics_constraints.html#autotoc_md673", [
-          [ "Velocity Components in Inactive Dimensions", "physics_constraints.html#autotoc_md674", null ]
+        [ "Velocity and Dimensional Consistency", "physics_constraints.html#autotoc_md680", [
+          [ "Velocity Components in Inactive Dimensions", "physics_constraints.html#autotoc_md681", null ]
         ] ],
-        [ "Model Equations", "physics_constraints.html#autotoc_md676", [
-          [ "Model Equation Selection", "physics_constraints.html#autotoc_md677", null ]
+        [ "Model Equations", "physics_constraints.html#autotoc_md683", [
+          [ "Model Equation Selection", "physics_constraints.html#autotoc_md684", null ]
         ] ],
-        [ "Boundary Conditions", "physics_constraints.html#autotoc_md679", [
-          [ "Inflow Ramp", "physics_constraints.html#autotoc_md680", null ],
-          [ "Boundary Condition Compatibility", "physics_constraints.html#autotoc_md681", null ]
+        [ "Boundary Conditions", "physics_constraints.html#autotoc_md686", [
+          [ "Inflow Ramp", "physics_constraints.html#autotoc_md687", null ],
+          [ "Boundary Condition Compatibility", "physics_constraints.html#autotoc_md688", null ]
         ] ],
-        [ "Bubble Physics", "physics_constraints.html#autotoc_md683", [
-          [ "Euler-Euler Bubble Model", "physics_constraints.html#autotoc_md684", null ],
-          [ "Bubble Simulation Constraints", "physics_constraints.html#autotoc_md685", null ],
-          [ "Euler-Lagrange Bubble Model", "physics_constraints.html#autotoc_md686", null ]
+        [ "Bubble Physics", "physics_constraints.html#autotoc_md690", [
+          [ "Euler-Euler Bubble Model", "physics_constraints.html#autotoc_md691", null ],
+          [ "Bubble Simulation Constraints", "physics_constraints.html#autotoc_md692", null ],
+          [ "Euler-Lagrange Bubble Model", "physics_constraints.html#autotoc_md693", null ]
         ] ],
-        [ "Feature Compatibility", "physics_constraints.html#autotoc_md688", [
-          [ "Magnetohydrodynamics (MHD)", "physics_constraints.html#autotoc_md689", null ],
-          [ "Surface Tension", "physics_constraints.html#autotoc_md690", null ],
-          [ "Hypoelasticity", "physics_constraints.html#autotoc_md691", null ],
-          [ "Phase Change", "physics_constraints.html#autotoc_md692", null ],
-          [ "Alternative Sound Speed", "physics_constraints.html#autotoc_md693", null ],
-          [ "Iterative Generalized Riemann (IGR)", "physics_constraints.html#autotoc_md694", null ],
-          [ "Non-Newtonian (Herschel-Bulkley) Viscosity", "physics_constraints.html#autotoc_md695", null ],
-          [ "Mean Pressure Gradient Forcing", "physics_constraints.html#autotoc_md696", null ],
-          [ "Mean Gas Temperature Source", "physics_constraints.html#autotoc_md697", null ],
-          [ "Synthetic Turbulence Forcing", "physics_constraints.html#autotoc_md698", null ]
+        [ "Feature Compatibility", "physics_constraints.html#autotoc_md695", [
+          [ "Magnetohydrodynamics (MHD)", "physics_constraints.html#autotoc_md696", null ],
+          [ "Surface Tension", "physics_constraints.html#autotoc_md697", null ],
+          [ "Hypoelasticity", "physics_constraints.html#autotoc_md698", null ],
+          [ "Phase Change", "physics_constraints.html#autotoc_md699", null ],
+          [ "Alternative Sound Speed", "physics_constraints.html#autotoc_md700", null ],
+          [ "Iterative Generalized Riemann (IGR)", "physics_constraints.html#autotoc_md701", null ],
+          [ "Non-Newtonian (Herschel-Bulkley) Viscosity", "physics_constraints.html#autotoc_md702", null ],
+          [ "Mean Pressure Gradient Forcing", "physics_constraints.html#autotoc_md703", null ],
+          [ "Mean Gas Temperature Source", "physics_constraints.html#autotoc_md704", null ],
+          [ "Synthetic Turbulence Forcing", "physics_constraints.html#autotoc_md705", null ]
         ] ],
-        [ "Numerical Schemes", "physics_constraints.html#autotoc_md700", [
-          [ "WENO Reconstruction", "physics_constraints.html#autotoc_md701", null ],
-          [ "Volume-Fraction Clipping (mpp_lim)", "physics_constraints.html#autotoc_md702", null ],
-          [ "MUSCL Reconstruction", "physics_constraints.html#autotoc_md703", null ],
-          [ "Time Stepping", "physics_constraints.html#autotoc_md704", null ],
-          [ "Viscosity", "physics_constraints.html#autotoc_md705", null ],
-          [ "Fourier Heat Conduction", "physics_constraints.html#autotoc_md706", null ]
+        [ "Numerical Schemes", "physics_constraints.html#autotoc_md707", [
+          [ "WENO Reconstruction", "physics_constraints.html#autotoc_md708", null ],
+          [ "Volume-Fraction Clipping (mpp_lim)", "physics_constraints.html#autotoc_md709", null ],
+          [ "MUSCL Reconstruction", "physics_constraints.html#autotoc_md710", null ],
+          [ "Time Stepping", "physics_constraints.html#autotoc_md711", null ],
+          [ "Viscosity", "physics_constraints.html#autotoc_md712", null ],
+          [ "Fourier Heat Conduction", "physics_constraints.html#autotoc_md713", null ]
         ] ],
-        [ "Acoustic Sources", "physics_constraints.html#autotoc_md708", [
-          [ "Acoustic Sources", "physics_constraints.html#autotoc_md709", null ]
+        [ "Acoustic Sources", "physics_constraints.html#autotoc_md715", [
+          [ "Acoustic Sources", "physics_constraints.html#autotoc_md716", null ]
         ] ],
-        [ "Post-Processing", "physics_constraints.html#autotoc_md711", [
-          [ "Vorticity Output", "physics_constraints.html#autotoc_md712", null ],
-          [ "FFT Output", "physics_constraints.html#autotoc_md713", null ]
+        [ "Post-Processing", "physics_constraints.html#autotoc_md718", [
+          [ "Vorticity Output", "physics_constraints.html#autotoc_md719", null ],
+          [ "FFT Output", "physics_constraints.html#autotoc_md720", null ]
         ] ],
-        [ "Adaptive Mesh Refinement", "physics_constraints.html#autotoc_md715", [
-          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md716", null ]
+        [ "Adaptive Mesh Refinement", "physics_constraints.html#autotoc_md722", [
+          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md723", null ]
         ] ],
-        [ "Combustion", "physics_constraints.html#autotoc_md718", [
-          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md719", null ]
+        [ "Combustion", "physics_constraints.html#autotoc_md725", [
+          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md726", null ]
         ] ],
-        [ "IC Extrusion", "physics_constraints.html#autotoc_md721", [
-          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md722", null ]
+        [ "IC Extrusion", "physics_constraints.html#autotoc_md728", [
+          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md729", null ]
         ] ],
-        [ "Particle Physics", "physics_constraints.html#autotoc_md724", [
-          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md725", null ]
+        [ "Particle Physics", "physics_constraints.html#autotoc_md731", [
+          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md732", null ]
         ] ]
       ] ]
     ] ],
     [ "Running", "running.html", null ],
     [ "Testing", "testing.html", null ],
     [ "Thermochemistry Implementation", "thermochemistry.html", [
-      [ "Mechanism generation", "thermochemistry.html#autotoc_md758", null ],
-      [ "Surface chemistry", "thermochemistry.html#autotoc_md759", null ],
-      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md760", null ],
-      [ "Validation", "thermochemistry.html#autotoc_md761", null ]
+      [ "Mechanism generation", "thermochemistry.html#autotoc_md765", null ],
+      [ "Surface chemistry", "thermochemistry.html#autotoc_md766", null ],
+      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md767", null ],
+      [ "Validation", "thermochemistry.html#autotoc_md768", null ]
     ] ],
     [ "Troubleshooting Guide", "troubleshooting.html", null ],
     [ "Validation", "validation.html", "validation" ],
@@ -310,7 +310,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "amr.html",
-"thermochemistry.html#autotoc_md761"
+"thermochemistry.html#autotoc_md768"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -744,6 +744,7 @@ var namespaces_dup =
       [ "s_apply_decomposition_policies", "namespacem__mpi__common.html#af0f1fec8c6c9fe2f7c4cd8d5b8594a69", null ],
       [ "s_apply_grid_from_global_dim", "namespacem__mpi__common.html#a60205c097faf19c0240af2eb40b28fee", null ],
       [ "s_check_mpi_file_open", "namespacem__mpi__common.html#a43b25b98517883b9eb717081e80a068e", null ],
+      [ "s_create_mpi_field_subarray", "namespacem__mpi__common.html#a7d0df2fe1fbd8b3b9bc2bf32013cb04c", null ],
       [ "s_finalize_mpi_common_module", "namespacem__mpi__common.html#ab9e557649b1fca986ee793073abae4d4", null ],
       [ "s_initialize_mpi_common_module", "namespacem__mpi__common.html#a058e9ac3623223834af1f4f4a970c245", null ],
       [ "s_initialize_mpi_data", "namespacem__mpi__common.html#a83b21be0eb35c42744a1fe721197bdaa", null ],

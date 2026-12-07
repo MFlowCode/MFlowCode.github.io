@@ -22,6 +22,7 @@ var m__amr__regrid_8fpp_8f90 =
     [ "m_amr_regrid::s_amr_overlap_copy_st", "namespacem__amr__regrid.html#ab81e7a35d32e47986e06ff119df1a3ea", null ],
     [ "m_amr_regrid::s_amr_overlap_copy_wire", "namespacem__amr__regrid.html#a3a41c808e4f87d56988466a8c158fc6d", null ],
     [ "m_amr_regrid::s_amr_plan_rebuild_visits", "namespacem__amr__regrid.html#a938d6df0d1c238c1e5a9d3daae67a2ba", null ],
+    [ "m_amr_regrid::s_amr_print_nest_failure", "namespacem__amr__regrid.html#a4d198db4f13e7871ea38e90b2f09ffb9", null ],
     [ "m_amr_regrid::s_amr_regrid", "namespacem__amr__regrid.html#a9909ea2b6d86d1c38730121f2c4b88ab", null ],
     [ "m_amr_regrid::s_amr_regrid_boxes_unchanged", "namespacem__amr__regrid.html#a4fb8cb677b303163e417a5f49eb242ec", null ],
     [ "m_amr_regrid::s_amr_regrid_cluster_tags", "namespacem__amr__regrid.html#a968241e2845af44dc253c8fdf8c90c4a", null ],

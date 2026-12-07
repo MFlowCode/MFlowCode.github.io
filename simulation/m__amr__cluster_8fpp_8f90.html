@@ -192,8 +192,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a33ffa0e02f34ad8640645700fbbd7a3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level-order Berger-Rigoutsos descent: accepts boxes into alo/ahi(:, 1:nacc). Every shared node of a depth rides one reduction, so the collective count is O(tree depth). A child's overlapping ranks are a subset of its parent's, so every rank walks the whole shared subtree in the same order. Children are appended past ncur and shifted down when the depth closes (peak occupancy 3*ncur &lt;= the 4*cap + 8 the arrays carry).  <br /></td></tr>
 <tr class="memitem:a649e97de43e470f6ad434c418352b144" id="r_a649e97de43e470f6ad434c418352b144"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__amr__cluster.html#a649e97de43e470f6ad434c418352b144">m_amr_cluster::s_cl_morton_sort</a> (alo, ahi, nacc)</td></tr>
 <tr class="memdesc:a649e97de43e470f6ad434c418352b144"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort boxes by the Morton key of lo so the merge input depends on the box set alone, not on the rank-dependent acceptance order. Accepted boxes are disjoint, so the keys are distinct; the sort is stable for any collision.  <br /></td></tr>
-<tr class="memitem:aaf549376ee108d318a31b8b8d506b205" id="r_aaf549376ee108d318a31b8b8d506b205"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__amr__cluster.html#aaf549376ee108d318a31b8b8d506b205">m_amr_cluster::s_cl_merge</a> (alo, ahi, nacc)</td></tr>
-<tr class="memdesc:aaf549376ee108d318a31b8b8d506b205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Min-separation merge: two boxes are separated only if some active dim's gap reaches thr; else fuse to their bounding box. Fusing only shrinks gaps, so the fixed point (groups with mutually separated bounding boxes) does not depend on the fusion order; a group keeps its lowest index, so the output order does not either. Each box in list order sweeps the 3^d bins around its lo (bin width ext_max + thr holds every too-close partner), absorbs every later box found too close and is absorbed by the lowest earlier one, until a sweep finds nothing. Bins are rebuilt when a grown box outgrows the cell width.  <br /></td></tr>
+<tr class="memitem:ae467bfc75e130d597cf8d29f9cc45554" id="r_ae467bfc75e130d597cf8d29f9cc45554"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="namespacem__amr__cluster.html#ae467bfc75e130d597cf8d29f9cc45554">m_amr_cluster::s_cl_merge</a> (alo, ahi, nacc, pad)</td></tr>
+<tr class="memdesc:ae467bfc75e130d597cf8d29f9cc45554"><td class="mdescLeft">&#160;</td><td class="mdescRight">Min-separation merge: two boxes are separated only if some active dim's gap reaches thr; else fuse to their bounding box. Fusing only shrinks gaps, so the fixed point (groups with mutually separated bounding boxes) does not depend on the fusion order; a group keeps its lowest index, so the output order does not either. Each box in list order sweeps the 3^d bins around its lo (bin width ext_max + thr holds every too-close partner), absorbs every later box found too close and is absorbed by the lowest earlier one, until a sweep finds nothing. Bins are rebuilt when a grown box outgrows the cell width.  <br /></td></tr>
 <tr class="memitem:a9b3bff9c634ed14f3958c74d332cef49" id="r_a9b3bff9c634ed14f3958c74d332cef49"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9b3bff9c634ed14f3958c74d332cef49">s_mrg_build</a> ()</td></tr>
 <tr class="memitem:a830fd2041a6bda11a9e75c325cf40e94" id="r_a830fd2041a6bda11a9e75c325cf40e94"><td class="memItemLeft">integer function&#160;</td><td class="memItemRight"><a class="el" href="#a830fd2041a6bda11a9e75c325cf40e94">f_mrg_binof</a> (ii)</td></tr>
 <tr class="memitem:a068eaf1aebf562a88398f7919da11b94" id="r_a068eaf1aebf562a88398f7919da11b94"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a068eaf1aebf562a88398f7919da11b94">s_mrg_binreg</a> (ii)</td></tr>
@@ -201,8 +201,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a3f9a1e0a5d58222396763aaa5a360f3d" id="r_a3f9a1e0a5d58222396763aaa5a360f3d"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3f9a1e0a5d58222396763aaa5a360f3d">s_mrg_fuse</a> (x, y)</td></tr>
 <tr class="memitem:ae051d885c66adb0f7618857bbb5449ec" id="r_ae051d885c66adb0f7618857bbb5449ec"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae051d885c66adb0f7618857bbb5449ec">s_mrg_sweep</a> (ii, below, nfused)</td></tr>
 <tr class="memdesc:ae051d885c66adb0f7618857bbb5449ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">One sweep of the bins around box ii: fuse every too-close later box into it (nfused of them) and return the lowest too-close earlier box in below (0 if none). ii grows during the sweep, so the caller repeats until nothing is found.  <br /></td></tr>
-<tr class="memitem:a520204884809e9e954d5aa88d383999c" id="r_a520204884809e9e954d5aa88d383999c"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__amr__cluster.html#a520204884809e9e954d5aa88d383999c">m_amr_cluster::s_amr_cluster</a> (tags, ntag_in, boxes, nboxes, reduce)</td></tr>
-<tr class="memdesc:a520204884809e9e954d5aa88d383999c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cluster a sparse tag list tags(1:3, 1:ntag_in) of level-0 cell coords into separated block boxes, identically on every rank. Berger-Rigoutsos bisection until a box's tag efficiency reaches amr_cluster_eff (or it is atomic or the amr_max_blocks cap is hit), then merge boxes whose amr_buf-padded extents come within buff_size. Boxes are raw tagged extents; the caller pads, clamps and size-caps each. reduce: tags is this rank's local list and node signatures are reduced across ranks; otherwise tags is already replicated.  <br /></td></tr>
+<tr class="memitem:a309e4827ef0eb2a8ed0ec76aa14a5845" id="r_a309e4827ef0eb2a8ed0ec76aa14a5845"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__amr__cluster.html#a309e4827ef0eb2a8ed0ec76aa14a5845">m_amr_cluster::s_amr_cluster</a> (tags, ntag_in, boxes, nboxes, reduce, pad)</td></tr>
+<tr class="memdesc:a309e4827ef0eb2a8ed0ec76aa14a5845"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cluster a sparse tag list tags(1:3, 1:ntag_in) of level-0 cell coords into separated block boxes, identically on every rank. Berger-Rigoutsos bisection until a box's tag efficiency reaches amr_cluster_eff (or it is atomic or the amr_max_blocks cap is hit), then merge boxes whose extents padded by pad come within buff_size. Boxes are raw tagged extents; the caller pads (by the same pad), clamps and size-caps each. reduce: tags is this rank's local list and node signatures are reduced across ranks; otherwise tags is already replicated.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -250,7 +250,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00945">945</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00946">946</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -282,7 +282,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00955">955</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00956">956</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -319,7 +319,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00969">969</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00970">970</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -348,7 +348,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00908">908</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00909">909</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -357,7 +357,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__amr__cluster_8fpp_8f90_a9b3bff9c634ed14f3958c74d332cef49_icgraph.svg" width="526" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__amr__cluster_8fpp_8f90_a9b3bff9c634ed14f3958c74d332cef49_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -389,7 +389,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00982">982</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00983">983</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -437,7 +437,7 @@ Here is the caller graph for this function:</div>
 
 <p>One sweep of the bins around box ii: fuse every too-close later box into it (nfused of them) and return the lowest too-close earlier box in below (0 if none). ii grows during the sweep, so the caller repeats until nothing is found. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00996">996</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__cluster_8fpp_8f90_source.html#l00997">997</a> of file <a class="el" href="m__amr__cluster_8fpp_8f90_source.html">m_amr_cluster.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -446,7 +446,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__amr__cluster_8fpp_8f90_ae051d885c66adb0f7618857bbb5449ec_icgraph.svg" width="535" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__amr__cluster_8fpp_8f90_ae051d885c66adb0f7618857bbb5449ec_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

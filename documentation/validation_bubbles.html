@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_bubbles.html','',''); });
   <div class="headertitle"><div class="title">Bubble Dynamics </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md833"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md840"></a>
 Bubble dynamics: Keller-Miksis collapse in a uniform bubbly liquid</h1>
 <p><b>Status:</b> validated (Euler-Euler bubbles, one bubble size, polytropic gas). <b>Code:</b> <span class="tt">master</span> at 5838b641c. <b>Example:</b> <span class="tt">examples/0D_bubblecollapse_adap</span>. <b>Last run:</b> 2026-11-24. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md834"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md841"></a>
 Purpose</h2>
 <p>The Euler-Euler bubble model (<span class="tt">bubbles_euler</span>) stores a bubble radius and wall velocity per cell and advances them with a bubble ODE, which here is Keller-Miksis <a class="el" href="citelist.html#CITEREF_keller80">[44]</a> with adaptive sub-steps (<span class="tt">adap_dt</span>). Since every cell holds the same bubble in a uniform periodic mixture, the radius history can be compared with the ODE integrated on its own. This comparison checks the ODE, the adaptive sub-steps and the coupling to the mixture pressure and also compares the collapse time with that of Rayleigh <a class="el" href="citelist.html#CITEREF_rayleigh17">[51]</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md835"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md842"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -185,7 +185,7 @@ Setup</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">R = nR001/n from the saves, by <span class="tt">check_collapse.py</span>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md836"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md843"></a>
 Results</h2>
 <p>The Rayleigh time is \(t_c = 0.915 R_0\sqrt{\rho_l/(p_\infty - p_v)}\) = 0.02894 t0 (0.504 us). The results below use GNU 13.3 (CPU, one rank):</p>
 <table class="markdownTable">
@@ -199,20 +199,20 @@ Results</h2>
 <td class="markdownTableBodyLeft"><span class="tt">--dt 2.5e-5</span>  </td><td class="markdownTableBodyRight">1.0414  </td><td class="markdownTableBodyRight">+1.5e-4  </td><td class="markdownTableBodyRight">4.2e-3  </td><td class="markdownTableBodyRight">8.0e-5  </td></tr>
 </table>
 <p>An NVIDIA A100 (NVHPC 25.11, OpenACC, not case-optimized) gives the same values to the digits shown.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md837"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md844"></a>
 Assessment</h2>
 <ul>
 <li>When driven by MFC's cell pressure, the ODE reproduces MFC's radius to 9e-5 R0 through the collapse and rebound (1.7 t_c). The result does not change with the sub-step tolerance or the time step. The bubble ODE and its adaptive integration are verified.</li>
 <li>Compared with the constant-pressure ODE, the radius differs by 4e-3 R0, which is the two-way coupling and not an error. The mixture pressure decreases by 0.27 % as the void fraction collapses from 1e-5 to 3e-8 (stiff liquid, fixed mixture density), and the bubble sees the lower pressure.</li>
 <li>The collapse takes 1.041 to 1.043 Rayleigh times. The gas, surface tension, viscosity and liquid compressibility of Keller-Miksis lengthen it by 4 % over the empty-cavity value. The time of the minimum, obtained from a parabola through the three saves around it, changes by 0.1 % with the save interval. The saves do not resolve the sampled minimum radius (0.04 to 0.05 R0).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md838"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md845"></a>
 Known limitations</h2>
 <ul>
 <li>The case has one bubble size, a polytropic gas and no wave propagation. Polydisperse and QBMM closures (<span class="tt">examples/1D_qbmm</span>), the non-polytropic thermal model, bubble screens with acoustic coupling and the Lagrangian sub-grid bubbles (<span class="tt">bubbles_lagrange</span>) are not checked here. Because the Lagrangian model requires <span class="tt">thermal = 3</span> with the non-polytropic gas model, the polytropic ODE above does not apply to it.</li>
 <li>Only the Keller-Miksis model is run. Rayleigh-Plesset and Gilmore are not.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md839"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md846"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/0D_bubblecollapse_adap/case.py -t pre_process simulation post_process -n 1</div>
 <div class="line">python3 examples/0D_bubblecollapse_adap/check_collapse.py examples/0D_bubblecollapse_adap</div>
