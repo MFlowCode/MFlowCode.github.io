@@ -1,5 +1,6 @@
 var m__amr__frame_8fpp_8f90 =
 [
+    [ "m_amr_frame::s_amr_cyl_frame", "namespacem__amr__frame.html#a13634f86e70fcc286a330b25ab5a9311", null ],
     [ "m_amr_frame::s_amr_extend_ghost_coords", "namespacem__amr__frame.html#a8fe6339681be52493bcac208e05da81e", null ],
     [ "m_amr_frame::s_amr_fine_enter", "namespacem__amr__frame.html#a170f90f21fc14612998af7963b83a4b9", null ],
     [ "m_amr_frame::s_amr_fine_leave", "namespacem__amr__frame.html#a9e58df211f7eebcf44b3ebf10b51303b", null ],

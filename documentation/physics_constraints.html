@@ -526,16 +526,39 @@ Magnetohydrodynamics (MHD)</h3>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md697"></a>
 Surface Tension</h3>
-<p>Requires model_eqns 2 or 3, num_fluids = 2.</p>
+<p>Requires model_eqns 2 or 3, num_fluids = 2, and the HLLC solver. The balanced-force model (surface_tension_model = 2) requires model_eqns = 2 and wave_speeds = 1, and does not yet support 3D cylindrical coordinates, AMR or characteristic boundaries.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
 <p><b>Enforced checks:</b></p>
 <ul>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support <span class="tt">hypoelasticity</span></li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support <span class="tt">bubbles_euler</span></li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support <span class="tt">alt_soundspeed</span></li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support ib</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support <span class="tt">igr</span></li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support <span class="tt">mhd</span></li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support chemistry</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_x%</code><code class="f90r">beg</code> = ...): they take the physical pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_x%</code><code class="f90r">end</code> = ...): they take the physical pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_y%</code><code class="f90r">beg</code> = ...): they take the physical pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_y%</code><code class="f90r">end</code> = ...): they take the physical pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_z%</code><code class="f90r">beg</code> = ...): they take the physical pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support characteristic boundary conditions (<code class="f90l">bc_z%</code><code class="f90r">end</code> = ...): they take the physical pressure</li>
 <li><span class="tt">sigma</span> must be set if <span class="tt">surface_tension</span> is enabled</li>
 <li><span class="tt">sigma</span> must be greater than or equal to zero</li>
 <li><span class="tt">sigma</span> is set but <span class="tt">surface_tension</span> is not enabled</li>
 <li>The surface tension model requires <span class="tt">model_eqns</span> = 2 or <span class="tt">model_eqns</span> = 3</li>
 <li>The surface tension model requires <span class="tt">num_fluids</span> = 2</li>
 <li>The surface tension model requires the HLLC Riemann solver (<span class="tt">riemann_solver</span> = 2): only it adds the capillary stress flux</li>
+<li><span class="tt">surface_tension_model</span> must be 1 (capillary stress) or 2 (balanced-force CSF)</li>
+<li><span class="tt">curvature_cap</span> requires <span class="tt">surface_tension</span> = T</li>
+<li><span class="tt">curvature_cap</span> must be positive</li>
+<li><span class="tt">curvature_cap</span> does not support AMR: its curvature reads the neighbouring cells</li>
+<li><span class="tt">curvature_cap</span> does not support 3D cylindrical coordinates</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) requires <span class="tt">surface_tension</span> = T</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) requires <span class="tt">model_eqns</span> = 2: the 6-equation HLLC flux does not take the capillary pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) requires <span class="tt">wave_speeds</span> = 1: the pressure-based estimate reads the reconstructed pressure</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support 3D cylindrical coordinates yet</li>
+<li><span class="tt">surface_tension_model</span> = 2 (balanced-force CSF) does not support AMR yet</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md698"></a>
 Hypoelasticity</h3>
@@ -866,7 +889,7 @@ FFT Output</h3>
 Adaptive Mesh Refinement</h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md723"></a>
 Adaptive Mesh Refinement (AMR)</h3>
-<p>Block-structured AMR adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension and acoustic sources run on any number of levels. Euler-Euler bubbles (QBMM included) need one fluid, amr_prolong = 1, no adap_dt and no ib. IGR needs num_procs = 1. Incompatible with cylindrical coordinates, stretched grids, 2D/3D MHD, airfoil patches, and Riemann-extrapolation boundaries (bc = -4) under null_weights; characteristic boundaries are supported. Operator-split reaction and burn substeps also run on each block. No immersed body may have thermal_bc = 2 or 3, a thermal layer, ib_flux_wall or a wall column, nor a reacting surface under ib_mass_relax; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. amr_subcycle excludes force-driven particle clouds. Lagrangian bubbles and particles live under level-1 blocks in lock-step runs with amr_max_level = 1 and a fixed dt (particles without added mass or four-way coupling); otherwise the blocks are kept clear of the cloud. The pressure tag (amr_tag_var = 4) excludes relativity. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
+<p>Block-structured AMR adds up to amr_max_blocks refined blocks at amr_ref_ratio:1 refinement (amr_ref_ratio = 2 or 4); amr_max_level &gt; 1 nests blocks recursively and needs amr_max_blocks &gt;= amr_max_level; static nesting with ib goes up to amr_max_level = 2. Requires WENO or MUSCL reconstruction (recon_type = 1 or 2) or IGR, SSP-RK (time_stepper = 1, 2 or 3; 2 or 3 with amr_subcycle) and model_eqns = 2 or 3; num_fluids &gt; 1 additionally requires mpp_lim. Surface tension and acoustic sources run on any number of levels. Euler-Euler bubbles (QBMM included) need one fluid, amr_prolong = 1, no adap_dt and no ib. IGR needs num_procs = 1. Incompatible with 3D cylindrical coordinates, stretched grids, 2D/3D MHD, airfoil patches, and Riemann-extrapolation boundaries (bc = -4) under null_weights; characteristic boundaries are supported. Operator-split reaction and burn substeps also run on each block. No immersed body may have thermal_bc = 2 or 3, a thermal layer, ib_flux_wall or a wall column, nor a reacting surface under ib_mass_relax; the isothermal wall (thermal_bc = 1) is supported, with or without chemistry. amr_subcycle excludes force-driven particle clouds. Lagrangian bubbles and particles live under level-1 blocks in lock-step runs with amr_max_level = 1 and a fixed dt (particles without added mass or four-way coupling); otherwise the blocks are kept clear of the cloud. The pressure tag (amr_tag_var = 4) excludes relativity. Dynamic regrid (amr_regrid_int &gt; 0) requires amr_tag_eps &gt; 0 and amr_buf &gt;= 1. Under MPI a block covers at most about half of a rank's subdomain per dimension unless amr_max_grid_size caps it explicitly. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error + warning</p>
 <p><b>Enforced checks:</b></p>
 <ul>
@@ -880,7 +903,6 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li>amr with ib does not support <span class="tt">ib_heat_wrt</span> (not yet validated)</li>
 <li><span class="tt">amr_device_pack</span> requires amr = T</li>
 <li><span class="tt">amr_regrid_int</span> requires amr = T</li>
-<li>amr requires Cartesian coordinates (<span class="tt">cyl_coord</span> = F)</li>
 <li>amr requires a uniform grid (no stretching)</li>
 <li>amr with <span class="tt">bubbles_euler</span> does not support <span class="tt">adap_dt</span> (it advances the bubbles on level 0 only)</li>
 <li>amr with <span class="tt">bubbles_euler</span> requires <span class="tt">num_fluids</span> = 1 (not yet validated)</li>
@@ -926,10 +948,30 @@ Adaptive Mesh Refinement (AMR)</h3>
 <li><span class="tt">amr_snap</span> &gt; 0 needs <span class="tt">amr_max_level</span> = 1 under dynamic regrid: a snapped level-2 box can lag a front out of its block</li>
 <li>\(\triangle\) <span class="tt">amr_buf</span> &lt; <span class="tt">amr_regrid_int</span>: at CFL near 1 a feature can outrun the tag buffer between regrids</li>
 </ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md724"></a>
+AMR in 2D Axisymmetric Coordinates</h3>
+<p>With cyl_coord = T, AMR supports 2D axisymmetric runs (p = 0) on any number of levels with model_eqns = 2 and either amr_prolong. Blocks may rest on the axis. Restriction, prolongation and the reflux are weighted by the cell volume r dr, so the r dr-weighted mass, axial momentum and energy are conserved to round-off, the capillary flux included. 3D cylindrical runs (p &gt; 0) take one refined level (amr_max_level = 1), a periodic azimuth and blocks spanning it (amr_block_beg(3) = 0, amr_block_end(3) = p), without surface_tension, viscous or heat conduction. Not with alt_soundspeed, chemistry, ib, bubbles_lagrange, hypoelasticity or acoustic_source. See <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
+<p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
+<p><b>Enforced checks:</b></p>
+<ul>
+<li>amr with <span class="tt">cyl_coord</span> does not support <span class="tt">alt_soundspeed</span> (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> does not support chemistry (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> does not support ib (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> does not support <span class="tt">bubbles_lagrange</span> (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> does not support <span class="tt">hypoelasticity</span> (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> does not support <span class="tt">acoustic_source</span> (not verified)</li>
+<li>amr with 3D cylindrical coordinates does not support <span class="tt">surface_tension</span> (not verified)</li>
+<li>amr with 3D cylindrical coordinates does not support <span class="tt">viscous</span> (not verified)</li>
+<li>amr with <span class="tt">cyl_coord</span> requires <span class="tt">model_eqns</span> = 2</li>
+<li>amr with 3D cylindrical coordinates requires <span class="tt">amr_max_level</span> = 1</li>
+<li>amr with 3D cylindrical coordinates requires a periodic azimuth (<code class="f90l">bc_z%</code><code class="f90r">beg</code> = <code class="f90l">bc_z%</code><code class="f90r">end</code> = -1)</li>
+<li>amr with 3D cylindrical coordinates: the block spans the whole azimuth (<span class="tt">amr_block_beg(3)</span> = 0, <span class="tt">amr_block_end(3)</span> = <span class="tt">p</span>)</li>
+<li>amr with 3D cylindrical coordinates does not support heat conduction (not verified)</li>
+</ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md725"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md726"></a>
 Combustion</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md726"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md727"></a>
 Condensed-Phase Reactive Burn</h3>
 <p>Programmed pressure-driven burn converting a reactant fluid to a product fluid on the multi-fluid model. Requires model_eqns = 2 or 3 and num_fluids = 2 (reactant, product) sharing the stiffened-gas EOS (equal gamma, pi_inf) with qv_reactant &gt; qv_product. rburn%k (&gt; 0), rburn%pign (&gt; 0), rburn%pref (&gt; 0), and rburn%n (&gt;= 0) must all be set. rburn%ta (activation temperature [K]) is optional and must be &gt;= 0; &gt;0 adds an Arrhenius exp(-rburn%ta/T) factor and requires fluid_pp(1)%cv &gt; 0.</p>
 <p><b>Stage:</b> common, pre_process, simulation, post_process | <b>Severity:</b> error</p>
@@ -949,9 +991,9 @@ Condensed-Phase Reactive Burn</h3>
 <li><span class="tt">reactive_burn</span> with <code class="f90l">rburn%</code><code class="f90r">ta</code> &gt; 0 requires <code class="f90l">fluid_pp(1)%</code><code class="f90r">cv</code> &gt; 0 (the reactant temperature needs a physical heat capacity; cv = 0 silently disables the Arrhenius factor)</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md728"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md729"></a>
 IC Extrusion</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md729"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md730"></a>
 IC Extrusion File Parameters</h3>
 <p>Extrusion hcids (170, 270, 271, 272, 370, 371) read initial condition data from files. Both files_dir and file_extension must be set.</p>
 <p><b>Stage:</b> pre_process | <b>Severity:</b> error</p>
@@ -961,9 +1003,9 @@ IC Extrusion File Parameters</h3>
 <li><code class="f90l">patch_icpp(i)%</code><code class="f90r">hcid</code>=... requires <span class="tt">file_extension</span> to be set</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md731"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md732"></a>
 Particle Physics</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md732"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md733"></a>
 Euler-Lagrange Particle Model</h3>
 <p>2D/3D only, 5-equation model, stiffened-gas EOS; not with bubbles_lagrange, bubbles_euler, ib, igr, cyl_coord, body forces, or bubble-only lag_*_wrt outputs. two_way and four_way coupling need pressure_gradient_force = T; four_way needs vel_model = 2 and collision_model &gt; 0; collision_model needs ib or four_way particles; added_mass_force needs coupling = two_way or four_way; qs_fluct_force needs qs_force &gt; 0; lag_voidfrac_wrt needs particles_lagrange; rho0ref_particle &gt; 0. lag_db_wrt needs parallel_io = T. coupling in {one_way, two_way, four_way}, qs_force in {0..3}, added_mass_force in {0, 1}, even interpolation_order &gt; 0, fd_order = 2 or 4 (centered gradient stencil and halo width), interpolation_order/2 &lt;= 4 (&lt;= 2 + fd_order/2 with the pressure-gradient or added-mass force), charwidth &gt; 0 in 2D, 0 &lt; valmaxvoid &lt; 1. Inviscid, non-chemistry QS drag needs mu_ref(l) &gt; 0 per fluid; suth(l) is optional but positive if given.</p>
 <p><b>Stage:</b> simulation | <b>Severity:</b> error</p>
@@ -1010,7 +1052,7 @@ Euler-Lagrange Particle Model</h3>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> must be positive if given</li>
 <li><code class="f90l">particle_params%</code><code class="f90r">suth(fluid)</code> needs <code class="f90l">fluid_pp(fluid)%</code><code class="f90r">cv</code> &gt; 0: Sutherland's law uses the temperature <span class="tt">p</span>/(rho cv (gamma - 1)) in K</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-07</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-08</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

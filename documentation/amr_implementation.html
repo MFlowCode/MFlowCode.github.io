@@ -226,6 +226,7 @@ Flat store and the solver bridge</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Grid-state swap</h2>
 <p>The solver reads module-level grid state (<span class="tt">m</span>, <span class="tt">n</span>, <span class="tt">p</span>, <span class="tt">idwint</span>, <span class="tt">idwbuff</span>, <span class="tt">x_cc</span>, <span class="tt">dx</span>, ...). <span class="tt">s_amr_swap_to_fine</span> installs a block's (or batch's) grid, recomputes the spacing-dependent coefficients and pushes them to the device. <span class="tt">s_amr_restore_coarse</span> puts the base grid back. Any module variable derived from the grid that a kernel reads during the fine advance must be swapped there (see the swap contract at the <span class="tt">sw_*</span> declarations in <span class="tt">m_amr_state</span>) or refreshed at its use site, including its device copy. CCE OpenACC reads a stale device copy.</p>
+<p>In 2D axisymmetric coordinates (<span class="tt">amr_cyl</span>) the swap also sets <span class="tt">bc_y%beg</span>. A block that rests on the axis gets the axis code, and every other block gets an interior code, so the axis-row treatments (the hoop source, the viscous stress, the capillary hoop term) act on the axis rows of a fine block and nowhere else. The swap recomputes the WENO y-coefficients for each block, since the base grid is non-uniform at the axis. Restriction, prolongation, the ghost fill and the reflux weight each child by its volume \(r\,\Delta r\) (<span class="tt">f_amr_cyl_child_w</span>, <span class="tt">f_amr_cyl_child_xi</span>), and stacked batches are off.</p>
 <p>AMR fails closed on physics switches. With <span class="tt">amr = T</span> the case validator rejects any logical switch set true that is not in <span class="tt">AMR_VETTED_FLAGS</span> (<span class="tt">toolchain/mfc/case_validator.py</span>). New physics joins that list only after it meets the swap contract above and has an AMR test.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 The step</h2>
@@ -264,7 +265,7 @@ Invariants and traps</h2>
 <li>Changing <span class="tt">amr_buf</span>, which sets the tag padding and also enters the box-merge distance, changes the box topology.</li>
 <li>The rank-to-GPU map is <span class="tt">mod(local_rank, ndevices)</span>. The <span class="tt">rocm-smi</span> numbering need not match.</li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-04</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-07</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

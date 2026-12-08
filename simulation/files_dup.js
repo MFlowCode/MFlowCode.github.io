@@ -4,6 +4,7 @@ var files_dup =
     [ "m_amr.fpp.f90", "m__amr_8fpp_8f90.html", "m__amr_8fpp_8f90" ],
     [ "m_amr_advance.fpp.f90", "m__amr__advance_8fpp_8f90.html", "m__amr__advance_8fpp_8f90" ],
     [ "m_amr_cluster.fpp.f90", "m__amr__cluster_8fpp_8f90.html", "m__amr__cluster_8fpp_8f90" ],
+    [ "m_amr_cyl.fpp.f90", "m__amr__cyl_8fpp_8f90.html", "m__amr__cyl_8fpp_8f90" ],
     [ "m_amr_distribution.fpp.f90", "m__amr__distribution_8fpp_8f90.html", "m__amr__distribution_8fpp_8f90" ],
     [ "m_amr_exchange.fpp.f90", "m__amr__exchange_8fpp_8f90.html", "m__amr__exchange_8fpp_8f90" ],
     [ "m_amr_frame.fpp.f90", "m__amr__frame_8fpp_8f90.html", "m__amr__frame_8fpp_8f90" ],

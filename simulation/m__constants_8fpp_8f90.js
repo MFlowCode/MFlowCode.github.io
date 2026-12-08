@@ -167,6 +167,8 @@ var m__constants_8fpp_8f90 =
     [ "m_constants::small_alf", "namespacem__constants.html#ad9e8b92a99c0cefe3ac9fd476d9ff413", null ],
     [ "m_constants::small_guess", "namespacem__constants.html#ac9fe125128bab253ec102f300888b06c", null ],
     [ "m_constants::small_radius", "namespacem__constants.html#a0ee4961588488ac8a1caae857059ca4f", null ],
+    [ "m_constants::surface_tension_model_csf", "namespacem__constants.html#a4606cccaa63e62ea8b524d9f27505b6b", null ],
+    [ "m_constants::surface_tension_model_stress", "namespacem__constants.html#abc69764bcc477a4fdbe5a2cfd3070f84", null ],
     [ "m_constants::t_cond_unset", "namespacem__constants.html#ab5f471401eb863cb5ed48eac38f6a38f", null ],
     [ "m_constants::t_surface_max", "namespacem__constants.html#a8b3400794ce614ac5dff83be9229525d", null ],
     [ "m_constants::t_surface_min", "namespacem__constants.html#a537523819d3e2ed4ceef2f88122fc4df", null ],

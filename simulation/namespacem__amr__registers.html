@@ -170,6 +170,16 @@ Data Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
+<tr class="memitem:a4f823de02afc4c0d40ff6a85ac879802" id="r_a4f823de02afc4c0d40ff6a85ac879802"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#a4f823de02afc4c0d40ff6a85ac879802">f_amr_cyl_g</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, rl)</td></tr>
+<tr class="memdesc:a4f823de02afc4c0d40ff6a85ac879802"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric (amr_cyl): y_cc/dy of global row j of the level rl = amr_ref_ratio**level times finer than level 0. Those rows split level-0 row j/rl into rl, so this is rl times its amr_cyl_g plus the row's offset from that row's centre (mirrored below the axis like amr_cyl_g). rl is passed: amr_ref_ratio is not on the device.  <br /></td></tr>
+<tr class="memitem:af270510131f8facbbae8e19a800eca91" id="r_af270510131f8facbbae8e19a800eca91"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#af270510131f8facbbae8e19a800eca91">f_amr_cyl_rdr</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, rl)</td></tr>
+<tr class="memdesc:af270510131f8facbbae8e19a800eca91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric: r*dr of global row j of level ratio rl, over (level-0 dy)**2.  <br /></td></tr>
+<tr class="memitem:a6e3e3eef722270a8d336a5773029439d" id="r_a6e3e3eef722270a8d336a5773029439d"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#a6e3e3eef722270a8d336a5773029439d">f_amr_cyl_child_w</a> (cj, b, rr, rl)</td></tr>
+<tr class="memdesc:a6e3e3eef722270a8d336a5773029439d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric: child b of row cj of level ratio rl (rr equal radial children) has volume r*dr proportional to this weight, whose mean over the children is one.  <br /></td></tr>
+<tr class="memitem:ad064f69b50949f3f4d85fb1e6cca96fd" id="r_ad064f69b50949f3f4d85fb1e6cca96fd"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#ad064f69b50949f3f4d85fb1e6cca96fd">f_amr_cyl_child_xi</a> (cj, b, rr, rl)</td></tr>
+<tr class="memdesc:ad064f69b50949f3f4d85fb1e6cca96fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric: child b's radial offset, in parent widths, from the volume centroid of row cj of level ratio rl. A linear prolongation with these offsets keeps the volume-weighted mean of the children (f_amr_cyl_child_w) at the parent's value.  <br /></td></tr>
+<tr class="memitem:a074283d73d62236b979de737e008d6e4" id="r_a074283d73d62236b979de737e008d6e4"><td class="memItemLeft">pure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a074283d73d62236b979de737e008d6e4">s_amr_cyl_parent_frame</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, pblk, joff, rl)</td></tr>
+<tr class="memdesc:a074283d73d62236b979de737e008d6e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric frame of block k's parent: its level ratio rl = amr_ref_ratio**level and the global row of its parent-frame row 0 (level-1 blocks use level-0 global rows; deeper blocks the parent-fine frame, s_amr_parent_foot).  <br /></td></tr>
 <tr class="memitem:aa3523635d3a012d6f74e2faf3a9fe1e2" id="r_aa3523635d3a012d6f74e2faf3a9fe1e2"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aa3523635d3a012d6f74e2faf3a9fe1e2">s_amr_reg_reserve</a> (nslot)</td></tr>
 <tr class="memdesc:aa3523635d3a012d6f74e2faf3a9fe1e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow the registers to at least nslot slots (doubling, never shrinking), preserving contents: freg accumulates across RK stages. Growth stages through a device temporary like the store, so the host mirror is undefined afterwards.  <br /></td></tr>
 <tr class="memitem:a21b5a1571f93a5f1f3b3c521d8630e1c" id="r_a21b5a1571f93a5f1f3b3c521d8630e1c"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a21b5a1571f93a5f1f3b3c521d8630e1c">s_amr_reg_prepare</a> ()</td></tr>
@@ -201,16 +211,16 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a3ac54efda22e76701e3cf42acecab4e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the coarse per-direction capture tables (bcap sets 1:3) and reflux apply tables (aint/areal) once per topology change and push them to the device. Each face is captured by the rank owning the coarse cells just outside it, over its owned transverse overlap [tlo:thi] in the block-relative frame. Called only on the coarse grid.  <br /></td></tr>
 <tr class="memitem:a7f729b0e16ab653c2bb18a3adee61653" id="r_a7f729b0e16ab653c2bb18a3adee61653"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a7f729b0e16ab653c2bb18a3adee61653">s_amr_apply_reflux</a> (rhs_vf, q_src)</td></tr>
 <tr class="memdesc:a7f729b0e16ab653c2bb18a3adee61653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correct the coarse rhs in the first cell outside each block face so the update sees the child-averaged fine flux: the low face is the outside cell's right face (rhs += (F_coarse - Fbar_fine)/dx), the high face its left face (rhs += (Fbar_fine - F_coarse)/dx). A volume fraction's rhs also has +alpha*u on its right face and -alpha*u on its left (alpha*div(u)), so with amr_reg_u it gets alpha*(ubar_fine - u_coarse)/dx on the low face and the negative on the high face, alpha from q_src at the outside cell: zero for uniform alpha, and material interfaces stay in p/u equilibrium. c1/c2 are relative 0-based coarse transverse indices. CCE 19.0.0: two or more of the per-direction loop nests in one procedure fail (ftn-7991 on offload, bad code on CPU), so each lives in its own procedure (s_amr_apply_reflux_d1/d2/d3); keep them separate.  <br /></td></tr>
-<tr class="memitem:ab2108ad6e563a18050430d8883b44003" id="r_ab2108ad6e563a18050430d8883b44003"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab2108ad6e563a18050430d8883b44003">s_amr_cap_spread_faces</a> (islot, glo, ghi, w_lo, w_hi)</td></tr>
-<tr class="memdesc:ab2108ad6e563a18050430d8883b44003"><td class="mdescLeft">&#160;</td><td class="mdescRight">s_amr_cap_spread_d* for one slot of the state reflux (s_amr_reflux_apply_faces framing: creg-local range glo:ghi, a zero face weight gates the face off).  <br /></td></tr>
+<tr class="memitem:ad59abd82b28be14911de7e348092e050" id="r_ad59abd82b28be14911de7e348092e050"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ad59abd82b28be14911de7e348092e050">s_amr_cap_spread_faces</a> (islot, glo, ghi, w_lo, w_hi, jcy, lcy)</td></tr>
+<tr class="memdesc:ad59abd82b28be14911de7e348092e050"><td class="mdescLeft">&#160;</td><td class="mdescRight">s_amr_cap_spread_d* for one slot of the state reflux (s_amr_reflux_apply_faces framing: creg-local range glo:ghi, a zero face weight gates the face off).  <br /></td></tr>
 <tr class="memitem:a5605001bc60a3410795dee2bd31037bd" id="r_a5605001bc60a3410795dee2bd31037bd"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a5605001bc60a3410795dee2bd31037bd">s_amr_cap_win</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, d, si, tbl, gsd, w1l, w1h, w2l, w2h, a1l, a1h, a2l, a2h, g_on)</td></tr>
 <tr class="memdesc:a5605001bc60a3410795dee2bd31037bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Window (a1l:a1h, a2l:a2h) and gate g_on of slot k's face si (0 low, 1 high) normal to d: from aint with tbl, else the caller's window and gate gsd.  <br /></td></tr>
-<tr class="memitem:a15eb0e9509a00ce7a9e4bb1ba6b47a56" id="r_a15eb0e9509a00ce7a9e4bb1ba6b47a56"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a15eb0e9509a00ce7a9e4bb1ba6b47a56">s_amr_cap_spread_d1</a> (kb, ke, tab, win, gate)</td></tr>
-<tr class="memdesc:a15eb0e9509a00ce7a9e4bb1ba6b47a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
-<tr class="memitem:a0b26eb6bc54b5f391e098c948de86f8f" id="r_a0b26eb6bc54b5f391e098c948de86f8f"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0b26eb6bc54b5f391e098c948de86f8f">s_amr_cap_spread_d2</a> (kb, ke, tab, win, gate)</td></tr>
-<tr class="memdesc:a0b26eb6bc54b5f391e098c948de86f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
-<tr class="memitem:a9e95c4fc59bdbb0dbed2690272eb6e0d" id="r_a9e95c4fc59bdbb0dbed2690272eb6e0d"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9e95c4fc59bdbb0dbed2690272eb6e0d">s_amr_cap_spread_d3</a> (kb, ke, tab, win, gate)</td></tr>
-<tr class="memdesc:a9e95c4fc59bdbb0dbed2690272eb6e0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
+<tr class="memitem:af7047b272f83ebbba5c6976240a73498" id="r_af7047b272f83ebbba5c6976240a73498"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#af7047b272f83ebbba5c6976240a73498">s_amr_cap_spread_d1</a> (kb, ke, tab, win, gate, jy, ly)</td></tr>
+<tr class="memdesc:af7047b272f83ebbba5c6976240a73498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
+<tr class="memitem:a28d2d4c19ff5ce8b72af246f093c2518" id="r_a28d2d4c19ff5ce8b72af246f093c2518"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a28d2d4c19ff5ce8b72af246f093c2518">s_amr_cap_spread_d2</a> (kb, ke, tab, win, gate, jy, ly)</td></tr>
+<tr class="memdesc:a28d2d4c19ff5ce8b72af246f093c2518"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
+<tr class="memitem:a77d9a79b8df84bf16435de6668161e17" id="r_a77d9a79b8df84bf16435de6668161e17"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a77d9a79b8df84bf16435de6668161e17">s_amr_cap_spread_d3</a> (kb, ke, tab, win, gate, jy, ly)</td></tr>
+<tr class="memdesc:a77d9a79b8df84bf16435de6668161e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate.  <br /></td></tr>
 <tr class="memitem:a8142728630cfe8480bbeb33862ae9b46" id="r_a8142728630cfe8480bbeb33862ae9b46"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8142728630cfe8480bbeb33862ae9b46">s_amr_apply_reflux_d1</a> (rhs_vf, q_src)</td></tr>
 <tr class="memdesc:a8142728630cfe8480bbeb33862ae9b46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflux correction for the faces normal to direction 1. Called only when <a class="el" href="namespacem__global__parameters.html#a8d1f16a40bf624e4814417729572b42c" title="The active dimensions, and this rank&#39;s coarse subdomain origin and extent padded to 3-vectors (0 in c...">amr_dim(1)</a>.  <br /></td></tr>
 <tr class="memitem:a7056c0af512634bd68cec04c4c42ce01" id="r_a7056c0af512634bd68cec04c4c42ce01"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a7056c0af512634bd68cec04c4c42ce01">s_amr_apply_reflux_d2</a> (rhs_vf, q_src)</td></tr>
@@ -219,8 +229,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a7eb9aa0ed37040dc2c1e00173b3e233e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reflux correction for the faces normal to direction 3. Called only when <a class="el" href="namespacem__global__parameters.html#a8d1f16a40bf624e4814417729572b42c" title="The active dimensions, and this rank&#39;s coarse subdomain origin and extent padded to 3-vectors (0 in c...">amr_dim(3)</a>.  <br /></td></tr>
 <tr class="memitem:a6a28dde0554e50a76dc71e514e5fb24d" id="r_a6a28dde0554e50a76dc71e514e5fb24d"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6a28dde0554e50a76dc71e514e5fb24d">s_amr_zero_registers</a> (fine, slo, shi)</td></tr>
 <tr class="memdesc:a6a28dde0554e50a76dc71e514e5fb24d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero register slots slo..shi of freg (fine) or creg in every active direction.  <br /></td></tr>
-<tr class="memitem:a8d81ef7731ffbd40ab004c3b5496317d" id="r_a8d81ef7731ffbd40ab004c3b5496317d"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a8d81ef7731ffbd40ab004c3b5496317d">s_amr_reflux_apply_faces</a> (q, islot, rr, dtl, olo, ohi, glo, ghi, woff, w_lo, w_hi, mlo, mhi)</td></tr>
-<tr class="memdesc:a8d81ef7731ffbd40ab004c3b5496317d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Berger-Colella state reflux: q(outside) += w*dtl*(F_coarse - Fbar_fine)/m on the low face and the negative on the high face, per active dim, with F_coarse = creg and Fbar_fine = freg averaged over the rr**(ndim-1) covering fine faces; the volume fractions also take their alpha*div(u) correction (s_amr_apply_reflux), alpha from q at the outside cell. Framing is caller-passed: islot dense register slot; olo/ohi outside coarse-cell index below/above the face; glo/ghi creg-local loop range; woff transverse write origin; w_lo/w_hi per-face weight; mlo/mhi outside-cell width. A zero weight skips the write because the outside index may be out of bounds on an unowned face.  <br /></td></tr>
+<tr class="memitem:a8606475f80c023163ad0877530fce11d" id="r_a8606475f80c023163ad0877530fce11d"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a8606475f80c023163ad0877530fce11d">s_amr_reflux_apply_faces</a> (q, islot, rr, dtl, olo, ohi, glo, ghi, woff, w_lo, w_hi, mlo, mhi, mlo_e, mhi_e)</td></tr>
+<tr class="memdesc:a8606475f80c023163ad0877530fce11d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Berger-Colella state reflux: q(outside) += w*dtl*(F_coarse - Fbar_fine)/m on the low face and the negative on the high face, per active dim, with F_coarse = creg and Fbar_fine = freg averaged over the rr**(ndim-1) covering fine faces; the volume fractions also take their alpha*div(u) correction (s_amr_apply_reflux), alpha from q at the outside cell. Framing is caller-passed: islot dense register slot; olo/ohi outside coarse-cell index below/above the face; glo/ghi creg-local loop range; woff transverse write origin; w_lo/w_hi per-face weight; mlo/mhi outside-cell width. A zero weight skips the write because the outside index may be out of bounds on an unowned face.  <br /></td></tr>
 <tr class="memitem:a57a014592fa7d0b3033c2585ef1342cd" id="r_a57a014592fa7d0b3033c2585ef1342cd"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a57a014592fa7d0b3033c2585ef1342cd">s_amr_usrc_ranges</a> (iu, ab, ae, <a class="el" href="namespacem__global__parameters__common.html#a06c9c48d4766469a722a0e37bbb0e6d1">ib</a>, ie, ic, ext)</td></tr>
 <tr class="memdesc:a57a014592fa7d0b3033c2585ef1342cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equations whose rhs carries a face-velocity term the reflux corrects (s_amr_capture_total's amr_reg_u channel): the volume fractions [ab:ae], with the 6-equation model the internal energies [ib:ie] (empty ranges otherwise), and the colour function ic (c*div(u), coefficient c; 0 without surface tension). ext: some of the [ab:ae], [ib:ie] coefficients need the cell's pressure (alt_soundspeed's K, the internal energies' alpha_k*p), not alpha alone.  <br /></td></tr>
 <tr class="memitem:a239f7a286d87a12d6480218d659f2e2f" id="r_a239f7a286d87a12d6480218d659f2e2f"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a239f7a286d87a12d6480218d659f2e2f">f_amr_usrc_coef</a> (arho, alf, ke, en, eq, altss)</td></tr>
@@ -259,7 +269,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a76123b7473bdb13f3c7b52f5407d17b4" id="r_a76123b7473bdb13f3c7b52f5407d17b4"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a76123b7473bdb13f3c7b52f5407d17b4">bcap_hi</a> = 0</td></tr>
 <tr class="memdesc:a76123b7473bdb13f3c7b52f5407d17b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">highest set-0 slot written since its last reset  <br /></td></tr>
 <tr class="memitem:ad5a38693cea855c2c890d2a20e41e169" id="r_ad5a38693cea855c2c890d2a20e41e169"><td class="memItemLeft">integer, dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ad5a38693cea855c2c890d2a20e41e169">aint</a></td></tr>
-<tr class="memdesc:ad5a38693cea855c2c890d2a20e41e169"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-slot reflux apply tables, built with the coarse capture tables. aint rows: 1:2 outside coarse-cell index in the face dim (low, high), 3:4 transverse origins, 5:8 transverse windows, 9:10 per-face applies, 11 slot gate; areal rows 1:2 outside-cell widths. a_n/a_m hold each direction's active count and caps.  <br /></td></tr>
+<tr class="memdesc:ad5a38693cea855c2c890d2a20e41e169"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-slot reflux apply tables, built with the coarse capture tables. aint rows: 1:2 outside coarse-cell index in the face dim (low, high), 3:4 transverse origins, 5:8 transverse windows, 9:10 per-face applies, 11 slot gate; areal rows 1:2 outside-cell widths, 3:4 the same scaled by r_cell/r_face on radial faces (axisymmetric; the rows up to energy). a_n/a_m hold each direction's active count and caps.  <br /></td></tr>
 <tr class="memitem:a0703230be2b48238e00346811646375d" id="r_a0703230be2b48238e00346811646375d"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a0703230be2b48238e00346811646375d">areal</a></td></tr>
 <tr class="memitem:a5e66d7e8eb1cb05d78681f0a7cd8cf70" id="r_a5e66d7e8eb1cb05d78681f0a7cd8cf70"><td class="memItemLeft">integer, dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#a5e66d7e8eb1cb05d78681f0a7cd8cf70">a_n</a> = 0</td></tr>
 <tr class="memitem:a3319044cd31fb0d74e8a063d9e0870dd" id="r_a3319044cd31fb0d74e8a063d9e0870dd"><td class="memItemLeft">integer, dimension(2, 3)&#160;</td><td class="memItemRight"><a class="el" href="#a3319044cd31fb0d74e8a063d9e0870dd">a_m</a> = 0</td></tr>
@@ -296,11 +306,166 @@ Variables</h2></td></tr>
 
 <p>False only if block k's region widened by its outside face layer misses the coarse subdomain [sidx, sidx + ext]. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05110">5110</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05227">5227</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a2ca15461d7d5acfc9665d5c0c7e767af_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6e3e3eef722270a8d336a5773029439d" name="a6e3e3eef722270a8d336a5773029439d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e3e3eef722270a8d336a5773029439d">&#9670;&#160;</a></span>f_amr_cyl_child_w()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_registers::f_amr_cyl_child_w </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric: child b of row cj of level ratio rl (rr equal radial children) has volume r*dr proportional to this weight, whose mean over the children is one. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00527">527</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a6e3e3eef722270a8d336a5773029439d_cgraph.svg" width="348" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a6e3e3eef722270a8d336a5773029439d_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad064f69b50949f3f4d85fb1e6cca96fd" name="ad064f69b50949f3f4d85fb1e6cca96fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad064f69b50949f3f4d85fb1e6cca96fd">&#9670;&#160;</a></span>f_amr_cyl_child_xi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_registers::f_amr_cyl_child_xi </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>cj</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric: child b's radial offset, in parent widths, from the volume centroid of row cj of level ratio rl. A linear prolongation with these offsets keeps the volume-weighted mean of the children (f_amr_cyl_child_w) at the parent's value. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00552">552</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ad064f69b50949f3f4d85fb1e6cca96fd_cgraph.svg" width="348" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ad064f69b50949f3f4d85fb1e6cca96fd_icgraph.svg" width="100%" height="508"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4f823de02afc4c0d40ff6a85ac879802" name="a4f823de02afc4c0d40ff6a85ac879802"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f823de02afc4c0d40ff6a85ac879802">&#9670;&#160;</a></span>f_amr_cyl_g()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_registers::f_amr_cyl_g </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric (amr_cyl): y_cc/dy of global row j of the level rl = amr_ref_ratio**level times finer than level 0. Those rows split level-0 row j/rl into rl, so this is rl times its amr_cyl_g plus the row's offset from that row's centre (mirrored below the axis like amr_cyl_g). rl is passed: amr_ref_ratio is not on the device. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00476">476</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a4f823de02afc4c0d40ff6a85ac879802_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="af270510131f8facbbae8e19a800eca91" name="af270510131f8facbbae8e19a800eca91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af270510131f8facbbae8e19a800eca91">&#9670;&#160;</a></span>f_amr_cyl_rdr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_registers::f_amr_cyl_rdr </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric: r*dr of global row j of level ratio rl, over (level-0 dy)**2. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00502">502</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_af270510131f8facbbae8e19a800eca91_cgraph.svg" width="348" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_af270510131f8facbbae8e19a800eca91_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -326,7 +491,7 @@ Here is the caller graph for this function:</div>
 
 <p>True iff the current block's face on <span class="tt">side</span> (+1 high / -1 low) in dim d abuts an adjacent block with matching transverse extents (a fine-fine seam, not a c/f boundary). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05134">5134</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05251">5251</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -356,7 +521,7 @@ Here is the caller graph for this function:</div>
 
 <p>Block kc is a level+1 child of block g: one level finer with an overlapping region box. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05679">5679</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05796">5796</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -406,7 +571,7 @@ Here is the caller graph for this function:</div>
 
 <p>Coefficient s of the face velocity in equation eq's rhs at one cell, which carries s*(u_r - u_l)/dx (<a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a>), from the cell's partial densities arho, volume fractions alf, kinetic energy ke and total energy en: alpha_j for a volume fraction, plus K on the first and minus K on the last with alt_soundspeed (K = a1 a2 (B2 - B1)/(a1 B2 + a2 B1)), and -alpha_k*p for a 6-equation internal energy. p is the mixture pressure of the cell, as the conversion computes it (no chemistry). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08093">8093</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08285">8285</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -436,7 +601,7 @@ Here is the caller graph for this function:</div>
 
 <p>Correct the coarse rhs in the first cell outside each block face so the update sees the child-averaged fine flux: the low face is the outside cell's right face (rhs += (F_coarse - Fbar_fine)/dx), the high face its left face (rhs += (Fbar_fine - F_coarse)/dx). A volume fraction's rhs also has +alpha*u on its right face and -alpha*u on its left (alpha*div(u)), so with amr_reg_u it gets alpha*(ubar_fine - u_coarse)/dx on the low face and the negative on the high face, alpha from q_src at the outside cell: zero for uniform alpha, and material interfaces stay in p/u equilibrium. c1/c2 are relative 0-based coarse transverse indices. CCE 19.0.0: two or more of the per-direction loop nests in one procedure fail (ftn-7991 on offload, bad code on CPU), so each lives in its own procedure (s_amr_apply_reflux_d1/d2/d3); keep them separate. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06053">6053</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06187">6187</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -471,11 +636,11 @@ Here is the caller graph for this function:</div>
 
 <p>Reflux correction for the faces normal to direction 1. Called only when <a class="el" href="namespacem__global__parameters.html#a8d1f16a40bf624e4814417729572b42c" title="The active dimensions, and this rank&#39;s coarse subdomain origin and extent padded to 3-vectors (0 in c...">amr_dim(1)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06851">6851</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07029">7029</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8142728630cfe8480bbeb33862ae9b46_cgraph.svg" width="100%" height="524"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8142728630cfe8480bbeb33862ae9b46_cgraph.svg" width="100%" height="550"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -506,7 +671,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reflux correction for the faces normal to direction 2. Called only when <a class="el" href="namespacem__global__parameters.html#a8d1f16a40bf624e4814417729572b42c" title="The active dimensions, and this rank&#39;s coarse subdomain origin and extent padded to 3-vectors (0 in c...">amr_dim(2)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07025">7025</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07205">7205</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -541,7 +706,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reflux correction for the faces normal to direction 3. Called only when <a class="el" href="namespacem__global__parameters.html#a8d1f16a40bf624e4814417729572b42c" title="The active dimensions, and this rank&#39;s coarse subdomain origin and extent padded to 3-vectors (0 in c...">amr_dim(3)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07199">7199</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07381">7381</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -581,7 +746,7 @@ Here is the caller graph for this function:</div>
 
 <p>Select batch member ibm's slot; returns its offset ko in the batch slab and its extents ext (ko = 0 outside a batch). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05703">5703</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05820">5820</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -590,8 +755,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a15eb0e9509a00ce7a9e4bb1ba6b47a56" name="a15eb0e9509a00ce7a9e4bb1ba6b47a56"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15eb0e9509a00ce7a9e4bb1ba6b47a56">&#9670;&#160;</a></span>s_amr_cap_spread_d1()</h2>
+<a id="af7047b272f83ebbba5c6976240a73498" name="af7047b272f83ebbba5c6976240a73498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7047b272f83ebbba5c6976240a73498">&#9670;&#160;</a></span>s_amr_cap_spread_d1()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -619,29 +784,39 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>&#160;)</td>
+          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>jy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06186">6186</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06320">6320</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a15eb0e9509a00ce7a9e4bb1ba6b47a56_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_af7047b272f83ebbba5c6976240a73498_cgraph.svg" width="556" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a15eb0e9509a00ce7a9e4bb1ba6b47a56_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_af7047b272f83ebbba5c6976240a73498_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a0b26eb6bc54b5f391e098c948de86f8f" name="a0b26eb6bc54b5f391e098c948de86f8f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0b26eb6bc54b5f391e098c948de86f8f">&#9670;&#160;</a></span>s_amr_cap_spread_d2()</h2>
+<a id="a28d2d4c19ff5ce8b72af246f093c2518" name="a28d2d4c19ff5ce8b72af246f093c2518"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28d2d4c19ff5ce8b72af246f093c2518">&#9670;&#160;</a></span>s_amr_cap_spread_d2()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -669,29 +844,39 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>&#160;)</td>
+          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>jy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06408">6408</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06562">6562</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a0b26eb6bc54b5f391e098c948de86f8f_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a28d2d4c19ff5ce8b72af246f093c2518_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a0b26eb6bc54b5f391e098c948de86f8f_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a28d2d4c19ff5ce8b72af246f093c2518_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a9e95c4fc59bdbb0dbed2690272eb6e0d" name="a9e95c4fc59bdbb0dbed2690272eb6e0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e95c4fc59bdbb0dbed2690272eb6e0d">&#9670;&#160;</a></span>s_amr_cap_spread_d3()</h2>
+<a id="a77d9a79b8df84bf16435de6668161e17" name="a77d9a79b8df84bf16435de6668161e17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77d9a79b8df84bf16435de6668161e17">&#9670;&#160;</a></span>s_amr_cap_spread_d3()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -719,29 +904,39 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>&#160;)</td>
+          <td class="paramtype">logical, dimension(2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>gate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>jy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ly</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Balanced capillary reflux. Where a face cuts the interface, the fine and coarse capillary stresses differ cell by cell by more than the net capillary force, while their sums over the face nearly agree; handing each outside cell its own difference breaks its pressure/stress balance (#2546). So the face's summed capillary momentum correction (fine average minus coarse) goes to its outside cells in proportion to their capillary flux magnitude, folded into freg's momentum channels: the coarse cells keep the coarse stress profile and the sum is unchanged (conservative). The sum is over this rank's part of the face. Slots kb:ke; with tab the windows and face gates come from aint, else from win (t1lo, t1hi, t2lo, t2hi) and gate. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06630">6630</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06796">6796</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a9e95c4fc59bdbb0dbed2690272eb6e0d_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a77d9a79b8df84bf16435de6668161e17_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a9e95c4fc59bdbb0dbed2690272eb6e0d_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a77d9a79b8df84bf16435de6668161e17_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ab2108ad6e563a18050430d8883b44003" name="ab2108ad6e563a18050430d8883b44003"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2108ad6e563a18050430d8883b44003">&#9670;&#160;</a></span>s_amr_cap_spread_faces()</h2>
+<a id="ad59abd82b28be14911de7e348092e050" name="ad59abd82b28be14911de7e348092e050"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad59abd82b28be14911de7e348092e050">&#9670;&#160;</a></span>s_amr_cap_spread_faces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -769,23 +964,39 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>w_hi</em></span>&#160;)</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>w_hi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>jcy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lcy</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>s_amr_cap_spread_d* for one slot of the state reflux (s_amr_reflux_apply_faces framing: creg-local range glo:ghi, a zero face weight gates the face off). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lcy</td><td>amr_cyl: global row of window row 0 at level ratio lcy </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06077">6077</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06211">6211</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ab2108ad6e563a18050430d8883b44003_cgraph.svg" width="590" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ad59abd82b28be14911de7e348092e050_cgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ab2108ad6e563a18050430d8883b44003_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_ad59abd82b28be14911de7e348092e050_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -871,7 +1082,7 @@ Here is the caller graph for this function:</div>
 
 <p>Window (a1l:a1h, a2l:a2h) and gate g_on of slot k's face si (0 low, 1 high) normal to d: from aint with tbl, else the caller's window and gate gsd. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06125">6125</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06259">6259</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -951,7 +1162,12 @@ Here is the caller graph for this function:</div>
 
 <p>Batched boundary-flux capture: reg(id)lo/hi(eq + doff, t1, t2, slot) [+=/=] cf * flux(eq) over each slot's window (bcap rows 5:8) for eq in [eqb:eqe]; reg is freg (fine) or creg. acc selects accumulate vs overwrite; advective selects flux_rs_vf vs flux_src_rs_vf, except that the capillary channels (amr_reg_st:) take the capillary flux alone (f_capillary_face_mom), not flux_src_rs_vf's viscous + capillary sum. Inactive slots and out-of-window cells are cycled. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05740">5740</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05857">5857</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a157672759c3fe88bb8a4d3f9bc44d213_cgraph.svg" width="550" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -981,7 +1197,7 @@ Here is the caller graph for this function:</div>
 
 <p>Capture c/f boundary-face fluxes for direction id from the finalized flux array, inside s_compute_rhs. The coarse call fills creg at block faces; the fine call (amr_in_fine_advance, globals swapped to the fine block) fills freg at the fine faces. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05916">5916</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06044">6044</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1046,7 +1262,7 @@ Here is the call graph for this function:</div>
 
 <p>Fill capture table <span class="tt">set</span>, slot sreg, for one block's face pair along id: blo/bhi is the block box in local flux indices (faces at blo(id)-1 and bhi(id)), wlo/whi the transverse window, clo/chi the per-face gates. Transverse indices are 0-based from blo, aligned across the coarse and fine registers. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05722">5722</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05839">5839</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1096,11 +1312,11 @@ Here is the caller graph for this function:</div>
 
 <p>Capture the filled slots (s_amr_capture_slot) into freg (fine) or creg: advective, viscous and capillary (mom..E), chemistry diffusion (species, plus the energy flux only when the mom..E pass did not already capture it), and the interface velocity into channel amr_reg_u. Coarse and fine share this routine so the reflux subtracts matching quantities. Set 0 is pushed here and cleared after. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05863">5863</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05991">5991</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a6f81646fd41968f498ac9cc3eb023e57_cgraph.svg" width="360" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a6f81646fd41968f498ac9cc3eb023e57_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1124,7 +1340,7 @@ Here is the caller graph for this function:</div>
 
 <p>Build the coarse per-direction capture tables (bcap sets 1:3) and reflux apply tables (aint/areal) once per topology change and push them to the device. Each face is captured by the rank owning the coarse cells just outside it, over its owned transverse overlap [tlo:thi] in the block-relative frame. Called only on the coarse grid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05974">5974</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l06102">6102</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1134,6 +1350,46 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a3ac54efda22e76701e3cf42acecab4e0_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a074283d73d62236b979de737e008d6e4" name="a074283d73d62236b979de737e008d6e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a074283d73d62236b979de737e008d6e4">&#9670;&#160;</a></span>s_amr_cyl_parent_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure subroutine, public m_amr_registers::s_amr_cyl_parent_frame </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>pblk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>joff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(out)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric frame of block k's parent: its level ratio rl = amr_ref_ratio**level and the global row of its parent-frame row 0 (level-1 blocks use level-0 global rows; deeper blocks the parent-fine frame, s_amr_parent_foot). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00577">577</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a074283d73d62236b979de737e008d6e4_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1169,7 +1425,7 @@ Here is the caller graph for this function:</div>
 
 <p>Parent-fine footprint of block k inside its parent pblk from replicated metadata, so every rank gets the same box (the block's own amr_isect_lo/hi is empty on non-owners). Lives here because "use m_amr" would cycle. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05690">5690</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05807">5807</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1178,8 +1434,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a8d81ef7731ffbd40ab004c3b5496317d" name="a8d81ef7731ffbd40ab004c3b5496317d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d81ef7731ffbd40ab004c3b5496317d">&#9670;&#160;</a></span>s_amr_reflux_apply_faces()</h2>
+<a id="a8606475f80c023163ad0877530fce11d" name="a8606475f80c023163ad0877530fce11d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8606475f80c023163ad0877530fce11d">&#9670;&#160;</a></span>s_amr_reflux_apply_faces()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1247,23 +1503,40 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mhi</em></span>&#160;)</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mhi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mlo_e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>mhi_e</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Berger-Colella state reflux: q(outside) += w*dtl*(F_coarse - Fbar_fine)/m on the low face and the negative on the high face, per active dim, with F_coarse = creg and Fbar_fine = freg averaged over the rr**(ndim-1) covering fine faces; the volume fractions also take their alpha*div(u) correction (s_amr_apply_reflux), alpha from q at the outside cell. Framing is caller-passed: islot dense register slot; olo/ohi outside coarse-cell index below/above the face; glo/ghi creg-local loop range; woff transverse write origin; w_lo/w_hi per-face weight; mlo/mhi outside-cell width. A zero weight skips the write because the outside index may be out of bounds on an unowned face. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mlo_e</td><td>the divisors of the rows eq &lt;= E (axisymmetric radial faces: s_amr_coarse_tables) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mhi_e</td><td>the divisors of the rows eq &lt;= E (axisymmetric radial faces: s_amr_coarse_tables) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07443">7443</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07627">7627</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8d81ef7731ffbd40ab004c3b5496317d_cgraph.svg" width="388" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8606475f80c023163ad0877530fce11d_cgraph.svg" width="388" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8d81ef7731ffbd40ab004c3b5496317d_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__registers_a8606475f80c023163ad0877530fce11d_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1309,7 +1582,7 @@ Here is the caller graph for this function:</div>
 
 <p>This rank's seam-clipped reflux faces and the global transverse overlap [tlo, thi], in the block-relative frame of the owner's freg. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05120">5120</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05237">5237</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1359,7 +1632,7 @@ Here is the caller graph for this function:</div>
 
 <p>Faces of the current block whose outside coarse layer lies in the coarse subdomain [sidx, sidx + ext] with transverse overlap (the faces that rank refluxes). With clip, fine-fine seam faces are dropped. Every reflux participant test derives from this. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05082">5082</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05199">5199</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1387,7 +1660,7 @@ Here is the caller graph for this function:</div>
 
 <p>Build the dense participation-local register index (amr_reg_of/amr_reg_n) and size and zero the registers. Keyed on the mesh epoch (block-count change is the tripwire). Block g maps iff this rank owns g or g's parent, or reflux-face-participates in g per s_amr_reflux_faces, so the map covers every capture, receive and apply that indexes g's slot. Dense slots alias across rebuilds, hence the zeroing; contents are dead at a rebuild because stage 1 overwrites them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05039">5039</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05156">5156</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1419,7 +1692,7 @@ Here is the caller graph for this function:</div>
 <p>Grow the registers to at least nslot slots (doubling, never shrinking), preserving contents: freg accumulates across RK stages. Growth stages through a device temporary like the store, so the host mirror is undefined afterwards. </p>
 <p>slot count above which growth uses the host round trip instead of device staging</p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00589">589</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1449,7 +1722,7 @@ Here is the caller graph for this function:</div>
 
 <p>amr_rk_w from the rows (c1, c2, c3, c4) of q &lt;- (c1*q + c2*q^n + c3*dt*L(q))/c4, one per stage; amr_rk_c are the stage times c(1:ns) of the stepper. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08162">8162</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08354">8354</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1499,7 +1772,7 @@ Here is the caller graph for this function:</div>
 
 <p>Equations whose rhs carries a face-velocity term the reflux corrects (s_amr_capture_total's amr_reg_u channel): the volume fractions [ab:ae], with the 6-equation model the internal energies [ib:ie] (empty ranges otherwise), and the colour function ic (c*div(u), coefficient c; 0 without surface tension). ext: some of the [ab:ae], [ib:ie] coefficients need the cell's pressure (alt_soundspeed's K, the internal energies' alpha_k*p), not alpha alone. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08075">8075</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08267">8267</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1534,7 +1807,7 @@ Here is the caller graph for this function:</div>
 
 <p>Zero register slots slo..shi of freg (fine) or creg in every active direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07373">7373</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l07557">7557</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1555,7 +1828,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08179">8179</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l08371">8371</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1580,7 +1853,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05158">5158</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l05275">5275</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1602,7 +1875,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00454">454</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1618,7 +1891,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00454">454</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1634,9 +1907,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Per-slot reflux apply tables, built with the coarse capture tables. aint rows: 1:2 outside coarse-cell index in the face dim (low, high), 3:4 transverse origins, 5:8 transverse windows, 9:10 per-face applies, 11 slot gate; areal rows 1:2 outside-cell widths. a_n/a_m hold each direction's active count and caps. </p>
+<p>Per-slot reflux apply tables, built with the coarse capture tables. aint rows: 1:2 outside coarse-cell index in the face dim (low, high), 3:4 transverse origins, 5:8 transverse windows, 9:10 per-face applies, 11 slot gate; areal rows 1:2 outside-cell widths, 3:4 the same scaled by r_cell/r_face on radial faces (axisymmetric; the rows up to energy). a_n/a_m hold each direction's active count and caps. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1654,7 +1927,7 @@ Here is the caller graph for this function:</div>
 
 <p>Mesh-epoch and block-count keys of the last coarse-table build. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1670,7 +1943,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00469">469</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1688,7 +1961,7 @@ Here is the caller graph for this function:</div>
 
 <p>Register channels: sys_size fluxes, then from amr_reg_u the quantity the volume fractions' source rides on, so their reflux can correct that source too (two or more fluids): the face-normal interface velocity (adv_src_mode_vel_iface, one channel) or each fluid's interface alpha (adv_src_mode_alpha_iface, HLL Method 1, num_fluids channels; amr_reg_amode). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00419">419</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1704,7 +1977,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00422">422</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00423">423</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1720,7 +1993,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +2011,7 @@ Here is the caller graph for this function:</div>
 
 <p>Mesh-epoch and block-count keys of the last s_amr_reg_prepare build. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00425">425</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1757,7 +2030,7 @@ Here is the caller graph for this function:</div>
 <p>Slot capacity the registers are sized for (grows geometrically; amr_max_blocks is only a cap) and the transverse extents. </p>
 <p>initial slot capacity; growth doubles from here </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1773,7 +2046,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1791,7 +2064,7 @@ Here is the caller graph for this function:</div>
 
 <p>With surface tension, channels amr_reg_st:amr_reg_st+num_dims-1 hold the capillary momentum flux alone (not the viscous flux that shares flux_src_rs_vf) and the next one a weight (s_amr_cap_spread_d*). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00421">421</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00422">422</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1807,7 +2080,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00418">418</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00419">419</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1823,7 +2096,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1841,7 +2114,7 @@ Here is the caller graph for this function:</div>
 
 <p>The SSP-RK scheme's per-stage effective flux weights (the step is q^n + dt*sum_s <a class="el" href="#a850e7202556ee6ccce8e7ddfc40f13d4" title="The SSP-RK scheme&#39;s per-stage effective flux weights (the step is q^n + dt*sum_s amr_rk_w(s)*L(q^(s-1...">amr_rk_w(s)</a>*L(q^(s-1))) and stage-entry times in units of the step; s_amr_set_rk_table derives the weights from the stage coefficients and copies the times from the stepper's rk_c. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00390">390</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1857,7 +2130,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00453">453</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1875,7 +2148,7 @@ Here is the caller graph for this function:</div>
 
 <p>Per-slot capture tables, host-filled then GPU_UPDATE'd once. Rows: 1:2 normal-face flux indices (jlo, jhi), 3:4 transverse origins, 5:8 transverse window (t1lo, t1hi, t2lo, t2hi), 9:10 low/high face gates, 11 slot gate. Set 0 is the fine side's per-call table; sets 1:3 are the coarse per-direction tables (s_amr_coarse_tables). <a class="el" href="#acc299ada9f3a825b7d6d5d992a7f5ce6">bmax(:, set)</a> holds each set's caps. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1893,7 +2166,7 @@ Here is the caller graph for this function:</div>
 
 <p>highest set-0 slot written since its last reset </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00434">434</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1909,7 +2182,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00433">433</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1927,7 +2200,7 @@ Here is the caller graph for this function:</div>
 
 <p>coarse flux at block boundary faces (relative 0-based transverse) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00398">398</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1945,7 +2218,7 @@ Here is the caller graph for this function:</div>
 
 <p>fine flux at covering fine faces (0-based fine transverse) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00398">398</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00399">399</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1961,7 +2234,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00423">423</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00424">424</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1979,7 +2252,7 @@ Here is the caller graph for this function:</div>
 
 <p>coarse / fine transverse extents (creg is 0:rc-1, freg is 0:rf) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00423">423</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__registers_8fpp_8f90_source.html#l00424">424</a> of file <a class="el" href="m__amr__registers_8fpp_8f90_source.html">m_amr_registers.fpp.f90</a>.</p>
 
 </div>
 </div>

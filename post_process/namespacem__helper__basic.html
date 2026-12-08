@@ -179,6 +179,14 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a2c677da1905f9b1c52e69ae431bfb70d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a real(wp) variable is an integer.  <br /></td></tr>
 <tr class="memitem:aca848e4b699c913e2e59d31cd1479b92" id="r_aca848e4b699c913e2e59d31cd1479b92"><td class="memItemLeft">logical function, public&#160;</td><td class="memItemRight"><a class="el" href="#aca848e4b699c913e2e59d31cd1479b92">f_is_finite_gpu</a> (val)</td></tr>
 <tr class="memdesc:aca848e4b699c913e2e59d31cd1479b92"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when val is neither NaN nor infinite, without ieee_arithmetic so it is callable on the device.  <br /></td></tr>
+<tr class="memitem:a00e302dd575b87f779e4b48bca4becc3" id="r_a00e302dd575b87f779e4b48bca4becc3"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#a00e302dd575b87f779e4b48bca4becc3">f_cyl_to_cart</a> (cyl)</td></tr>
+<tr class="memdesc:a00e302dd575b87f779e4b48bca4becc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cartesian point (x, y, z) = (x, r sin(theta), r cos(theta)) of the cylindrical point (x, r, theta), the convention of the 3D cylindrical patches. A negative r is the point across the axis, (|r|, theta + pi).  <br /></td></tr>
+<tr class="memitem:ae8fc0fa2822511d3e3837927bf3fe0eb" id="r_ae8fc0fa2822511d3e3837927bf3fe0eb"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#ae8fc0fa2822511d3e3837927bf3fe0eb">f_cart_to_cyl</a> (cart)</td></tr>
+<tr class="memdesc:ae8fc0fa2822511d3e3837927bf3fe0eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">(x, r, theta) of the Cartesian point cart, theta in [0, 2 pi): the inverse of f_cyl_to_cart  <br /></td></tr>
+<tr class="memitem:a4980c6242cb130c15e8430ecfae74aca" id="r_a4980c6242cb130c15e8430ecfae74aca"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#a4980c6242cb130c15e8430ecfae74aca">f_cyl_vec_to_cart</a> (v, theta)</td></tr>
+<tr class="memdesc:a4980c6242cb130c15e8430ecfae74aca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cartesian components of the vector (v_x, v_r, v_theta) held in the basis at azimuth theta: e_r = (0, sin, cos), e_theta = (0, cos, -sin).  <br /></td></tr>
+<tr class="memitem:a2186ee21cc387d2e335ce5110bcc57bf" id="r_a2186ee21cc387d2e335ce5110bcc57bf"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#a2186ee21cc387d2e335ce5110bcc57bf">f_cart_vec_to_cyl</a> (c, theta)</td></tr>
+<tr class="memdesc:a2186ee21cc387d2e335ce5110bcc57bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">(v_x, v_r, v_theta) at azimuth theta of the Cartesian vector c, the inverse of f_cyl_vec_to_cart  <br /></td></tr>
 <tr class="memitem:a3c1aec484d3a42e286175589f263bf6a" id="r_a3c1aec484d3a42e286175589f263bf6a"><td class="memItemLeft">pure integer function, public&#160;</td><td class="memItemRight"><a class="el" href="#a3c1aec484d3a42e286175589f263bf6a">f_save_index</a> (t_step, cfl_mode, t_step_save)</td></tr>
 <tr class="memdesc:a3c1aec484d3a42e286175589f263bf6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the save written at t_step: t_step itself under CFL-based stepping (the caller passes the save count), else t_step/t_step_save.  <br /></td></tr>
 <tr class="memitem:aadc25f0ee76cda73dcd93110453b6e99" id="r_aadc25f0ee76cda73dcd93110453b6e99"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aadc25f0ee76cda73dcd93110453b6e99">s_configure_coordinate_bounds</a> (recon_type, weno_polyn, muscl_polyn, igr_order, buff_size, idwint, idwbuff, viscous, euler_lagrange, m, n, p, num_dims, igr, ib, fd_number, gp_layers)</td></tr>
@@ -206,7 +214,7 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Check if ALL elements of a real(wp) array are of default value. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00504">504</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00505">505</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -247,7 +255,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00379">379</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00380">380</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -288,12 +296,104 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00423">423</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00424">424</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__helper__basic_a388ce5b49cbc696a303c4b90bc391dce_cgraph.svg" width="436" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="ae8fc0fa2822511d3e3837927bf3fe0eb" name="ae8fc0fa2822511d3e3837927bf3fe0eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8fc0fa2822511d3e3837927bf3fe0eb">&#9670;&#160;</a></span>f_cart_to_cyl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public m_helper_basic::f_cart_to_cyl </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>cart</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(x, r, theta) of the Cartesian point cart, theta in [0, 2 pi): the inverse of f_cyl_to_cart </p>
+
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00632">632</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a2186ee21cc387d2e335ce5110bcc57bf" name="a2186ee21cc387d2e335ce5110bcc57bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2186ee21cc387d2e335ce5110bcc57bf">&#9670;&#160;</a></span>f_cart_vec_to_cyl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public m_helper_basic::f_cart_vec_to_cyl </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(v_x, v_r, v_theta) at azimuth theta of the Cartesian vector c, the inverse of f_cyl_vec_to_cart </p>
+
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00726">726</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a00e302dd575b87f779e4b48bca4becc3" name="a00e302dd575b87f779e4b48bca4becc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00e302dd575b87f779e4b48bca4becc3">&#9670;&#160;</a></span>f_cyl_to_cart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public m_helper_basic::f_cyl_to_cart </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>cyl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cartesian point (x, y, z) = (x, r sin(theta), r cos(theta)) of the cylindrical point (x, r, theta), the convention of the 3D cylindrical patches. A negative r is the point across the axis, (|r|, theta + pi). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00586">586</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4980c6242cb130c15e8430ecfae74aca" name="a4980c6242cb130c15e8430ecfae74aca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4980c6242cb130c15e8430ecfae74aca">&#9670;&#160;</a></span>f_cyl_vec_to_cart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, dimension(3), public m_helper_basic::f_cyl_vec_to_cart </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cartesian components of the vector (v_x, v_r, v_theta) held in the basis at azimuth theta: e_r = (0, sin, cos), e_theta = (0, cos, -sin). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00679">679</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -314,7 +414,7 @@ Here is the call graph for this function:</div>
 
 <p>Check if a real(wp) variable is of default value. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00469">469</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00470">470</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -345,7 +445,7 @@ Here is the caller graph for this function:</div>
 
 <p>True when val is neither NaN nor infinite, without ieee_arithmetic so it is callable on the device. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00538">538</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00539">539</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -366,7 +466,7 @@ Here is the caller graph for this function:</div>
 
 <p>Check if a real(wp) variable is an integer. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00513">513</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00514">514</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -392,7 +492,7 @@ Here is the call graph for this function:</div>
 
 <p>True when an optional logical is present and true. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00494">494</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00495">495</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -422,7 +522,7 @@ Here is the call graph for this function:</div>
 
 <p>Index of the save written at t_step: t_step itself under CFL-based stepping (the caller passes the save count), else t_step/t_step_save. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00585">585</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00774">774</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -533,7 +633,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00595">595</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00784">784</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -574,7 +674,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00648">648</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__helper__basic_8fpp_8f90_source.html#l00837">837</a> of file <a class="el" href="m__helper__basic_8fpp_8f90_source.html">m_helper_basic.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

@@ -169,8 +169,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a503dbc57600943e2c0a1df81349ea6c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate and set up boundary condition buffer arrays for all coordinate directions.  <br /></td></tr>
 <tr class="memitem:a92ac74db1ca2537aec2b48c5593076c1" id="r_a92ac74db1ca2537aec2b48c5593076c1"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a92ac74db1ca2537aec2b48c5593076c1">s_populate_variables_buffers</a> (bc_type, q_prim_vf, pb_in, mv_in, q_t_sf, skip_mpi)</td></tr>
 <tr class="memdesc:a92ac74db1ca2537aec2b48c5593076c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate the buffers of the primitive variables based on the selected boundary conditions.  <br /></td></tr>
-<tr class="memitem:a352fa827d9dbbfb0be060dedcce86792" id="r_a352fa827d9dbbfb0be060dedcce86792"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a352fa827d9dbbfb0be060dedcce86792">s_populate_bc_direction</a> (bc_dir, bc_loc, bc_bounds, bc_type_edge, q_prim_vf, pb_in, mv_in, q_t_sf)</td></tr>
-<tr class="memdesc:a352fa827d9dbbfb0be060dedcce86792"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate the variable buffers along one direction and location by dispatching the per-cell BC routines over a physical boundary face; processor boundaries are left to the MPI exchange in s_populate_variables_buffers.  <br /></td></tr>
+<tr class="memitem:a0f0bf7086b14689babb81126da6b85b4" id="r_a0f0bf7086b14689babb81126da6b85b4"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0f0bf7086b14689babb81126da6b85b4">s_populate_bc_direction</a> (bc_dir, bc_loc, bc_bounds, bc_type_edge, q_prim_vf, pb_in, mv_in, q_t_sf, bc_whole)</td></tr>
+<tr class="memdesc:a0f0bf7086b14689babb81126da6b85b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate the variable buffers along one direction and location by dispatching the per-cell BC routines over a physical boundary face; processor boundaries are left to the MPI exchange in s_populate_variables_buffers.  <br /></td></tr>
 <tr class="memitem:adc1afccea975d65f8825dd140280ade7" id="r_adc1afccea975d65f8825dd140280ade7"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#adc1afccea975d65f8825dd140280ade7">s_populate_capillary_buffers</a> (c_divs, bc_type, <a class="el" href="namespacem__global__parameters.html#aeda2e543f9510f3d5836fa9398d3b0b0">bc</a>)</td></tr>
 <tr class="memdesc:adc1afccea975d65f8825dd140280ade7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate ghost cell buffers for the color function and its divergence used in capillary surface tension.  <br /></td></tr>
 <tr class="memitem:a3ae990b28166105211eb26fe8360880c" id="r_a3ae990b28166105211eb26fe8360880c"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a3ae990b28166105211eb26fe8360880c">s_populate_capillary_bc_direction</a> (bc_dir, bc_loc, bc_bounds, bc_type_edge, c_divs)</td></tr>
@@ -212,7 +212,7 @@ Variables</h2></td></tr>
 
 <p>Deallocate boundary condition buffer arrays allocated during module initialization. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01274">1274</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01302">1302</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -258,8 +258,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a352fa827d9dbbfb0be060dedcce86792" name="a352fa827d9dbbfb0be060dedcce86792"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a352fa827d9dbbfb0be060dedcce86792">&#9670;&#160;</a></span>s_populate_bc_direction()</h2>
+<a id="a0f0bf7086b14689babb81126da6b85b4" name="a0f0bf7086b14689babb81126da6b85b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f0bf7086b14689babb81126da6b85b4">&#9670;&#160;</a></span>s_populate_bc_direction()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -302,18 +302,29 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout), optional</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>&#160;)</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout), optional</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in), optional</td>          <td class="paramname"><span class="paramname"><em>bc_whole</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Populate the variable buffers along one direction and location by dispatching the per-cell BC routines over a physical boundary face; processor boundaries are left to the MPI exchange in s_populate_variables_buffers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">bc_whole</td><td>one code for the whole face (an AMR frame wider than bc_type_edge) </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00820">820</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00840">840</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__common_a352fa827d9dbbfb0be060dedcce86792_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__common_a0f0bf7086b14689babb81126da6b85b4_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -370,7 +381,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01558">1558</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01586">1586</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -421,7 +432,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01515">1515</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01543">1543</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -466,7 +477,7 @@ Here is the call graph for this function:</div>
 
 <p>Populate ghost cell buffers for one capillary BC direction and location, via MPI exchange for processor boundaries or by dispatching the per-cell capillary BC routines over the boundary face. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00952">952</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00980">980</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -501,7 +512,7 @@ Here is the caller graph for this function:</div>
 
 <p>Populate ghost cell buffers for the color function and its divergence used in capillary surface tension. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00925">925</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l00953">953</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -561,7 +572,7 @@ Here is the call graph for this function:</div>
 
 <p>Populate cell-boundary, cell-center, and cell-width buffers for one coordinate direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01207">1207</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01235">1235</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -646,7 +657,7 @@ Here is the caller graph for this function:</div>
 
 <p>Populate the buffers of the grid variables, which are constituted of the cell-boundary locations and cell-width distributions, based on the boundary conditions. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01153">1153</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01181">1181</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -696,7 +707,7 @@ Here is the caller graph for this function:</div>
 
 <p>Populate ghost cell buffers of a scalar field for one BC direction and location, via MPI exchange for processor boundaries or by dispatching the per-cell scalar BC routines over the boundary face. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01067">1067</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01095">1095</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -726,7 +737,7 @@ Here is the caller graph for this function:</div>
 
 <p>Populate ghost cell buffers of a single scalar field (physical boundaries and MPI halos). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01041">1041</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__common_8fpp_8f90_source.html#l01069">1069</a> of file <a class="el" href="m__boundary__common_8fpp_8f90_source.html">m_boundary_common.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -1,5 +1,7 @@
 var m__ib__patches_8fpp_8f90 =
 [
+    [ "m_ib_patches::f_ib_cell_xyz", "namespacem__ib__patches.html#a2f2726804aed4c375250dbdf05995ba2", null ],
+    [ "m_ib_patches::f_ib_grid_loc", "namespacem__ib__patches.html#a363a5b71ee508a58459e0bc88d2cb47f", null ],
     [ "m_ib_patches::f_ib_marker", "namespacem__ib__patches.html#abfcdfffea457406a168e900cab0de3b2", null ],
     [ "m_ib_patches::f_r", "namespacem__ib__patches.html#af5ec2b3362739e6cdd95f35f3c402564", null ],
     [ "m_ib_patches::get_indices_from_bounds", "namespacem__ib__patches.html#a12a440228072b7e454f8b4c8dad8db27", null ],

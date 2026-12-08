@@ -1,5 +1,6 @@
 var m__sim__helpers_8fpp_8f90 =
 [
+    [ "m_sim_helpers::f_amr_cyl3_fine_tlim", "namespacem__sim__helpers.html#af3b826fbc9b6b99b060f47227d89e41d", null ],
     [ "m_sim_helpers::f_compute_filtered_dtheta", "namespacem__sim__helpers.html#aa641aecbabcfd37456c476ac6d8549a8", null ],
     [ "m_sim_helpers::s_amr_scale_stability", "namespacem__sim__helpers.html#a3ae24ae909fdbbce99d93b784f2f002b", null ],
     [ "m_sim_helpers::s_compute_capillary_rho", "namespacem__sim__helpers.html#ade119fc02eb43b0e863f7ef5db8c5105", null ],

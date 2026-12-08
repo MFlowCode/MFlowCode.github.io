@@ -167,6 +167,10 @@ $(function(){initNavTree('namespacem__amr.html','',''); });
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ae2f004f5df84d475fd8d393f1c601d48" id="r_ae2f004f5df84d475fd8d393f1c601d48"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae2f004f5df84d475fd8d393f1c601d48">s_initialize_amr_module</a> ()</td></tr>
 <tr class="memdesc:ae2f004f5df84d475fd8d393f1c601d48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-exports every AMR service module.  <br /></td></tr>
+<tr class="memitem:a72feed4b923d64d302218291caf55972" id="r_a72feed4b923d64d302218291caf55972"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a72feed4b923d64d302218291caf55972">s_amr_init_axis</a> ()</td></tr>
+<tr class="memdesc:a72feed4b923d64d302218291caf55972"><td class="mdescLeft">&#160;</td><td class="mdescRight">2D axisymmetric AMR: the axis BC code (0 for an annulus or Cartesian) and whether this rank's subdomain holds the axis.  <br /></td></tr>
+<tr class="memitem:a8cc027ecb79c7aac1420c4d0159dffdb" id="r_a8cc027ecb79c7aac1420c4d0159dffdb"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8cc027ecb79c7aac1420c4d0159dffdb">s_amr_init_cyl_weights</a> ()</td></tr>
+<tr class="memdesc:a8cc027ecb79c7aac1420c4d0159dffdb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespacem__amr__cyl.html#a51f9141f9e25e2ec3917aa7ee9789f92">amr_cyl_g(j)</a> = y_cc/dy and <a class="el" href="namespacem__amr__cyl.html#ae3361d399257c4c063fee8e482ff5b4e" title="and amr_cyl_h(j) = its dy">amr_cyl_h(j)</a> = dy of global level-0 row j over the rows a patch reaches: mirrored below the axis, extended at the uniform spacing past the other edges (only ghost children read those).  <br /></td></tr>
 <tr class="memitem:aa3cf8a9f1fdae3a1afbfade4f8e7cfd2" id="r_aa3cf8a9f1fdae3a1afbfade4f8e7cfd2"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aa3cf8a9f1fdae3a1afbfade4f8e7cfd2">s_amr_init_extents</a> ()</td></tr>
 <tr class="memdesc:aa3cf8a9f1fdae3a1afbfade4f8e7cfd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block caps and preallocation extents. buff_size is unknown at checker time, so the geometric aborts live here.  <br /></td></tr>
 <tr class="memitem:a192cf7844d5b0d0c3ef971bdde5c8561" id="r_a192cf7844d5b0d0c3ef971bdde5c8561"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a192cf7844d5b0d0c3ef971bdde5c8561">s_amr_init_report</a> ()</td></tr>
@@ -182,6 +186,34 @@ Functions/Subroutines</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Block-structured AMR: up to amr_max_blocks refined blocks (2:1 or 4:1 per amr_ref_ratio), optionally nested to amr_max_level, advanced with the shared solver via grid-state swap and conservatively coupled to each block's parent level (ghost prolongation, Berger-Colella flux reflux, restriction) and dynamic regrid. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a72feed4b923d64d302218291caf55972" name="a72feed4b923d64d302218291caf55972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72feed4b923d64d302218291caf55972">&#9670;&#160;</a></span>s_amr_init_axis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr::s_amr_init_axis</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>2D axisymmetric AMR: the axis BC code (0 for an annulus or Cartesian) and whether this rank's subdomain holds the axis. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_a72feed4b923d64d302218291caf55972_cgraph.svg" width="414" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_a72feed4b923d64d302218291caf55972_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="ab79d79fa6f51026fef5196d634429a7d" name="ab79d79fa6f51026fef5196d634429a7d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab79d79fa6f51026fef5196d634429a7d">&#9670;&#160;</a></span>s_amr_init_coarse_patch()</h2>
 
@@ -196,16 +228,34 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Coarse-patch gather buffer (see amr_cg): the largest block's coarse footprint + 2*amr_cpat_mar halo, device-mapped. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00546">546</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_ab79d79fa6f51026fef5196d634429a7d_cgraph.svg" width="607" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00661">661</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_ab79d79fa6f51026fef5196d634429a7d_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8cc027ecb79c7aac1420c4d0159dffdb" name="a8cc027ecb79c7aac1420c4d0159dffdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cc027ecb79c7aac1420c4d0159dffdb">&#9670;&#160;</a></span>s_amr_init_cyl_weights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr::s_amr_init_cyl_weights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="namespacem__amr__cyl.html#a51f9141f9e25e2ec3917aa7ee9789f92">amr_cyl_g(j)</a> = y_cc/dy and <a class="el" href="namespacem__amr__cyl.html#ae3361d399257c4c063fee8e482ff5b4e" title="and amr_cyl_h(j) = its dy">amr_cyl_h(j)</a> = dy of global level-0 row j over the rows a patch reaches: mirrored below the axis, extended at the uniform spacing past the other edges (only ghost children read those). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00481">481</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_a8cc027ecb79c7aac1420c4d0159dffdb_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -224,12 +274,7 @@ Here is the caller graph for this function:</div>
 
 <p>Block caps and preallocation extents. buff_size is unknown at checker time, so the geometric aborts live here. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00446">446</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_aa3cf8a9f1fdae3a1afbfade4f8e7cfd2_cgraph.svg" width="436" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00551">551</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -252,7 +297,7 @@ Here is the caller graph for this function:</div>
 
 <p>Place the initial block(s) and set their geometry. An IB block within amr_maxc_fit (always, when static) stays one block, under dynamic regrid with the body-containment expansion regrid boxes get; other blocks are tiled to &lt;= amr_maxc_fit (an IB seed too: the start-up regrid carves the body blocks). Slot arrays are allocated lazily by s_amr_reconcile_slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00770">770</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00885">885</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -275,12 +320,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank-0 advisories and the memory demand. Collective (reduces over ranks). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00498">498</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr_a192cf7844d5b0d0c3ef971bdde5c8561_cgraph.svg" width="426" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00613">613</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -303,7 +343,7 @@ Here is the caller graph for this function:</div>
 
 <p>Check the fixed AMR tag ranges (clusterer at 16384, keyed bands from 65536) against IB tags and MPI_TAG_UB. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00803">803</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00918">918</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -324,7 +364,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00842">842</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00957">957</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -343,7 +383,7 @@ Here is the caller graph for this function:</div>
 <p>Re-exports every AMR service module. </p>
 <p>Build the static refined level-1 block (no-op unless amr); runs after the level-0 grid and time-steppers are set up. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

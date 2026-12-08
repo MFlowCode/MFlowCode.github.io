@@ -1110,460 +1110,461 @@ $(function(){initNavTree('m__particles__EL__kernels_8fpp_8f90_source.html','',''
 <div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>            cd_prime = fqs_fluct_old(1)*avec(1) + fqs_fluct_old(2)*avec(2) + fqs_fluct_old(3)*avec(3)</div>
 <div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>            cd_frac = cd_prime/max(sigd, tiny_positive)</div>
 <div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>            avec = [1._wp, 0._wp, 0._wp]</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>            cd_prime = 0._wp</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>            sigd = 0._wp</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>            cd_frac = 0._wp</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span> </div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>        <span class="comment">! Perpendicular fluctuation magnitude</span></div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>        sigmoid_cf = 1._wp/(1._wp + exp(-cd_frac))</div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>        f_cf = 0.39356905_wp*sigmoid_cf + 0.43758848_wp</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>        sigt = f_cf*sigd</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span> </div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>        <span class="comment">! Build orthonormal basis: eunit = x unless avec is within ~26 deg of x, so |avec x eunit| &gt;= 0.43. The switch at</span></div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>        <span class="comment">! |avec(1)| = 0.9 is kept off the axes and diagonals, where a roundoff-level tie would make the choice platform-dependent</span></div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>        <span class="keywordflow">if</span> (abs(avec(1)) &lt;= 0.9_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>            eunit = [1._wp, 0._wp, 0._wp]</div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>            eunit = [0._wp, 1._wp, 0._wp]</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span> </div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>        <span class="comment">! bvec = avec x eunit</span></div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>        bvec(1) = avec(2)*eunit(3) - avec(3)*eunit(2)</div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>        bvec(2) = avec(3)*eunit(1) - avec(1)*eunit(3)</div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>        bvec(3) = avec(1)*eunit(2) - avec(2)*eunit(1)</div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>        bvec = bvec/sqrt(bvec(1)**2 + bvec(2)**2 + bvec(3)**2)</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span> </div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>        <span class="comment">! cvec = avec x bvec, unit since avec and bvec are orthonormal</span></div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        cvec(1) = avec(2)*bvec(3) - avec(3)*bvec(2)</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>        cvec(2) = avec(3)*bvec(1) - avec(1)*bvec(3)</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        cvec(3) = avec(1)*bvec(2) - avec(2)*bvec(1)</div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span> </div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>        <span class="comment">! Generate random numbers</span></div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(1), seed)</div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(2), seed)</div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(3), seed)</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(4), seed)</div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(5), seed)</div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span> </div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>        unifrnd(1) = max(unifrnd(1), tiny_positive)</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        unifrnd(3) = max(unifrnd(3), tiny_positive)</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span> </div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>        <span class="comment">! Box-Muller transform</span></div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        z1 = sqrt(-2._wp*log(unifrnd(1)))*cos(2._wp*pi*unifrnd(2))</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        z2 = sqrt(-2._wp*log(unifrnd(3)))*cos(2._wp*pi*unifrnd(4))</div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span> </div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        <span class="comment">! Random perpendicular direction, unit since bvec and cvec are orthonormal</span></div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>        cosrand = cos(2._wp*pi*unifrnd(5))</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>        sinrand = sin(2._wp*pi*unifrnd(5))</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>        dvec = bvec*cosrand + cvec*sinrand</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span> </div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>        <span class="comment">! Exact Ornstein-Uhlenbeck update over dt_loc with relaxation rate tF_inv: the stationary standard deviations are sigD</span></div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>        <span class="comment">! (along the slip) and sigT (perpendicular); stable for any tF_inv*dt_loc, and equal to Euler-Maruyama as it goes to 0</span></div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        decay = exp(-tf_inv*dt_loc)</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        noise_amp = sqrt(max(1._wp - decay**2, 0._wp))</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        fqs_fluct_new(1) = decay*fqs_fluct_old(1) + noise_amp*(sigd*z1*avec(1) + sigt*z2*dvec(1))</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        fqs_fluct_new(2) = decay*fqs_fluct_old(2) + noise_amp*(sigd*z1*avec(2) + sigt*z2*dvec(2))</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>        <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>            fqs_fluct_new(3) = decay*fqs_fluct_old(3) + noise_amp*(sigd*z1*avec(3) + sigt*z2*dvec(3))</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span> </div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>            <span class="comment">! element-wise, not [1, 0, 0]: NVHPC 26.11 leaves device constructor constants undefined (@z_c_N)</span></div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>            avec(1) = 1._wp; avec(2) = 0._wp; avec(3) = 0._wp</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>            cd_prime = 0._wp</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>            sigd = 0._wp</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>            cd_frac = 0._wp</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span> </div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>        <span class="comment">! Perpendicular fluctuation magnitude</span></div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>        sigmoid_cf = 1._wp/(1._wp + exp(-cd_frac))</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>        f_cf = 0.39356905_wp*sigmoid_cf + 0.43758848_wp</div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>        sigt = f_cf*sigd</div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span> </div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>        <span class="comment">! Build orthonormal basis: eunit = x unless avec is within ~26 deg of x, so |avec x eunit| &gt;= 0.43. The switch at</span></div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>        <span class="comment">! |avec(1)| = 0.9 is kept off the axes and diagonals, where a roundoff-level tie would make the choice platform-dependent</span></div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>        <span class="keywordflow">if</span> (abs(avec(1)) &lt;= 0.9_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>            eunit(1) = 1._wp; eunit(2) = 0._wp; eunit(3) = 0._wp</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>            eunit(1) = 0._wp; eunit(2) = 1._wp; eunit(3) = 0._wp</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span> </div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>        <span class="comment">! bvec = avec x eunit</span></div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>        bvec(1) = avec(2)*eunit(3) - avec(3)*eunit(2)</div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>        bvec(2) = avec(3)*eunit(1) - avec(1)*eunit(3)</div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>        bvec(3) = avec(1)*eunit(2) - avec(2)*eunit(1)</div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>        bvec = bvec/sqrt(bvec(1)**2 + bvec(2)**2 + bvec(3)**2)</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span> </div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        <span class="comment">! cvec = avec x bvec, unit since avec and bvec are orthonormal</span></div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>        cvec(1) = avec(2)*bvec(3) - avec(3)*bvec(2)</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        cvec(2) = avec(3)*bvec(1) - avec(1)*bvec(3)</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>        cvec(3) = avec(1)*bvec(2) - avec(2)*bvec(1)</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span> </div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>        <span class="comment">! Generate random numbers</span></div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(1), seed)</div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(2), seed)</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(3), seed)</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(4), seed)</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>        <span class="keyword">call </span><a class="code hl_function" href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">s_prng_splitmix32</a>(unifrnd(5), seed)</div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span> </div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        unifrnd(1) = max(unifrnd(1), tiny_positive)</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>        unifrnd(3) = max(unifrnd(3), tiny_positive)</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span> </div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        <span class="comment">! Box-Muller transform</span></div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        z1 = sqrt(-2._wp*log(unifrnd(1)))*cos(2._wp*pi*unifrnd(2))</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>        z2 = sqrt(-2._wp*log(unifrnd(3)))*cos(2._wp*pi*unifrnd(4))</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span> </div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>        <span class="comment">! Random perpendicular direction, unit since bvec and cvec are orthonormal</span></div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>        cosrand = cos(2._wp*pi*unifrnd(5))</div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>        sinrand = sin(2._wp*pi*unifrnd(5))</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>        dvec = bvec*cosrand + cvec*sinrand</div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span> </div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>        <span class="comment">! Exact Ornstein-Uhlenbeck update over dt_loc with relaxation rate tF_inv: the stationary standard deviations are sigD</span></div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        <span class="comment">! (along the slip) and sigT (perpendicular); stable for any tF_inv*dt_loc, and equal to Euler-Maruyama as it goes to 0</span></div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        decay = exp(-tf_inv*dt_loc)</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        noise_amp = sqrt(max(1._wp - decay**2, 0._wp))</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        fqs_fluct_new(1) = decay*fqs_fluct_old(1) + noise_amp*(sigd*z1*avec(1) + sigt*z2*dvec(1))</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>        fqs_fluct_new(2) = decay*fqs_fluct_old(2) + noise_amp*(sigd*z1*avec(2) + sigt*z2*dvec(2))</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>        <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>            fqs_fluct_new(3) = decay*fqs_fluct_old(3) + noise_amp*(sigd*z1*avec(3) + sigt*z2*dvec(3))</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span> </div>
 </div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>    <span class="keyword">end subroutine </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a237bdc2ec0b2890ad3a22a37f76bb602">s_compute_qs_fluctuations</a></div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span><span class="comment"></span> </div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span><span class="comment">    !&gt; Barycentric Lagrange interpolation of field_vf(field_index) to pos with the precomputed weights, limited to the range of the</span></div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span><span class="comment">    !! stencil values so it cannot overshoot near discontinuities (e.g. a negative density behind a shock).</span></div>
-<div class="foldopen" id="foldopen01028" data-start="" data-end="">
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7"> 1028</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">f_interp_barycentric</a>(pos, cell, field_vf, field_index, wx, wy, wz) <span class="keyword">result</span>(val)</div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span> </div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>    <span class="keyword">end subroutine </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a237bdc2ec0b2890ad3a22a37f76bb602">s_compute_qs_fluctuations</a></div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span><span class="comment"></span> </div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span><span class="comment">    !&gt; Barycentric Lagrange interpolation of field_vf(field_index) to pos with the precomputed weights, limited to the range of the</span></div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span><span class="comment">    !! stencil values so it cannot overshoot near discontinuities (e.g. a negative density behind a shock).</span></div>
+<div class="foldopen" id="foldopen01029" data-start="" data-end="">
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7"> 1029</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">f_interp_barycentric</a>(pos, cell, field_vf, field_index, wx, wy, wz) <span class="keyword">result</span>(val)</div>
 <div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span> </div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="preprocessor"></span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span><span class="preprocessor"></span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="preprocessor"># 514 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span><span class="preprocessor"></span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span>           :: pos</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>        <span class="keywordtype">integer</span>, <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span>            :: cell</div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>        <span class="keywordtype">type</span>(scalar_field), <span class="keywordtype">dimension(:)</span>, <span class="keywordtype">intent(in)</span> :: field_vf</div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>        <span class="keywordtype">type</span>(scalar_field), <span class="keywordtype">dimension(:)</span>, <span class="keywordtype">intent(in)</span> :: wx, wy, wz</div>
-<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>        <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span>                          :: field_index</div>
-<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>        <span class="keywordtype">integer</span>                                      :: i, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, ix, jy, kz, npts, npts_z</div>
-<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>        <span class="keywordtype">integer</span>                                      :: ix_count, jy_count, kz_count</div>
-<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>        <span class="keywordtype">integer</span>                                      :: hit_x, hit_y, hit_z  <span class="comment">! stencil index of a coincident node, 0 = none</span></div>
-<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span><span class="keywordtype">        real</span>(wp)                                     :: fx, fy, fz, weight, numerator, denominator, val, tol</div>
-<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span><span class="keywordtype">        real</span>(wp)                                     :: f_node, f_min, f_max</div>
-<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span> </div>
-<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>        i = cell(1); <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> = cell(2); <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> = cell(3)</div>
-<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span> </div>
-<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>        npts = particle_params%interpolation_order/2</div>
-<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>        npts_z = npts</div>
-<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>        <span class="keywordflow">if</span> (num_dims == 2) npts_z = 0</div>
-<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span> </div>
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>        <span class="comment">! Detect on-node coincidence per direction (relative to local spacing)</span></div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>        hit_x = 0; hit_y = 0; hit_z = 0</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>        ix_count = 0</div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>        <span class="keywordflow">do</span> ix = i - npts, i + npts</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>            ix_count = ix_count + 1</div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>            tol = node_coincidence_tol*dx(ix)</div>
-<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>            <span class="keywordflow">if</span> (abs(pos(1) - x_cc(ix)) &lt;= tol) hit_x = ix_count</div>
-<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span><span class="keywordflow">        end do</span></div>
-<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>        jy_count = 0</div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>        <span class="keywordflow">do</span> jy = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> - npts, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> + npts</div>
-<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>            jy_count = jy_count + 1</div>
-<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>            tol = node_coincidence_tol*dy(jy)</div>
-<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>            <span class="keywordflow">if</span> (abs(pos(2) - y_cc(jy)) &lt;= tol) hit_y = jy_count</div>
-<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span><span class="keywordflow">        end do</span></div>
-<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>        <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>            kz_count = 0</div>
-<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>            <span class="keywordflow">do</span> kz = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> - npts_z, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> + npts_z</div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>                kz_count = kz_count + 1</div>
-<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>                tol = node_coincidence_tol*dz(kz)</div>
-<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>                <span class="keywordflow">if</span> (abs(pos(3) - z_cc(kz)) &lt;= tol) hit_z = kz_count</div>
-<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span><span class="keywordflow">            end do</span></div>
-<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span> </div>
-<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span>        numerator = 0._wp</div>
-<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>        denominator = 0._wp</div>
-<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>        f_min = huge(1._wp)</div>
-<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>        f_max = -huge(1._wp)</div>
-<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span> </div>
-<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span>        ix_count = 0</div>
-<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>        <span class="keywordflow">do</span> ix = i - npts, i + npts</div>
-<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>            ix_count = ix_count + 1</div>
-<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>            <span class="keywordflow">if</span> (hit_x /= 0 .and. ix_count /= hit_x) cycle</div>
-<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>            <span class="keywordflow">if</span> (hit_x /= 0) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>                fx = 1._wp</div>
-<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>                fx = wx(ix_count)%sf(i, 1, 1)/(pos(1) - x_cc(ix))</div>
-<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span><span class="keywordflow">            end if</span></div>
-<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span> </div>
-<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span>            jy_count = 0</div>
-<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>            <span class="keywordflow">do</span> jy = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> - npts, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> + npts</div>
-<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>                jy_count = jy_count + 1</div>
-<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                <span class="keywordflow">if</span> (hit_y /= 0 .and. jy_count /= hit_y) cycle</div>
-<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                <span class="keywordflow">if</span> (hit_y /= 0) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>                    fy = 1._wp</div>
-<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>                <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>                    fy = wy(jy_count)%sf(<a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, 1, 1)/(pos(2) - y_cc(jy))</div>
-<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span><span class="keywordflow">                end if</span></div>
-<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span> </div>
-<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span>                kz_count = 0</div>
-<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>                <span class="keywordflow">do</span> kz = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> - npts_z, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> + npts_z</div>
-<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>                    kz_count = kz_count + 1</div>
-<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>                    <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>                        <span class="keywordflow">if</span> (hit_z /= 0 .and. kz_count /= hit_z) cycle</div>
-<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>                        <span class="keywordflow">if</span> (hit_z /= 0) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>                            fz = 1._wp</div>
-<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>                        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>                            fz = wz(kz_count)%sf(<a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, 1, 1)/(pos(3) - z_cc(kz))</div>
-<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span><span class="keywordflow">                        end if</span></div>
-<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span>                    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>                        fz = 1._wp</div>
-<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span><span class="keywordflow">                    end if</span></div>
-<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span> </div>
-<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span>                    weight = fx*fy*fz</div>
-<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>                    f_node = field_vf(field_index)%sf(ix, jy, kz)</div>
-<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span>                    numerator = numerator + weight*f_node</div>
-<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>                    denominator = denominator + weight</div>
-<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span>                    f_min = min(f_min, f_node)</div>
-<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span>                    f_max = max(f_max, f_node)</div>
-<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span><span class="keywordflow">                end do</span></div>
-<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span><span class="keywordflow">            end do</span></div>
-<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span><span class="keywordflow">        end do</span></div>
-<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span> </div>
-<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span>        <span class="comment">! Polynomial interpolation overshoots across a jump; keep the value within the stencil range. A NaN in the stencil is</span></div>
-<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>        <span class="comment">! left to propagate so the particle force check reports it.</span></div>
-<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span>        val = numerator/denominator</div>
-<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacem__helper__basic.html#aca848e4b699c913e2e59d31cd1479b92">f_is_finite_gpu</a>(val)) val = max(f_min, min(f_max, val))  <span class="comment">! min/max may drop a NaN, so clamp finite values only</span></div>
-<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span> </div>
-<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span>        <span class="keywordflow">if</span> (abs(val) &lt;= verysmall) val = 0._wp</div>
-<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span> </div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span> </div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="preprocessor"></span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="preprocessor"></span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span><span class="preprocessor"># 515 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span><span class="preprocessor"></span><span class="preprocessor"># 516 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span>           :: pos</div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>        <span class="keywordtype">integer</span>, <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span>            :: cell</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>        <span class="keywordtype">type</span>(scalar_field), <span class="keywordtype">dimension(:)</span>, <span class="keywordtype">intent(in)</span> :: field_vf</div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>        <span class="keywordtype">type</span>(scalar_field), <span class="keywordtype">dimension(:)</span>, <span class="keywordtype">intent(in)</span> :: wx, wy, wz</div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>        <span class="keywordtype">integer</span>, <span class="keywordtype">intent(in)</span>                          :: field_index</div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>        <span class="keywordtype">integer</span>                                      :: i, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, ix, jy, kz, npts, npts_z</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>        <span class="keywordtype">integer</span>                                      :: ix_count, jy_count, kz_count</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>        <span class="keywordtype">integer</span>                                      :: hit_x, hit_y, hit_z  <span class="comment">! stencil index of a coincident node, 0 = none</span></div>
+<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span><span class="keywordtype">        real</span>(wp)                                     :: fx, fy, fz, weight, numerator, denominator, val, tol</div>
+<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span><span class="keywordtype">        real</span>(wp)                                     :: f_node, f_min, f_max</div>
+<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span> </div>
+<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>        i = cell(1); <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> = cell(2); <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> = cell(3)</div>
+<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span> </div>
+<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>        npts = particle_params%interpolation_order/2</div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>        npts_z = npts</div>
+<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>        <span class="keywordflow">if</span> (num_dims == 2) npts_z = 0</div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span> </div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>        <span class="comment">! Detect on-node coincidence per direction (relative to local spacing)</span></div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>        hit_x = 0; hit_y = 0; hit_z = 0</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>        ix_count = 0</div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>        <span class="keywordflow">do</span> ix = i - npts, i + npts</div>
+<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>            ix_count = ix_count + 1</div>
+<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>            tol = node_coincidence_tol*dx(ix)</div>
+<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>            <span class="keywordflow">if</span> (abs(pos(1) - x_cc(ix)) &lt;= tol) hit_x = ix_count</div>
+<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span><span class="keywordflow">        end do</span></div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>        jy_count = 0</div>
+<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>        <span class="keywordflow">do</span> jy = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> - npts, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> + npts</div>
+<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>            jy_count = jy_count + 1</div>
+<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>            tol = node_coincidence_tol*dy(jy)</div>
+<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>            <span class="keywordflow">if</span> (abs(pos(2) - y_cc(jy)) &lt;= tol) hit_y = jy_count</div>
+<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span><span class="keywordflow">        end do</span></div>
+<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>        <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>            kz_count = 0</div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>            <span class="keywordflow">do</span> kz = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> - npts_z, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> + npts_z</div>
+<div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>                kz_count = kz_count + 1</div>
+<div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span>                tol = node_coincidence_tol*dz(kz)</div>
+<div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>                <span class="keywordflow">if</span> (abs(pos(3) - z_cc(kz)) &lt;= tol) hit_z = kz_count</div>
+<div class="line"><a id="l01085" name="l01085"></a><span class="lineno"> 1085</span><span class="keywordflow">            end do</span></div>
+<div class="line"><a id="l01086" name="l01086"></a><span class="lineno"> 1086</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l01087" name="l01087"></a><span class="lineno"> 1087</span> </div>
+<div class="line"><a id="l01088" name="l01088"></a><span class="lineno"> 1088</span>        numerator = 0._wp</div>
+<div class="line"><a id="l01089" name="l01089"></a><span class="lineno"> 1089</span>        denominator = 0._wp</div>
+<div class="line"><a id="l01090" name="l01090"></a><span class="lineno"> 1090</span>        f_min = huge(1._wp)</div>
+<div class="line"><a id="l01091" name="l01091"></a><span class="lineno"> 1091</span>        f_max = -huge(1._wp)</div>
+<div class="line"><a id="l01092" name="l01092"></a><span class="lineno"> 1092</span> </div>
+<div class="line"><a id="l01093" name="l01093"></a><span class="lineno"> 1093</span>        ix_count = 0</div>
+<div class="line"><a id="l01094" name="l01094"></a><span class="lineno"> 1094</span>        <span class="keywordflow">do</span> ix = i - npts, i + npts</div>
+<div class="line"><a id="l01095" name="l01095"></a><span class="lineno"> 1095</span>            ix_count = ix_count + 1</div>
+<div class="line"><a id="l01096" name="l01096"></a><span class="lineno"> 1096</span>            <span class="keywordflow">if</span> (hit_x /= 0 .and. ix_count /= hit_x) cycle</div>
+<div class="line"><a id="l01097" name="l01097"></a><span class="lineno"> 1097</span>            <span class="keywordflow">if</span> (hit_x /= 0) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01098" name="l01098"></a><span class="lineno"> 1098</span>                fx = 1._wp</div>
+<div class="line"><a id="l01099" name="l01099"></a><span class="lineno"> 1099</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01100" name="l01100"></a><span class="lineno"> 1100</span>                fx = wx(ix_count)%sf(i, 1, 1)/(pos(1) - x_cc(ix))</div>
+<div class="line"><a id="l01101" name="l01101"></a><span class="lineno"> 1101</span><span class="keywordflow">            end if</span></div>
+<div class="line"><a id="l01102" name="l01102"></a><span class="lineno"> 1102</span> </div>
+<div class="line"><a id="l01103" name="l01103"></a><span class="lineno"> 1103</span>            jy_count = 0</div>
+<div class="line"><a id="l01104" name="l01104"></a><span class="lineno"> 1104</span>            <span class="keywordflow">do</span> jy = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> - npts, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a> + npts</div>
+<div class="line"><a id="l01105" name="l01105"></a><span class="lineno"> 1105</span>                jy_count = jy_count + 1</div>
+<div class="line"><a id="l01106" name="l01106"></a><span class="lineno"> 1106</span>                <span class="keywordflow">if</span> (hit_y /= 0 .and. jy_count /= hit_y) cycle</div>
+<div class="line"><a id="l01107" name="l01107"></a><span class="lineno"> 1107</span>                <span class="keywordflow">if</span> (hit_y /= 0) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01108" name="l01108"></a><span class="lineno"> 1108</span>                    fy = 1._wp</div>
+<div class="line"><a id="l01109" name="l01109"></a><span class="lineno"> 1109</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01110" name="l01110"></a><span class="lineno"> 1110</span>                    fy = wy(jy_count)%sf(<a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, 1, 1)/(pos(2) - y_cc(jy))</div>
+<div class="line"><a id="l01111" name="l01111"></a><span class="lineno"> 1111</span><span class="keywordflow">                end if</span></div>
+<div class="line"><a id="l01112" name="l01112"></a><span class="lineno"> 1112</span> </div>
+<div class="line"><a id="l01113" name="l01113"></a><span class="lineno"> 1113</span>                kz_count = 0</div>
+<div class="line"><a id="l01114" name="l01114"></a><span class="lineno"> 1114</span>                <span class="keywordflow">do</span> kz = <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> - npts_z, <a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a> + npts_z</div>
+<div class="line"><a id="l01115" name="l01115"></a><span class="lineno"> 1115</span>                    kz_count = kz_count + 1</div>
+<div class="line"><a id="l01116" name="l01116"></a><span class="lineno"> 1116</span>                    <span class="keywordflow">if</span> (num_dims == 3) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01117" name="l01117"></a><span class="lineno"> 1117</span>                        <span class="keywordflow">if</span> (hit_z /= 0 .and. kz_count /= hit_z) cycle</div>
+<div class="line"><a id="l01118" name="l01118"></a><span class="lineno"> 1118</span>                        <span class="keywordflow">if</span> (hit_z /= 0) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01119" name="l01119"></a><span class="lineno"> 1119</span>                            fz = 1._wp</div>
+<div class="line"><a id="l01120" name="l01120"></a><span class="lineno"> 1120</span>                        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01121" name="l01121"></a><span class="lineno"> 1121</span>                            fz = wz(kz_count)%sf(<a class="code hl_variable" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, 1, 1)/(pos(3) - z_cc(kz))</div>
+<div class="line"><a id="l01122" name="l01122"></a><span class="lineno"> 1122</span><span class="keywordflow">                        end if</span></div>
+<div class="line"><a id="l01123" name="l01123"></a><span class="lineno"> 1123</span>                    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01124" name="l01124"></a><span class="lineno"> 1124</span>                        fz = 1._wp</div>
+<div class="line"><a id="l01125" name="l01125"></a><span class="lineno"> 1125</span><span class="keywordflow">                    end if</span></div>
+<div class="line"><a id="l01126" name="l01126"></a><span class="lineno"> 1126</span> </div>
+<div class="line"><a id="l01127" name="l01127"></a><span class="lineno"> 1127</span>                    weight = fx*fy*fz</div>
+<div class="line"><a id="l01128" name="l01128"></a><span class="lineno"> 1128</span>                    f_node = field_vf(field_index)%sf(ix, jy, kz)</div>
+<div class="line"><a id="l01129" name="l01129"></a><span class="lineno"> 1129</span>                    numerator = numerator + weight*f_node</div>
+<div class="line"><a id="l01130" name="l01130"></a><span class="lineno"> 1130</span>                    denominator = denominator + weight</div>
+<div class="line"><a id="l01131" name="l01131"></a><span class="lineno"> 1131</span>                    f_min = min(f_min, f_node)</div>
+<div class="line"><a id="l01132" name="l01132"></a><span class="lineno"> 1132</span>                    f_max = max(f_max, f_node)</div>
+<div class="line"><a id="l01133" name="l01133"></a><span class="lineno"> 1133</span><span class="keywordflow">                end do</span></div>
+<div class="line"><a id="l01134" name="l01134"></a><span class="lineno"> 1134</span><span class="keywordflow">            end do</span></div>
+<div class="line"><a id="l01135" name="l01135"></a><span class="lineno"> 1135</span><span class="keywordflow">        end do</span></div>
+<div class="line"><a id="l01136" name="l01136"></a><span class="lineno"> 1136</span> </div>
+<div class="line"><a id="l01137" name="l01137"></a><span class="lineno"> 1137</span>        <span class="comment">! Polynomial interpolation overshoots across a jump; keep the value within the stencil range. A NaN in the stencil is</span></div>
+<div class="line"><a id="l01138" name="l01138"></a><span class="lineno"> 1138</span>        <span class="comment">! left to propagate so the particle force check reports it.</span></div>
+<div class="line"><a id="l01139" name="l01139"></a><span class="lineno"> 1139</span>        val = numerator/denominator</div>
+<div class="line"><a id="l01140" name="l01140"></a><span class="lineno"> 1140</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="namespacem__helper__basic.html#aca848e4b699c913e2e59d31cd1479b92">f_is_finite_gpu</a>(val)) val = max(f_min, min(f_max, val))  <span class="comment">! min/max may drop a NaN, so clamp finite values only</span></div>
+<div class="line"><a id="l01141" name="l01141"></a><span class="lineno"> 1141</span> </div>
+<div class="line"><a id="l01142" name="l01142"></a><span class="lineno"> 1142</span>        <span class="keywordflow">if</span> (abs(val) &lt;= verysmall) val = 0._wp</div>
+<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span> </div>
 </div>
-<div class="line"><a id="l01143" name="l01143"></a><span class="lineno"> 1143</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">f_interp_barycentric</a></div>
-<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span><span class="comment"></span> </div>
-<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta (force = -beta*(u_p - u_f)) with Reynolds- and Mach-number corrections, and a volume-</span></div>
-<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span><span class="comment">    !! fraction correction for dilute random arrays. M. Parmar, A. Haselbacher, and S. Balachandar, Improved drag correlation for</span></div>
-<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span><span class="comment">    !! spheres and application to shock-tube experiments, AIAA J. 48(6), 1273-1276 (2010). A. S. Sangani, D. Z. Zhang, and A.</span></div>
-<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span><span class="comment">    !! Prosperetti, The added mass, Basset, and viscous drag coefficients in nondilute bubbly liquids undergoing small-amplitude</span></div>
-<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span><span class="comment">    !! oscillatory motion, Phys. Fluids A 3, 2955 (1991).</span></div>
-<div class="foldopen" id="foldopen01150" data-start="" data-end="">
-<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37"> 1150</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">f_qs_parmar</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
-<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"> 1151</span> </div>
+<div class="line"><a id="l01144" name="l01144"></a><span class="lineno"> 1144</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">f_interp_barycentric</a></div>
+<div class="line"><a id="l01145" name="l01145"></a><span class="lineno"> 1145</span><span class="comment"></span> </div>
+<div class="line"><a id="l01146" name="l01146"></a><span class="lineno"> 1146</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta (force = -beta*(u_p - u_f)) with Reynolds- and Mach-number corrections, and a volume-</span></div>
+<div class="line"><a id="l01147" name="l01147"></a><span class="lineno"> 1147</span><span class="comment">    !! fraction correction for dilute random arrays. M. Parmar, A. Haselbacher, and S. Balachandar, Improved drag correlation for</span></div>
+<div class="line"><a id="l01148" name="l01148"></a><span class="lineno"> 1148</span><span class="comment">    !! spheres and application to shock-tube experiments, AIAA J. 48(6), 1273-1276 (2010). A. S. Sangani, D. Z. Zhang, and A.</span></div>
+<div class="line"><a id="l01149" name="l01149"></a><span class="lineno"> 1149</span><span class="comment">    !! Prosperetti, The added mass, Basset, and viscous drag coefficients in nondilute bubbly liquids undergoing small-amplitude</span></div>
+<div class="line"><a id="l01150" name="l01150"></a><span class="lineno"> 1150</span><span class="comment">    !! oscillatory motion, Phys. Fluids A 3, 2955 (1991).</span></div>
+<div class="foldopen" id="foldopen01151" data-start="" data-end="">
+<div class="line"><a id="l01151" name="l01151"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37"> 1151</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">f_qs_parmar</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
 <div class="line"><a id="l01152" name="l01152"></a><span class="lineno"> 1152</span> </div>
-<div class="line"><a id="l01153" name="l01153"></a><span class="lineno"> 1153</span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
-<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span><span class="preprocessor"></span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
-<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
-<div class="line"><a id="l01159" name="l01159"></a><span class="lineno"> 1159</span><span class="preprocessor"></span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01160" name="l01160"></a><span class="lineno"> 1160</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01161" name="l01161"></a><span class="lineno"> 1161</span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01162" name="l01162"></a><span class="lineno"> 1162</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01163" name="l01163"></a><span class="lineno"> 1163</span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01164" name="l01164"></a><span class="lineno"> 1164</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
-<div class="line"><a id="l01165" name="l01165"></a><span class="lineno"> 1165</span><span class="preprocessor"># 621 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01166" name="l01166"></a><span class="lineno"> 1166</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01167" name="l01167"></a><span class="lineno"> 1167</span><span class="preprocessor"></span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01168" name="l01168"></a><span class="lineno"> 1168</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>   :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
-<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"> 1169</span><span class="keywordtype">        real</span>(wp)               :: rcd1, rmacr, rcd_mcr, rcd_std, rmach_rat, rcd_m1</div>
-<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"> 1170</span><span class="keywordtype">        real</span>(wp)               :: rcd_m2, factor, phi_corr</div>
-<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span> :: c, fm</div>
-<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span><span class="keywordtype">        real</span>(wp)               :: beta</div>
-<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span><span class="keywordtype">        real</span>(wp)               :: rmachp, phi, re, lre</div>
-<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span> </div>
-<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span>        rmachp = vmag/cson</div>
-<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>        phi = volume_fraction</div>
-<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>        <span class="comment">! No Re floor in the drag terms: vmag &gt; 0 here, and each tends to its Stokes limit as Re -&gt; 0</span></div>
-<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span>        re = vmag*dp*rho/mu_fluid</div>
-<div class="line"><a id="l01179" name="l01179"></a><span class="lineno"> 1179</span>        lre = log(max(re, 0.1_wp))  <span class="comment">! bounds the ln(Re) Mach interpolation, fitted at ln Re = 6.48 to 12.21</span></div>
-<div class="line"><a id="l01180" name="l01180"></a><span class="lineno"> 1180</span> </div>
-<div class="line"><a id="l01181" name="l01181"></a><span class="lineno"> 1181</span>        rmacr = 0.6_wp  <span class="comment">! Critical rmachp no</span></div>
-<div class="line"><a id="l01182" name="l01182"></a><span class="lineno"> 1182</span>        rcd_mcr = (1._wp + 0.15_wp*re**(0.684_wp)) + (re/24.0_wp)*(0.513_wp/(1._wp + 483._wp/re**(0.669_wp)))</div>
-<div class="line"><a id="l01183" name="l01183"></a><span class="lineno"> 1183</span>        <span class="keywordflow">if</span> (rmachp &lt;= rmacr) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01184" name="l01184"></a><span class="lineno"> 1184</span>            rcd_std = (1._wp + 0.15_wp*re**(0.687_wp)) + (re/24.0_wp)*(0.42_wp/(1._wp + 42500._wp/re**(1.16_wp)))</div>
-<div class="line"><a id="l01185" name="l01185"></a><span class="lineno"> 1185</span>            rmach_rat = rmachp/rmacr</div>
-<div class="line"><a id="l01186" name="l01186"></a><span class="lineno"> 1186</span>            rcd1 = rcd_std + (rcd_mcr - rcd_std)*rmach_rat</div>
-<div class="line"><a id="l01187" name="l01187"></a><span class="lineno"> 1187</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rmachp &lt;= 1.0_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01188" name="l01188"></a><span class="lineno"> 1188</span>            rcd_m1 = (1.0_wp + 0.118_wp*re**0.813_wp) + (re/24.0_wp)*0.69_wp/(1.0_wp + 3550.0_wp/re**0.793_wp)</div>
-<div class="line"><a id="l01189" name="l01189"></a><span class="lineno"> 1189</span>            c(1) = 6.48_wp; c(2) = 9.28_wp; c(3) = 12.21_wp</div>
-<div class="line"><a id="l01190" name="l01190"></a><span class="lineno"> 1190</span>            fm(1) = -1.884_wp + 8.422_wp*rmachp - 13.70_wp*rmachp**2 + 8.162_wp*rmachp**3</div>
-<div class="line"><a id="l01191" name="l01191"></a><span class="lineno"> 1191</span>            fm(2) = -2.228_wp + 10.35_wp*rmachp - 16.96_wp*rmachp**2 + 9.840_wp*rmachp**3</div>
-<div class="line"><a id="l01192" name="l01192"></a><span class="lineno"> 1192</span>            fm(3) = 4.362_wp - 16.91_wp*rmachp + 19.84_wp*rmachp**2 - 6.296_wp*rmachp**3</div>
-<div class="line"><a id="l01193" name="l01193"></a><span class="lineno"> 1193</span>            factor = <a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(lre, c, fm)</div>
-<div class="line"><a id="l01194" name="l01194"></a><span class="lineno"> 1194</span>            rcd1 = rcd_mcr + (rcd_m1 - rcd_mcr)*factor</div>
-<div class="line"><a id="l01195" name="l01195"></a><span class="lineno"> 1195</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rmachp &lt; 1.75_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01196" name="l01196"></a><span class="lineno"> 1196</span>            rcd_m1 = (1.0_wp + 0.118_wp*re**0.813_wp) + (re/24.0_wp)*0.69_wp/(1.0_wp + 3550.0_wp/re**0.793_wp)</div>
-<div class="line"><a id="l01197" name="l01197"></a><span class="lineno"> 1197</span>            rcd_m2 = (1.0_wp + 0.107_wp*re**0.867_wp) + (re/24.0_wp)*0.646_wp/(1.0_wp + 861.0_wp/re**0.634_wp)</div>
-<div class="line"><a id="l01198" name="l01198"></a><span class="lineno"> 1198</span>            c(1) = 6.48_wp; c(2) = 8.93_wp; c(3) = 12.21_wp</div>
-<div class="line"><a id="l01199" name="l01199"></a><span class="lineno"> 1199</span>            fm(1) = -2.963_wp + 4.392_wp*rmachp - 1.169_wp*rmachp**2 - 0.027_wp*rmachp**3 - 0.233_wp*exp((1.0_wp - rmachp)/0.011_wp)</div>
-<div class="line"><a id="l01200" name="l01200"></a><span class="lineno"> 1200</span>            fm(2) = -6.617_wp + 12.11_wp*rmachp - 6.501_wp*rmachp**2 + 1.182_wp*rmachp**3 - 0.174_wp*exp((1.0_wp - rmachp)/0.010_wp)</div>
-<div class="line"><a id="l01201" name="l01201"></a><span class="lineno"> 1201</span>            fm(3) = -5.866_wp + 11.57_wp*rmachp - 6.665_wp*rmachp**2 + 1.312_wp*rmachp**3 - 0.350_wp*exp((1.0_wp - rmachp)/0.012_wp)</div>
-<div class="line"><a id="l01202" name="l01202"></a><span class="lineno"> 1202</span>            factor = <a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(lre, c, fm)</div>
-<div class="line"><a id="l01203" name="l01203"></a><span class="lineno"> 1203</span>            rcd1 = rcd_m1 + (rcd_m2 - rcd_m1)*factor</div>
-<div class="line"><a id="l01204" name="l01204"></a><span class="lineno"> 1204</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>            rcd1 = (1.0_wp + 0.107_wp*re**0.867_wp) + (re/24.0_wp)*0.646_wp/(1.0_wp + 861.0_wp/re**0.634_wp)</div>
-<div class="line"><a id="l01206" name="l01206"></a><span class="lineno"> 1206</span><span class="keywordflow">        end if</span>  <span class="comment">! rmachp</span></div>
-<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span> </div>
-<div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span>        <span class="comment">! Sangani&#39;s volume fraction correction for dilute random arrays Capping volume fraction at 0.5</span></div>
-<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>        phi_corr = (1.0_wp + 5.94_wp*min(phi, 0.5_wp))</div>
-<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span> </div>
-<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span>        beta = rcd1*3.0_wp*pi*mu_fluid*dp</div>
-<div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span> </div>
-<div class="line"><a id="l01213" name="l01213"></a><span class="lineno"> 1213</span>        beta = beta*phi_corr</div>
-<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span> </div>
+<div class="line"><a id="l01153" name="l01153"></a><span class="lineno"> 1153</span> </div>
+<div class="line"><a id="l01154" name="l01154"></a><span class="lineno"> 1154</span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01155" name="l01155"></a><span class="lineno"> 1155</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
+<div class="line"><a id="l01156" name="l01156"></a><span class="lineno"> 1156</span><span class="preprocessor"></span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01157" name="l01157"></a><span class="lineno"> 1157</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
+<div class="line"><a id="l01158" name="l01158"></a><span class="lineno"> 1158</span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01159" name="l01159"></a><span class="lineno"> 1159</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
+<div class="line"><a id="l01160" name="l01160"></a><span class="lineno"> 1160</span><span class="preprocessor"></span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01161" name="l01161"></a><span class="lineno"> 1161</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01162" name="l01162"></a><span class="lineno"> 1162</span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01163" name="l01163"></a><span class="lineno"> 1163</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01164" name="l01164"></a><span class="lineno"> 1164</span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01165" name="l01165"></a><span class="lineno"> 1165</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
+<div class="line"><a id="l01166" name="l01166"></a><span class="lineno"> 1166</span><span class="preprocessor"># 622 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01167" name="l01167"></a><span class="lineno"> 1167</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01168" name="l01168"></a><span class="lineno"> 1168</span><span class="preprocessor"></span><span class="preprocessor"># 623 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01169" name="l01169"></a><span class="lineno"> 1169</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>   :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
+<div class="line"><a id="l01170" name="l01170"></a><span class="lineno"> 1170</span><span class="keywordtype">        real</span>(wp)               :: rcd1, rmacr, rcd_mcr, rcd_std, rmach_rat, rcd_m1</div>
+<div class="line"><a id="l01171" name="l01171"></a><span class="lineno"> 1171</span><span class="keywordtype">        real</span>(wp)               :: rcd_m2, factor, phi_corr</div>
+<div class="line"><a id="l01172" name="l01172"></a><span class="lineno"> 1172</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span> :: c, fm</div>
+<div class="line"><a id="l01173" name="l01173"></a><span class="lineno"> 1173</span><span class="keywordtype">        real</span>(wp)               :: beta</div>
+<div class="line"><a id="l01174" name="l01174"></a><span class="lineno"> 1174</span><span class="keywordtype">        real</span>(wp)               :: rmachp, phi, re, lre</div>
+<div class="line"><a id="l01175" name="l01175"></a><span class="lineno"> 1175</span> </div>
+<div class="line"><a id="l01176" name="l01176"></a><span class="lineno"> 1176</span>        rmachp = vmag/cson</div>
+<div class="line"><a id="l01177" name="l01177"></a><span class="lineno"> 1177</span>        phi = volume_fraction</div>
+<div class="line"><a id="l01178" name="l01178"></a><span class="lineno"> 1178</span>        <span class="comment">! No Re floor in the drag terms: vmag &gt; 0 here, and each tends to its Stokes limit as Re -&gt; 0</span></div>
+<div class="line"><a id="l01179" name="l01179"></a><span class="lineno"> 1179</span>        re = vmag*dp*rho/mu_fluid</div>
+<div class="line"><a id="l01180" name="l01180"></a><span class="lineno"> 1180</span>        lre = log(max(re, 0.1_wp))  <span class="comment">! bounds the ln(Re) Mach interpolation, fitted at ln Re = 6.48 to 12.21</span></div>
+<div class="line"><a id="l01181" name="l01181"></a><span class="lineno"> 1181</span> </div>
+<div class="line"><a id="l01182" name="l01182"></a><span class="lineno"> 1182</span>        rmacr = 0.6_wp  <span class="comment">! Critical rmachp no</span></div>
+<div class="line"><a id="l01183" name="l01183"></a><span class="lineno"> 1183</span>        rcd_mcr = (1._wp + 0.15_wp*re**(0.684_wp)) + (re/24.0_wp)*(0.513_wp/(1._wp + 483._wp/re**(0.669_wp)))</div>
+<div class="line"><a id="l01184" name="l01184"></a><span class="lineno"> 1184</span>        <span class="keywordflow">if</span> (rmachp &lt;= rmacr) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01185" name="l01185"></a><span class="lineno"> 1185</span>            rcd_std = (1._wp + 0.15_wp*re**(0.687_wp)) + (re/24.0_wp)*(0.42_wp/(1._wp + 42500._wp/re**(1.16_wp)))</div>
+<div class="line"><a id="l01186" name="l01186"></a><span class="lineno"> 1186</span>            rmach_rat = rmachp/rmacr</div>
+<div class="line"><a id="l01187" name="l01187"></a><span class="lineno"> 1187</span>            rcd1 = rcd_std + (rcd_mcr - rcd_std)*rmach_rat</div>
+<div class="line"><a id="l01188" name="l01188"></a><span class="lineno"> 1188</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rmachp &lt;= 1.0_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01189" name="l01189"></a><span class="lineno"> 1189</span>            rcd_m1 = (1.0_wp + 0.118_wp*re**0.813_wp) + (re/24.0_wp)*0.69_wp/(1.0_wp + 3550.0_wp/re**0.793_wp)</div>
+<div class="line"><a id="l01190" name="l01190"></a><span class="lineno"> 1190</span>            c(1) = 6.48_wp; c(2) = 9.28_wp; c(3) = 12.21_wp</div>
+<div class="line"><a id="l01191" name="l01191"></a><span class="lineno"> 1191</span>            fm(1) = -1.884_wp + 8.422_wp*rmachp - 13.70_wp*rmachp**2 + 8.162_wp*rmachp**3</div>
+<div class="line"><a id="l01192" name="l01192"></a><span class="lineno"> 1192</span>            fm(2) = -2.228_wp + 10.35_wp*rmachp - 16.96_wp*rmachp**2 + 9.840_wp*rmachp**3</div>
+<div class="line"><a id="l01193" name="l01193"></a><span class="lineno"> 1193</span>            fm(3) = 4.362_wp - 16.91_wp*rmachp + 19.84_wp*rmachp**2 - 6.296_wp*rmachp**3</div>
+<div class="line"><a id="l01194" name="l01194"></a><span class="lineno"> 1194</span>            factor = <a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(lre, c, fm)</div>
+<div class="line"><a id="l01195" name="l01195"></a><span class="lineno"> 1195</span>            rcd1 = rcd_mcr + (rcd_m1 - rcd_mcr)*factor</div>
+<div class="line"><a id="l01196" name="l01196"></a><span class="lineno"> 1196</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rmachp &lt; 1.75_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01197" name="l01197"></a><span class="lineno"> 1197</span>            rcd_m1 = (1.0_wp + 0.118_wp*re**0.813_wp) + (re/24.0_wp)*0.69_wp/(1.0_wp + 3550.0_wp/re**0.793_wp)</div>
+<div class="line"><a id="l01198" name="l01198"></a><span class="lineno"> 1198</span>            rcd_m2 = (1.0_wp + 0.107_wp*re**0.867_wp) + (re/24.0_wp)*0.646_wp/(1.0_wp + 861.0_wp/re**0.634_wp)</div>
+<div class="line"><a id="l01199" name="l01199"></a><span class="lineno"> 1199</span>            c(1) = 6.48_wp; c(2) = 8.93_wp; c(3) = 12.21_wp</div>
+<div class="line"><a id="l01200" name="l01200"></a><span class="lineno"> 1200</span>            fm(1) = -2.963_wp + 4.392_wp*rmachp - 1.169_wp*rmachp**2 - 0.027_wp*rmachp**3 - 0.233_wp*exp((1.0_wp - rmachp)/0.011_wp)</div>
+<div class="line"><a id="l01201" name="l01201"></a><span class="lineno"> 1201</span>            fm(2) = -6.617_wp + 12.11_wp*rmachp - 6.501_wp*rmachp**2 + 1.182_wp*rmachp**3 - 0.174_wp*exp((1.0_wp - rmachp)/0.010_wp)</div>
+<div class="line"><a id="l01202" name="l01202"></a><span class="lineno"> 1202</span>            fm(3) = -5.866_wp + 11.57_wp*rmachp - 6.665_wp*rmachp**2 + 1.312_wp*rmachp**3 - 0.350_wp*exp((1.0_wp - rmachp)/0.012_wp)</div>
+<div class="line"><a id="l01203" name="l01203"></a><span class="lineno"> 1203</span>            factor = <a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(lre, c, fm)</div>
+<div class="line"><a id="l01204" name="l01204"></a><span class="lineno"> 1204</span>            rcd1 = rcd_m1 + (rcd_m2 - rcd_m1)*factor</div>
+<div class="line"><a id="l01205" name="l01205"></a><span class="lineno"> 1205</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01206" name="l01206"></a><span class="lineno"> 1206</span>            rcd1 = (1.0_wp + 0.107_wp*re**0.867_wp) + (re/24.0_wp)*0.646_wp/(1.0_wp + 861.0_wp/re**0.634_wp)</div>
+<div class="line"><a id="l01207" name="l01207"></a><span class="lineno"> 1207</span><span class="keywordflow">        end if</span>  <span class="comment">! rmachp</span></div>
+<div class="line"><a id="l01208" name="l01208"></a><span class="lineno"> 1208</span> </div>
+<div class="line"><a id="l01209" name="l01209"></a><span class="lineno"> 1209</span>        <span class="comment">! Sangani&#39;s volume fraction correction for dilute random arrays Capping volume fraction at 0.5</span></div>
+<div class="line"><a id="l01210" name="l01210"></a><span class="lineno"> 1210</span>        phi_corr = (1.0_wp + 5.94_wp*min(phi, 0.5_wp))</div>
+<div class="line"><a id="l01211" name="l01211"></a><span class="lineno"> 1211</span> </div>
+<div class="line"><a id="l01212" name="l01212"></a><span class="lineno"> 1212</span>        beta = rcd1*3.0_wp*pi*mu_fluid*dp</div>
+<div class="line"><a id="l01213" name="l01213"></a><span class="lineno"> 1213</span> </div>
+<div class="line"><a id="l01214" name="l01214"></a><span class="lineno"> 1214</span>        beta = beta*phi_corr</div>
+<div class="line"><a id="l01215" name="l01215"></a><span class="lineno"> 1215</span> </div>
 </div>
-<div class="line"><a id="l01215" name="l01215"></a><span class="lineno"> 1215</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">f_qs_parmar</a></div>
-<div class="line"><a id="l01216" name="l01216"></a><span class="lineno"> 1216</span><span class="comment"></span> </div>
-<div class="line"><a id="l01217" name="l01217"></a><span class="lineno"> 1217</span><span class="comment">    !&gt; Quadratic Lagrange interpolant through (C(i), fM(i)), evaluated at x.</span></div>
-<div class="foldopen" id="foldopen01218" data-start="" data-end="">
-<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d"> 1218</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(x, C, fM) <span class="keyword">result</span>(factor)</div>
-<div class="line"><a id="l01219" name="l01219"></a><span class="lineno"> 1219</span> </div>
+<div class="line"><a id="l01216" name="l01216"></a><span class="lineno"> 1216</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">f_qs_parmar</a></div>
+<div class="line"><a id="l01217" name="l01217"></a><span class="lineno"> 1217</span><span class="comment"></span> </div>
+<div class="line"><a id="l01218" name="l01218"></a><span class="lineno"> 1218</span><span class="comment">    !&gt; Quadratic Lagrange interpolant through (C(i), fM(i)), evaluated at x.</span></div>
+<div class="foldopen" id="foldopen01219" data-start="" data-end="">
+<div class="line"><a id="l01219" name="l01219"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d"> 1219</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a>(x, C, fM) <span class="keyword">result</span>(factor)</div>
 <div class="line"><a id="l01220" name="l01220"></a><span class="lineno"> 1220</span> </div>
-<div class="line"><a id="l01221" name="l01221"></a><span class="lineno"> 1221</span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01222" name="l01222"></a><span class="lineno"> 1222</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
-<div class="line"><a id="l01223" name="l01223"></a><span class="lineno"> 1223</span><span class="preprocessor"></span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
-<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
-<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span><span class="preprocessor"></span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
-<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span><span class="preprocessor"># 674 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01234" name="l01234"></a><span class="lineno"> 1234</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01235" name="l01235"></a><span class="lineno"> 1235</span><span class="preprocessor"></span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01236" name="l01236"></a><span class="lineno"> 1236</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>               :: x</div>
-<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span> :: c, fm</div>
-<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"> 1238</span><span class="keywordtype">        real</span>(wp)                           :: factor</div>
-<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"> 1239</span> </div>
-<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"> 1240</span>        factor = fm(1)*(x - c(2))*(x - c(3))/((c(1) - c(2))*(c(1) - c(3))) + fm(2)*(x - c(1))*(x - c(3))/((c(2) - c(1))*(c(2) &amp;</div>
-<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>                    &amp; - c(3))) + fm(3)*(x - c(1))*(x - c(2))/((c(3) - c(1))*(c(3) - c(2)))</div>
-<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span> </div>
+<div class="line"><a id="l01221" name="l01221"></a><span class="lineno"> 1221</span> </div>
+<div class="line"><a id="l01222" name="l01222"></a><span class="lineno"> 1222</span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01223" name="l01223"></a><span class="lineno"> 1223</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
+<div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span><span class="preprocessor"></span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
+<div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
+<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span><span class="preprocessor"></span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01232" name="l01232"></a><span class="lineno"> 1232</span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01233" name="l01233"></a><span class="lineno"> 1233</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
+<div class="line"><a id="l01234" name="l01234"></a><span class="lineno"> 1234</span><span class="preprocessor"># 675 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01235" name="l01235"></a><span class="lineno"> 1235</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01236" name="l01236"></a><span class="lineno"> 1236</span><span class="preprocessor"></span><span class="preprocessor"># 676 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01237" name="l01237"></a><span class="lineno"> 1237</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>               :: x</div>
+<div class="line"><a id="l01238" name="l01238"></a><span class="lineno"> 1238</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span>, <span class="keywordtype">intent(in)</span> :: c, fm</div>
+<div class="line"><a id="l01239" name="l01239"></a><span class="lineno"> 1239</span><span class="keywordtype">        real</span>(wp)                           :: factor</div>
+<div class="line"><a id="l01240" name="l01240"></a><span class="lineno"> 1240</span> </div>
+<div class="line"><a id="l01241" name="l01241"></a><span class="lineno"> 1241</span>        factor = fm(1)*(x - c(2))*(x - c(3))/((c(1) - c(2))*(c(1) - c(3))) + fm(2)*(x - c(1))*(x - c(3))/((c(2) - c(1))*(c(2) &amp;</div>
+<div class="line"><a id="l01242" name="l01242"></a><span class="lineno"> 1242</span>                    &amp; - c(3))) + fm(3)*(x - c(1))*(x - c(2))/((c(3) - c(1))*(c(3) - c(2)))</div>
+<div class="line"><a id="l01243" name="l01243"></a><span class="lineno"> 1243</span> </div>
 </div>
-<div class="line"><a id="l01243" name="l01243"></a><span class="lineno"> 1243</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a></div>
-<div class="line"><a id="l01244" name="l01244"></a><span class="lineno"> 1244</span><span class="comment"></span> </div>
-<div class="line"><a id="l01245" name="l01245"></a><span class="lineno"> 1245</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta as a function of Re, Ma and volume fraction. A. N. Osnes, M. Vartdal, M. Khalloufi, J.</span></div>
-<div class="line"><a id="l01246" name="l01246"></a><span class="lineno"> 1246</span><span class="comment">    !! Capecelatro, and S. Balachandar, Comprehensive quasi-steady force correlations for compressible flow through random particle</span></div>
-<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span><span class="comment">    !! suspensions, Int. J. Multiphase Flow 165, 104485 (2023). E. Loth, J. T. Daspit, M. Jeong, T. Nagata, and T. Nonomura,</span></div>
-<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"> 1248</span><span class="comment">    !! Supersonic and hypersonic drag coefficients for a sphere, AIAA J. 59(8), 3261-3274 (2021). The rarefied (Re &lt; 45) branch is</span></div>
-<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"> 1249</span><span class="comment">    !! reformulated to avoid the singularity as Ma -&gt; 0, and the compression branch uses coefficients that keep J_M, C_M, G_M and</span></div>
-<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span><span class="comment">    !! H_M continuous across their switch points, as given in the Appendix of T. Daoud, T. Jackson, and S. Balachandar, A careful</span></div>
-<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span><span class="comment">    !! examination of closure models in Euler-Lagrange simulations of compressible multiphase flow in a planar shock particle</span></div>
-<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span><span class="comment">    !! curtain problem, Int. J. Multiphase Flow (2026), doi:10.1016/j.ijmultiphaseflow.2026.105740.</span></div>
-<div class="foldopen" id="foldopen01253" data-start="" data-end="">
-<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670"> 1253</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">f_qs_osnes</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
-<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"> 1254</span> </div>
+<div class="line"><a id="l01244" name="l01244"></a><span class="lineno"> 1244</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">f_quadratic_lagrange_interpolation</a></div>
+<div class="line"><a id="l01245" name="l01245"></a><span class="lineno"> 1245</span><span class="comment"></span> </div>
+<div class="line"><a id="l01246" name="l01246"></a><span class="lineno"> 1246</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta as a function of Re, Ma and volume fraction. A. N. Osnes, M. Vartdal, M. Khalloufi, J.</span></div>
+<div class="line"><a id="l01247" name="l01247"></a><span class="lineno"> 1247</span><span class="comment">    !! Capecelatro, and S. Balachandar, Comprehensive quasi-steady force correlations for compressible flow through random particle</span></div>
+<div class="line"><a id="l01248" name="l01248"></a><span class="lineno"> 1248</span><span class="comment">    !! suspensions, Int. J. Multiphase Flow 165, 104485 (2023). E. Loth, J. T. Daspit, M. Jeong, T. Nagata, and T. Nonomura,</span></div>
+<div class="line"><a id="l01249" name="l01249"></a><span class="lineno"> 1249</span><span class="comment">    !! Supersonic and hypersonic drag coefficients for a sphere, AIAA J. 59(8), 3261-3274 (2021). The rarefied (Re &lt; 45) branch is</span></div>
+<div class="line"><a id="l01250" name="l01250"></a><span class="lineno"> 1250</span><span class="comment">    !! reformulated to avoid the singularity as Ma -&gt; 0, and the compression branch uses coefficients that keep J_M, C_M, G_M and</span></div>
+<div class="line"><a id="l01251" name="l01251"></a><span class="lineno"> 1251</span><span class="comment">    !! H_M continuous across their switch points, as given in the Appendix of T. Daoud, T. Jackson, and S. Balachandar, A careful</span></div>
+<div class="line"><a id="l01252" name="l01252"></a><span class="lineno"> 1252</span><span class="comment">    !! examination of closure models in Euler-Lagrange simulations of compressible multiphase flow in a planar shock particle</span></div>
+<div class="line"><a id="l01253" name="l01253"></a><span class="lineno"> 1253</span><span class="comment">    !! curtain problem, Int. J. Multiphase Flow (2026), doi:10.1016/j.ijmultiphaseflow.2026.105740.</span></div>
+<div class="foldopen" id="foldopen01254" data-start="" data-end="">
+<div class="line"><a id="l01254" name="l01254"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670"> 1254</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">f_qs_osnes</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
 <div class="line"><a id="l01255" name="l01255"></a><span class="lineno"> 1255</span> </div>
-<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
-<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span><span class="preprocessor"></span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
-<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
-<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span><span class="preprocessor"></span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"> 1264</span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
-<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span><span class="preprocessor"># 694 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"> 1269</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"> 1270</span><span class="preprocessor"></span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>   :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
-<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span><span class="keywordtype">        real</span>(wp)               :: mp, phi, re, rcd_sn</div>
-<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span><span class="keywordtype">        real</span>(wp)               :: knp, fkn, s, cd_loth, cm, gm, hm, cd, sgby2, jmt</div>
-<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span><span class="keywordtype">        real</span>(wp)               :: beta</div>
-<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(2)</span> :: cdr<span class="comment">  !&lt; Loth&#39;s rarefied-regime terms</span></div>
-<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span> :: b<span class="comment">    !&lt; Volume-fraction corrections</span></div>
-<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span> </div>
-<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span>        mp = vmag/cson  <span class="comment">! No Mach floor: vmag &gt; 0 here, so Loth&#39;s O(M) terms CDr(2) and JMt are not 0/0</span></div>
-<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>        phi = volume_fraction</div>
-<div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span>        <span class="comment">! No Re floor: vmag &gt; 0 here, and every 24/Re term in cd is multiplied by Re/24 in beta (Stokes limit)</span></div>
-<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span>        re = vmag*dp*rho/mu_fluid</div>
-<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span>        rcd_sn = 1.0_wp + 0.15_wp*re**(0.687_wp)  <span class="comment">! Schiller-Naumann</span></div>
-<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span> </div>
-<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span>        <span class="comment">! Loth&#39;s correlation</span></div>
-<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>        <span class="keywordflow">if</span> (re &lt;= 45.0_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span>            <span class="comment">! Rarefied-dominated regime</span></div>
-<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span>            knp = sqrt(0.5_wp*pi*gamma)*mp/re</div>
-<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span>            fkn = 1.0_wp/(1.0_wp + knp*(2.514_wp + 0.8_wp*exp(-0.55_wp/max(knp, 0.01_wp))))</div>
-<div class="line"><a id="l01289" name="l01289"></a><span class="lineno"> 1289</span>            cdr(1) = (24.0_wp/re)*rcd_sn*fkn</div>
-<div class="line"><a id="l01290" name="l01290"></a><span class="lineno"> 1290</span>            sgby2 = sqrt(0.5_wp*gamma)</div>
-<div class="line"><a id="l01291" name="l01291"></a><span class="lineno"> 1291</span>            s = mp*sgby2</div>
-<div class="line"><a id="l01292" name="l01292"></a><span class="lineno"> 1292</span>            <span class="comment">! J_M continuous at M = 1 (Daoud et al. 2026, Appendix)</span></div>
-<div class="line"><a id="l01293" name="l01293"></a><span class="lineno"> 1293</span>            <span class="keywordflow">if</span> (mp &lt;= 1._wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01294" name="l01294"></a><span class="lineno"> 1294</span>                jmt = 2.26_wp*(mp**4) + 0.14_wp*mp</div>
-<div class="line"><a id="l01295" name="l01295"></a><span class="lineno"> 1295</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01296" name="l01296"></a><span class="lineno"> 1296</span>                jmt = 1.6_wp*(mp**4) + 0.25_wp*(mp**3) + 0.11_wp*(mp**2) + 0.44_wp*mp</div>
-<div class="line"><a id="l01297" name="l01297"></a><span class="lineno"> 1297</span><span class="keywordflow">            end if</span></div>
-<div class="line"><a id="l01298" name="l01298"></a><span class="lineno"> 1298</span>            <span class="comment">! Rarefied term reformulated to avoid the singularity at M = 0 (Daoud et al. 2026, Appendix)</span></div>
-<div class="line"><a id="l01299" name="l01299"></a><span class="lineno"> 1299</span>            cdr(2) = (1.0_wp + 2.0_wp*(s**2))*exp(-s**2)*mp/((sgby2**3)*sqrt(pi)) + (4.0_wp*(s**4) + 4.0_wp*(s**2) - 1.0_wp) &amp;</div>
-<div class="line"><a id="l01300" name="l01300"></a><span class="lineno"> 1300</span>                &amp; *erf(s)/(2.0_wp*(sgby2**4)) + (2.0_wp*(mp**3)/(3.0_wp*sgby2))*sqrt(pi)</div>
-<div class="line"><a id="l01301" name="l01301"></a><span class="lineno"> 1301</span> </div>
-<div class="line"><a id="l01302" name="l01302"></a><span class="lineno"> 1302</span>            cdr(2) = cdr(2)/(1.0_wp + (((cdr(2)/jmt) - 1.0_wp)*sqrt(re/45.0_wp)))</div>
-<div class="line"><a id="l01303" name="l01303"></a><span class="lineno"> 1303</span>            cd_loth = (cdr(1) + cdr(2))/(1.0_wp + (mp**4))</div>
-<div class="line"><a id="l01304" name="l01304"></a><span class="lineno"> 1304</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01305" name="l01305"></a><span class="lineno"> 1305</span>            <span class="comment">! Compression-dominated regime, with coefficients that keep C_M, G_M and H_M continuous at M = 1.5, 0.8 and 1</span></div>
-<div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span>            <span class="comment">! (Daoud et al. 2026, Appendix)</span></div>
-<div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span>            <span class="keywordflow">if</span> (mp &lt; 1.5_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>                cm = 1.65_wp + 0.65_wp*tanh(4._wp*mp - 3.4_wp)</div>
-<div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01310" name="l01310"></a><span class="lineno"> 1310</span>                cm = 2.18_wp - 0.12913149918318745_wp*tanh(0.9_wp*mp - 2.7_wp)</div>
-<div class="line"><a id="l01311" name="l01311"></a><span class="lineno"> 1311</span><span class="keywordflow">            end if</span></div>
-<div class="line"><a id="l01312" name="l01312"></a><span class="lineno"> 1312</span>            <span class="keywordflow">if</span> (mp &lt; 0.8_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01313" name="l01313"></a><span class="lineno"> 1313</span>                gm = 166.0_wp*(mp**3) + 3.29_wp*(mp**2) - 10.9_wp*mp + 20._wp</div>
-<div class="line"><a id="l01314" name="l01314"></a><span class="lineno"> 1314</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01315" name="l01315"></a><span class="lineno"> 1315</span>                gm = 5.0_wp + 47.809331200000017_wp*(mp**(-3))</div>
-<div class="line"><a id="l01316" name="l01316"></a><span class="lineno"> 1316</span><span class="keywordflow">            end if</span></div>
-<div class="line"><a id="l01317" name="l01317"></a><span class="lineno"> 1317</span>            <span class="keywordflow">if</span> (mp &lt; 1._wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01318" name="l01318"></a><span class="lineno"> 1318</span>                hm = 0.0239_wp*(mp**3) + 0.212_wp*(mp**2) - 0.074_wp*mp + 1._wp</div>
-<div class="line"><a id="l01319" name="l01319"></a><span class="lineno"> 1319</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01320" name="l01320"></a><span class="lineno"> 1320</span>                hm = 0.93967777777777772_wp + 1.0_wp/(3.5_wp + (mp**5))</div>
-<div class="line"><a id="l01321" name="l01321"></a><span class="lineno"> 1321</span><span class="keywordflow">            end if</span></div>
-<div class="line"><a id="l01322" name="l01322"></a><span class="lineno"> 1322</span>            cd_loth = (24.0_wp/re)*rcd_sn*hm + 0.42_wp*cm/(1._wp + 42500._wp/re**(1.16_wp*cm) + gm/sqrt(re))</div>
-<div class="line"><a id="l01323" name="l01323"></a><span class="lineno"> 1323</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l01324" name="l01324"></a><span class="lineno"> 1324</span> </div>
-<div class="line"><a id="l01325" name="l01325"></a><span class="lineno"> 1325</span>        b(1) = 5.81_wp*phi/((1.0_wp - phi)**2) + 0.48_wp*(phi**(1._wp/3._wp))/((1.0_wp - phi)**3)</div>
-<div class="line"><a id="l01326" name="l01326"></a><span class="lineno"> 1326</span>        b(2) = ((1.0_wp - phi)**2)*(phi**3)*re*(0.95_wp + 0.61_wp*(phi**3)/((1.0_wp - phi)**2))</div>
-<div class="line"><a id="l01327" name="l01327"></a><span class="lineno"> 1327</span>        b(3) = min(sqrt(20.0_wp*mp), &amp;</div>
-<div class="line"><a id="l01328" name="l01328"></a><span class="lineno"> 1328</span>          &amp; 1.0_wp)*(5.65_wp*phi - 22.0_wp*(phi**2) + 23.4_wp*(phi**3))*(1._wp + tanh((mp - (0.65_wp - 0.24_wp*phi))/0.35_wp))</div>
-<div class="line"><a id="l01329" name="l01329"></a><span class="lineno"> 1329</span> </div>
-<div class="line"><a id="l01330" name="l01330"></a><span class="lineno"> 1330</span>        cd = cd_loth/(1.0_wp - phi) + b(3) + (24.0_wp/re)*(1.0_wp - phi)*(b(1) + b(2))</div>
-<div class="line"><a id="l01331" name="l01331"></a><span class="lineno"> 1331</span>        beta = 3.0_wp*pi*mu_fluid*dp*(re/24.0_wp)*cd</div>
-<div class="line"><a id="l01332" name="l01332"></a><span class="lineno"> 1332</span> </div>
+<div class="line"><a id="l01256" name="l01256"></a><span class="lineno"> 1256</span> </div>
+<div class="line"><a id="l01257" name="l01257"></a><span class="lineno"> 1257</span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01258" name="l01258"></a><span class="lineno"> 1258</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
+<div class="line"><a id="l01259" name="l01259"></a><span class="lineno"> 1259</span><span class="preprocessor"></span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01260" name="l01260"></a><span class="lineno"> 1260</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
+<div class="line"><a id="l01261" name="l01261"></a><span class="lineno"> 1261</span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01262" name="l01262"></a><span class="lineno"> 1262</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
+<div class="line"><a id="l01263" name="l01263"></a><span class="lineno"> 1263</span><span class="preprocessor"></span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01264" name="l01264"></a><span class="lineno"> 1264</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01265" name="l01265"></a><span class="lineno"> 1265</span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01266" name="l01266"></a><span class="lineno"> 1266</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01267" name="l01267"></a><span class="lineno"> 1267</span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01268" name="l01268"></a><span class="lineno"> 1268</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
+<div class="line"><a id="l01269" name="l01269"></a><span class="lineno"> 1269</span><span class="preprocessor"># 695 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01270" name="l01270"></a><span class="lineno"> 1270</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01271" name="l01271"></a><span class="lineno"> 1271</span><span class="preprocessor"></span><span class="preprocessor"># 696 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01272" name="l01272"></a><span class="lineno"> 1272</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span>   :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
+<div class="line"><a id="l01273" name="l01273"></a><span class="lineno"> 1273</span><span class="keywordtype">        real</span>(wp)               :: mp, phi, re, rcd_sn</div>
+<div class="line"><a id="l01274" name="l01274"></a><span class="lineno"> 1274</span><span class="keywordtype">        real</span>(wp)               :: knp, fkn, s, cd_loth, cm, gm, hm, cd, sgby2, jmt</div>
+<div class="line"><a id="l01275" name="l01275"></a><span class="lineno"> 1275</span><span class="keywordtype">        real</span>(wp)               :: beta</div>
+<div class="line"><a id="l01276" name="l01276"></a><span class="lineno"> 1276</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(2)</span> :: cdr<span class="comment">  !&lt; Loth&#39;s rarefied-regime terms</span></div>
+<div class="line"><a id="l01277" name="l01277"></a><span class="lineno"> 1277</span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">dimension(3)</span> :: b<span class="comment">    !&lt; Volume-fraction corrections</span></div>
+<div class="line"><a id="l01278" name="l01278"></a><span class="lineno"> 1278</span> </div>
+<div class="line"><a id="l01279" name="l01279"></a><span class="lineno"> 1279</span>        mp = vmag/cson  <span class="comment">! No Mach floor: vmag &gt; 0 here, so Loth&#39;s O(M) terms CDr(2) and JMt are not 0/0</span></div>
+<div class="line"><a id="l01280" name="l01280"></a><span class="lineno"> 1280</span>        phi = volume_fraction</div>
+<div class="line"><a id="l01281" name="l01281"></a><span class="lineno"> 1281</span>        <span class="comment">! No Re floor: vmag &gt; 0 here, and every 24/Re term in cd is multiplied by Re/24 in beta (Stokes limit)</span></div>
+<div class="line"><a id="l01282" name="l01282"></a><span class="lineno"> 1282</span>        re = vmag*dp*rho/mu_fluid</div>
+<div class="line"><a id="l01283" name="l01283"></a><span class="lineno"> 1283</span>        rcd_sn = 1.0_wp + 0.15_wp*re**(0.687_wp)  <span class="comment">! Schiller-Naumann</span></div>
+<div class="line"><a id="l01284" name="l01284"></a><span class="lineno"> 1284</span> </div>
+<div class="line"><a id="l01285" name="l01285"></a><span class="lineno"> 1285</span>        <span class="comment">! Loth&#39;s correlation</span></div>
+<div class="line"><a id="l01286" name="l01286"></a><span class="lineno"> 1286</span>        <span class="keywordflow">if</span> (re &lt;= 45.0_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01287" name="l01287"></a><span class="lineno"> 1287</span>            <span class="comment">! Rarefied-dominated regime</span></div>
+<div class="line"><a id="l01288" name="l01288"></a><span class="lineno"> 1288</span>            knp = sqrt(0.5_wp*pi*gamma)*mp/re</div>
+<div class="line"><a id="l01289" name="l01289"></a><span class="lineno"> 1289</span>            fkn = 1.0_wp/(1.0_wp + knp*(2.514_wp + 0.8_wp*exp(-0.55_wp/max(knp, 0.01_wp))))</div>
+<div class="line"><a id="l01290" name="l01290"></a><span class="lineno"> 1290</span>            cdr(1) = (24.0_wp/re)*rcd_sn*fkn</div>
+<div class="line"><a id="l01291" name="l01291"></a><span class="lineno"> 1291</span>            sgby2 = sqrt(0.5_wp*gamma)</div>
+<div class="line"><a id="l01292" name="l01292"></a><span class="lineno"> 1292</span>            s = mp*sgby2</div>
+<div class="line"><a id="l01293" name="l01293"></a><span class="lineno"> 1293</span>            <span class="comment">! J_M continuous at M = 1 (Daoud et al. 2026, Appendix)</span></div>
+<div class="line"><a id="l01294" name="l01294"></a><span class="lineno"> 1294</span>            <span class="keywordflow">if</span> (mp &lt;= 1._wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01295" name="l01295"></a><span class="lineno"> 1295</span>                jmt = 2.26_wp*(mp**4) + 0.14_wp*mp</div>
+<div class="line"><a id="l01296" name="l01296"></a><span class="lineno"> 1296</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01297" name="l01297"></a><span class="lineno"> 1297</span>                jmt = 1.6_wp*(mp**4) + 0.25_wp*(mp**3) + 0.11_wp*(mp**2) + 0.44_wp*mp</div>
+<div class="line"><a id="l01298" name="l01298"></a><span class="lineno"> 1298</span><span class="keywordflow">            end if</span></div>
+<div class="line"><a id="l01299" name="l01299"></a><span class="lineno"> 1299</span>            <span class="comment">! Rarefied term reformulated to avoid the singularity at M = 0 (Daoud et al. 2026, Appendix)</span></div>
+<div class="line"><a id="l01300" name="l01300"></a><span class="lineno"> 1300</span>            cdr(2) = (1.0_wp + 2.0_wp*(s**2))*exp(-s**2)*mp/((sgby2**3)*sqrt(pi)) + (4.0_wp*(s**4) + 4.0_wp*(s**2) - 1.0_wp) &amp;</div>
+<div class="line"><a id="l01301" name="l01301"></a><span class="lineno"> 1301</span>                &amp; *erf(s)/(2.0_wp*(sgby2**4)) + (2.0_wp*(mp**3)/(3.0_wp*sgby2))*sqrt(pi)</div>
+<div class="line"><a id="l01302" name="l01302"></a><span class="lineno"> 1302</span> </div>
+<div class="line"><a id="l01303" name="l01303"></a><span class="lineno"> 1303</span>            cdr(2) = cdr(2)/(1.0_wp + (((cdr(2)/jmt) - 1.0_wp)*sqrt(re/45.0_wp)))</div>
+<div class="line"><a id="l01304" name="l01304"></a><span class="lineno"> 1304</span>            cd_loth = (cdr(1) + cdr(2))/(1.0_wp + (mp**4))</div>
+<div class="line"><a id="l01305" name="l01305"></a><span class="lineno"> 1305</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span>            <span class="comment">! Compression-dominated regime, with coefficients that keep C_M, G_M and H_M continuous at M = 1.5, 0.8 and 1</span></div>
+<div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span>            <span class="comment">! (Daoud et al. 2026, Appendix)</span></div>
+<div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span>            <span class="keywordflow">if</span> (mp &lt; 1.5_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span>                cm = 1.65_wp + 0.65_wp*tanh(4._wp*mp - 3.4_wp)</div>
+<div class="line"><a id="l01310" name="l01310"></a><span class="lineno"> 1310</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01311" name="l01311"></a><span class="lineno"> 1311</span>                cm = 2.18_wp - 0.12913149918318745_wp*tanh(0.9_wp*mp - 2.7_wp)</div>
+<div class="line"><a id="l01312" name="l01312"></a><span class="lineno"> 1312</span><span class="keywordflow">            end if</span></div>
+<div class="line"><a id="l01313" name="l01313"></a><span class="lineno"> 1313</span>            <span class="keywordflow">if</span> (mp &lt; 0.8_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01314" name="l01314"></a><span class="lineno"> 1314</span>                gm = 166.0_wp*(mp**3) + 3.29_wp*(mp**2) - 10.9_wp*mp + 20._wp</div>
+<div class="line"><a id="l01315" name="l01315"></a><span class="lineno"> 1315</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01316" name="l01316"></a><span class="lineno"> 1316</span>                gm = 5.0_wp + 47.809331200000017_wp*(mp**(-3))</div>
+<div class="line"><a id="l01317" name="l01317"></a><span class="lineno"> 1317</span><span class="keywordflow">            end if</span></div>
+<div class="line"><a id="l01318" name="l01318"></a><span class="lineno"> 1318</span>            <span class="keywordflow">if</span> (mp &lt; 1._wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01319" name="l01319"></a><span class="lineno"> 1319</span>                hm = 0.0239_wp*(mp**3) + 0.212_wp*(mp**2) - 0.074_wp*mp + 1._wp</div>
+<div class="line"><a id="l01320" name="l01320"></a><span class="lineno"> 1320</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01321" name="l01321"></a><span class="lineno"> 1321</span>                hm = 0.93967777777777772_wp + 1.0_wp/(3.5_wp + (mp**5))</div>
+<div class="line"><a id="l01322" name="l01322"></a><span class="lineno"> 1322</span><span class="keywordflow">            end if</span></div>
+<div class="line"><a id="l01323" name="l01323"></a><span class="lineno"> 1323</span>            cd_loth = (24.0_wp/re)*rcd_sn*hm + 0.42_wp*cm/(1._wp + 42500._wp/re**(1.16_wp*cm) + gm/sqrt(re))</div>
+<div class="line"><a id="l01324" name="l01324"></a><span class="lineno"> 1324</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l01325" name="l01325"></a><span class="lineno"> 1325</span> </div>
+<div class="line"><a id="l01326" name="l01326"></a><span class="lineno"> 1326</span>        b(1) = 5.81_wp*phi/((1.0_wp - phi)**2) + 0.48_wp*(phi**(1._wp/3._wp))/((1.0_wp - phi)**3)</div>
+<div class="line"><a id="l01327" name="l01327"></a><span class="lineno"> 1327</span>        b(2) = ((1.0_wp - phi)**2)*(phi**3)*re*(0.95_wp + 0.61_wp*(phi**3)/((1.0_wp - phi)**2))</div>
+<div class="line"><a id="l01328" name="l01328"></a><span class="lineno"> 1328</span>        b(3) = min(sqrt(20.0_wp*mp), &amp;</div>
+<div class="line"><a id="l01329" name="l01329"></a><span class="lineno"> 1329</span>          &amp; 1.0_wp)*(5.65_wp*phi - 22.0_wp*(phi**2) + 23.4_wp*(phi**3))*(1._wp + tanh((mp - (0.65_wp - 0.24_wp*phi))/0.35_wp))</div>
+<div class="line"><a id="l01330" name="l01330"></a><span class="lineno"> 1330</span> </div>
+<div class="line"><a id="l01331" name="l01331"></a><span class="lineno"> 1331</span>        cd = cd_loth/(1.0_wp - phi) + b(3) + (24.0_wp/re)*(1.0_wp - phi)*(b(1) + b(2))</div>
+<div class="line"><a id="l01332" name="l01332"></a><span class="lineno"> 1332</span>        beta = 3.0_wp*pi*mu_fluid*dp*(re/24.0_wp)*cd</div>
+<div class="line"><a id="l01333" name="l01333"></a><span class="lineno"> 1333</span> </div>
 </div>
-<div class="line"><a id="l01333" name="l01333"></a><span class="lineno"> 1333</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">f_qs_osnes</a></div>
-<div class="line"><a id="l01334" name="l01334"></a><span class="lineno"> 1334</span><span class="comment"></span> </div>
-<div class="line"><a id="l01335" name="l01335"></a><span class="lineno"> 1335</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta from the Gidaspow model, converted from per cell volume to per particle with the particle</span></div>
-<div class="line"><a id="l01336" name="l01336"></a><span class="lineno"> 1336</span><span class="comment">    !! volume fraction and volume. D. Gidaspow, Multiphase Flow and Fluidization, Academic Press (1994).</span></div>
-<div class="foldopen" id="foldopen01337" data-start="" data-end="">
-<div class="line"><a id="l01337" name="l01337"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc"> 1337</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">f_qs_gidaspow</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
-<div class="line"><a id="l01338" name="l01338"></a><span class="lineno"> 1338</span> </div>
+<div class="line"><a id="l01334" name="l01334"></a><span class="lineno"> 1334</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">f_qs_osnes</a></div>
+<div class="line"><a id="l01335" name="l01335"></a><span class="lineno"> 1335</span><span class="comment"></span> </div>
+<div class="line"><a id="l01336" name="l01336"></a><span class="lineno"> 1336</span><span class="comment">    !&gt; Quasi-steady drag coefficient beta from the Gidaspow model, converted from per cell volume to per particle with the particle</span></div>
+<div class="line"><a id="l01337" name="l01337"></a><span class="lineno"> 1337</span><span class="comment">    !! volume fraction and volume. D. Gidaspow, Multiphase Flow and Fluidization, Academic Press (1994).</span></div>
+<div class="foldopen" id="foldopen01338" data-start="" data-end="">
+<div class="line"><a id="l01338" name="l01338"></a><span class="lineno"><a class="line" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc"> 1338</a></span>    <span class="keyword">function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">f_qs_gidaspow</a>(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction) <span class="keyword">result</span>(beta)</div>
 <div class="line"><a id="l01339" name="l01339"></a><span class="lineno"> 1339</span> </div>
-<div class="line"><a id="l01340" name="l01340"></a><span class="lineno"> 1340</span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01341" name="l01341"></a><span class="lineno"> 1341</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
-<div class="line"><a id="l01342" name="l01342"></a><span class="lineno"> 1342</span><span class="preprocessor"></span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01343" name="l01343"></a><span class="lineno"> 1343</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
-<div class="line"><a id="l01344" name="l01344"></a><span class="lineno"> 1344</span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01345" name="l01345"></a><span class="lineno"> 1345</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
-<div class="line"><a id="l01346" name="l01346"></a><span class="lineno"> 1346</span><span class="preprocessor"></span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01347" name="l01347"></a><span class="lineno"> 1347</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01348" name="l01348"></a><span class="lineno"> 1348</span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01349" name="l01349"></a><span class="lineno"> 1349</span><span class="preprocessor"></span> </div>
-<div class="line"><a id="l01350" name="l01350"></a><span class="lineno"> 1350</span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01351" name="l01351"></a><span class="lineno"> 1351</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
-<div class="line"><a id="l01352" name="l01352"></a><span class="lineno"> 1352</span><span class="preprocessor"># 763 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01353" name="l01353"></a><span class="lineno"> 1353</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l01354" name="l01354"></a><span class="lineno"> 1354</span><span class="preprocessor"></span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
-<div class="line"><a id="l01355" name="l01355"></a><span class="lineno"> 1355</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span> :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
-<div class="line"><a id="l01356" name="l01356"></a><span class="lineno"> 1356</span><span class="keywordtype">        real</span>(wp)             :: cd, phifrep, phif</div>
-<div class="line"><a id="l01357" name="l01357"></a><span class="lineno"> 1357</span><span class="keywordtype">        real</span>(wp)             :: phi, rep</div>
-<div class="line"><a id="l01358" name="l01358"></a><span class="lineno"> 1358</span><span class="keywordtype">        real</span>(wp)             :: beta</div>
-<div class="line"><a id="l01359" name="l01359"></a><span class="lineno"> 1359</span> </div>
-<div class="line"><a id="l01360" name="l01360"></a><span class="lineno"> 1360</span>        rep = vmag*dp*rho/mu_fluid</div>
-<div class="line"><a id="l01361" name="l01361"></a><span class="lineno"> 1361</span>        phi = volume_fraction</div>
-<div class="line"><a id="l01362" name="l01362"></a><span class="lineno"> 1362</span>        phif = max(1._wp - volume_fraction, 0.0001_wp)</div>
-<div class="line"><a id="l01363" name="l01363"></a><span class="lineno"> 1363</span> </div>
-<div class="line"><a id="l01364" name="l01364"></a><span class="lineno"> 1364</span>        <span class="comment">! No Re floor: cd*vmag must keep its Stokes limit (vmag &gt; 0 here, so phifRep &gt; 0)</span></div>
-<div class="line"><a id="l01365" name="l01365"></a><span class="lineno"> 1365</span>        phifrep = phif*rep</div>
-<div class="line"><a id="l01366" name="l01366"></a><span class="lineno"> 1366</span> </div>
-<div class="line"><a id="l01367" name="l01367"></a><span class="lineno"> 1367</span>        <span class="keywordflow">if</span> (phifrep &lt; 1000.0_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01368" name="l01368"></a><span class="lineno"> 1368</span>            cd = 24.0_wp/phifrep*(1.0_wp + 0.15_wp*(phifrep)**0.687_wp)</div>
-<div class="line"><a id="l01369" name="l01369"></a><span class="lineno"> 1369</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01370" name="l01370"></a><span class="lineno"> 1370</span>            cd = 0.44_wp</div>
-<div class="line"><a id="l01371" name="l01371"></a><span class="lineno"> 1371</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l01372" name="l01372"></a><span class="lineno"> 1372</span> </div>
-<div class="line"><a id="l01373" name="l01373"></a><span class="lineno"> 1373</span>        <span class="comment">! Exchange coefficient per unit volume divided by phi in closed form (every term is proportional to phi), so a dilute</span></div>
-<div class="line"><a id="l01374" name="l01374"></a><span class="lineno"> 1374</span>        <span class="comment">! particle (phi -&gt; 0) keeps its single-particle drag</span></div>
-<div class="line"><a id="l01375" name="l01375"></a><span class="lineno"> 1375</span>        <span class="keywordflow">if</span> (phif &lt; 0.8_wp) <span class="keywordflow">then</span></div>
-<div class="line"><a id="l01376" name="l01376"></a><span class="lineno"> 1376</span>            beta = 150.0_wp*phi*mu_fluid/(phif*dp**2) + 1.75_wp*rho*vmag/dp</div>
-<div class="line"><a id="l01377" name="l01377"></a><span class="lineno"> 1377</span>        <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01378" name="l01378"></a><span class="lineno"> 1378</span>            beta = 0.75_wp*cd*rho*vmag/(dp*phif**1.65_wp)</div>
-<div class="line"><a id="l01379" name="l01379"></a><span class="lineno"> 1379</span><span class="keywordflow">        end if</span></div>
-<div class="line"><a id="l01380" name="l01380"></a><span class="lineno"> 1380</span> </div>
-<div class="line"><a id="l01381" name="l01381"></a><span class="lineno"> 1381</span>        beta = beta*(pi*dp**3)/6.0_wp</div>
-<div class="line"><a id="l01382" name="l01382"></a><span class="lineno"> 1382</span> </div>
+<div class="line"><a id="l01340" name="l01340"></a><span class="lineno"> 1340</span> </div>
+<div class="line"><a id="l01341" name="l01341"></a><span class="lineno"> 1341</span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01342" name="l01342"></a><span class="lineno"> 1342</span><span class="preprocessor"></span><span class="preprocessor">#if MFC_OpenACC</span></div>
+<div class="line"><a id="l01343" name="l01343"></a><span class="lineno"> 1343</span><span class="preprocessor"></span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01344" name="l01344"></a><span class="lineno"> 1344</span><span class="preprocessor"></span><span class="comment">!$acc routine seq </span></div>
+<div class="line"><a id="l01345" name="l01345"></a><span class="lineno"> 1345</span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01346" name="l01346"></a><span class="lineno"> 1346</span><span class="preprocessor"></span><span class="preprocessor">#elif MFC_OpenMP</span></div>
+<div class="line"><a id="l01347" name="l01347"></a><span class="lineno"> 1347</span><span class="preprocessor"></span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01348" name="l01348"></a><span class="lineno"> 1348</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01349" name="l01349"></a><span class="lineno"> 1349</span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01350" name="l01350"></a><span class="lineno"> 1350</span><span class="preprocessor"></span> </div>
+<div class="line"><a id="l01351" name="l01351"></a><span class="lineno"> 1351</span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01352" name="l01352"></a><span class="lineno"> 1352</span><span class="preprocessor"></span><span class="comment">!$omp declare target device_type(any) </span></div>
+<div class="line"><a id="l01353" name="l01353"></a><span class="lineno"> 1353</span><span class="preprocessor"># 764 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01354" name="l01354"></a><span class="lineno"> 1354</span><span class="preprocessor"></span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l01355" name="l01355"></a><span class="lineno"> 1355</span><span class="preprocessor"></span><span class="preprocessor"># 765 &quot;/home/runner/work/MFC/MFC/src/simulation/m_particles_EL_kernels.fpp&quot;</span></div>
+<div class="line"><a id="l01356" name="l01356"></a><span class="lineno"> 1356</span><span class="preprocessor"></span><span class="keywordtype">        real</span>(wp), <span class="keywordtype">intent(in)</span> :: rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction</div>
+<div class="line"><a id="l01357" name="l01357"></a><span class="lineno"> 1357</span><span class="keywordtype">        real</span>(wp)             :: cd, phifrep, phif</div>
+<div class="line"><a id="l01358" name="l01358"></a><span class="lineno"> 1358</span><span class="keywordtype">        real</span>(wp)             :: phi, rep</div>
+<div class="line"><a id="l01359" name="l01359"></a><span class="lineno"> 1359</span><span class="keywordtype">        real</span>(wp)             :: beta</div>
+<div class="line"><a id="l01360" name="l01360"></a><span class="lineno"> 1360</span> </div>
+<div class="line"><a id="l01361" name="l01361"></a><span class="lineno"> 1361</span>        rep = vmag*dp*rho/mu_fluid</div>
+<div class="line"><a id="l01362" name="l01362"></a><span class="lineno"> 1362</span>        phi = volume_fraction</div>
+<div class="line"><a id="l01363" name="l01363"></a><span class="lineno"> 1363</span>        phif = max(1._wp - volume_fraction, 0.0001_wp)</div>
+<div class="line"><a id="l01364" name="l01364"></a><span class="lineno"> 1364</span> </div>
+<div class="line"><a id="l01365" name="l01365"></a><span class="lineno"> 1365</span>        <span class="comment">! No Re floor: cd*vmag must keep its Stokes limit (vmag &gt; 0 here, so phifRep &gt; 0)</span></div>
+<div class="line"><a id="l01366" name="l01366"></a><span class="lineno"> 1366</span>        phifrep = phif*rep</div>
+<div class="line"><a id="l01367" name="l01367"></a><span class="lineno"> 1367</span> </div>
+<div class="line"><a id="l01368" name="l01368"></a><span class="lineno"> 1368</span>        <span class="keywordflow">if</span> (phifrep &lt; 1000.0_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01369" name="l01369"></a><span class="lineno"> 1369</span>            cd = 24.0_wp/phifrep*(1.0_wp + 0.15_wp*(phifrep)**0.687_wp)</div>
+<div class="line"><a id="l01370" name="l01370"></a><span class="lineno"> 1370</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01371" name="l01371"></a><span class="lineno"> 1371</span>            cd = 0.44_wp</div>
+<div class="line"><a id="l01372" name="l01372"></a><span class="lineno"> 1372</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l01373" name="l01373"></a><span class="lineno"> 1373</span> </div>
+<div class="line"><a id="l01374" name="l01374"></a><span class="lineno"> 1374</span>        <span class="comment">! Exchange coefficient per unit volume divided by phi in closed form (every term is proportional to phi), so a dilute</span></div>
+<div class="line"><a id="l01375" name="l01375"></a><span class="lineno"> 1375</span>        <span class="comment">! particle (phi -&gt; 0) keeps its single-particle drag</span></div>
+<div class="line"><a id="l01376" name="l01376"></a><span class="lineno"> 1376</span>        <span class="keywordflow">if</span> (phif &lt; 0.8_wp) <span class="keywordflow">then</span></div>
+<div class="line"><a id="l01377" name="l01377"></a><span class="lineno"> 1377</span>            beta = 150.0_wp*phi*mu_fluid/(phif*dp**2) + 1.75_wp*rho*vmag/dp</div>
+<div class="line"><a id="l01378" name="l01378"></a><span class="lineno"> 1378</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01379" name="l01379"></a><span class="lineno"> 1379</span>            beta = 0.75_wp*cd*rho*vmag/(dp*phif**1.65_wp)</div>
+<div class="line"><a id="l01380" name="l01380"></a><span class="lineno"> 1380</span><span class="keywordflow">        end if</span></div>
+<div class="line"><a id="l01381" name="l01381"></a><span class="lineno"> 1381</span> </div>
+<div class="line"><a id="l01382" name="l01382"></a><span class="lineno"> 1382</span>        beta = beta*(pi*dp**3)/6.0_wp</div>
+<div class="line"><a id="l01383" name="l01383"></a><span class="lineno"> 1383</span> </div>
 </div>
-<div class="line"><a id="l01383" name="l01383"></a><span class="lineno"> 1383</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">f_qs_gidaspow</a></div>
-<div class="line"><a id="l01384" name="l01384"></a><span class="lineno"> 1384</span> </div>
-<div class="line"><a id="l01385" name="l01385"></a><span class="lineno"> 1385</span><span class="keyword">end module </span><a class="code hl_namespace" href="namespacem__particles__el__kernels.html">m_particles_el_kernels</a></div>
+<div class="line"><a id="l01384" name="l01384"></a><span class="lineno"> 1384</span>    <span class="keyword">end function </span><a class="code hl_function" href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">f_qs_gidaspow</a></div>
+<div class="line"><a id="l01385" name="l01385"></a><span class="lineno"> 1385</span> </div>
+<div class="line"><a id="l01386" name="l01386"></a><span class="lineno"> 1386</span><span class="keyword">end module </span><a class="code hl_namespace" href="namespacem__particles__el__kernels.html">m_particles_el_kernels</a></div>
 <div class="ttc" id="am__phase__change_8fpp_8f90_html_ab59687ec5969af6d5b7b9ba5cf2835aa"><div class="ttname"><a href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a></div><div class="ttdeci">integer, intent(in) k</div><div class="ttdef"><b>Definition</b> <a href="m__phase__change_8fpp_8f90_source.html#l01071">m_phase_change.fpp.f90:1071</a></div></div>
 <div class="ttc" id="am__phase__change_8fpp_8f90_html_ace2eaec12668a4d4eedb46c8c99c94f2"><div class="ttname"><a href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a></div><div class="ttdeci">integer, intent(in) j</div><div class="ttdef"><b>Definition</b> <a href="m__phase__change_8fpp_8f90_source.html#l01071">m_phase_change.fpp.f90:1071</a></div></div>
 <div class="ttc" id="anamespacem__euler__lagrange_html"><div class="ttname"><a href="namespacem__euler__lagrange.html">m_euler_lagrange</a></div><div class="ttdoc">Utilities shared by the Euler-Lagrange bubble and solid-particle solvers: cell location,...</div><div class="ttdef"><b>Definition</b> <a href="m__euler__lagrange_8fpp_8f90_source.html#l00364">m_euler_lagrange.fpp.f90:364</a></div></div>
 <div class="ttc" id="anamespacem__euler__lagrange_html_a6556fe07d99a830545eb5947ea225edb"><div class="ttname"><a href="namespacem__euler__lagrange.html#a6556fe07d99a830545eb5947ea225edb">m_euler_lagrange::s_get_char_vol</a></div><div class="ttdeci">subroutine, public s_get_char_vol(cellx, celly, cellz, charwidth, charvol)</div><div class="ttdoc">Volume of cell (cellx, celly, cellz); in planar 2D the cell has depth charwidth.</div><div class="ttdef"><b>Definition</b> <a href="m__euler__lagrange_8fpp_8f90_source.html#l01475">m_euler_lagrange.fpp.f90:1476</a></div></div>
 <div class="ttc" id="anamespacem__helper__basic_html"><div class="ttname"><a href="namespacem__helper__basic.html">m_helper_basic</a></div><div class="ttdoc">Basic floating-point utilities: approximate equality, default detection, and coordinate bounds.</div><div class="ttdef"><b>Definition</b> <a href="m__helper__basic_8fpp_8f90_source.html#l00363">m_helper_basic.fpp.f90:363</a></div></div>
-<div class="ttc" id="anamespacem__helper__basic_html_aca848e4b699c913e2e59d31cd1479b92"><div class="ttname"><a href="namespacem__helper__basic.html#aca848e4b699c913e2e59d31cd1479b92">m_helper_basic::f_is_finite_gpu</a></div><div class="ttdeci">logical function, public f_is_finite_gpu(val)</div><div class="ttdoc">True when val is neither NaN nor infinite, without ieee_arithmetic so it is callable on the device.</div><div class="ttdef"><b>Definition</b> <a href="m__helper__basic_8fpp_8f90_source.html#l00538">m_helper_basic.fpp.f90:539</a></div></div>
+<div class="ttc" id="anamespacem__helper__basic_html_aca848e4b699c913e2e59d31cd1479b92"><div class="ttname"><a href="namespacem__helper__basic.html#aca848e4b699c913e2e59d31cd1479b92">m_helper_basic::f_is_finite_gpu</a></div><div class="ttdeci">logical function, public f_is_finite_gpu(val)</div><div class="ttdoc">True when val is neither NaN nor infinite, without ieee_arithmetic so it is callable on the device.</div><div class="ttdef"><b>Definition</b> <a href="m__helper__basic_8fpp_8f90_source.html#l00539">m_helper_basic.fpp.f90:540</a></div></div>
 <div class="ttc" id="anamespacem__helper_html"><div class="ttname"><a href="namespacem__helper.html">m_helper</a></div><div class="ttdoc">Utility routines for bubble model setup, coordinate transforms, array sampling, and special functions...</div><div class="ttdef"><b>Definition</b> <a href="m__helper_8fpp_8f90_source.html#l00374">m_helper.fpp.f90:374</a></div></div>
 <div class="ttc" id="anamespacem__helper_html_a2e83409b504cdd6ff7d97a32c7afd05c"><div class="ttname"><a href="namespacem__helper.html#a2e83409b504cdd6ff7d97a32c7afd05c">m_helper::f_finite_vec</a></div><div class="ttdeci">logical function, public f_finite_vec(v)</div><div class="ttdoc">True when the first num_dims components of v are finite.</div><div class="ttdef"><b>Definition</b> <a href="m__helper_8fpp_8f90_source.html#l00894">m_helper.fpp.f90:895</a></div></div>
 <div class="ttc" id="anamespacem__helper_html_ab0842575e53fb0e123cd4a34cc14ffd9"><div class="ttname"><a href="namespacem__helper.html#ab0842575e53fb0e123cd4a34cc14ffd9">m_helper::s_prng_splitmix32</a></div><div class="ttdeci">subroutine, public s_prng_splitmix32(var, state)</div><div class="ttdoc">Uniform draw in [0, 1) (1 only via single-precision rounding) from a 32-bit SplitMix-style generator ...</div><div class="ttdef"><b>Definition</b> <a href="m__helper_8fpp_8f90_source.html#l00983">m_helper.fpp.f90:984</a></div></div>
 <div class="ttc" id="anamespacem__mpi__proxy_html"><div class="ttname"><a href="namespacem__mpi__proxy.html">m_mpi_proxy</a></div><div class="ttdoc">MPI halo exchange, domain decomposition, and buffer packing/unpacking for the simulation solver.</div><div class="ttdef"><b>Definition</b> <a href="m__mpi__proxy_8fpp_8f90_source.html#l00374">m_mpi_proxy.fpp.f90:374</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html"><div class="ttname"><a href="namespacem__particles__el__kernels.html">m_particles_el_kernels</a></div><div class="ttdoc">This module contains kernel functions used to map the effect of the lagrangian particles in the Euler...</div><div class="ttdef"><b>Definition</b> <a href="#l00363">m_particles_EL_kernels.fpp.f90:363</a></div></div>
-<div class="ttc" id="anamespacem__particles__el__kernels_html_a09ec74c97d703484da30811062c75e37"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">m_particles_el_kernels::f_qs_parmar</a></div><div class="ttdeci">real(wp) function f_qs_parmar(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta (force = -beta*(u_p - u_f)) with Reynolds- and Mach-number correct...</div><div class="ttdef"><b>Definition</b> <a href="#l01150">m_particles_EL_kernels.fpp.f90:1151</a></div></div>
+<div class="ttc" id="anamespacem__particles__el__kernels_html_a09ec74c97d703484da30811062c75e37"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a09ec74c97d703484da30811062c75e37">m_particles_el_kernels::f_qs_parmar</a></div><div class="ttdeci">real(wp) function f_qs_parmar(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta (force = -beta*(u_p - u_f)) with Reynolds- and Mach-number correct...</div><div class="ttdef"><b>Definition</b> <a href="#l01151">m_particles_EL_kernels.fpp.f90:1152</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_a237bdc2ec0b2890ad3a22a37f76bb602"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a237bdc2ec0b2890ad3a22a37f76bb602">m_particles_el_kernels::s_compute_qs_fluctuations</a></div><div class="ttdeci">subroutine s_compute_qs_fluctuations(vel_p, fluid_vel, fluid_rho, cson, gas_mu, particle_diam, vol_frac, vmag, vel_p_mean, vel2_p_mean, seed, fqs_fluct_old, dt_loc, fqs_fluct_new)</div><div class="ttdoc">Stochastic quasi-steady force fluctuations: an Ornstein-Uhlenbeck process for the drag and lift fluct...</div><div class="ttdef"><b>Definition</b> <a href="#l00896">m_particles_EL_kernels.fpp.f90:898</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_a4a431243435cb47ef8ce2f337dfbfa3e"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a4a431243435cb47ef8ce2f337dfbfa3e">m_particles_el_kernels::s_compute_gaussian_contribution</a></div><div class="ttdeci">subroutine s_compute_gaussian_contribution(pos, cell, func_s)</div><div class="ttdoc">Sum of one particle&#39;s Gaussian kernel over its stencil, func_s = sum(G V), used to normalize the proj...</div><div class="ttdef"><b>Definition</b> <a href="#l00375">m_particles_EL_kernels.fpp.f90:376</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_a793dc77ce4a0fd8a593c7f167f6693aa"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a793dc77ce4a0fd8a593c7f167f6693aa">m_particles_el_kernels::s_get_particle_force</a></div><div class="ttdeci">subroutine s_get_particle_force(pos, rad, vel_p, mu_fluid, gamm, seed, fqsfluct, advance_fluct, cell, q_particles, fieldvars, rhs_old, wx, wy, wz, force, rmass_add, new_seed, new_fqsfluct, fluid_vel, fluid_rho, cson, force_status, re_p, mach_p)</div><div class="ttdoc">Force on one particle from quasi-steady drag, pressure gradient, added mass and drag fluctuations,...</div><div class="ttdef"><b>Definition</b> <a href="#l00703">m_particles_EL_kernels.fpp.f90:706</a></div></div>
-<div class="ttc" id="anamespacem__particles__el__kernels_html_a89349c3a72e833b822201d0633f24670"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">m_particles_el_kernels::f_qs_osnes</a></div><div class="ttdeci">real(wp) function f_qs_osnes(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta as a function of Re, Ma and volume fraction. A....</div><div class="ttdef"><b>Definition</b> <a href="#l01253">m_particles_EL_kernels.fpp.f90:1254</a></div></div>
+<div class="ttc" id="anamespacem__particles__el__kernels_html_a89349c3a72e833b822201d0633f24670"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a89349c3a72e833b822201d0633f24670">m_particles_el_kernels::f_qs_osnes</a></div><div class="ttdeci">real(wp) function f_qs_osnes(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta as a function of Re, Ma and volume fraction. A....</div><div class="ttdef"><b>Definition</b> <a href="#l01254">m_particles_EL_kernels.fpp.f90:1255</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_a92d927c68640210e356a8a3ec5297558"><div class="ttname"><a href="namespacem__particles__el__kernels.html#a92d927c68640210e356a8a3ec5297558">m_particles_el_kernels::s_interp_fluid_properties</a></div><div class="ttdeci">subroutine s_interp_fluid_properties(pos, cell, q_prim_vf, wx, wy, wz, fluid_vel, fluid_rho, fluid_pres)</div><div class="ttdoc">Fluid velocity, density and pressure at the particle by barycentric interpolation.</div><div class="ttdef"><b>Definition</b> <a href="#l00659">m_particles_EL_kernels.fpp.f90:660</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_acb703cdc2160f0c6b3d33245b59f3133"><div class="ttname"><a href="namespacem__particles__el__kernels.html#acb703cdc2160f0c6b3d33245b59f3133">m_particles_el_kernels::s_apply_gaussian_anisotropic</a></div><div class="ttdeci">subroutine s_apply_gaussian_anisotropic(center, cellaux, nodecoord, func)</div><div class="ttdoc">Anisotropic Gaussian kernel at nodecoord for a particle at center: each direction is scaled by the lo...</div><div class="ttdef"><b>Definition</b> <a href="#l00603">m_particles_EL_kernels.fpp.f90:604</a></div></div>
-<div class="ttc" id="anamespacem__particles__el__kernels_html_ad1912757a8ff775daf090e616b97566d"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">m_particles_el_kernels::f_quadratic_lagrange_interpolation</a></div><div class="ttdeci">real(wp) function f_quadratic_lagrange_interpolation(x, c, fm)</div><div class="ttdoc">Quadratic Lagrange interpolant through (C(i), fM(i)), evaluated at x.</div><div class="ttdef"><b>Definition</b> <a href="#l01218">m_particles_EL_kernels.fpp.f90:1219</a></div></div>
-<div class="ttc" id="anamespacem__particles__el__kernels_html_ad45fb81315bb38920a19d73e7800b1bc"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">m_particles_el_kernels::f_qs_gidaspow</a></div><div class="ttdeci">real(wp) function f_qs_gidaspow(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta from the Gidaspow model, converted from per cell volume to per par...</div><div class="ttdef"><b>Definition</b> <a href="#l01337">m_particles_EL_kernels.fpp.f90:1338</a></div></div>
+<div class="ttc" id="anamespacem__particles__el__kernels_html_ad1912757a8ff775daf090e616b97566d"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ad1912757a8ff775daf090e616b97566d">m_particles_el_kernels::f_quadratic_lagrange_interpolation</a></div><div class="ttdeci">real(wp) function f_quadratic_lagrange_interpolation(x, c, fm)</div><div class="ttdoc">Quadratic Lagrange interpolant through (C(i), fM(i)), evaluated at x.</div><div class="ttdef"><b>Definition</b> <a href="#l01219">m_particles_EL_kernels.fpp.f90:1220</a></div></div>
+<div class="ttc" id="anamespacem__particles__el__kernels_html_ad45fb81315bb38920a19d73e7800b1bc"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ad45fb81315bb38920a19d73e7800b1bc">m_particles_el_kernels::f_qs_gidaspow</a></div><div class="ttdeci">real(wp) function f_qs_gidaspow(rho, cson, mu_fluid, gamma, vmag, dp, volume_fraction)</div><div class="ttdoc">Quasi-steady drag coefficient beta from the Gidaspow model, converted from per cell volume to per par...</div><div class="ttdef"><b>Definition</b> <a href="#l01338">m_particles_EL_kernels.fpp.f90:1339</a></div></div>
 <div class="ttc" id="anamespacem__particles__el__kernels_html_ad9782930f5a6afd0c73dab25fb52e819"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ad9782930f5a6afd0c73dab25fb52e819">m_particles_el_kernels::s_gaussian_atomic</a></div><div class="ttdeci">subroutine s_gaussian_atomic(rad, vel, pos, force_p, gausum, cell, updatedvar, ind_start, ind_end)</div><div class="ttdoc">Add one particle&#39;s contribution to the projected fields ind_start:ind_end with atomic updates.</div><div class="ttdef"><b>Definition</b> <a href="#l00467">m_particles_EL_kernels.fpp.f90:468</a></div></div>
-<div class="ttc" id="anamespacem__particles__el__kernels_html_ae75954e9cb2e436fd3b3e0cd75bf30e7"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">m_particles_el_kernels::f_interp_barycentric</a></div><div class="ttdeci">real(wp) function f_interp_barycentric(pos, cell, field_vf, field_index, wx, wy, wz)</div><div class="ttdoc">Barycentric Lagrange interpolation of field_vf(field_index) to pos with the precomputed weights,...</div><div class="ttdef"><b>Definition</b> <a href="#l01028">m_particles_EL_kernels.fpp.f90:1029</a></div></div>
+<div class="ttc" id="anamespacem__particles__el__kernels_html_ae75954e9cb2e436fd3b3e0cd75bf30e7"><div class="ttname"><a href="namespacem__particles__el__kernels.html#ae75954e9cb2e436fd3b3e0cd75bf30e7">m_particles_el_kernels::f_interp_barycentric</a></div><div class="ttdeci">real(wp) function f_interp_barycentric(pos, cell, field_vf, field_index, wx, wy, wz)</div><div class="ttdoc">Barycentric Lagrange interpolation of field_vf(field_index) to pos with the precomputed weights,...</div><div class="ttdef"><b>Definition</b> <a href="#l01029">m_particles_EL_kernels.fpp.f90:1030</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

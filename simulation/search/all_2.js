@@ -81,10 +81,17 @@ var searchData=
   ['cpu_5fstart_78',['cpu_start',['../namespacem__global__parameters.html#a5422a3820409740b5c3b0b2e88bdb2b0',1,'m_global_parameters']]],
   ['creg_79',['creg',['../namespacem__amr__registers.html#a5df7ee03a933cc24c1b4e8edc44a131e',1,'m_amr_registers']]],
   ['creq_80',['creq',['../namespacem__amr__cluster.html#a512a58f350ccbb72a720ebe8a76dbf9a',1,'m_amr_cluster']]],
-  ['cv_81',['cv',['../structm__derived__types_1_1ic__patch__parameters.html#a74ec415eaa9c2a738c44331e28b754ab',1,'m_derived_types::ic_patch_parameters::cv'],['../structm__derived__types_1_1physical__parameters.html#ad777ad2c8b76b8d502d43056720ef4b4',1,'m_derived_types::physical_parameters::cv']]],
-  ['cv_5fint_82',['cv_int',['../namespacem__rhs.html#a59d27d94099d7fb495301bb75775270c',1,'m_rhs']]],
-  ['cvs_83',['cvs',['../namespacem__global__parameters__common.html#a58dcc1d6d3c51cc39e2164752e9cc460',1,'m_global_parameters_common']]],
-  ['cyl_5fcoord_84',['cyl_coord',['../namespacem__global__parameters__common.html#a114ef11eca404ec87ac136d8ffbb1509',1,'m_global_parameters_common']]],
-  ['cyl_5fq_5fsf_85',['cyl_q_sf',['../structm__derived__types_1_1output__context.html#aa447ff5a81d205847aef85c52a236760',1,'m_derived_types::output_context']]],
-  ['cyl_5fq_5fsf_5fs_86',['cyl_q_sf_s',['../structm__derived__types_1_1output__context.html#ad4b177d4e1ac2baeb3919cb2713124ba',1,'m_derived_types::output_context']]]
+  ['csf_5favg_5frad_81',['csf_avg_rad',['../namespacem__surface__tension.html#a4ef1821152df4a63a60b6181b116cf8b',1,'m_surface_tension']]],
+  ['csf_5fcs_82',['csf_cs',['../namespacem__surface__tension.html#abcb6b3a7d1623d44de47f015db0e5c14',1,'m_surface_tension']]],
+  ['csf_5fkappa_83',['csf_kappa',['../namespacem__surface__tension.html#a50ee06fb8a795e5de00488bff326f282',1,'m_surface_tension']]],
+  ['csf_5fkappa_5fraw_84',['csf_kappa_raw',['../namespacem__surface__tension.html#aae71b5e27161123124cfc211325014e3',1,'m_surface_tension']]],
+  ['csf_5fpc_5fface_85',['csf_pc_face',['../namespacem__surface__tension.html#af0bf8347a10eaa030b136e593abdb9cc',1,'m_surface_tension']]],
+  ['csf_5fsmooth_5fpasses_86',['csf_smooth_passes',['../namespacem__surface__tension.html#af33d80da921417387cc54c41734132ec',1,'m_surface_tension']]],
+  ['curvature_5fcap_87',['curvature_cap',['../namespacem__global__parameters__common.html#a19328ff2325659817810da5929e35a36',1,'m_global_parameters_common']]],
+  ['cv_88',['cv',['../structm__derived__types_1_1ic__patch__parameters.html#a74ec415eaa9c2a738c44331e28b754ab',1,'m_derived_types::ic_patch_parameters::cv'],['../structm__derived__types_1_1physical__parameters.html#ad777ad2c8b76b8d502d43056720ef4b4',1,'m_derived_types::physical_parameters::cv']]],
+  ['cv_5fint_89',['cv_int',['../namespacem__rhs.html#a59d27d94099d7fb495301bb75775270c',1,'m_rhs']]],
+  ['cvs_90',['cvs',['../namespacem__global__parameters__common.html#a58dcc1d6d3c51cc39e2164752e9cc460',1,'m_global_parameters_common']]],
+  ['cyl_5fcoord_91',['cyl_coord',['../namespacem__global__parameters__common.html#a114ef11eca404ec87ac136d8ffbb1509',1,'m_global_parameters_common']]],
+  ['cyl_5fq_5fsf_92',['cyl_q_sf',['../structm__derived__types_1_1output__context.html#aa447ff5a81d205847aef85c52a236760',1,'m_derived_types::output_context']]],
+  ['cyl_5fq_5fsf_5fs_93',['cyl_q_sf_s',['../structm__derived__types_1_1output__context.html#ad4b177d4e1ac2baeb3919cb2713124ba',1,'m_derived_types::output_context']]]
 ];

@@ -166,7 +166,7 @@ $(function(){initNavTree('namespacem__stage__hooks.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a533f82730c57d1b20f29647f6d951f80" id="r_a533f82730c57d1b20f29647f6d951f80"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a533f82730c57d1b20f29647f6d951f80">s_stage_hooks_pre_ib</a> (q_cons, q_prim, rhs, ldt, on_block, q_t_sf)</td></tr>
-<tr class="memdesc:a533f82730c57d1b20f29647f6d951f80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sources and closures, before the IB correction. on_block: q_cons is an AMR fine block in its own frame, where the azimuthal filter does not apply (it is a whole-ring transform; case_validator rejects cylindrical grids with amr). q_prim is read by the synthetic turbulence forcing only.  <br /></td></tr>
+<tr class="memdesc:a533f82730c57d1b20f29647f6d951f80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sources and closures, before the IB correction. on_block: q_cons is an AMR fine block in its own frame, which in 3D cylindrical coordinates spans the whole azimuth and takes the azimuthal filter on its own rings (s_apply_fourier_filter_block). q_prim is read by the synthetic turbulence forcing only.  <br /></td></tr>
 <tr class="memitem:a7a5f563b5e013e583c521e8fec62cb0f" id="r_a7a5f563b5e013e583c521e8fec62cb0f"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a7a5f563b5e013e583c521e8fec62cb0f">s_stage_hooks_post_ib</a> (q_cons, lvl)</td></tr>
 <tr class="memdesc:a7a5f563b5e013e583c521e8fec62cb0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamps, after the IB correction. lvl: the AMR level of the frame (0 = the coarse grid), for the species cleanup's report.  <br /></td></tr>
 <tr class="memitem:a9eb358ebdeaddf3a8f6124198fa12100" id="r_a9eb358ebdeaddf3a8f6124198fa12100"><td class="memItemLeft">pure logical function, public&#160;</td><td class="memItemRight"><a class="el" href="#a9eb358ebdeaddf3a8f6124198fa12100">f_stage_hooks_pre_ib_on_block</a> ()</td></tr>
@@ -191,7 +191,7 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Whether s_stage_hooks_post_ib does anything. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00421">421</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -214,7 +214,7 @@ Here is the caller graph for this function:</div>
 
 <p>Whether s_stage_hooks_pre_ib does anything on a fine block (it costs a frame swap there). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00420">420</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -244,7 +244,7 @@ Here is the caller graph for this function:</div>
 
 <p>Clamps, after the IB correction. lvl: the AMR level of the frame (0 = the coarse grid), for the species cleanup's report. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00403">403</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__stage__hooks_8fpp_8f90_source.html#l00409">409</a> of file <a class="el" href="m__stage__hooks_8fpp_8f90_source.html">m_stage_hooks.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -297,7 +297,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Sources and closures, before the IB correction. on_block: q_cons is an AMR fine block in its own frame, where the azimuthal filter does not apply (it is a whole-ring transform; case_validator rejects cylindrical grids with amr). q_prim is read by the synthetic turbulence forcing only. </p>
+<p>Sources and closures, before the IB correction. on_block: q_cons is an AMR fine block in its own frame, which in 3D cylindrical coordinates spans the whole azimuth and takes the azimuthal filter on its own rings (s_apply_fourier_filter_block). q_prim is read by the synthetic turbulence forcing only. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">ldt</td><td>the stage's rk_coef(s, 3)*dt/rk_coef(s, 4) </td></tr>

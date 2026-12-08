@@ -1,8 +1,11 @@
 var m__amr__exchange_8fpp_8f90 =
 [
     [ "m_amr_exchange::f_amr_par_val", "namespacem__amr__exchange.html#a6d212d28fd157f6af10cd0c9c3a9d395", null ],
+    [ "m_amr_exchange::s_amr_axis_mirror_cons", "namespacem__amr__exchange.html#afc3c41868a7ee4f61d0910e3280f5aa5", null ],
+    [ "m_amr_exchange::s_amr_axis_mirror_patch", "namespacem__amr__exchange.html#ab53a650103f487104998a4538fd2a383", null ],
     [ "m_amr_exchange::s_amr_cg_reserve", "namespacem__amr__exchange.html#aa300e62bb5bb6354fac8374e033176b6", null ],
     [ "m_amr_exchange::s_amr_copy_parent_box", "namespacem__amr__exchange.html#a61a73eb39e2066f0fc3f282b9bb8cdee", null ],
+    [ "m_amr_exchange::s_amr_cyl3_ghost_cons", "namespacem__amr__exchange.html#ac5991f406dda8e926675431f418e4e90", null ],
     [ "m_amr_exchange::s_amr_fill_drain", "namespacem__amr__exchange.html#a54da2e6f58c0aea0088da1e332fb8367", null ],
     [ "m_amr_exchange::s_amr_fill_wave_done", "namespacem__amr__exchange.html#ae0de2ac1541460620c8557c7ce82ad69", null ],
     [ "m_amr_exchange::s_amr_fx_pack_box", "namespacem__amr__exchange.html#a18dc0da8cbea4abdbd43e76cb62355e8", null ],

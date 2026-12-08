@@ -279,26 +279,27 @@ var NAVTREE =
           [ "FFT Output", "physics_constraints.html#autotoc_md720", null ]
         ] ],
         [ "Adaptive Mesh Refinement", "physics_constraints.html#autotoc_md722", [
-          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md723", null ]
+          [ "Adaptive Mesh Refinement (AMR)", "physics_constraints.html#autotoc_md723", null ],
+          [ "AMR in 2D Axisymmetric Coordinates", "physics_constraints.html#autotoc_md724", null ]
         ] ],
-        [ "Combustion", "physics_constraints.html#autotoc_md725", [
-          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md726", null ]
+        [ "Combustion", "physics_constraints.html#autotoc_md726", [
+          [ "Condensed-Phase Reactive Burn", "physics_constraints.html#autotoc_md727", null ]
         ] ],
-        [ "IC Extrusion", "physics_constraints.html#autotoc_md728", [
-          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md729", null ]
+        [ "IC Extrusion", "physics_constraints.html#autotoc_md729", [
+          [ "IC Extrusion File Parameters", "physics_constraints.html#autotoc_md730", null ]
         ] ],
-        [ "Particle Physics", "physics_constraints.html#autotoc_md731", [
-          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md732", null ]
+        [ "Particle Physics", "physics_constraints.html#autotoc_md732", [
+          [ "Euler-Lagrange Particle Model", "physics_constraints.html#autotoc_md733", null ]
         ] ]
       ] ]
     ] ],
     [ "Running", "running.html", null ],
     [ "Testing", "testing.html", null ],
     [ "Thermochemistry Implementation", "thermochemistry.html", [
-      [ "Mechanism generation", "thermochemistry.html#autotoc_md765", null ],
-      [ "Surface chemistry", "thermochemistry.html#autotoc_md766", null ],
-      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md767", null ],
-      [ "Validation", "thermochemistry.html#autotoc_md768", null ]
+      [ "Mechanism generation", "thermochemistry.html#autotoc_md766", null ],
+      [ "Surface chemistry", "thermochemistry.html#autotoc_md767", null ],
+      [ "Mixing-layer initial conditions", "thermochemistry.html#autotoc_md768", null ],
+      [ "Validation", "thermochemistry.html#autotoc_md769", null ]
     ] ],
     [ "Troubleshooting Guide", "troubleshooting.html", null ],
     [ "Validation", "validation.html", "validation" ],

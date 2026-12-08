@@ -603,7 +603,6 @@ Adaptive Mesh Refinement</h2>
 <p>Parameters: <a class="el" href="case.html" title="Case Files">Case Files</a> (Adaptive Mesh Refinement); algorithm and validation: <a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>.</p>
 <p><b>Requirements:</b></p>
 <ul>
-<li>amr requires Cartesian coordinates (cyl_coord = F)</li>
 <li>amr requires a uniform grid (no stretching)</li>
 <li>amr requires model_eqns = 2 (5-equation) or 3 (6-equation)</li>
 <li>amr requires time_stepper = 1, 2 or 3 (SSP-RK)</li>
@@ -830,6 +829,25 @@ Quick Parameter Reference</h2>
 </details>
 <details >
 <summary >
+<b><span class="tt">curvature_cap</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 0</li>
+</ul>
+<p><b>Requirements</b> (errors):</p><ul>
+<li>curvature_cap requires surface_tension = T</li>
+</ul>
+<p><b>Incompatibilities</b> (errors):</p><ul>
+<li>curvature_cap does not support AMR: its curvature reads the neighbouring cells</li>
+<li>curvature_cap does not support 3D cylindrical coordinates</li>
+</ul>
+<p><b>Valid values</b> (errors):</p><ul>
+<li>curvature_cap must be positive</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
 <b><span class="tt">dt</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
@@ -1010,7 +1028,7 @@ Quick Parameter Reference</h2>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>ib_heat_wrt with a moving immersed boundary is not supported with amr</li>
-<li>ib does not support 3D cylindrical coordinates</li>
+<li>patch_ib(i)%kin_model is not supported in 3D cylindrical coordinates</li>
 <li>amr with ib does not support ib_surface_wrt (not yet validated)</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
@@ -1313,7 +1331,7 @@ Quick Parameter Reference</h2>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>6-equation model (model_eqns = 3) does not support cylindrical coordinates (cyl_coord = T and p != 0)</li>
 <li>3D cylindrical hypoelasticity is not supported</li>
-<li>ib does not support 3D cylindrical coordinates</li>
+<li>ib_uncover_fill does not support 3D cylindrical coordinates</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
 <li>p must be non-negative</li>
@@ -1591,6 +1609,18 @@ Quick Parameter Reference</h2>
 </details>
 <details >
 <summary >
+<b><span class="tt">surface_tension_model</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Choices: <span class="tt">1</span> = capillary stress, <span class="tt">2</span> = balanced-force CSF</li>
+</ul>
+<p><b>Valid values</b> (errors):</p><ul>
+<li>surface_tension_model must be 1 (capillary stress) or 2 (balanced-force CSF)</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
 <b><span class="tt">t_save</span></b></summary>
 <p></p>
 <p><b>Schema constraints:</b></p><ul>
@@ -1700,8 +1730,8 @@ Quick Parameter Reference</h2>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>a state-dependent eos (state_dependent_names) requires wave_speeds = 1 (the PVRS estimate is stiffened-gas only)</li>
+<li>surface_tension_model = 2 (balanced-force CSF) requires wave_speeds = 1: the pressure-based estimate reads the reconstructed pressure</li>
 <li>wave_speeds must be set for riemann_solver 1, 2, or 4</li>
-<li>6-equation model (model_eqns = 3) requires wave_speeds = 1</li>
 </ul>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>HLLD uses its own direct wave-speed estimates; wave_speeds = 2 is not supported</li>
@@ -1769,7 +1799,7 @@ Physics Warnings</h2>
 </table>
 <hr  />
 <p><b>Tip:</b> If you encounter a validation error, check the relevant section above or review <a href="https://github.com/MFlowCode/MFC/blob/master/toolchain/mfc/case_validator.py"><span class="tt">case_validator.py</span></a> for complete validation logic.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-07</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-08</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

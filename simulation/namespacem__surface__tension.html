@@ -176,13 +176,25 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a95b2c35032ca0196259c132252978288" id="r_a95b2c35032ca0196259c132252978288"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#a95b2c35032ca0196259c132252978288">f_capillary_face_mom</a> (id, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, i)</td></tr>
 <tr class="memdesc:a95b2c35032ca0196259c132252978288"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capillary momentum flux (component i) on face (j, k, l) normal to id, as s_compute_capillary_source_flux adds it: entry (id, i) of s_compute_capillary_stress_tensor from the interpolated face gradient, in the same operation order. The AMR registers capture it apart from the viscous flux that shares flux_src_rs_vf. (Calling a shared face-gradient routine from those kernels instead of their inline copy crashes NVHPC 25.5 -mp: fort2 signal 11.).  <br /></td></tr>
 <tr class="memitem:ae5be13844c09bfbc19cbcab58307c82e" id="r_ae5be13844c09bfbc19cbcab58307c82e"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ae5be13844c09bfbc19cbcab58307c82e">s_compute_capillary_source_flux</a> (id, isx, isy, isz)</td></tr>
-<tr class="memdesc:ae5be13844c09bfbc19cbcab58307c82e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capillary momentum flux Omega (Schmidmayer et al. JCP 2017) on the faces normal to id. Its work enters the energy as a source, in s_compute_capillary_work.  <br /></td></tr>
+<tr class="memdesc:ae5be13844c09bfbc19cbcab58307c82e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capillary momentum flux Omega (Schmidmayer et al. JCP 2017) on the faces normal to id. Its work enters the energy as a source, in s_compute_capillary_work. One kernel for the three directions: with one kernel per direction in this routine, NVHPC 25.5 -mp crashes (fort2 signal 11 in its store-to-load forwarding pass).  <br /></td></tr>
 <tr class="memitem:a77b3d6bcc3d62be27138437e278e9255" id="r_a77b3d6bcc3d62be27138437e278e9255"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a77b3d6bcc3d62be27138437e278e9255">s_compute_capillary_axis_source</a> (q_prim_vf, rhs_vf)</td></tr>
 <tr class="memdesc:a77b3d6bcc3d62be27138437e278e9255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capillary source of the axis cell of an axisymmetric grid, whose face fluxes <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> skips: -d(Omega_r.)/dr - Omega_r./r from the cell-centred stress at k = -1, 0, 1, and the hoop term Omega_thetatheta/r, on the momenta, and its work u.F on the energy.  <br /></td></tr>
 <tr class="memitem:a4a9f177aa1cadee9da458185ba363d7e" id="r_a4a9f177aa1cadee9da458185ba363d7e"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a4a9f177aa1cadee9da458185ba363d7e">s_compute_capillary_hoop_source</a> (q_prim_vf, rhs_vf)</td></tr>
 <tr class="memdesc:a4a9f177aa1cadee9da458185ba363d7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Azimuthal capillary stress Omega_thetatheta/r = -sigma*|grad c|/r on the radial momentum of an axisymmetric grid. The face fluxes and the geometric source in <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> already carry the other cylindrical terms of div(Omega). |grad c| is averaged over the same two faces as that geometric source, so -(Omega_rr - Omega_thetatheta)/r stays a per-face normal force. Its work u_r*F_r goes to the energy.  <br /></td></tr>
 <tr class="memitem:a69ba03d2ae2364c544c125001b67f464" id="r_a69ba03d2ae2364c544c125001b67f464"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a69ba03d2ae2364c544c125001b67f464">s_compute_capillary_work</a> (idir, q_prim_vf, rhs_vf)</td></tr>
 <tr class="memdesc:a69ba03d2ae2364c544c125001b67f464"><td class="mdescLeft">&#160;</td><td class="mdescRight">Work of the capillary force on the energy, u.F with the velocity of the cell whose momentum takes F: F is the capillary part of the momentum change <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> makes from this sweep's face fluxes (their difference and, on cylindrical grids, their geometric terms). As a face flux with the Riemann face velocities, the work differs from u.F wherever the cell and face velocities differ, as at an interface, and that difference fed the internal energy of the interface cells.  <br /></td></tr>
+<tr class="memitem:ad5912e41b95fccdc8f48945c868eed1c" id="r_ad5912e41b95fccdc8f48945c868eed1c"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#ad5912e41b95fccdc8f48945c868eed1c">f_csf_normal</a> (i, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
+<tr class="memdesc:ad5912e41b95fccdc8f48945c868eed1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit interface normal component i at a cell, from the central gradient of the smoothed colour function csf_cs; zero where that gradient is below capillary_cutoff.  <br /></td></tr>
+<tr class="memitem:ab5fd59b5fd04198cd6e73ed1cc30db15" id="r_ab5fd59b5fd04198cd6e73ed1cc30db15"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#ab5fd59b5fd04198cd6e73ed1cc30db15">f_csf_face_kappa</a> (id, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
+<tr class="memdesc:ab5fd59b5fd04198cd6e73ed1cc30db15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Curvature on the face between cell (j, k, l) and its neighbour above it in direction id: the cell curvatures weighted by |grad c|, zero where neither cell carries an interface. The HLLC flux and s_compute_csf_source read the same value, which is what balances the capillary pressure jump against the pressure.  <br /></td></tr>
+<tr class="memitem:a080a6e3d034f8ebc2ee95d07f010cba2" id="r_a080a6e3d034f8ebc2ee95d07f010cba2"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a080a6e3d034f8ebc2ee95d07f010cba2">s_compute_csf_curvature</a> (q_prim_vf, bc_type)</td></tr>
+<tr class="memdesc:a080a6e3d034f8ebc2ee95d07f010cba2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface curvature kappa = -div(n) for surface_tension_model = 2. The normals n = grad c~/|grad c~| come from c~, the colour function after csf_smooth_passes passes of the (1, 2, 1)/4 filter in each direction: from c itself the curvature of a WENO- advected interface carries grid-scale noise, which the capillary force feeds. Then kappa is averaged over the (2 csf_avg_rad.  <br /></td></tr>
+<tr class="memitem:a7ccabebb3f1d3459e0165b75b020b897" id="r_a7ccabebb3f1d3459e0165b75b020b897"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a7ccabebb3f1d3459e0165b75b020b897">s_compute_csf_source</a> (idir, q_prim_vf, rhs_vf)</td></tr>
+<tr class="memdesc:a7ccabebb3f1d3459e0165b75b020b897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sources of the balanced-force CSF model for one sweep. The HLLC flux carried the pressure less the face capillary pressure sigma*kappa_f*c, so the momentum takes back -sigma*c*d(kappa_f)/dx, the part of sigma*kappa*dc/dx that the flux difference of sigma*kappa_f*c does not hold, and the energy takes the work u.F of the whole capillary force F = d(Pc)/dx - sigma*c*d(kappa_f)/dx at the cell velocity (the HLLC energy flux carries the physical pressure).  <br /></td></tr>
+<tr class="memitem:a801c6f1dd67471c067df103bf5a4b423" id="r_a801c6f1dd67471c067df103bf5a4b423"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a801c6f1dd67471c067df103bf5a4b423">f_cell_width</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
+<tr class="memdesc:a801c6f1dd67471c067df103bf5a4b423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smallest width of cell (j, k, l), the arc r dtheta in 3D cylindrical coordinates.  <br /></td></tr>
+<tr class="memitem:a8d015e2a69bb2cd1cec9707a6adeb4a4" id="r_a8d015e2a69bb2cd1cec9707a6adeb4a4"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8d015e2a69bb2cd1cec9707a6adeb4a4">s_cap_capillary_stress</a> (q_prim_vf, bc_type)</td></tr>
+<tr class="memdesc:a8d015e2a69bb2cd1cec9707a6adeb4a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Curvature cap of the capillary stress model: the stress is homogeneous of degree one in grad c, so scaling grad c by min(1, curvature_cap/(h |kappa|)) caps the capillary pressure jump at sigma*curvature_cap/h, as surface_tension_model = 2 caps kappa, while every consumer (the flux, its work, the axis and hoop terms) keeps reading one conservative stress. kappa is the curvature of the balanced-force model.  <br /></td></tr>
 <tr class="memitem:a57a8d87ff4910eadaabd1b65ced7d8d7" id="r_a57a8d87ff4910eadaabd1b65ced7d8d7"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a57a8d87ff4910eadaabd1b65ced7d8d7">s_get_capillary</a> (q_prim_vf, bc_type)</td></tr>
 <tr class="memdesc:a57a8d87ff4910eadaabd1b65ced7d8d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute color-function gradients and reconstruct them at cell boundaries.  <br /></td></tr>
 <tr class="memitem:a0fdb093eeefef0576b95ea3b9b9b6f4c" id="r_a0fdb093eeefef0576b95ea3b9b9b6f4c"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a0fdb093eeefef0576b95ea3b9b9b6f4c">s_reconstruct_cell_boundary_values_capillary</a> (v_vf, vl_x, vr_x)</td></tr>
@@ -192,6 +204,10 @@ Functions/Subroutines</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:af33d80da921417387cc54c41734132ec" id="r_af33d80da921417387cc54c41734132ec"><td class="memItemLeft">integer, <a class="el" href="namespacem__thinc.html#ad06ae6d75b5713ae4c0496a74b68347d">parameter</a>&#160;</td><td class="memItemRight"><a class="el" href="#af33d80da921417387cc54c41734132ec">csf_smooth_passes</a> = 2</td></tr>
+<tr class="memdesc:af33d80da921417387cc54c41734132ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">(1, 2, 1) filter passes on the colour function before its normals  <br /></td></tr>
+<tr class="memitem:a4ef1821152df4a63a60b6181b116cf8b" id="r_a4ef1821152df4a63a60b6181b116cf8b"><td class="memItemLeft">integer, <a class="el" href="namespacem__thinc.html#ad06ae6d75b5713ae4c0496a74b68347d">parameter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4ef1821152df4a63a60b6181b116cf8b">csf_avg_rad</a> = 1</td></tr>
+<tr class="memdesc:a4ef1821152df4a63a60b6181b116cf8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">half-width of the |grad c|-weighted curvature average  <br /></td></tr>
 <tr class="memitem:ae777cebe1ef09b161eb0ad7f1d17fdc7" id="r_ae777cebe1ef09b161eb0ad7f1d17fdc7"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>)&#160;</td><td class="memItemRight"><a class="el" href="#ae777cebe1ef09b161eb0ad7f1d17fdc7">is1</a></td></tr>
 <tr class="memitem:ae1ff88c8a3d3ff6704c26d273d43e0fc" id="r_ae1ff88c8a3d3ff6704c26d273d43e0fc"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>)&#160;</td><td class="memItemRight"><a class="el" href="#ae1ff88c8a3d3ff6704c26d273d43e0fc">is2</a></td></tr>
 <tr class="memitem:a1b49636cd38d8bdb0b8cdf3b693f3c30" id="r_a1b49636cd38d8bdb0b8cdf3b693f3c30"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>)&#160;</td><td class="memItemRight"><a class="el" href="#a1b49636cd38d8bdb0b8cdf3b693f3c30">is3</a></td></tr>
@@ -201,6 +217,13 @@ Variables</h2></td></tr>
 <tr id="var-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">cell boundary reconstructed gradient components and magnitude</div></td></tr>
 <tr class="memitem:a0687d1838bf8ca2e03b5c411e0a6b4ef" id="r_a0687d1838bf8ca2e03b5c411e0a6b4ef"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a0687d1838bf8ca2e03b5c411e0a6b4ef">gl_x</a></td></tr>
 <tr class="memitem:af77aa9dd016f131ebf379f81a97aa3c4" id="r_af77aa9dd016f131ebf379f81a97aa3c4"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#af77aa9dd016f131ebf379f81a97aa3c4">gr_x</a></td></tr>
+<tr id="var-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">balanced-force CSF (surface_tension_model = 2): cell curvature before and after the |grad c|-weighted average, and the</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>face capillary pressure sigma*kappa_f*c that the HLLC flux takes out of the pressure. csf_pc_face is not allocatable: the HLLC kernel names it in every run, so it must always be on the device (OpenMP 'present' map); only its sf is allocated. The others stay allocatable arrays: as fixed dimension(1) containers, CCE 19 -fopenmp crashes (optcg) on this module. </p>
+</div></td></tr>
+<tr class="memitem:abcb6b3a7d1623d44de47f015db0e5c14" id="r_abcb6b3a7d1623d44de47f015db0e5c14"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#abcb6b3a7d1623d44de47f015db0e5c14">csf_cs</a></td></tr>
+<tr class="memitem:aae71b5e27161123124cfc211325014e3" id="r_aae71b5e27161123124cfc211325014e3"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aae71b5e27161123124cfc211325014e3">csf_kappa_raw</a></td></tr>
+<tr class="memitem:a50ee06fb8a795e5de00488bff326f282" id="r_a50ee06fb8a795e5de00488bff326f282"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a50ee06fb8a795e5de00488bff326f282">csf_kappa</a></td></tr>
+<tr class="memitem:af0bf8347a10eaa030b136e593abdb9cc" id="r_af0bf8347a10eaa030b136e593abdb9cc"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), public&#160;</td><td class="memItemRight"><a class="el" href="#af0bf8347a10eaa030b136e593abdb9cc">csf_pc_face</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Computes capillary source fluxes and color-function gradients for the diffuse-interface surface tension model. </p>
@@ -241,7 +264,7 @@ Variables</h2></td></tr>
 
 <p>Capillary momentum flux (component i) on face (j, k, l) normal to id, as s_compute_capillary_source_flux adds it: entry (id, i) of s_compute_capillary_stress_tensor from the interpolated face gradient, in the same operation order. The AMR registers capture it apart from the viscous flux that shares flux_src_rs_vf. (Calling a shared face-gradient routine from those kernels instead of their inline copy crashes NVHPC 25.5 -mp: fort2 signal 11.). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00816">816</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01241">1241</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -251,6 +274,126 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a95b2c35032ca0196259c132252978288_icgraph.svg" width="419" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a801c6f1dd67471c067df103bf5a4b423" name="a801c6f1dd67471c067df103bf5a4b423"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801c6f1dd67471c067df103bf5a4b423">&#9670;&#160;</a></span>f_cell_width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_surface_tension::f_cell_width </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Smallest width of cell (j, k, l), the arc r dtheta in 3D cylindrical coordinates. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02248">2248</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a801c6f1dd67471c067df103bf5a4b423_icgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ab5fd59b5fd04198cd6e73ed1cc30db15" name="ab5fd59b5fd04198cd6e73ed1cc30db15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5fd59b5fd04198cd6e73ed1cc30db15">&#9670;&#160;</a></span>f_csf_face_kappa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_surface_tension::f_csf_face_kappa </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Curvature on the face between cell (j, k, l) and its neighbour above it in direction id: the cell curvatures weighted by |grad c|, zero where neither cell carries an interface. The HLLC flux and s_compute_csf_source read the same value, which is what balances the capillary pressure jump against the pressure. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01761">1761</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_ab5fd59b5fd04198cd6e73ed1cc30db15_icgraph.svg" width="591" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad5912e41b95fccdc8f48945c868eed1c" name="ad5912e41b95fccdc8f48945c868eed1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5912e41b95fccdc8f48945c868eed1c">&#9670;&#160;</a></span>f_csf_normal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_surface_tension::f_csf_normal </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Unit interface normal component i at a cell, from the central gradient of the smoothed colour function csf_cs; zero where that gradient is below capillary_cutoff. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01695">1695</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_ad5912e41b95fccdc8f48945c868eed1c_cgraph.svg" width="364" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_ad5912e41b95fccdc8f48945c868eed1c_icgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -291,11 +434,11 @@ Here is the caller graph for this function:</div>
 
 <p>Derivative at a cell centre from the neighbours hl below and hr above it. Second order on the axisymmetric grid's uneven stencil about the half-width axis cell, where the plain (fp - fm)/(hl + hr) is first order. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00717">717</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01142">1142</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_ae8d86a6c8fe88ccd2e717f13d002a164_icgraph.svg" width="367" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_ae8d86a6c8fe88ccd2e717f13d002a164_icgraph.svg" width="100%" height="482"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -317,11 +460,46 @@ Here is the caller graph for this function:</div>
 
 <p>Weight of cell k + 1 when a cell-centred value is interpolated to the y-face k + 1/2: one half, except on an axisymmetric grid, whose half-width axis cell puts face 1/2 a third of the way from <a class="el" href="namespacem__global__parameters.html#a7db7cbac68843362ac9b31227d8ec17b">y_cc(0)</a> to <a class="el" href="namespacem__global__parameters.html#a7db7cbac68843362ac9b31227d8ec17b">y_cc(1)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00765">765</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01190">1190</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a7386c0db44fa50e811b9cee88cd6669c_icgraph.svg" width="100%" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8d015e2a69bb2cd1cec9707a6adeb4a4" name="a8d015e2a69bb2cd1cec9707a6adeb4a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d015e2a69bb2cd1cec9707a6adeb4a4">&#9670;&#160;</a></span>s_cap_capillary_stress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_surface_tension::s_cap_capillary_stress </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1integer__field.html">integer_field</a>), dimension(1:<a class="el" href="namespacem__global__parameters__common.html#a64d11fd6634dff139506a5b1ecd70a91">num_dims</a>,1:2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Curvature cap of the capillary stress model: the stress is homogeneous of degree one in grad c, so scaling grad c by min(1, curvature_cap/(h |kappa|)) caps the capillary pressure jump at sigma*curvature_cap/h, as surface_tension_model = 2 caps kappa, while every consumer (the flux, its work, the axis and hoop terms) keeps reading one conservative stress. kappa is the curvature of the balanced-force model. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02306">2306</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a8d015e2a69bb2cd1cec9707a6adeb4a4_cgraph.svg" width="100%" height="417"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a8d015e2a69bb2cd1cec9707a6adeb4a4_icgraph.svg" width="379" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -347,7 +525,7 @@ Here is the caller graph for this function:</div>
 
 <p>Capillary source of the axis cell of an axisymmetric grid, whose face fluxes <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> skips: -d(Omega_r.)/dr - Omega_r./r from the cell-centred stress at k = -1, 0, 1, and the hoop term Omega_thetatheta/r, on the momenta, and its work u.F on the energy. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01122">1122</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01425">1425</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -377,7 +555,7 @@ Here is the call graph for this function:</div>
 
 <p>Azimuthal capillary stress Omega_thetatheta/r = -sigma*|grad c|/r on the radial momentum of an axisymmetric grid. The face fluxes and the geometric source in <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> already carry the other cylindrical terms of div(Omega). |grad c| is averaged over the same two faces as that geometric source, so -(Omega_rr - Omega_thetatheta)/r stays a per-face normal force. Its work u_r*F_r goes to the energy. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01215">1215</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01518">1518</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -415,9 +593,9 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Capillary momentum flux Omega (Schmidmayer et al. JCP 2017) on the faces normal to id. Its work enters the energy as a source, in s_compute_capillary_work. </p>
+<p>Capillary momentum flux Omega (Schmidmayer et al. JCP 2017) on the faces normal to id. Its work enters the energy as a source, in s_compute_capillary_work. One kernel for the three directions: with one kernel per direction in this routine, NVHPC 25.5 -mp crashes (fort2 signal 11 in its store-to-load forwarding pass). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00888">888</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01314">1314</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -472,7 +650,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the capillary source flux from reconstructed color-gradient fields Capillary stress tensor of Schmidmayer et al. JCP (2017) for one face. Omega is intent(inout): the entries a given dimensionality does not define are left as the caller had them, which is what the macro this replaced did. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00649">649</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01074">1074</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -507,11 +685,84 @@ Here is the caller graph for this function:</div>
 
 <p>Work of the capillary force on the energy, u.F with the velocity of the cell whose momentum takes F: F is the capillary part of the momentum change <a class="el" href="namespacem__rhs.html" title="Assemble the right-hand side of the governing equations using finite-volume flux differencing,...">m_rhs</a> makes from this sweep's face fluxes (their difference and, on cylindrical grids, their geometric terms). As a face flux with the Riemann face velocities, the work differs from u.F wherever the cell and face velocities differ, as at an interface, and that difference fed the internal energy of the interface cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01288">1288</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01591">1591</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a69ba03d2ae2364c544c125001b67f464_cgraph.svg" width="619" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a080a6e3d034f8ebc2ee95d07f010cba2" name="a080a6e3d034f8ebc2ee95d07f010cba2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a080a6e3d034f8ebc2ee95d07f010cba2">&#9670;&#160;</a></span>s_compute_csf_curvature()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_surface_tension::s_compute_csf_curvature </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1integer__field.html">integer_field</a>), dimension(1:<a class="el" href="namespacem__global__parameters__common.html#a64d11fd6634dff139506a5b1ecd70a91">num_dims</a>,1:2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_type</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interface curvature kappa = -div(n) for surface_tension_model = 2. The normals n = grad c~/|grad c~| come from c~, the colour function after csf_smooth_passes passes of the (1, 2, 1)/4 filter in each direction: from c itself the curvature of a WENO- advected interface carries grid-scale noise, which the capillary force feeds. Then kappa is averaged over the (2 csf_avg_rad. </p>
+<ul>
+<li>1)^d neighbourhood with |grad c| weights, which makes it near uniform across the diffuse interface. The ghost cells come from the boundary conditions (and the MPI halo). </li>
+</ul>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01821">1821</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a080a6e3d034f8ebc2ee95d07f010cba2_cgraph.svg" width="599" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a080a6e3d034f8ebc2ee95d07f010cba2_icgraph.svg" width="614" height="87"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7ccabebb3f1d3459e0165b75b020b897" name="a7ccabebb3f1d3459e0165b75b020b897"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ccabebb3f1d3459e0165b75b020b897">&#9670;&#160;</a></span>s_compute_csf_source()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine, public m_surface_tension::s_compute_csf_source </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>idir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>rhs_vf</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sources of the balanced-force CSF model for one sweep. The HLLC flux carried the pressure less the face capillary pressure sigma*kappa_f*c, so the momentum takes back -sigma*c*d(kappa_f)/dx, the part of sigma*kappa*dc/dx that the flux difference of sigma*kappa_f*c does not hold, and the energy takes the work u.F of the whole capillary force F = d(Pc)/dx - sigma*c*d(kappa_f)/dx at the cell velocity (the HLLC energy flux carries the physical pressure). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02180">2180</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a7ccabebb3f1d3459e0165b75b020b897_cgraph.svg" width="380" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -530,7 +781,7 @@ Here is the call graph for this function:</div>
 
 <p>Finalize the surface tension module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01679">1679</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02679">2679</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -555,11 +806,11 @@ Here is the call graph for this function:</div>
 
 <p>Compute color-function gradients and reconstruct them at cell boundaries. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01391">1391</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02382">2382</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a57a8d87ff4910eadaabd1b65ced7d8d7_cgraph.svg" width="418" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__surface__tension_a57a8d87ff4910eadaabd1b65ced7d8d7_cgraph.svg" width="100%" height="499"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -578,7 +829,7 @@ Here is the call graph for this function:</div>
 
 <p>Allocate and initialize surface tension module arrays. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00443">443</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -613,7 +864,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reconstruct left and right cell-boundary values of capillary variables. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l01611">1611</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l02611">2611</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -636,6 +887,106 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00394">394</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a4ef1821152df4a63a60b6181b116cf8b" name="a4ef1821152df4a63a60b6181b116cf8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ef1821152df4a63a60b6181b116cf8b">&#9670;&#160;</a></span>csf_avg_rad</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, <a class="el" href="namespacem__thinc.html#ad06ae6d75b5713ae4c0496a74b68347d">parameter</a> m_surface_tension::csf_avg_rad = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>half-width of the |grad c|-weighted curvature average </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00447">447</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="abcb6b3a7d1623d44de47f015db0e5c14" name="abcb6b3a7d1623d44de47f015db0e5c14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcb6b3a7d1623d44de47f015db0e5c14">&#9670;&#160;</a></span>csf_cs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable m_surface_tension::csf_cs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a50ee06fb8a795e5de00488bff326f282" name="a50ee06fb8a795e5de00488bff326f282"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ee06fb8a795e5de00488bff326f282">&#9670;&#160;</a></span>csf_kappa</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable m_surface_tension::csf_kappa</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aae71b5e27161123124cfc211325014e3" name="aae71b5e27161123124cfc211325014e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae71b5e27161123124cfc211325014e3">&#9670;&#160;</a></span>csf_kappa_raw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(:), allocatable m_surface_tension::csf_kappa_raw</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="af0bf8347a10eaa030b136e593abdb9cc" name="af0bf8347a10eaa030b136e593abdb9cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0bf8347a10eaa030b136e593abdb9cc">&#9670;&#160;</a></span>csf_pc_face</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), public m_surface_tension::csf_pc_face</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="af33d80da921417387cc54c41734132ec" name="af33d80da921417387cc54c41734132ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af33d80da921417387cc54c41734132ec">&#9670;&#160;</a></span>csf_smooth_passes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, <a class="el" href="namespacem__thinc.html#ad06ae6d75b5713ae4c0496a74b68347d">parameter</a> m_surface_tension::csf_smooth_passes = 2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(1, 2, 1) filter passes on the colour function before its normals </p>
+
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00446">446</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -683,7 +1034,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -699,7 +1050,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -715,7 +1066,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -731,7 +1082,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00426">426</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__surface__tension_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__surface__tension_8fpp_8f90_source.html">m_surface_tension.fpp.f90</a>.</p>
 
 </div>
 </div>

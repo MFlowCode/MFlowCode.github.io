@@ -209,7 +209,9 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ab79af0cb6714e862f5b6a24ae3503faf" id="r_ab79af0cb6714e862f5b6a24ae3503faf"><td class="memItemLeft">pure logical function&#160;</td><td class="memItemRight"><a class="el" href="#ab79af0cb6714e862f5b6a24ae3503faf">f_amr_cons_ok</a> (fi, fj, fk, loc)</td></tr>
 <tr class="memdesc:ab79af0cb6714e862f5b6a24ae3503faf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admissible fine cell: positive density and (except model 4) positive internal energy; a NaN state is inadmissible.  <br /></td></tr>
 <tr class="memitem:a073bc8098703eaf202865d7124683ed4" id="r_a073bc8098703eaf202865d7124683ed4"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a073bc8098703eaf202865d7124683ed4">f_amr_quartic_child</a> (q, xi)</td></tr>
-<tr class="memdesc:a073bc8098703eaf202865d7124683ed4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average over one child (offset xi: +/-1/4 at ratio 2, +/-1/8 or +/-3/8 at ratio 4) of the middle of five cell averages q: the conservative quartic, or MC-limited linear where any child leaves the range of the three nearest averages. That range is widened only where the three second differences share a sign (smooth data): by the smallest of them, c, at a local extremum of the averages, and where they are monotone by c/4 times the ratio of the smallest to the largest, never across zero. A smooth extremum in the next cell needs c/8 for halves and 5c/32 for quarters (without it the fill is second order there) and has a ratio near one; at the foot of a steep front c is as large as q(0) and the ratio is small; at an under- or overshoot beside a front the differences change sign and the quartic's slope is the front's, not the cell's. All children are tested so siblings share one reconstruction (their mean stays q(0)).  <br /></td></tr>
+<tr class="memdesc:a073bc8098703eaf202865d7124683ed4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Average over one child (offset xi: +/-1/4 at ratio 2, +/-1/8 or +/-3/8 at ratio 4) of the middle of five cell averages q: the conservative quartic, or MC-limited linear where any child leaves the range of the three nearest averages. That range is widened only where the three second differences share a sign (smooth data): by the smallest of them, c, at a local extremum of the averages, and where they are monotone by c/4 times the ratio of the smallest to the largest, never across zero. A smooth extremum in the next cell needs c/8 for halves and 5c/32 for quarters (without it the fill is second order there) and has a ratio near one; at the foot of a steep front c is as large as q(0) and the ratio is small; at an under- or overshoot beside a front the differences change sign and the quartic's slope is the front's, not the cell's. All children are tested so siblings share one reconstruction (their mean stays q(0)). The sign tests see differences within round-off of the stencil's magnitude as zero: otherwise a plateau's round-off noise picks the branch, and the fill jumps by up to c.  <br /></td></tr>
+<tr class="memitem:a34e0c874effba962ee868518ac4e8a3c" id="r_a34e0c874effba962ee868518ac4e8a3c"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a34e0c874effba962ee868518ac4e8a3c">f_amr_cyl_quartic_child</a> (q, <a class="el" href="m__phase__change_8fpp_8f90.html#ace2eaec12668a4d4eedb46c8c99c94f2">j</a>, b, rr, rl)</td></tr>
+<tr class="memdesc:a34e0c874effba962ee868518ac4e8a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axisymmetric radial pass of the quartic fill: child b of global row j (level ratio rl) from the volume averages q(-2:2) of rows j-2..j+2. Where those rows are equal-width (above the axis cell's descendants), r*q is quartic-filled as plain averages and divided by the child's centroid radius, so the children's r dr-weighted mean is q(0) and a uniform state stays exact; nearer the axis, minmod-limited linear about the parent's volume centroid (f_amr_cyl_child_xi).  <br /></td></tr>
 <tr class="memitem:afb96f1ac12def401e3b089ce24617880" id="r_afb96f1ac12def401e3b089ce24617880"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#afb96f1ac12def401e3b089ce24617880">s_amr_view_pbmv</a> (fs, i, pb, mv, lo)</td></tr>
 <tr class="memdesc:afb96f1ac12def401e3b089ce24617880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point fs(i) at column c = i - sys_size of the pb/mv pair (pb(:,:,:,q,b) for c &lt;= nnode*nb, then mv's), lower bounds lo.  <br /></td></tr>
 <tr class="memitem:a931584efe02c1d32d23708d5c02c15a3" id="r_a931584efe02c1d32d23708d5c02c15a3"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a931584efe02c1d32d23708d5c02c15a3">s_amr_bind_coarse</a> (q, qs)</td></tr>
@@ -369,11 +371,13 @@ Variables</h2></td></tr>
 <tr class="memitem:adc46a9712761e1bd4a4f864247b18b86" id="r_adc46a9712761e1bd4a4f864247b18b86"><td class="memItemLeft">integer, dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#adc46a9712761e1bd4a4f864247b18b86">amr_maxc_fit</a> = 1</td></tr>
 <tr class="memdesc:adc46a9712761e1bd4a4f864247b18b86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Regrid box size cap per dim (fixed for the run, identical on all ranks; 1 in collapsed dims): a box of at most min-over-ranks of (local extent + 1)/2 cells intersects every rank in at most (its extent + 1)/2 cells, so the per-rank scratch constraint 2*(isect cells) - 1 &lt;= local extent holds by construction. Equals amr_maxc at np=1.  <br /></td></tr>
 <tr class="memitem:a4a4f09cacca0feb9daae9e713f86a4e7" id="r_a4a4f09cacca0feb9daae9e713f86a4e7"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a4a4f09cacca0feb9daae9e713f86a4e7">sw_m</a></td></tr>
-<tr class="memdesc:a4a4f09cacca0feb9daae9e713f86a4e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swap contract (s_amr_swap_to_fine / s_amr_restore_coarse): the fine advance swaps these coarse globals to the block's values and restores after: m/n/p, idwint/idwbuff, the nine coordinate arrays (sw_x_cb..sw_dz); WENO/hypoelastic/IGR spacing coefficients are recomputed instead. Any new module-level state derived from m/n/p/idwint/idwbuff/coords that a kernel reads on the fine grid must be swapped here or refreshed per fine call, including its device copy (a stale device copy reads out of range under CCE OpenACC; cv_int is refreshed by a per-call GPU_UPDATE in s_compute_rhs). amr_swap_depth makes the swap re-entrant and guards an unpaired restore. Saved coarse-level global state for swap/restore.  <br /></td></tr>
+<tr class="memdesc:a4a4f09cacca0feb9daae9e713f86a4e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swap contract (s_amr_swap_to_fine / s_amr_restore_coarse): the fine advance swaps these coarse globals to the block's values and restores after: m/n/p, idwint/idwbuff, the nine coordinate arrays (sw_x_cb..sw_dz) and, with amr_cyl, bc_ybeg; WENO/hypoelastic/IGR spacing coefficients are recomputed instead. Any new module-level state derived from m/n/p/idwint/idwbuff/coords that a kernel reads on the fine grid must be swapped here or refreshed per fine call, including its device copy (a stale device copy reads out of range under CCE OpenACC; cv_int is refreshed by a per-call GPU_UPDATE in s_compute_rhs). amr_swap_depth makes the swap re-entrant and guards an unpaired restore. Saved coarse-level global state for swap/restore.  <br /></td></tr>
 <tr class="memitem:a72a5fc4a828afe32132b85f5f035697e" id="r_a72a5fc4a828afe32132b85f5f035697e"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a72a5fc4a828afe32132b85f5f035697e">sw_n</a></td></tr>
 <tr class="memitem:ae27667c5fd2941a2aeec1f9abd05274a" id="r_ae27667c5fd2941a2aeec1f9abd05274a"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#ae27667c5fd2941a2aeec1f9abd05274a">sw_p</a></td></tr>
 <tr class="memitem:aea31f40a93fdda56ac6a2f5835b550a3" id="r_aea31f40a93fdda56ac6a2f5835b550a3"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>), dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#aea31f40a93fdda56ac6a2f5835b550a3">sw_idwint</a></td></tr>
 <tr class="memitem:aa634da764de7a62e01dbb5ffaf089ccc" id="r_aa634da764de7a62e01dbb5ffaf089ccc"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>), dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#aa634da764de7a62e01dbb5ffaf089ccc">sw_idwbuff</a></td></tr>
+<tr class="memitem:a3032b6494c44aa31200ca0d97ce2a2b9" id="r_a3032b6494c44aa31200ca0d97ce2a2b9"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a3032b6494c44aa31200ca0d97ce2a2b9">sw_bc_y_beg</a></td></tr>
+<tr class="memdesc:a3032b6494c44aa31200ca0d97ce2a2b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">axisymmetric frames re-read bc_ybeg per block (s_amr_cyl_frame)  <br /></td></tr>
 <tr class="memitem:ac4d0afff439607c9862af691e863f42c" id="r_ac4d0afff439607c9862af691e863f42c"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ac4d0afff439607c9862af691e863f42c">sw_jac</a></td></tr>
 <tr class="memdesc:ac4d0afff439607c9862af691e863f42c"><td class="mdescLeft">&#160;</td><td class="mdescRight">IGR sigma-state bounce: the fine solve reuses jac/jac_old at fine indices, so the coarse contents (jac_old is the Jacobi warm start) are saved here across the fine advance.  <br /></td></tr>
 <tr class="memitem:a885d378c5e54d8c3d730c06768865f6e" id="r_a885d378c5e54d8c3d730c06768865f6e"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a885d378c5e54d8c3d730c06768865f6e">sw_jac_old</a></td></tr>
@@ -460,7 +464,7 @@ Variables</h2></td></tr>
 
 <p>Do two coarse-index boxes [alo:ahi] and [blo:bhi] overlap? Collapsed dims never disqualify. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00836">836</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00837">837</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -483,11 +487,11 @@ Here is the caller graph for this function:</div>
 
 <p>Bytes of one block's column of the flat store (one field family): the mbuf extents (interior plus ghost layers) x sys_size at the store's precision. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02081">2081</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02125">2125</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a203d605cebf540f2daf50764b97faae2_icgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a203d605cebf540f2daf50764b97faae2_icgraph.svg" width="380" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -523,7 +527,7 @@ Here is the caller graph for this function:</div>
 
 <p>Admissible fine cell: positive density and (except model 4) positive internal energy; a NaN state is inadmissible. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01308">1308</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01309">1309</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -546,7 +550,7 @@ Here is the caller graph for this function:</div>
 
 <p>Coarse-patch margin amr_cpat_mar: the coarse cells a buff_size fine ghost layer spans plus the prolongation reach. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00700">700</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00701">701</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -555,7 +559,57 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a4746bf5fd078bec44a9214d839816c65_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a4746bf5fd078bec44a9214d839816c65_icgraph.svg" width="164" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a34e0c874effba962ee868518ac4e8a3c" name="a34e0c874effba962ee868518ac4e8a3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34e0c874effba962ee868518ac4e8a3c">&#9670;&#160;</a></span>f_amr_cyl_quartic_child()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_state::f_amr_cyl_quartic_child </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(-2:2), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>rl</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Axisymmetric radial pass of the quartic fill: child b of global row j (level ratio rl) from the volume averages q(-2:2) of rows j-2..j+2. Where those rows are equal-width (above the axis cell's descendants), r*q is quartic-filled as plain averages and divided by the child's centroid radius, so the children's r dr-weighted mean is q(0) and a uniform state stays exact; nearer the axis, minmod-limited linear about the parent's volume centroid (f_amr_cyl_child_xi). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01410">1410</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a34e0c874effba962ee868518ac4e8a3c_cgraph.svg" width="574" height="227"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a34e0c874effba962ee868518ac4e8a3c_icgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -577,7 +631,7 @@ Here is the caller graph for this function:</div>
 
 <p>Tag padding of a level-lev block: amr_buf plus one nesting margin per finer level, so each descendant's clamp into its parent's window still leaves it a full amr_buf around its tags. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00708">708</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00709">709</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -652,7 +706,7 @@ Here is the caller graph for this function:</div>
 
 <p>Minmod-limited linear value at fine offset (xix, xiy, xiz) in coarse cell u0, from its face neighbours (m, p) per direction; pass u0 for both neighbours of a direction without a slope. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01284">1284</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01285">1285</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -680,7 +734,7 @@ Here is the caller graph for this function:</div>
 
 <p>Largest Mie-Gruneisen compression over this rank's fine blocks, as a fraction of each phase's mu_max. Level 0 holds only the restricted average, so a fine cell past the limit would otherwise go unreported (<a class="el" href="namespacem__eos.html" title="Equations of state in Gamma/Pi form, rho e = Gamma(rho) p + Pi(rho).">m_eos</a> clamps mu silently). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02091">2091</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02135">2135</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -706,7 +760,7 @@ Here is the caller graph for this function:</div>
 
 <p>Index of the level-(level(k)-1) block that block k refines, or 0 for level 1 (parent is the L0 grid). Regions are in L0 cell indices at every level; proper nesting guarantees one overlapping parent. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00846">846</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00847">847</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -734,7 +788,7 @@ Here is the caller graph for this function:</div>
 
 <p>How many parent cells inside a child's footprint the ghost prolongation reads: 1 for limited linear, 2 for the quartic. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00693">693</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00694">694</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -743,7 +797,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a571893298eb8be21678a76078f351313_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a571893298eb8be21678a76078f351313_icgraph.svg" width="100%" height="464"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -767,9 +821,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Average over one child (offset xi: +/-1/4 at ratio 2, +/-1/8 or +/-3/8 at ratio 4) of the middle of five cell averages q: the conservative quartic, or MC-limited linear where any child leaves the range of the three nearest averages. That range is widened only where the three second differences share a sign (smooth data): by the smallest of them, c, at a local extremum of the averages, and where they are monotone by c/4 times the ratio of the smallest to the largest, never across zero. A smooth extremum in the next cell needs c/8 for halves and 5c/32 for quarters (without it the fill is second order there) and has a ratio near one; at the foot of a steep front c is as large as q(0) and the ratio is small; at an under- or overshoot beside a front the differences change sign and the quartic's slope is the front's, not the cell's. All children are tested so siblings share one reconstruction (their mean stays q(0)). </p>
+<p>Average over one child (offset xi: +/-1/4 at ratio 2, +/-1/8 or +/-3/8 at ratio 4) of the middle of five cell averages q: the conservative quartic, or MC-limited linear where any child leaves the range of the three nearest averages. That range is widened only where the three second differences share a sign (smooth data): by the smallest of them, c, at a local extremum of the averages, and where they are monotone by c/4 times the ratio of the smallest to the largest, never across zero. A smooth extremum in the next cell needs c/8 for halves and 5c/32 for quarters (without it the fill is second order there) and has a ratio near one; at the foot of a steep front c is as large as q(0) and the ratio is small; at an under- or overshoot beside a front the differences change sign and the quartic's slope is the front's, not the cell's. All children are tested so siblings share one reconstruction (their mean stays q(0)). The sign tests see differences within round-off of the stencil's magnitude as zero: otherwise a plateau's round-off noise picks the branch, and the fill jumps by up to c. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01352">1352</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01354">1354</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -799,7 +853,7 @@ Here is the caller graph for this function:</div>
 
 <p>minmod slope limiter: 0 if a,b differ in sign, else the smaller-magnitude argument. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01251">1251</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01252">1252</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -829,7 +883,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level 0 as amr_nst fields (amr_q0 from q, amr_q0s from the step-start qs): views of the conserved variables and of pb_ts/mv_ts, so the AMR fills, folds, regrids and restarts carry pb/mv with the rest. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01443">1443</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01487">1487</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -901,7 +955,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00731">731</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00732">732</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -932,7 +986,7 @@ Here is the caller graph for this function:</div>
 
 <p>Assemble the global coarse cell-boundary arrays over (-1-pad : G+pad): each rank writes its own cells' boundaries into a sentinel-filled array and an elementwise MAX allreduce recovers the global one. A larger-pad rebuild gives a consistent superset. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00780">780</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00781">781</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -960,7 +1014,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank-local per-stage guard: the local bubbles' or particles' padded bbox must stay clear of the current block (initial overlap, or drift beyond the regrid margin). The pad (mapCells + 2) covers the particles' kernel, interpolation and gradient stencils too. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01232">1232</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01233">1233</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1026,7 +1080,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00866">866</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00867">867</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1049,7 +1103,7 @@ Here is the caller graph for this function:</div>
 
 <p>Free the retired device wire pools (finalize only: no transfer can reach them after this). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02056">2056</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02100">2100</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1074,7 +1128,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank-local bounding box of the Lagrangian bubbles or particles; pmin &gt; pmax when the rank holds none. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01217">1217</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01218">1218</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1114,7 +1168,7 @@ Here is the caller graph for this function:</div>
 
 <p>Block k's padded coarse patch box [plo, phi] (region +/- amr_cpat_mar; collapsed dims 0:0). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00682">682</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00683">683</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1149,7 +1203,7 @@ Here is the caller graph for this function:</div>
 
 <p>Core [clo, chi] of the patch box that the ghost fill never reads, so the fill waves ship only the shell around it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00717">717</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00718">718</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1199,7 +1253,7 @@ Here is the caller graph for this function:</div>
 
 <p>Convert a physical-space bbox to a global coarse-index bbox padded by pad_cells (uniform spacing). The spacing is the global one, so every rank gets the same box (a rank's own dx can differ in the last bit and flip the floor). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01197">1197</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01198">1198</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1234,7 +1288,7 @@ Here is the caller graph for this function:</div>
 
 <p>Block k's region box in global coarse cells; collapsed dimensions read 0:0. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00672">672</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00673">673</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1257,7 +1311,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate the pooled q_prim/rhs advance scratch (idempotent). The lockstep driver associates it for every block, so it must exist on every rank, including one that never allocates a slot. rhs gets the igr widening. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01512">1512</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01556">1556</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1287,7 +1341,7 @@ Here is the caller graph for this function:</div>
 
 <p>Grow-on-demand sizing for append-only tables and pools: a grow preserves the entries already appended. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01958">1958</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02002">2002</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1315,7 +1369,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01975">1975</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02019">2019</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1350,7 +1404,7 @@ Here is the call graph for this function:</div>
 
 <p>Wire pools, growing by doubling. dev keeps the pool device-resident: the old one is retired (kept allocated and mapped until finalize, see amr_retired) and the new one created; contents never survive a wave, so nothing is copied. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02004">2004</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02048">2048</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1380,7 +1434,7 @@ Here is the call graph for this function:</div>
 
 <p>s_amr_size_int for a table of n columns of r ints. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01985">1985</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02029">2029</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1425,7 +1479,7 @@ Here is the caller graph for this function:</div>
 
 <p>Point fs(i) at column c = i - sys_size of the pb/mv pair (pb(:,:,:,q,b) for c &lt;= nnode*nb, then mv's), lower bounds lo. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01401">1401</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01445">1445</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1480,7 +1534,7 @@ Here is the caller graph for this function:</div>
 
 <p>Fill fcb/fcc/fdx by subdividing parent cells (s_amr_subdivide_cb); pcb_lb is lbound(pcb, 1). Only 0..nfine is filled. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00656">656</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00657">657</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1511,7 +1565,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cells advanced per step on each level (0 = base grid). Block regions are global, so any rank can count them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02168">2168</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02212">2212</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1699,7 +1753,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00624">624</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00625">625</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1717,7 +1771,7 @@ Here is the caller graph for this function:</div>
 
 <p>patches amr_cg holds, stacked along dim 3 (s_amr_cg_reserve) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00621">621</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00622">622</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1735,7 +1789,7 @@ Here is the caller graph for this function:</div>
 
 <p>patches the level-1 pool gather filled (s_amr_l1_pool_gather) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00622">622</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00623">623</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1753,7 +1807,7 @@ Here is the caller graph for this function:</div>
 
 <p>dim-3 offset of each owned level-1 box's patch in the pool </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00623">623</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00624">624</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1843,7 +1897,7 @@ Here is the caller graph for this function:</div>
 
 <p>amr_cg upper local bounds per dim (0 in collapsed dims) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00626">626</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00627">627</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1861,7 +1915,7 @@ Here is the caller graph for this function:</div>
 
 <p>coarse-cell stencil reach (f_amr_cpat_mar) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00625">625</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00626">626</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1879,7 +1933,7 @@ Here is the caller graph for this function:</div>
 
 <p>global coarse index of amr_cg local cell 0 (region_lo - amr_cpat_mar) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00627">627</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00628">628</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2035,7 +2089,7 @@ Here is the caller graph for this function:</div>
 
 <p>Global coarse cell-boundary arrays (-1:X_glb), assembled once at init; the fine-distribution owner rebuilds whole-block fine coordinates from them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00603">603</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2051,7 +2105,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00603">603</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2067,7 +2121,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00603">603</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2350,7 +2404,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00638">638</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00639">639</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2670,7 +2724,7 @@ Here is the caller graph for this function:</div>
 
 <p>Slab-sized pb/mv (viewed by amr_cons_br's columns past sys_size) and their RHS for the batched fine advance; one-cell dummies without non-polytropic QBMM. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00638">638</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00639">639</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2688,7 +2742,7 @@ Here is the caller graph for this function:</div>
 
 <p>Subcycling patch cache: the pooled level-1 patches (amr_cg, amr_cg_nuse patches) at the step start (time level 0) then the step end (1), each flat with g1 fastest, then g2, g3, variable. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00632">632</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00633">633</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2706,7 +2760,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level 0 as amr_nst fields: q_cons_ts(1) and the step-start state, each with views of pb_ts/mv_ts appended. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00635">635</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00636">636</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2722,7 +2776,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00635">635</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00636">636</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2788,7 +2842,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00639">639</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00640">640</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2804,7 +2858,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00639">639</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00640">640</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2924,7 +2978,7 @@ Here is the caller graph for this function:</div>
 
 <p>rows queued in amr_slab_tab (s_amr_slab_add) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00620">620</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00621">621</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -2942,7 +2996,7 @@ Here is the caller graph for this function:</div>
 
 <p>Per-block gathered coarse patch: the owner may not hold the coarse cells its block refines, so before each prolongation/ghost fill the patch region_lo-amr_cpat_mar : region_hi+amr_cpat_mar is gathered point-to-point into amr_cg (stp scalar_fields, block-local frame: cell 0 = global coarse cell <a class="el" href="#ae2eeadf1d42e88d98b46714f1bcfa104" title="global coarse index of amr_cg local cell 0 (region_lo - amr_cpat_mar)">amr_cpat_off(d)</a>). Messages carry wp cast to stp, so at np=1 the patch equals the local coarse read bitwise. Sized to the largest block. amr_slab_tab: device-resident slab table for the shell/ghost kernels, rows lo(1:3),hi(1:3),soff,scnt over &lt;= 6 slabs, refreshed by one GPU_UPDATE per launch. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00619">619</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00620">620</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3210,7 +3264,7 @@ Here is the caller graph for this function:</div>
 
 <p>Swap nesting depth: only the outermost swap saves the coarse state and only its restore puts it back; inner swaps re-install, inner restores are no-ops. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00600">600</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00601">601</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3332,7 +3386,7 @@ Here is the caller graph for this function:</div>
 
 <p>consume cursor into the open fill wave's receive transfers (box-major) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00628">628</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00629">629</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3350,7 +3404,7 @@ Here is the caller graph for this function:</div>
 
 <p>local accumulator behind amr_xchg_coarse_ghosts; s_amr_reduce_xchg_flag does one allreduce per scan </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00612">612</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00613">613</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3368,7 +3422,7 @@ Here is the caller graph for this function:</div>
 
 <p>True (identically on all ranks) iff some rank's fine ghost fill reads its coarse ghost cells: the solver populates only prim ghosts, so the cons ghosts must be halo-exchanged first. Never true at np=1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00610">610</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00611">611</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3422,6 +3476,24 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a3032b6494c44aa31200ca0d97ce2a2b9" name="a3032b6494c44aa31200ca0d97ce2a2b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3032b6494c44aa31200ca0d97ce2a2b9">&#9670;&#160;</a></span>sw_bc_y_beg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer m_amr_state::sw_bc_y_beg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>axisymmetric frames re-read bc_ybeg per block (s_amr_cyl_frame) </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00581">581</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+
+</div>
+</div>
 <a id="a184a847d385a4943b2b289b790757573" name="a184a847d385a4943b2b289b790757573"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a184a847d385a4943b2b289b790757573">&#9670;&#160;</a></span>sw_dx</h2>
 
@@ -3434,7 +3506,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3450,7 +3522,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3466,7 +3538,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00607">607</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3516,7 +3588,7 @@ Here is the caller graph for this function:</div>
 
 <p>IGR sigma-state bounce: the fine solve reuses jac/jac_old at fine indices, so the coarse contents (jac_old is the Jacobi warm start) are saved here across the fine advance. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00584">584</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00585">585</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3532,7 +3604,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00584">584</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00585">585</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3548,7 +3620,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Swap contract (s_amr_swap_to_fine / s_amr_restore_coarse): the fine advance swaps these coarse globals to the block's values and restores after: m/n/p, idwint/idwbuff, the nine coordinate arrays (sw_x_cb..sw_dz); WENO/hypoelastic/IGR spacing coefficients are recomputed instead. Any new module-level state derived from m/n/p/idwint/idwbuff/coords that a kernel reads on the fine grid must be swapped here or refreshed per fine call, including its device copy (a stale device copy reads out of range under CCE OpenACC; cv_int is refreshed by a per-call GPU_UPDATE in s_compute_rhs). amr_swap_depth makes the swap re-entrant and guards an unpaired restore. Saved coarse-level global state for swap/restore. </p>
+<p>Swap contract (s_amr_swap_to_fine / s_amr_restore_coarse): the fine advance swaps these coarse globals to the block's values and restores after: m/n/p, idwint/idwbuff, the nine coordinate arrays (sw_x_cb..sw_dz) and, with amr_cyl, bc_ybeg; WENO/hypoelastic/IGR spacing coefficients are recomputed instead. Any new module-level state derived from m/n/p/idwint/idwbuff/coords that a kernel reads on the fine grid must be swapped here or refreshed per fine call, including its device copy (a stale device copy reads out of range under CCE OpenACC; cv_int is refreshed by a per-call GPU_UPDATE in s_compute_rhs). amr_swap_depth makes the swap re-entrant and guards an unpaired restore. Saved coarse-level global state for swap/restore. </p>
 
 <p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00579">579</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
@@ -3598,7 +3670,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3614,7 +3686,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00604">604</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3630,7 +3702,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3646,7 +3718,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00605">605</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3662,7 +3734,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00607">607</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -3678,7 +3750,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00606">606</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l00607">607</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>

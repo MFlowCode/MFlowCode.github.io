@@ -1,6 +1,8 @@
 var m__fftw_8fpp_8f90 =
 [
+    [ "m_fftw::f_fourier_ring_modes", "namespacem__fftw.html#a305d6e4714a96a8d0910c8890441bc82", null ],
     [ "m_fftw::s_apply_fourier_filter", "namespacem__fftw.html#a6332e572a766b4d460e031dfb890e9f3", null ],
+    [ "m_fftw::s_apply_fourier_filter_block", "namespacem__fftw.html#ad637fb3ad8117795d7a9c70a73be2915", null ],
     [ "m_fftw::s_finalize_fftw_module", "namespacem__fftw.html#af2941eb61a53cf144a4ae896764ac89b", null ],
     [ "m_fftw::s_initialize_fftw_module", "namespacem__fftw.html#af11fdf92674d3f43569149f7bfc1ce11", null ],
     [ "m_fftw::batch_size", "namespacem__fftw.html#a565da54ad2fc806890cd3dc017ca9639", null ],
@@ -13,6 +15,11 @@ var m__fftw_8fpp_8f90 =
     [ "m_fftw::data_fltr_cmplx_gpu", "namespacem__fftw.html#a1f26b1a7d68623a57e1c1d39035da6ef", null ],
     [ "m_fftw::data_real", "namespacem__fftw.html#a5fc31000de6fec8b2dc1a9a1259f8089", null ],
     [ "m_fftw::data_real_gpu", "namespacem__fftw.html#a3e6778a6c490a0175ca6e5a031461294", null ],
+    [ "m_fftw::fb_ker", "namespacem__fftw.html#ae53cf70a544183449d4db56e817d6b96", null ],
+    [ "m_fftw::fb_nfq", "namespacem__fftw.html#a1b536de0dd032a603e6fc22774ddb85b", null ],
+    [ "m_fftw::fb_np", "namespacem__fftw.html#aa3ed3d03c1f889d4592be65d7ebb2763", null ],
+    [ "m_fftw::fb_rl", "namespacem__fftw.html#a99f708bfd437ee3e345c5cd982c5e6a1", null ],
+    [ "m_fftw::fb_tmp", "namespacem__fftw.html#aedb4133ab5092d7054a462613318708d", null ],
     [ "m_fftw::fftw_cmplx_data", "namespacem__fftw.html#a5ec1a65aeb900c5fc0c437c04a15bb1c", null ],
     [ "m_fftw::fftw_fltr_cmplx_data", "namespacem__fftw.html#acf83109d9518ac141074223356bc9385", null ],
     [ "m_fftw::fftw_real_data", "namespacem__fftw.html#a0db6f31d6d28b16d18982654bd98501a", null ],
