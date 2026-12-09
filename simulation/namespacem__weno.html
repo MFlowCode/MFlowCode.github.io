@@ -171,6 +171,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a42fe01bfcbfa1b6767a7389867bad50c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recompute the y-direction coefficients for the installed grid: an AMR frame on a non-uniform radial grid (amr_cyl).  <br /></td></tr>
 <tr class="memitem:acd4f52b755635cf7b0e75d1352b27b1d" id="r_acd4f52b755635cf7b0e75d1352b27b1d"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#acd4f52b755635cf7b0e75d1352b27b1d">s_compute_weno_coefficients</a> (weno_dir, is)</td></tr>
 <tr class="memdesc:acd4f52b755635cf7b0e75d1352b27b1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute WENO polynomial coefficients, ideal weights, and smoothness indicators for a given direction.  <br /></td></tr>
+<tr class="memitem:a6d255d1e689ea0866fbfb37c8f05969a" id="r_a6d255d1e689ea0866fbfb37c8f05969a"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a6d255d1e689ea0866fbfb37c8f05969a">s_weno_fine_weights</a> (fine)</td></tr>
+<tr class="memdesc:a6d255d1e689ea0866fbfb37c8f05969a"><td class="mdescLeft">&#160;</td><td class="mdescRight">amr: refined blocks stay inside the domain, so fine frames must not see the null_weights edit at bc = -4 (columns 0, 1, s-1 and s of the coarse tables). fine: park those columns and install the unedited uniform-grid weights of the subdomain tail; .not. fine: put the coarse columns back. Call with the coarse extents installed.  <br /></td></tr>
 <tr class="memitem:a460ab8e85252045e6f4d66797e1fa18f" id="r_a460ab8e85252045e6f4d66797e1fa18f"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a460ab8e85252045e6f4d66797e1fa18f">s_pack_weno_input_arr</a> (v_vf)</td></tr>
 <tr class="memitem:ab90c2c4e1b3ace5e3c82a7ca37c9f47a" id="r_ab90c2c4e1b3ace5e3c82a7ca37c9f47a"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ab90c2c4e1b3ace5e3c82a7ca37c9f47a">s_weno</a> (v_vf, vl_rs_vf_x, vr_rs_vf_x, weno_dir, is1_weno_d, is2_weno_d, is3_weno_d, packed)</td></tr>
 <tr class="memdesc:ab90c2c4e1b3ace5e3c82a7ca37c9f47a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform WENO reconstruction of left and right cell-boundary values from cell-averaged variables.  <br /></td></tr>
@@ -219,6 +221,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:afa1f363bb9f2efa7bc7846e14c3fd6cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocation-only counterparts of is1/is2/is3_weno, derived from m/n/p_alloc so the arrays can hold the largest refined block; s_compute_weno_coefficients still uses the true is*_weno and replicates the last computed cell into the tail. Identical to is*_weno unless amr_max_grid_size pins a cap larger than the subdomain.  <br /></td></tr>
 <tr class="memitem:aa18a834cae0368f6005f71bbeca1f0e7" id="r_aa18a834cae0368f6005f71bbeca1f0e7"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>)&#160;</td><td class="memItemRight"><a class="el" href="#aa18a834cae0368f6005f71bbeca1f0e7">is2_weno_a</a></td></tr>
 <tr class="memitem:a6ffff6b9d5c773759ec4ed35f44503d1" id="r_a6ffff6b9d5c773759ec4ed35f44503d1"><td class="memItemLeft">type(<a class="el" href="structm__derived__types_1_1int__bounds__info.html">int_bounds_info</a>)&#160;</td><td class="memItemRight"><a class="el" href="#a6ffff6b9d5c773759ec4ed35f44503d1">is3_weno_a</a></td></tr>
+<tr class="memitem:a0ba000562458f1f85fb672e23883d103" id="r_a0ba000562458f1f85fb672e23883d103"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a0ba000562458f1f85fb672e23883d103">nw_sv</a></td></tr>
+<tr class="memdesc:a0ba000562458f1f85fb672e23883d103"><td class="mdescLeft">&#160;</td><td class="mdescRight">coarse ideal weights at the null_weights edit, parked while a fine frame runs  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>WENO/WENO-Z/TENO reconstructions with optional monotonicity-preserving bounds and mapped weights. </p>
@@ -244,7 +248,7 @@ Variables</h2></td></tr>
 
 <p>Compute WENO polynomial coefficients, ideal weights, and smoothness indicators for a given direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l01175">1175</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l01193">1193</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -267,7 +271,7 @@ Here is the caller graph for this function:</div>
 
 <p>Module deallocation and/or disassociation procedures. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l06754">6754</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l06878">6878</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -285,7 +289,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize the WENO module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00545">545</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00562">562</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -314,7 +318,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03608">3608</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03732">3732</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -354,7 +358,7 @@ Here is the caller graph for this function:</div>
 
 <p>Enforce monotonicity-preserving bounds on the WENO reconstruction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l06359">6359</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l06483">6483</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -420,11 +424,37 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03672">3672</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03796">3796</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__weno_ab90c2c4e1b3ace5e3c82a7ca37c9f47a_cgraph.svg" width="364" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6d255d1e689ea0866fbfb37c8f05969a" name="a6d255d1e689ea0866fbfb37c8f05969a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d255d1e689ea0866fbfb37c8f05969a">&#9670;&#160;</a></span>s_weno_fine_weights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_weno::s_weno_fine_weights </td>
+          <td>(</td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>fine</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>amr: refined blocks stay inside the domain, so fine frames must not see the null_weights edit at bc = -4 (columns 0, 1, s-1 and s of the coarse tables). fine: park those columns and install the unedited uniform-grid weights of the subdomain tail; .not. fine: put the coarse columns back. Call with the coarse extents installed. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03629">3629</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__weno_a6d255d1e689ea0866fbfb37c8f05969a_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -443,7 +473,7 @@ Here is the call graph for this function:</div>
 
 <p>Recompute the y-direction coefficients for the installed grid: an AMR frame on a non-uniform radial grid (amr_cyl). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l01164">1164</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l01182">1182</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -470,7 +500,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00471">471</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00487">487</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -486,7 +516,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00488">488</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -502,7 +532,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00473">473</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00489">489</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -518,7 +548,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00447">447</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00463">463</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -534,7 +564,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00448">448</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00464">464</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -550,7 +580,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00449">449</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -566,7 +596,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -582,7 +612,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -598,7 +628,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -614,7 +644,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00519">519</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00535">535</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -632,7 +662,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocation-only counterparts of is1/is2/is3_weno, derived from m/n/p_alloc so the arrays can hold the largest refined block; s_compute_weno_coefficients still uses the true is*_weno and replicates the last computed cell into the tail. Identical to is*_weno unless amr_max_grid_size pins a cap larger than the subdomain. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00524">524</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00540">540</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -648,7 +678,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00519">519</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00535">535</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -664,7 +694,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00524">524</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00540">540</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -680,7 +710,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00519">519</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00535">535</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -696,7 +726,25 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00524">524</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00540">540</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a0ba000562458f1f85fb672e23883d103" name="a0ba000562458f1f85fb672e23883d103"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ba000562458f1f85fb672e23883d103">&#9670;&#160;</a></span>nw_sv</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable m_weno::nw_sv</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>coarse ideal weights at the null_weights edit, parked while a fine frame runs </p>
+
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00541">541</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -712,7 +760,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00411">411</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00427">427</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -728,7 +776,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -744,7 +792,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00413">413</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00429">429</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -760,7 +808,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00430">430</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -776,7 +824,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00431">431</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -792,7 +840,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00416">416</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00432">432</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -810,7 +858,7 @@ Here is the caller graph for this function:</div>
 
 <p>True if grid spacing is uniform in each direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00503">503</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00519">519</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -826,7 +874,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00389">389</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00405">405</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -844,7 +892,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of WENO-reconstructed cell-average variables. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00489">489</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l00505">505</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
 
 </div>
 </div>

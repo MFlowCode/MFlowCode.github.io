@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['minmod_0',['minmod',['../namespacem__amr__state.html#a56ce38b9dbb9399b6db63852b6b2c328',1,'m_amr_state']]],
-  ['modmul_1',['modmul',['../namespacem__helper.html#a14ba8abf702963f7506b3127fcaf98b5',1,'m_helper']]],
-  ['my_5finquire_2',['my_inquire',['../namespacem__compile__specific.html#a9cf8c029e502931415929734c03f340d',1,'m_compile_specific']]]
+  ['get_5findices_5ffrom_5fbounds_0',['get_indices_from_bounds',['../namespacem__ib__patches.html#a12a440228072b7e454f8b4c8dad8db27',1,'m_ib_patches']]]
 ];

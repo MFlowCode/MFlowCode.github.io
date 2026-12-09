@@ -12,6 +12,7 @@ var m__cbc_8fpp_8f90 =
     [ "m_cbc::alpha_rho_in", "namespacem__cbc.html#a2510254ec7c93f2d37af7d727e174273", null ],
     [ "m_cbc::cbc_dir", "namespacem__cbc.html#a9c31f68754c60018285c75c77be07ff0", null ],
     [ "m_cbc::cbc_loc", "namespacem__cbc.html#a823b0bbc10a35ac51bd48d3210aff962", null ],
+    [ "m_cbc::cbc_order", "namespacem__cbc.html#aa245e00386d692071c1d239a4c1e0299", null ],
     [ "m_cbc::del_in", "namespacem__cbc.html#ade5b2fb3031363ae74eea8038a9dcede", null ],
     [ "m_cbc::del_out", "namespacem__cbc.html#a76c7f93457a0b4c1d713a64f977f302d", null ],
     [ "m_cbc::dj", "namespacem__cbc.html#a161582f9efcabed3402291750ed066d8", null ],

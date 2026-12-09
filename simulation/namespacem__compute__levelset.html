@@ -191,6 +191,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:adadad13569efd08e6caa0cb5b7157942"><td class="mdescLeft">&#160;</td><td class="mdescRight">The STL patch is a 2/3D geometry that is imported from an STL file.  <br /></td></tr>
 <tr class="memitem:a8ec98ecafe15bb8f692a7f7aded468cc" id="r_a8ec98ecafe15bb8f692a7f7aded468cc"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8ec98ecafe15bb8f692a7f7aded468cc">s_store_normal</a> (gp, v)</td></tr>
 <tr class="memdesc:a8ec98ecafe15bb8f692a7f7aded468cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">gplevelset_norm = v, stored component by component: an array-valued store into a ghost-point entry inside a GPU kernel is intermittently overwritten by another thread on AMD GPUs (see s_compute_image_points)  <br /></td></tr>
+<tr class="memitem:aada8e9985135feed125e85736b55d1ed" id="r_aada8e9985135feed125e85736b55d1ed"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aada8e9985135feed125e85736b55d1ed">s_rotate</a> (rotation, v)</td></tr>
+<tr class="memdesc:aada8e9985135feed125e85736b55d1ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">v = rotation*v, written out: matmul here, inlined into the levelset kernels, crashes ifx 2026.1 at -O1 and above. <a class="el" href="namespacem__ib__patches.html" title="Allocate memory and read initial condition data for IC extrusion.">m_ib_patches</a> writes the same product out in s_get_ib_aabb rather than calling this: NVHPC cannot inline a device subroutine across files.  <br /></td></tr>
 <tr class="memitem:ab908c92801029b3b954b52ce99ab6716" id="r_ab908c92801029b3b954b52ce99ab6716"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ab908c92801029b3b954b52ce99ab6716">s_store_rotated_normal</a> (gp, rotation, v)</td></tr>
 <tr class="memdesc:ab908c92801029b3b954b52ce99ab6716"><td class="mdescLeft">&#160;</td><td class="mdescRight">gplevelset_norm = rotation v, stored component by component: an array-valued store into a ghost-point entry inside a GPU kernel is intermittently overwritten by another thread on AMD GPUs (see s_compute_image_points)  <br /></td></tr>
 </table>
@@ -214,11 +216,11 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Compute the signed distance and outward normal from a ghost point to a 3D extruded airfoil surface. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00602">602</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00617">617</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a95613d71a22ce8f5dbabd10091129177_cgraph.svg" width="618" height="280"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a95613d71a22ce8f5dbabd10091129177_cgraph.svg" width="618" height="340"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -259,7 +261,7 @@ Here is the caller graph for this function:</div>
 
 <p>Distance and outward normal from a point in the airfoil frame to the surface. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00672">672</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00687">687</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -290,11 +292,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a 2D NACA airfoil surface. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00553">553</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00568">568</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a529fdd339b896d1bf009d98e84aeef15_cgraph.svg" width="607" height="142"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a529fdd339b896d1bf009d98e84aeef15_cgraph.svg" width="607" height="202"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -325,7 +327,7 @@ Here is the caller graph for this function:</div>
 
 <p>Dispatch level-set distance and normal computations for all ghost points based on patch geometry type. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00379">379</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00394">394</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -351,7 +353,7 @@ Here is the call graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a circular immersed boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00506">506</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00521">521</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -382,11 +384,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a cuboid immersed boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00915">915</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00930">930</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_ae7506472018ff5bc034c31181733daee_cgraph.svg" width="404" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_ae7506472018ff5bc034c31181733daee_cgraph.svg" width="610" height="255"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -413,11 +415,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a cylindrical immersed boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01067">1067</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01082">1082</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a8d06a7ad175527cdeb9e3aed47a94d78_cgraph.svg" width="404" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a8d06a7ad175527cdeb9e3aed47a94d78_cgraph.svg" width="610" height="255"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -444,11 +446,11 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to an elliptical immersed boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00800">800</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00815">815</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a6b31a6070ac185f759641c395e6b4172_cgraph.svg" width="400" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a6b31a6070ac185f759641c395e6b4172_cgraph.svg" width="606" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -475,11 +477,11 @@ Here is the caller graph for this function:</div>
 
 <p>Signed distance and outward normal from a ghost point to an ellipsoidal immersed boundary, as for the ellipse: the normal is the gradient of the implicit surface at the ghost point and the distance is taken along it to the surface. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00865">865</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00880">880</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_ac46d8cf8f3f0d87b16818fd8b580fdba_cgraph.svg" width="404" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_ac46d8cf8f3f0d87b16818fd8b580fdba_cgraph.svg" width="610" height="255"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -506,11 +508,11 @@ Here is the caller graph for this function:</div>
 
 <p>The STL patch is a 2/3D geometry that is imported from an STL file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01158">1158</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01173">1173</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_adadad13569efd08e6caa0cb5b7157942_cgraph.svg" width="636" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_adadad13569efd08e6caa0cb5b7157942_cgraph.svg" width="636" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -537,16 +539,46 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a 2D rectangle. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00716">716</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l00731">731</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_abb0e0b701082d92ef471ab50bea5e772_cgraph.svg" width="411" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_abb0e0b701082d92ef471ab50bea5e772_cgraph.svg" width="616" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_abb0e0b701082d92ef471ab50bea5e772_icgraph.svg" width="380" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aada8e9985135feed125e85736b55d1ed" name="aada8e9985135feed125e85736b55d1ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aada8e9985135feed125e85736b55d1ed">&#9670;&#160;</a></span>s_rotate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_compute_levelset::s_rotate </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3, 3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rotation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>v = rotation*v, written out: matmul here, inlined into the levelset kernels, crashes ifx 2026.1 at -O1 and above. <a class="el" href="namespacem__ib__patches.html" title="Allocate memory and read initial condition data for IC extrusion.">m_ib_patches</a> writes the same product out in s_get_ib_aabb rather than calling this: NVHPC cannot inline a device subroutine across files. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01282">1282</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_aada8e9985135feed125e85736b55d1ed_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -568,7 +600,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the signed distance and outward normal from a ghost point to a spherical immersed boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01017">1017</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01032">1032</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -603,11 +635,11 @@ Here is the caller graph for this function:</div>
 
 <p>gplevelset_norm = v, stored component by component: an array-valued store into a ghost-point entry inside a GPU kernel is intermittently overwritten by another thread on AMD GPUs (see s_compute_image_points) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01235">1235</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01250">1250</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a8ec98ecafe15bb8f692a7f7aded468cc_icgraph.svg" width="586" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_a8ec98ecafe15bb8f692a7f7aded468cc_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -638,7 +670,12 @@ Here is the caller graph for this function:</div>
 
 <p>gplevelset_norm = rotation v, stored component by component: an array-valued store into a ghost-point entry inside a GPU kernel is intermittently overwritten by another thread on AMD GPUs (see s_compute_image_points) </p>
 
-<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01266">1266</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__compute__levelset_8fpp_8f90_source.html#l01315">1315</a> of file <a class="el" href="m__compute__levelset_8fpp_8f90_source.html">m_compute_levelset.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__compute__levelset_ab908c92801029b3b954b52ce99ab6716_cgraph.svg" width="400" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

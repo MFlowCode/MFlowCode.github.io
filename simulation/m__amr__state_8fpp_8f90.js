@@ -137,6 +137,7 @@ var m__amr__state_8fpp_8f90 =
     [ "m_amr_state::amr_tag_base", "namespacem__amr__state.html#aabf64d21fc11804d97d3427b26959f40", null ],
     [ "m_amr_state::amr_tag_gen", "namespacem__amr__state.html#a3254ac9e804c0edba44d2575f7ecb8a9", null ],
     [ "m_amr_state::amr_tag_narrow", "namespacem__amr__state.html#ae6c813db65c62a35f899cf0418638c21", null ],
+    [ "m_amr_state::amr_tag_ngen", "namespacem__amr__state.html#adda95c1b771dc0b94447cb78410bd93b", null ],
     [ "m_amr_state::amr_tsq", "namespacem__amr__state.html#af28ef3d36b027f9320bb7517ed51e791", null ],
     [ "m_amr_state::amr_tsq_tch", "namespacem__amr__state.html#a51c8f647363793d39aad0e93c9e85ded", null ],
     [ "m_amr_state::amr_wcur", "namespacem__amr__state.html#a2015b81d51bde28e711f7cb8ce3c8e60", null ],

@@ -11,6 +11,7 @@ var m__compute__levelset_8fpp_8f90 =
     [ "m_compute_levelset::s_ellipsoid_levelset", "namespacem__compute__levelset.html#ac46d8cf8f3f0d87b16818fd8b580fdba", null ],
     [ "m_compute_levelset::s_model_levelset", "namespacem__compute__levelset.html#adadad13569efd08e6caa0cb5b7157942", null ],
     [ "m_compute_levelset::s_rectangle_levelset", "namespacem__compute__levelset.html#abb0e0b701082d92ef471ab50bea5e772", null ],
+    [ "m_compute_levelset::s_rotate", "namespacem__compute__levelset.html#aada8e9985135feed125e85736b55d1ed", null ],
     [ "m_compute_levelset::s_sphere_levelset", "namespacem__compute__levelset.html#a54445fc4a04b39ca1342ce7a14025db4", null ],
     [ "m_compute_levelset::s_store_normal", "namespacem__compute__levelset.html#a8ec98ecafe15bb8f692a7f7aded468cc", null ],
     [ "m_compute_levelset::s_store_rotated_normal", "namespacem__compute__levelset.html#ab908c92801029b3b954b52ce99ab6716", null ]

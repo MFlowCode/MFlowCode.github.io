@@ -146,7 +146,7 @@ var m__global__parameters__common_8fpp_8f90 =
     [ "m_global_parameters_common::mpi_info_int", "namespacem__global__parameters__common.html#a1464508407033638204757d692d1878b", null ],
     [ "m_global_parameters_common::mpiiofs", "namespacem__global__parameters__common.html#a9950fd98c1d4f4adb3972232030f310d", null ],
     [ "m_global_parameters_common::mpp_lim", "namespacem__global__parameters__common.html#a10948d3d6e4cf0f9b0ada999cfc87263", null ],
-    [ "m_global_parameters_common::muscl_eps", "namespacem__global__parameters__common.html#ac266cea4af8fef02e6580a852a42e0bd", null ],
+    [ "m_global_parameters_common::muscl_char", "namespacem__global__parameters__common.html#a868fde337afc6259c038232b8514850a", null ],
     [ "m_global_parameters_common::muscl_lim", "namespacem__global__parameters__common.html#a3dd2daa85a9122af3265488e431cb11a", null ],
     [ "m_global_parameters_common::muscl_order", "namespacem__global__parameters__common.html#a1244a9b05413787383e2a4fbe6b53ec2", null ],
     [ "m_global_parameters_common::muscl_polyn", "namespacem__global__parameters__common.html#a003559a78abe1adb77137c37de082c51", null ],

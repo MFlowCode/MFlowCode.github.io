@@ -2,6 +2,7 @@ var m__icpp__patches_8fpp_8f90 =
 [
     [ "m_icpp_patches::f_convert_cyl_to_cart", "namespacem__icpp__patches.html#a0c902f53d362fec05b33ac8314a8d9c9", null ],
     [ "m_icpp_patches::f_r", "namespacem__icpp__patches.html#acc0affb72127287df0765f4c4535fc77", null ],
+    [ "m_icpp_patches::s_apply_ib_thermal_layers", "namespacem__icpp__patches.html#ad8eff3579292721a277a6e1523440a42", null ],
     [ "m_icpp_patches::s_apply_icpp_patches", "namespacem__icpp__patches.html#a40da30d8d9e5ab38c0a1e953742b21c0", null ],
     [ "m_icpp_patches::s_convert_cylindrical_to_cartesian_coord", "namespacem__icpp__patches.html#acbe8a03d5a5b6d11880bb904f91e9e0b", null ],
     [ "m_icpp_patches::s_icpp_1d_bubble_pulse", "namespacem__icpp__patches.html#a5c9087957ee28ff5b54a7f70656a8e54", null ],

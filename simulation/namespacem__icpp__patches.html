@@ -165,6 +165,8 @@ $(function(){initNavTree('namespacem__icpp__patches.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions/Subroutines</h2></td></tr>
+<tr class="memitem:ad8eff3579292721a277a6e1523440a42" id="r_ad8eff3579292721a277a6e1523440a42"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#ad8eff3579292721a277a6e1523440a42">s_apply_ib_thermal_layers</a> (q_prim_vf, q_t_sf, g, span)</td></tr>
+<tr class="memdesc:ad8eff3579292721a277a6e1523440a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the gas around each prescribed-temperature circle/sphere IB in the conduction solution for a wall impulsively brought to Twall a time t0 ago, T = T_inf + (Twall - T_inf)*(R/r)^((d-1)/2)*erfc((r - R)/delta), delta = 2*sqrt(alpha*t0). Exact for a sphere and the leading-order term for a cylinder (Carslaw &amp; Jaeger). Pressure and composition are kept, so density scales as T_inf/T. Where layers overlap, the IB with the largest temperature change sets the cell. On the cells of frame g; span is the domain's extent per direction (periodic images).  <br /></td></tr>
 <tr class="memitem:ab377b77ef2a8dcfad8b4b2313550e9cc" id="r_ab377b77ef2a8dcfad8b4b2313550e9cc"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ab377b77ef2a8dcfad8b4b2313550e9cc">s_icpp_line_segment</a> (patch_id, patch_id_fp, q_prim_vf, g)</td></tr>
 <tr class="memdesc:ab377b77ef2a8dcfad8b4b2313550e9cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The line segment patch is a 1D geometry that may be used, for example, in creating a Riemann problem. The geometry of the patch is well-defined when its centroid and length in the x-coordinate direction are provided. Note that the line segment patch DOES NOT allow for the smearing of its boundaries.  <br /></td></tr>
 <tr class="memitem:a35fcf13863e2bb3c168b28ea0e158d04" id="r_a35fcf13863e2bb3c168b28ea0e158d04"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a35fcf13863e2bb3c168b28ea0e158d04">s_icpp_spiral</a> (patch_id, patch_id_fp, q_prim_vf, g)</td></tr>
@@ -288,7 +290,7 @@ Directory path is set via the <span class="tt"><a class="el" href="namespacem__g
 
 <p>Return a 3D Cartesian coordinate vector from a cylindrical (x, r, theta) input vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33260">33260</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33327">33327</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -323,7 +325,7 @@ Here is the caller graph for this function:</div>
 
 <p>Archimedes spiral function. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33270">33270</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33337">33337</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -334,6 +336,41 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__icpp__patches_acc0affb72127287df0765f4c4535fc77_icgraph.svg" width="618" height="71"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="ad8eff3579292721a277a6e1523440a42" name="ad8eff3579292721a277a6e1523440a42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8eff3579292721a277a6e1523440a42">&#9670;&#160;</a></span>s_apply_ib_thermal_layers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine, public m_icpp_patches::s_apply_ib_thermal_layers </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1ic__grid.html">ic_grid</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), intent(in)</td>          <td class="paramname"><span class="paramname"><em>span</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start the gas around each prescribed-temperature circle/sphere IB in the conduction solution for a wall impulsively brought to Twall a time t0 ago, T = T_inf + (Twall - T_inf)*(R/r)^((d-1)/2)*erfc((r - R)/delta), delta = 2*sqrt(alpha*t0). Exact for a sphere and the leading-order term for a cylinder (Carslaw &amp; Jaeger). Pressure and composition are kept, so density scales as T_inf/T. Where layers overlap, the IB with the largest temperature change sets the cell. On the cells of frame g; span is the domain's extent per direction (periodic images). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00611">611</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -365,7 +402,7 @@ Here is the caller graph for this function:</div>
 <p>ICPP Patches</p>
 <p>ICPP Patches</p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00462">462</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00477">477</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -395,7 +432,7 @@ Here is the call graph for this function:</div>
 
 <p>Convert cylindrical (r, theta) coordinates to Cartesian (y, z) module variables. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33249">33249</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33316">33316</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -435,7 +472,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize a 1D bubble-pulse patch with analytical primitive variable profiles. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25048">25048</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25115">25115</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -475,7 +512,7 @@ Here is the caller graph for this function:</div>
 
 <p>2D modal (Fourier) patch. theta = atan2(y - y_centroid, x - x_centroid). Additive (modal_use_exp_form false): R = radius + sum_n [fourier_cos*cos(n*theta)+fourier_sin*sin(n*theta)]; coefficients are absolute (same units as radius). R is clipped to max(R,0). If modal_clip_r_to_min, R = max(R, modal_r_min). Exponential (modal_use_exp_form true): R = radius*exp(sum); coefficients are relative (dimensionless). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25821">25821</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25888">25888</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -515,7 +552,7 @@ Here is the caller graph for this function:</div>
 
 <p>The Taylor Green vortex is 2D decaying vortex that may be used, for example, to verify the effects of viscous attenuation. Geometry of the patch is well-defined when its centroid are provided. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l21998">21998</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l22065">22065</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -555,7 +592,7 @@ Here is the caller graph for this function:</div>
 
 <p>3D spherical harmonic patch. Surface r = radius + sum_lm sph_har_coeff(l,m)*Y_lm(theta,phi). theta = acos(z/r), phi = atan2(y,x) relative to centroid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25872">25872</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25939">25939</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -600,7 +637,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize a 3D variable-thickness circular annulus patch extruded along the z-axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l10513">10513</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l10580">10580</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -645,7 +682,7 @@ Here is the caller graph for this function:</div>
 
 <p>NACA 4-digit airfoil <a class="el" href="namespacem__global__parameters__common.html#abae2557c74197a9071c2b51972068acd" title="Per-airfoil NACA user inputs.">ib_airfoil(airfoil_id)</a>, the shape of the airfoil immersed boundary (geometry 4 and 11), unrotated: the leading edge at the centroid, the chord along +x and, in 3D, the span length_z centred on z_centroid. No smoothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33209">33209</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33276">33276</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -690,7 +727,7 @@ Here is the caller graph for this function:</div>
 
 <p>The circular patch is a 2D geometry that may be used, for example, in creating a bubble or a droplet. The geometry of the patch is well-defined when its centroid and radius are provided. Note that the circular patch DOES allow for the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l04424">4424</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l04491">4491</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -730,7 +767,7 @@ Here is the caller graph for this function:</div>
 
 <p>The cuboidal patch is a 3D geometry that may be used, for example, in creating a solid boundary, or pre-/post-shock region, which is aligned with the axes of the Cartesian coordinate system. The geometry of such a patch is well- defined when its centroid and lengths in the x-, y- and z-coordinate directions are provided. Please notice that the cuboidal patch DOES NOT allow for the smearing of its boundaries. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l27732">27732</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l27799">27799</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -775,7 +812,7 @@ Here is the caller graph for this function:</div>
 
 <p>The cylindrical patch is a 3D geometry that may be used, for example, in setting up a cylindrical solid boundary confinement, like a blood vessel. The geometry of this patch is well-defined when the centroid, the radius and the length along the cylinder's axis, parallel to the x-, y- or z-coordinate direction, are provided. Please note that the cylindrical patch DOES allow for the smoothing of its lateral boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l29533">29533</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l29600">29600</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -820,7 +857,7 @@ Here is the caller graph for this function:</div>
 
 <p>The elliptical patch is a 2D geometry. The geometry of the patch is well-defined when its centroid and radii are provided. Note that the elliptical patch DOES allow for the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l12317">12317</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l12384">12384</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -860,7 +897,7 @@ Here is the caller graph for this function:</div>
 
 <p>The ellipsoidal patch is a 3D geometry. The geometry of the patch is well-defined when its centroid and radii are provided. Note that the ellipsoidal patch DOES allow for the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l15361">15361</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l15428">15428</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -905,7 +942,7 @@ Here is the caller graph for this function:</div>
 
 <p>The line segment patch is a 1D geometry that may be used, for example, in creating a Riemann problem. The geometry of the patch is well-defined when its centroid and length in the x-coordinate direction are provided. Note that the line segment patch DOES NOT allow for the smearing of its boundaries. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00594">594</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00661">661</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -950,7 +987,7 @@ Here is the caller graph for this function:</div>
 
 <p>The STL patch is a 2/3D geometry that is imported from an STL file. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33158">33158</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l33225">33225</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -995,7 +1032,7 @@ Here is the caller graph for this function:</div>
 
 <p>The rectangular patch is a 2D geometry that may be used, for example, in creating a solid boundary, or pre-/post- shock region, in alignment with the axes of the Cartesian coordinate system. The geometry of such a patch is well- defined when its centroid and lengths in the x- and y- coordinate directions are provided. Please note that the rectangular patch DOES NOT allow for the smoothing of its boundaries. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l17165">17165</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l17232">17232</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1035,7 +1072,7 @@ Here is the caller graph for this function:</div>
 
 <p>The spherical patch is a 3D geometry that may be used, for example, in creating a bubble or a droplet. The patch geometry is well-defined when its centroid and radius are provided. Please note that the spherical patch DOES allow for the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25932">25932</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l25999">25999</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1080,7 +1117,7 @@ Here is the caller graph for this function:</div>
 
 <p>The spiral patch is a 2D geometry that may be used, The geometry of the patch is well-defined when its centroid and radius are provided. Note that the circular patch DOES allow for the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l01371">1371</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l01438">1438</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1125,7 +1162,7 @@ Here is the caller graph for this function:</div>
 
 <p>The swept line patch is a 2D geometry that may be used, for example, in creating a solid boundary, or pre-/post- shock region, at an angle with respect to the axes of the Cartesian coordinate system. The geometry of the patch is well-defined when its centroid and normal vector, aimed in the sweep direction, are provided. Note that the sweep line patch DOES allow the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l20209">20209</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l20276">20276</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1165,7 +1202,7 @@ Here is the caller graph for this function:</div>
 
 <p>The swept plane patch is a 3D geometry that may be used, for example, in creating a solid boundary, or pre-/post- shock region, at an angle with respect to the axes of the Cartesian coordinate system. The geometry of the patch is well-defined when its centroid and normal vector, aimed in the sweep direction, are provided. Note that the sweep plane patch DOES allow the smoothing of its boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l31359">31359</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l31426">31426</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1210,7 +1247,7 @@ Here is the caller graph for this function:</div>
 
 <p>The varcircle patch is a 2D geometry that may be used . It generatres an annulus. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l07466">7466</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l07533">7533</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1232,7 +1269,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00455">455</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00470">470</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1248,7 +1285,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00455">455</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00470">470</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1303,7 @@ Here is the caller graph for this function:</div>
 
 <p>Pseudo volume fraction for patch boundary smoothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00454">454</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00469">469</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1284,7 +1321,7 @@ Here is the caller graph for this function:</div>
 
 <p>used by the @:Hardcoded*D() macro expansions </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00457">457</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00472">472</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1300,7 +1337,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1316,7 +1353,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1332,7 +1369,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00451">451</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00466">466</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1350,7 +1387,7 @@ Here is the caller graph for this function:</div>
 
 <p>Smoothing coefficient (mirrors <a class="el" href="structm__derived__types_1_1ic__patch__parameters.html" title="Derived type adding initial condition (ic) patch parameters as attributes NOTE: The requirements for ...">ic_patch_parameters</a>smooth_coeff). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00453">453</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00468">468</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1366,7 +1403,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1382,7 +1419,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00456">456</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00471">471</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1398,7 +1435,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1414,7 +1451,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00456">456</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00471">471</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1430,7 +1467,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1448,7 +1485,7 @@ Here is the caller graph for this function:</div>
 
 <p>Patch boundary locations in x, y, z. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00456">456</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00471">471</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1464,7 +1501,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00450">450</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__icpp__patches_8fpp_8f90_source.html#l00465">465</a> of file <a class="el" href="m__icpp__patches_8fpp_8f90_source.html">m_icpp_patches.fpp.f90</a>.</p>
 
 </div>
 </div>

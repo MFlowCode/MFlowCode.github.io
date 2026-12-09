@@ -66,7 +66,7 @@ var namespaces_dup =
       [ "s_check_inputs_fft", "namespacem__checker.html#a584c7102ac72172ee7ed4c46993f7808", null ]
     ] ],
     [ "m_checker_common", "namespacem__checker__common.html", [
-      [ "s_check_amd", "namespacem__checker__common.html#a96fa54018d14ac0ea114fd0805dedd97", null ],
+      [ "s_check_fixed_bounds", "namespacem__checker__common.html#a58040e93e078e13c53c667f026befdc9", null ],
       [ "s_check_inputs_common", "namespacem__checker__common.html#ac40f64b38a79ff05c0996b42a13681e3", null ],
       [ "s_check_total_cells", "namespacem__checker__common.html#aa61ed4e3ed6f7479b0e5d73e5a621315", null ]
     ] ],

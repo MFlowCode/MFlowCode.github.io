@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['compute_5fviscosity_5fand_5finversion_0',['compute_viscosity_and_inversion',['../namespacem__chemistry.html#adcf7ea4e71da08b937a94689dc134882',1,'m_chemistry']]]
+  ['associated_5flegendre_0',['associated_legendre',['../namespacem__helper.html#a23f996aa705b54698b032bf924a1e854',1,'m_helper']]]
 ];

@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_vortex_order.html','',''); });
   <div class="headertitle"><div class="title">Isentropic Vortex Order of Accuracy and Taylor-Green Decay </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md974"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md975"></a>
 Smooth-flow accuracy: the translating isentropic vortex and the viscous Taylor-Green vortex</h1>
 <p><b>Status:</b> isentropic vortex: validated at the expected second order, which is a known limit of the method (<a href="https://github.com/MFlowCode/MFC/issues/2464">#2464</a>). 2D Taylor-Green kinetic-energy decay: validated. <b>Code:</b> <span class="tt">master</span> at 5838b641c (vortex, Taylor-Green), 3e4c53258 (1D smooth waves). <b>Examples:</b> <span class="tt">examples/2D_isentropicvortex</span> (<span class="tt">--convect</span>), <span class="tt">examples/2D_TaylorGreenVortex</span>, <span class="tt">examples/1D_smooth_wave_order</span>. <b>Last run:</b> 2026-11-25.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md975"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md976"></a>
 Purpose</h2>
 <p>Shock tubes test the discontinuities. A smooth exact solution tests the design order of the schemes. The error after a translation measures the accuracy of the whole scheme on a nonlinear smooth flow, since the isentropic vortex is an exact solution of the Euler equations that translates without change. The 2D Taylor-Green vortex decays at an exact rate set by the viscosity, which tests the viscous terms.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md976"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md977"></a>
 Isentropic vortex</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -202,11 +202,11 @@ Isentropic vortex</h2>
 <li>The error does not depend on the time step. For WENO7-M at N = 128, CFL 0.8, 0.4, 0.2 and 0.1 give 5.462e-5, 5.468e-5, 5.468e-5 and 5.469e-5, respectively. For WENO5-M and WENO7-M at N = 32 to 128, CFL 0.05 gives the values of CFL 0.4.</li>
 <li>WENO5-M at N = 128 and 256 and WENO7-M at N = 256 on an A100 (NVHPC 25.11) agree with the CPU to all printed digits. The final A100 and CPU densities are within 2e-13 of each other.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md977"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md978"></a>
 Why the vortex is second order</h3>
 <p>MFC reconstructs <b>primitive</b> variables. Each cell's conserved averages are converted to primitives cell by cell, and the WENO or TENO reconstruction treats those values as cell averages of the primitives. The choice of primitive variables is deliberate. In the diffuse-interface multiphase models, reconstructing \(\alpha\), \(u\) and \(p\) keeps a material interface in pressure and velocity equilibrium, whereas conservative reconstruction creates pressure oscillations there (Abgrall's condition; Johnsen and Colonius <a class="el" href="citelist.html#CITEREF_johnsencolonius2006">[39]</a>, Coralic and Colonius <a class="el" href="citelist.html#CITEREF_coralic14">[19]</a>). However, this choice costs accuracy on nonlinear smooth flows. The primitive of an average differs from the average of the primitive by \(O(h^2)\). For example, \(\overline{\rho u}/\bar\rho - \bar u = \frac{h^2}{12}\,\rho_x u_x/\rho + O(h^4)\). This difference is a smooth \(O(h^2)\) perturbation of the data that the reconstruction receives. Thus, the face states, and with them the flux divergence, carry an \(O(h^2)\) error for any WENO order. Where the primitives are linear in the conserved variables, the conversion is exact and the design order is kept.</p>
 <p>In more than one dimension, a second, independent limit applies. MFC's finite-volume scheme works dimension by dimension and evaluates each face flux from face-averaged states at one point (the face midpoint). For a nonlinear flux, whose face average is not the flux of the face average, this evaluation is second-order accurate. Zhang, Zhang and Shu <a class="el" href="citelist.html#CITEREF_zhangzhangshu2011">[119]</a> show that such schemes are second order on nonlinear multidimensional problems, whereas for linear problems they keep the full order of the 1D reconstruction. Removing both limits would need a Gaussian quadrature of the flux on each face and a conservative or characteristic reconstruction. MFC purposely does neither.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md978"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md979"></a>
 1D smooth waves: which flows reach the design order</h3>
 <p>The two mechanisms can be separated in 1D, where there is no face quadrature. Two smooth periodic problems were run with the initial condition set to the exact conservative cell averages (10-point Gauss, read through <span class="tt">hcid = 170</span>; <span class="tt">examples/1D_smooth_wave_order</span>) and the final density was compared with exact cell averages. HLLC and SSP-RK3 were used, with CFL 0.02 (0.005 for seventh order); halving the CFL changes no digit shown.</p>
 <ul>
@@ -255,7 +255,7 @@ Why the vortex is second order</h3>
 </ul>
 <p>The convergence tests of the suite (<span class="tt">Convergence -&gt; 1D/2D/3D -&gt; WENO5, WENO7, TENO5, TENO7</span> in <span class="tt">toolchain/mfc/test/cases.py</span>, run by <span class="tt">run_h_sweep</span> in <span class="tt">toolchain/mfc/test/convergence.py</span> on <span class="tt">examples/1D_euler_convergence</span>, <span class="tt">2D_advection_convergence</span> and <span class="tt">3D_advection_convergence</span>) assert the design order and pass. They are the linear case above, a density sine advected at uniform u and p. Since the average-to-primitive conversion is then exact and the flux is linear in the face state, neither limit applies. Although the tests also start from point values, they compare the solution with the initial array shifted by a whole number of cells (or after a whole period), not with exact averages. As a result, the \(O(h^2)\) initial-condition difference cancels. These tests check the reconstruction stencils and weights, not the accuracy on a nonlinear smooth flow.</p>
 <p>For a small time step, the 1D Alfven wave of <a class="el" href="validation_mhd.html" title="Ideal MHD">Ideal MHD</a> converges at fifth order. The conversion is exact there too because its density is uniform. Its order of 3.0 at CFL 0.4 is the SSP-RK3 time error.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md979"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md980"></a>
 2D Taylor-Green vortex</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -284,13 +284,13 @@ Why the vortex is second order</h3>
 <td class="markdownTableBodyRight">200  </td><td class="markdownTableBodyRight">3.28  </td><td class="markdownTableBodyRight">3.27869e4  </td><td class="markdownTableBodyRight">-8.3e-12  </td><td class="markdownTableBodyRight">+3.3e-11  </td></tr>
 </table>
 <p>The rate error decreases at sixth order or faster with N (6.2, 6.5 and 5.7 between successive grids; at 200 cells it is near round-off): the single Fourier mode is resolved by the high-order viscous fluxes, and the time error is negligible at this \(\Delta t\). The 64-cell run on an A100 (NVHPC 25.11, <span class="tt">parallel_io = T</span>) agrees with the CPU to 1e-12 in density and to all printed digits in the table. The 200-cell A100 run gives -7.9e-12 and +3.2e-11.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md980"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md981"></a>
 Assessment</h2>
 <ul>
 <li><b>Isentropic vortex: second order, as expected.</b> Every WENO and TENO variant converges at second order on this nonlinear smooth flow, in which fifth and seventh order share the same error constant from N = 64. Second order is expected for primitive-variable reconstruction from cell averages (also in 1D, shown above) and for dimension-by-dimension finite volumes with midpoint face fluxes Zhang et al. <a class="el" href="citelist.html#CITEREF_zhangzhangshu2011">[119]</a>. The high-order schemes still have a 3 to 6 times smaller error than WENO3 at moderate N.</li>
 <li><b>Taylor-Green: validated.</b> The viscous decay rate is exact to 1e-6 at 32 cells.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md981"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md982"></a>
 Known limitations</h2>
 <ul>
 <li>For nonlinear smooth flows, the spatial order is two for every <span class="tt">weno_order</span> (see above). The design orders hold where the primitives are linear in the conserved variables and the flux is linear in the face state (uniform-velocity, uniform-pressure advection). The reconstruction order still sets the error at moderate resolution and the shock capturing.</li>
@@ -299,7 +299,7 @@ Known limitations</h2>
 <li>The time-step order is not measured here. The spatial error dominates the vortex, and the suite covers the RK1-3 orders on 1D advection (<span class="tt">Convergence -&gt; Temporal</span>).</li>
 <li>WENO7 needs at least 36 cells per direction (<span class="tt">num_stcls_min * weno_order</span>).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md982"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md983"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_isentropicvortex/case.py -t pre_process simulation -n 1 -- --convect -N 128 --order 5</div>
 <div class="line">python3 examples/2D_isentropicvortex/check_vortex.py &lt;run N=64&gt; &lt;run N=128&gt; &lt;run N=256&gt;</div>

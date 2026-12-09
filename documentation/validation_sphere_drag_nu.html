@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_sphere_drag_nu.html','',''); });
   <div class="headertitle"><div class="title">Sphere Drag and Nusselt Number </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md941"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md942"></a>
 Sphere at Mach 0.2, Re 20 and 100: drag, wake and heat transfer</h1>
 <p><b>Status:</b> partially validated. <b>Code:</b> <span class="tt">master</span> at 0cdfdf02a. <b>Example:</b> <span class="tt">examples/3D_ibm_sphere_drag_nu</span>. <b>Last run:</b> 2026-11-23.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md942"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md943"></a>
 Purpose</h2>
 <p>The 3D ghost-cell immersed boundary with chemistry-based thermodynamics and transport is the code path of particle-resolved reacting runs. This page compares the drag from the face-flux force of <span class="tt">ib_force_wrt</span> and the Nusselt number from the face heat of <span class="tt">ib_heat_wrt</span> of a sphere with the standard correlations. The drag is also compared with a momentum balance that does not use the immersed-boundary code. This check is the 3D companion of the cylinder check (<a class="el" href="validation_cyl_drag_nu.html" title="Circular Cylinder Drag and Nusselt Number">Circular Cylinder Drag and Nusselt Number</a>).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md943"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md944"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -187,14 +187,14 @@ Setup</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Hardware  </td><td class="markdownTableBodyLeft">NVIDIA A100 80GB (Georgia Tech), NVHPC 25.11, OpenACC, double precision  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md944"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md945"></a>
 Reference data</h2>
 <ul>
 <li>Schiller and Naumann (<a class="el" href="citelist.html#CITEREF_schillernaumann1933">[84]</a>): \(C_d = 24/Re\,(1 + 0.15\,Re^{0.687})\) (quoted accuracy 5 % for Re &lt; 800). The Prandtl-Glauert effect of about 2 % at M = 0.2 is not removed from this incompressible correlation.</li>
 <li>Ranz and Marshall (<a class="el" href="citelist.html#CITEREF_ranzmarshall1952">[77]</a>): \(Nu = 2 + 0.6\,Re^{1/2}Pr_f^{1/3}\); Whitaker (<a class="el" href="citelist.html#CITEREF_whitaker1972">[112]</a>): \(Nu = 2 + (0.4\,Re^{1/2} + 0.06\,Re^{2/3})\,Pr_f^{0.4}\) (viscosity ratio 1). Both are evaluated at the free-stream Re and the film Prandtl number \(Pr_f\) = 0.712.</li>
 <li>Johnson and Patel (<a class="el" href="citelist.html#CITEREF_johnsonpatel1999">[41]</a>): no recirculation below Re of about 24. The recirculation length is L/D = 0.88 at Re 100 (value as quoted, the paper's table was not re-read).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md945"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md946"></a>
 Quantities</h2>
 <ul>
 <li><b>Cd_IB</b>: \(\langle F_x\rangle/(\tfrac18\rho U^2\pi D^2)\) from <span class="tt">D/ib_forces.dat</span>, mean over the last 20 % of the run.</li>
@@ -203,7 +203,7 @@ Quantities</h2>
 <li><b>Nu</b> = \(-(Q_\mathrm{hot}-Q_\mathrm{cold})\,D/(\pi D^2 k_f (T_w - T_\infty))\), where Q is the heat the body takes (<span class="tt">D/ib_heat.dat</span>, face fluxes) and \(k_f\) is evaluated at the film temperature. The cold (Tw = T_inf) twin removes the viscous heating of the wall.</li>
 <li>Script: <span class="tt">examples/3D_ibm_sphere_drag_nu/check_sphere.py</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md946"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md947"></a>
 Results</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -218,7 +218,7 @@ Results</h2>
 <td class="markdownTableBodyRight">100  </td><td class="markdownTableBodyRight">12  </td><td class="markdownTableBodyRight">1.101  </td><td class="markdownTableBodyRight">+0.9 %  </td><td class="markdownTableBodyRight">1.105  </td><td class="markdownTableBodyRight">1.100  </td><td class="markdownTableBodyRight">0.795  </td><td class="markdownTableBodyRight">6.905  </td><td class="markdownTableBodyRight">-6.2 %  </td><td class="markdownTableBodyRight">+4.3 %  </td></tr>
 </table>
 <p>Schiller-Naumann: 2.610 (Re 20) and 1.092 (Re 100); Ranz-Marshall 4.396 and 7.359, Whitaker 3.948 and 6.621.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md947"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md948"></a>
 Assessment</h2>
 <ul>
 <li>For 12 cells/D, the face-flux drag is within 1 % of Schiller-Naumann (+0.3 % at Re 20, +0.9 % at Re 100). This drag agrees with the momentum balance on the 2 D cube to 0.03 % at Re 20 and 0.15 % at Re 100. The 1 D cube is 2.9 % and 0.5 % high.</li>
@@ -226,7 +226,7 @@ Assessment</h2>
 <li>The Re 20 sphere has no recirculation, as expected, and the Re 100 wake length (0.795 D) is 10 % below 0.88.</li>
 <li>Status is partially validated. Re 300 and the finer grid (20 cells/D) were not re-run. The 8-to-12 cells/D change (Cd +3.4 % at Re 20, -1.2 % at Re 100; Nu -0.6 % and -0.5 %) is the only convergence evidence. For Re 100, the 8 cells/D run is not fully settled.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md948"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md949"></a>
 Known limitations</h2>
 <ul>
 <li><b>First-order wall.</b> In these runs, the no-slip ghost value is the wall value (<span class="tt">ib_wall_order = 1</span>; the quadratic fill is now the default and was not run here). Thus, the effective wall sits up to a cell inside the surface (<a href="https://github.com/MFlowCode/MFC/issues/2389">#2389</a>). The wake length is low and the Nusselt number may drift with refinement (not verified).</li>
@@ -235,7 +235,7 @@ Known limitations</h2>
 <li>Schiller-Naumann is itself a fit of about 5 %, and the references are incompressible. Since Whitaker's and Ranz-Marshall's fits differ by 11 %, Nu is a consistency check, not a validation to better than that.</li>
 <li>The 3e-4 difference between the CPU and GPU builds of this case in a CI-sized run (see the test below) is the size of the cross-architecture noise for a body in no-slip flow. The table is from one GPU.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md949"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md950"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/3D_ibm_sphere_drag_nu/case.py -t pre_process simulation post_process -n 1 --gpu -- \</div>
 <div class="line">    --silo --Re 100 --cells_per_D 12 --xu 3 --xd 6 --hy 3 --steps 0 --tstar 20 --frames 5 --wall_order 1 --visc_compact 0</div>

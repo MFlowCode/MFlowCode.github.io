@@ -127,7 +127,7 @@ var namespaces_dup =
       [ "s_check_inputs", "namespacem__checker.html#a214e05cb46bc7c3e0dbe55fdc433c072", null ]
     ] ],
     [ "m_checker_common", "namespacem__checker__common.html", [
-      [ "s_check_amd", "namespacem__checker__common.html#a96fa54018d14ac0ea114fd0805dedd97", null ],
+      [ "s_check_fixed_bounds", "namespacem__checker__common.html#a58040e93e078e13c53c667f026befdc9", null ],
       [ "s_check_inputs_common", "namespacem__checker__common.html#ac40f64b38a79ff05c0996b42a13681e3", null ],
       [ "s_check_total_cells", "namespacem__checker__common.html#aa61ed4e3ed6f7479b0e5d73e5a621315", null ]
     ] ],
@@ -693,6 +693,7 @@ var namespaces_dup =
     [ "m_icpp_patches", "namespacem__icpp__patches.html", [
       [ "f_convert_cyl_to_cart", "namespacem__icpp__patches.html#a0c902f53d362fec05b33ac8314a8d9c9", null ],
       [ "f_r", "namespacem__icpp__patches.html#acc0affb72127287df0765f4c4535fc77", null ],
+      [ "s_apply_ib_thermal_layers", "namespacem__icpp__patches.html#ad8eff3579292721a277a6e1523440a42", null ],
       [ "s_apply_icpp_patches", "namespacem__icpp__patches.html#a40da30d8d9e5ab38c0a1e953742b21c0", null ],
       [ "s_convert_cylindrical_to_cartesian_coord", "namespacem__icpp__patches.html#acbe8a03d5a5b6d11880bb904f91e9e0b", null ],
       [ "s_icpp_1d_bubble_pulse", "namespacem__icpp__patches.html#a5c9087957ee28ff5b54a7f70656a8e54", null ],
@@ -731,7 +732,6 @@ var namespaces_dup =
       [ "z_centroid", "namespacem__icpp__patches.html#ad378f9e7501eda427635fb9f488a9310", null ]
     ] ],
     [ "m_initial_condition", "namespacem__initial__condition.html", [
-      [ "s_apply_ib_thermal_layers", "namespacem__initial__condition.html#aec0cecc7b073b3029ad9c6fe33e11cd8", null ],
       [ "s_compute_t_heat_conduction", "namespacem__initial__condition.html#a5c13755c3f3950a1f5f55c31f6119530", null ],
       [ "s_finalize_initial_condition_module", "namespacem__initial__condition.html#a88ee83e53b4663f4597318f7ee336587", null ],
       [ "s_generate_initial_condition", "namespacem__initial__condition.html#ae5ca036f43a2eebe1e2cc84fc9c61d28", null ],

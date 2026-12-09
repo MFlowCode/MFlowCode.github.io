@@ -180,7 +180,7 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:ad6e97a63823fc5dd861d564b70945fb5" id="r_ad6e97a63823fc5dd861d564b70945fb5"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad6e97a63823fc5dd861d564b70945fb5">s_amr_init_first_blocks</a> ()</td></tr>
 <tr class="memdesc:ad6e97a63823fc5dd861d564b70945fb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Place the initial block(s) and set their geometry. An IB block within amr_maxc_fit (always, when static) stays one block, under dynamic regrid with the body-containment expansion regrid boxes get; other blocks are tiled to &lt;= amr_maxc_fit (an IB seed too: the start-up regrid carves the body blocks). Slot arrays are allocated lazily by s_amr_reconcile_slots.  <br /></td></tr>
 <tr class="memitem:abaef5dda9133dc8ac0c2c189f5373402" id="r_abaef5dda9133dc8ac0c2c189f5373402"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#abaef5dda9133dc8ac0c2c189f5373402">s_amr_init_tags</a> ()</td></tr>
-<tr class="memdesc:abaef5dda9133dc8ac0c2c189f5373402"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the fixed AMR tag ranges (clusterer at 16384, keyed bands from 65536) against IB tags and MPI_TAG_UB.  <br /></td></tr>
+<tr class="memdesc:abaef5dda9133dc8ac0c2c189f5373402"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the AMR tag ranges (clusterer at 16384, bands from 65536) against IB tags; fit band generations to MPI_TAG_UB.  <br /></td></tr>
 <tr class="memitem:a6a94c8a4377996fc78141271b86946f6" id="r_a6a94c8a4377996fc78141271b86946f6"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6a94c8a4377996fc78141271b86946f6">s_finalize_amr_module</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -200,7 +200,7 @@ Functions/Subroutines</h2></td></tr>
 
 <p>2D axisymmetric AMR: the axis BC code (0 for an annulus or Cartesian) and whether this rank's subdomain holds the axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00452">452</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00467">467</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -228,7 +228,7 @@ Here is the caller graph for this function:</div>
 
 <p>Coarse-patch gather buffer (see amr_cg): the largest block's coarse footprint + 2*amr_cpat_mar halo, device-mapped. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00661">661</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00676">676</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -251,7 +251,7 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="namespacem__amr__cyl.html#a51f9141f9e25e2ec3917aa7ee9789f92">amr_cyl_g(j)</a> = y_cc/dy and <a class="el" href="namespacem__amr__cyl.html#ae3361d399257c4c063fee8e482ff5b4e" title="and amr_cyl_h(j) = its dy">amr_cyl_h(j)</a> = dy of global level-0 row j over the rows a patch reaches: mirrored below the axis, extended at the uniform spacing past the other edges (only ghost children read those). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00481">481</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00496">496</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -274,7 +274,7 @@ Here is the caller graph for this function:</div>
 
 <p>Block caps and preallocation extents. buff_size is unknown at checker time, so the geometric aborts live here. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00551">551</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00566">566</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -297,7 +297,7 @@ Here is the caller graph for this function:</div>
 
 <p>Place the initial block(s) and set their geometry. An IB block within amr_maxc_fit (always, when static) stays one block, under dynamic regrid with the body-containment expansion regrid boxes get; other blocks are tiled to &lt;= amr_maxc_fit (an IB seed too: the start-up regrid carves the body blocks). Slot arrays are allocated lazily by s_amr_reconcile_slots. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00885">885</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00900">900</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -320,7 +320,7 @@ Here is the caller graph for this function:</div>
 
 <p>Rank-0 advisories and the memory demand. Collective (reduces over ranks). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00613">613</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00628">628</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -341,9 +341,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Check the fixed AMR tag ranges (clusterer at 16384, keyed bands from 65536) against IB tags and MPI_TAG_UB. </p>
+<p>Check the AMR tag ranges (clusterer at 16384, bands from 65536) against IB tags; fit band generations to MPI_TAG_UB. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00918">918</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00933">933</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -364,7 +364,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00957">957</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00973">973</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -383,7 +383,7 @@ Here is the caller graph for this function:</div>
 <p>Re-exports every AMR service module. </p>
 <p>Build the static refined level-1 block (no-op unless amr); runs after the level-0 grid and time-steppers are set up. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr_8fpp_8f90_source.html#l00412">412</a> of file <a class="el" href="m__amr_8fpp_8f90_source.html">m_amr.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

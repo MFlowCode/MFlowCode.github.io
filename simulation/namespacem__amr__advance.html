@@ -168,9 +168,13 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:aa57418fd7f04a0a74a5f98db087dc8b8" id="r_aa57418fd7f04a0a74a5f98db087dc8b8"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#aa57418fd7f04a0a74a5f98db087dc8b8">s_amr_setup_ib</a> ()</td></tr>
 <tr class="memdesc:aa57418fd7f04a0a74a5f98db087dc8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the fine-grid IB state (markers/ghost points/levelset) for every active block from the body geometry (static-body AMR), once after the coarse IB setup: swap grid and IB globals to each owned block, run the fine IB pipeline, restore.  <br /></td></tr>
 <tr class="memitem:a386ce6d3cd813ae202f813f1e4cec2a1" id="r_a386ce6d3cd813ae202f813f1e4cec2a1"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a386ce6d3cd813ae202f813f1e4cec2a1">s_amr_ib_tcond_restart</a> (t_step, wrt)</td></tr>
-<tr class="memdesc:a386ce6d3cd813ae202f813f1e4cec2a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write (wrt) or restore the T_cond of the fine blocks' ghosts: one ib_tcond file per level, keyed by the level's global cell index like the coarse file (s_write_ib_conduction_temperature). Collective; the restore follows s_amr_setup_ib.  <br /></td></tr>
-<tr class="memitem:ae905067c266be22ccb03bfdffb7d8cd7" id="r_ae905067c266be22ccb03bfdffb7d8cd7"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ae905067c266be22ccb03bfdffb7d8cd7">s_amr_ib_correct_fine</a> (q_prim_b, pb_in, mv_in)</td></tr>
-<tr class="memdesc:ae905067c266be22ccb03bfdffb7d8cd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the IB state correction on the current fine block after its RK update, mirroring the coarse s_ibm_correct_state. amr_cur is set by the caller.  <br /></td></tr>
+<tr class="memdesc:a386ce6d3cd813ae202f813f1e4cec2a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write (wrt) or restore the T_cond of the fine blocks' ghosts: one ib_tcond file per level, keyed by the level's global cell index like the coarse file (s_write_ib_conduction_temperature), and so their wall columns (ib_wcol). Collective; the restore follows s_amr_setup_ib.  <br /></td></tr>
+<tr class="memitem:ad33168887bf6234bf6a8d79ad873a558" id="r_ad33168887bf6234bf6a8d79ad873a558"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#ad33168887bf6234bf6a8d79ad873a558">s_amr_ib_tcond_level</a> (lev, wrt, wc, rec, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, file_unit, head, tab)</td></tr>
+<tr class="memdesc:ad33168887bf6234bf6a8d79ad873a558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level lev's part of s_amr_ib_tcond_restart: its owned blocks' T_cond, or wall columns (wc), appended to rec(:, 1:k) (wrt) or restored from the open file.  <br /></td></tr>
+<tr class="memitem:a6b62fd493b28af13a4ae9053903df822" id="r_a6b62fd493b28af13a4ae9053903df822"><td class="memItemLeft">impure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public&#160;</td><td class="memItemRight"><a class="el" href="#a6b62fd493b28af13a4ae9053903df822">f_amr_wall_column_dt</a> ()</td></tr>
+<tr class="memdesc:a6b62fd493b28af13a4ae9053903df822"><td class="mdescLeft">&#160;</td><td class="mdescRight">The wall-column time-step limit of the owned fine blocks' columns, each from f_wall_column_dt in its block's frame on its state at the step start; as a coarse step, so times amr_ref_ratio**level when subcycled.  <br /></td></tr>
+<tr class="memitem:a8e11d228eadd73865523646fddf7e021" id="r_a8e11d228eadd73865523646fddf7e021"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8e11d228eadd73865523646fddf7e021">s_amr_ib_correct_fine</a> (q_prim_b, pb_in, mv_in, s)</td></tr>
+<tr class="memdesc:a8e11d228eadd73865523646fddf7e021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply the IB state correction on the current fine block after its RK update, mirroring the coarse s_ibm_correct_state. amr_cur is set by the caller.  <br /></td></tr>
 <tr class="memitem:a05b7e97f0100d538c7cbcc88dfc88ab8" id="r_a05b7e97f0100d538c7cbcc88dfc88ab8"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a05b7e97f0100d538c7cbcc88dfc88ab8">s_amr_fine_hooks_post_ib</a> ()</td></tr>
 <tr class="memdesc:a05b7e97f0100d538c7cbcc88dfc88ab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The clamps after the IB correction on the current fine block; the species cleanup's report reads the block's own markers.  <br /></td></tr>
 <tr class="memitem:acb569e9f5d8c283358ba57cbc98ab75b" id="r_acb569e9f5d8c283358ba57cbc98ab75b"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#acb569e9f5d8c283358ba57cbc98ab75b">s_amr_update_mib_fine</a> (s, coefs)</td></tr>
@@ -186,8 +190,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a5ec682fb2e633aa7c8fb65c698f02104" id="r_a5ec682fb2e633aa7c8fb65c698f02104"><td class="memItemLeft">logical function&#160;</td><td class="memItemRight"><a class="el" href="#a5ec682fb2e633aa7c8fb65c698f02104">f_lag_fp</a> (blk)</td></tr>
 <tr class="memitem:afcc3004cc31a9c8ba09765da92d883be" id="r_afcc3004cc31a9c8ba09765da92d883be"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#afcc3004cc31a9c8ba09765da92d883be">s_amr_bat_ib_tables</a> ()</td></tr>
 <tr class="memdesc:afcc3004cc31a9c8ba09765da92d883be"><td class="mdescLeft">&#160;</td><td class="mdescRight">For the IB face forces on this batch (s_accumulate_ib_face_fluxes): each member's origin relative to the leader's, and the boxes its level+1 children cover, in slab indices.  <br /></td></tr>
-<tr class="memitem:a456138fc39e173498f385dbeb7262719" id="r_a456138fc39e173498f385dbeb7262719"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a456138fc39e173498f385dbeb7262719">s_amr_batch_post_rk_hooks</a> (coefs, pb_in, mv_in, q_t_sf)</td></tr>
-<tr class="memdesc:a456138fc39e173498f385dbeb7262719"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-member post-RK hooks of the coarse stage (q_cons_ts(1), <a class="el" href="namespacem__time__steppers.html" title="Total-variation-diminishing (TVD) Runge–Kutta time integrators (1st-, 2nd-, and 3rd-order SSP).">m_time_steppers</a>).  <br /></td></tr>
+<tr class="memitem:a99a37b66f73996373ec467301abd683e" id="r_a99a37b66f73996373ec467301abd683e"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a99a37b66f73996373ec467301abd683e">s_amr_batch_post_rk_hooks</a> (s, coefs, pb_in, mv_in, q_t_sf)</td></tr>
+<tr class="memdesc:a99a37b66f73996373ec467301abd683e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-member post-RK hooks of the coarse stage (q_cons_ts(1), <a class="el" href="namespacem__time__steppers.html" title="Total-variation-diminishing (TVD) Runge–Kutta time integrators (1st-, 2nd-, and 3rd-order SSP).">m_time_steppers</a>).  <br /></td></tr>
 <tr class="memitem:a8809400e9d25a1f0323f6b6237be1f73" id="r_a8809400e9d25a1f0323f6b6237be1f73"><td class="memItemLeft">impure logical function&#160;</td><td class="memItemRight"><a class="el" href="#a8809400e9d25a1f0323f6b6237be1f73">f_amr_ib_waits</a> (blk)</td></tr>
 <tr class="memdesc:a8809400e9d25a1f0323f6b6237be1f73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether block blk's IB correction waits for the bodies to move: it holds ghost points, or a moving body (one coarse cell beyond the margin s_amr_update_mib_fine keeps it inside, for this stage's displacement) overlaps it.  <br /></td></tr>
 <tr class="memitem:a58243e3a70f6f4463ca85b37dc2557d0" id="r_a58243e3a70f6f4463ca85b37dc2557d0"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a58243e3a70f6f4463ca85b37dc2557d0">s_amr_ibp_reserve</a> (my)</td></tr>
@@ -238,7 +242,7 @@ Variables</h2></td></tr>
 
 <p>Whether block blk's IB correction waits for the bodies to move: it holds ghost points, or a moving body (one coarse cell beyond the margin s_amr_update_mib_fine keeps it inside, for this stage's displacement) overlaps it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00853">853</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00951">951</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -248,6 +252,29 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a8809400e9d25a1f0323f6b6237be1f73_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6b62fd493b28af13a4ae9053903df822" name="a6b62fd493b28af13a4ae9053903df822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b62fd493b28af13a4ae9053903df822">&#9670;&#160;</a></span>f_amr_wall_column_dt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function, public m_amr_advance::f_amr_wall_column_dt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The wall-column time-step limit of the owned fine blocks' columns, each from f_wall_column_dt in its block's frame on its state at the step start; as a coarse step, so times amr_ref_ratio**level when subcycled. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00551">551</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a6b62fd493b28af13a4ae9053903df822_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -275,7 +302,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00748">748</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00841">841</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -311,7 +338,7 @@ Here is the caller graph for this function:</div>
 
 <p>For the IB face forces on this batch (s_accumulate_ib_face_fluxes): each member's origin relative to the leader's, and the boxes its level+1 children cover, in slab indices. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00759">759</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00852">852</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -320,7 +347,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_afcc3004cc31a9c8ba09765da92d883be_icgraph.svg" width="100%" height="484"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_afcc3004cc31a9c8ba09765da92d883be_icgraph.svg" width="100%" height="469"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -347,7 +374,7 @@ Here is the caller graph for this function:</div>
 
 <p>The batch's slab layout: members stacked along the last active dim, stride amr_bat_w. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01157">1157</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01255">1255</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -356,8 +383,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a456138fc39e173498f385dbeb7262719" name="a456138fc39e173498f385dbeb7262719"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a456138fc39e173498f385dbeb7262719">&#9670;&#160;</a></span>s_amr_batch_post_rk_hooks()</h2>
+<a id="a99a37b66f73996373ec467301abd683e" name="a99a37b66f73996373ec467301abd683e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99a37b66f73996373ec467301abd683e">&#9670;&#160;</a></span>s_amr_batch_post_rk_hooks()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -368,6 +395,11 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">impure subroutine m_amr_advance::s_amr_batch_post_rk_hooks </td>
           <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(4), intent(in)</td>          <td class="paramname"><span class="paramname"><em>coefs</em></span>, </td>
         </tr>
         <tr>
@@ -401,16 +433,16 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00798">798</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00891">891</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a456138fc39e173498f385dbeb7262719_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a99a37b66f73996373ec467301abd683e_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a456138fc39e173498f385dbeb7262719_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a99a37b66f73996373ec467301abd683e_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -437,7 +469,7 @@ Here is the caller graph for this function:</div>
 
 <p>The cover boxes of the current block alone, in its own frame (amr_bat_n = 1), for the cell kernels of <a class="el" href="namespacem__ibm.html" title="Ghost-node immersed boundary method: locates ghost/image points, computes interpolation coefficients,...">m_ibm</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00590">590</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00681">681</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -446,7 +478,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a176c6ee32ca7e43c032c6f020ab44cf2_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a176c6ee32ca7e43c032c6f020ab44cf2_icgraph.svg" width="100%" height="455"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -473,7 +505,7 @@ Here is the caller graph for this function:</div>
 
 <p>The clamps after the IB correction on the current fine block; the species cleanup's report reads the block's own markers. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00524">524</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00615">615</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -543,7 +575,7 @@ Here is the caller graph for this function:</div>
 
 <p>Batched fine advance: owned fine blocks are advanced in batches of up to amr_bat_lim blocks of the same level and (padded) extent, stacked two ghost shells apart along the last active dimension, so one s_compute_rhs call and one RK kernel cover a batch. Blocks are independent, so grouping order is free. Members read the leader's coordinate arrays in the non-stacked dimensions (see s_amr_init_report). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00632">632</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00723">723</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -594,7 +626,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01021">1021</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01119">1119</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -642,7 +674,7 @@ Here is the caller graph for this function:</div>
 
 <p>Start a batch at leader my(i): add later same-level blocks that fit the leader's extent, wasting &lt;= amr_bat_pad of the member's cells; marks members done. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00725">725</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00818">818</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -656,8 +688,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ae905067c266be22ccb03bfdffb7d8cd7" name="ae905067c266be22ccb03bfdffb7d8cd7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae905067c266be22ccb03bfdffb7d8cd7">&#9670;&#160;</a></span>s_amr_ib_correct_fine()</h2>
+<a id="a8e11d228eadd73865523646fddf7e021" name="a8e11d228eadd73865523646fddf7e021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e11d228eadd73865523646fddf7e021">&#9670;&#160;</a></span>s_amr_ib_correct_fine()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -678,7 +710,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#acd6899441d0c646c22f322e87cfe2c23">stp</a>), dimension(:,:,:,:,:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>mv_in</em></span>&#160;)</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#acd6899441d0c646c22f322e87cfe2c23">stp</a>), dimension(:,:,:,:,:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>mv_in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -693,20 +730,21 @@ Here is the caller graph for this function:</div>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">q_prim_b</td><td>the q_prim the block's RHS pass filled (pooled scratch) </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">mv_in</td><td>unread: amr excludes ib with bubbles </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s</td><td>RK stage </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00500">500</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00577">577</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_ae905067c266be22ccb03bfdffb7d8cd7_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a8e11d228eadd73865523646fddf7e021_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_ae905067c266be22ccb03bfdffb7d8cd7_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a8e11d228eadd73865523646fddf7e021_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -732,7 +770,7 @@ Here is the caller graph for this function:</div>
 
 <p>ib_mass_relax on the owned blocks holding a body, as level 0 does after the step's fold: add each block's shell mass (release = F, before s_update_ib_temperatures) or take its share of the release (release = T, after s_conserve_ib_mass), then restrict so the covered cells hold the scaled fine data. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00600">600</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00691">691</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -758,7 +796,7 @@ Here is the call graph for this function:</div>
 
 <p>Subcycling: set each moving body to its pose at the fraction th of the coarse step: its kinematics at that time, else the linear blend of the step-start (step_*) and step-end poses; th = 1 is the end pose. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01107">1107</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01205">1205</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -784,11 +822,90 @@ Here is the caller graph for this function:</div>
 
 <p>Subcycling: keep the bodies' step-end pose (the coarse step has moved them) for s_amr_ib_pose. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01094">1094</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01192">1192</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_a193e8a843b1ba43f9dcde84a909fa570_icgraph.svg" width="395" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad33168887bf6234bf6a8d79ad873a558" name="ad33168887bf6234bf6a8d79ad873a558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad33168887bf6234bf6a8d79ad873a558">&#9670;&#160;</a></span>s_amr_ib_tcond_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine m_amr_advance::s_amr_ib_tcond_level </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>lev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>wrt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>wc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:), intent(inout), allocatable</td>          <td class="paramname"><span class="paramname"><em>rec</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(inout)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>file_unit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(kind=8), dimension(4), intent(in)</td>          <td class="paramname"><span class="paramname"><em>head</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer(kind=8), dimension(:,:), intent(in)</td>          <td class="paramname"><span class="paramname"><em>tab</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Level lev's part of s_amr_ib_tcond_restart: its owned blocks' T_cond, or wall columns (wc), appended to rec(:, 1:k) (wrt) or restored from the open file. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">rec</td><td>unallocated unless wrt </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00494">494</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_ad33168887bf6234bf6a8d79ad873a558_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__advance_ad33168887bf6234bf6a8d79ad873a558_icgraph.svg" width="414" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -812,9 +929,9 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Write (wrt) or restore the T_cond of the fine blocks' ghosts: one ib_tcond file per level, keyed by the level's global cell index like the coarse file (s_write_ib_conduction_temperature). Collective; the restore follows s_amr_setup_ib. </p>
+<p>Write (wrt) or restore the T_cond of the fine blocks' ghosts: one ib_tcond file per level, keyed by the level's global cell index like the coarse file (s_write_ib_conduction_temperature), and so their wall columns (ib_wcol). Collective; the restore follows s_amr_setup_ib. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00438">438</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00458">458</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -848,7 +965,7 @@ Here is the call graph for this function:</div>
 
 <p>Size amr_ibp for the owned blocks my(:) that wait (their columns need not survive a stage) and start the stage's list. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00872">872</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00970">970</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -887,7 +1004,7 @@ Here is the caller graph for this function:</div>
 
 <p>Keep batch member ibm's primitive state from the RHS pass (amr_scr_prim, at its slab offset) in the next amr_ibp column. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00959">959</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l01057">1057</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -910,7 +1027,7 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the fine-grid IB state (markers/ghost points/levelset) for every active block from the body geometry (static-body AMR), once after the coarse IB setup: swap grid and IB globals to each owned block, run the fine IB pipeline, restore. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00403">403</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00422">422</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -948,7 +1065,7 @@ Here is the call graph for this function:</div>
 
 <p>Rebuild the current fine block's IB state from the moving body's position (prescribed motion, moving_ibm==1) by reusing the coarse s_update_mib on the swapped-in slot, then, as level 0 does, fill (ib_uncover_fill) and book (ib_exchange) the cells this placement at stage s uncovered or covered, from amr_scr_prim_blk (the block's stage-start primitives). Must precede s_amr_ib_correct_fine. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00537">537</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00628">628</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -983,7 +1100,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00397">397</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00416">416</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1009,7 +1126,7 @@ Here is the caller graph for this function:</div>
 
 <p>Subcycling with prescribed motion: the bodies' step-end pose (host), and the coarse step's t_step and dt. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00395">395</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1033,7 +1150,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00396">396</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__advance_8fpp_8f90_source.html#l00415">415</a> of file <a class="el" href="m__amr__advance_8fpp_8f90_source.html">m_amr_advance.fpp.f90</a>.</p>
 
 </div>
 </div>

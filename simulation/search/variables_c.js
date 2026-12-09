@@ -152,7 +152,7 @@ var searchData=
   ['mu_5fref_149',['mu_ref',['../structm__derived__types_1_1particle__lagrange__parameters.html#a8a94eededf81d08c1600d7db0586d60c',1,'m_derived_types::particle_lagrange_parameters']]],
   ['mu_5fv_150',['mu_v',['../structm__derived__types_1_1subgrid__bubble__physical__parameters.html#a80045fb7cdc7b094356177f879b0510b',1,'m_derived_types::subgrid_bubble_physical_parameters::mu_v'],['../namespacem__global__parameters.html#a6ec3255c636f81f84dd7311ed7337fc7',1,'m_global_parameters::mu_v']]],
   ['multiplier_151',['multiplier',['../namespacem__constants.html#ab669e1862f7d937318cd697cd2a68a04',1,'m_constants']]],
-  ['muscl_5feps_152',['muscl_eps',['../namespacem__global__parameters__common.html#ac266cea4af8fef02e6580a852a42e0bd',1,'m_global_parameters_common']]],
+  ['muscl_5fchar_152',['muscl_char',['../namespacem__global__parameters__common.html#a868fde337afc6259c038232b8514850a',1,'m_global_parameters_common']]],
   ['muscl_5flim_153',['muscl_lim',['../namespacem__global__parameters__common.html#a3dd2daa85a9122af3265488e431cb11a',1,'m_global_parameters_common']]],
   ['muscl_5flim_5fmc_154',['muscl_lim_mc',['../namespacem__constants.html#a3b0727de6076026ad79b28d542d2139b',1,'m_constants']]],
   ['muscl_5flim_5fminmod_155',['muscl_lim_minmod',['../namespacem__constants.html#aed7bc6c04dee3eb7079cd3bab6e0d8e5',1,'m_constants']]],
