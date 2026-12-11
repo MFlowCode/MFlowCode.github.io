@@ -171,6 +171,10 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:aeae72390712ef5aadce44027afbf45bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select the q_cons_qp components the per-RHS copy fills: only those q_prim_qp aliases need it (ghost layers); otherwise the conversion reads q_cons_vf directly.  <br /></td></tr>
 <tr class="memitem:a37d36d411217c838e6a9fbef27ccc70e" id="r_a37d36d411217c838e6a9fbef27ccc70e"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="#a37d36d411217c838e6a9fbef27ccc70e">s_compute_rhs</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, q_t_sf, q_prim_vf, bc_type, rhs_vf, pb_in, rhs_pb, mv_in, rhs_mv, t_step, stage)</td></tr>
 <tr class="memdesc:a37d36d411217c838e6a9fbef27ccc70e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the right-hand side of the semi-discrete governing equations for a single time stage.  <br /></td></tr>
+<tr class="memitem:a86de72a74e9ec9b88ea2cf0177296666" id="r_a86de72a74e9ec9b88ea2cf0177296666"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a86de72a74e9ec9b88ea2cf0177296666">s_cyl_swap_velocity_basis</a> (v_vf, to_cart)</td></tr>
+<tr class="memdesc:a86de72a74e9ec9b88ea2cf0177296666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the r-theta velocity of a 3D cylindrical primitive field to (to_cart) or back from the form the azimuthal sweep reconstructs: each ring's azimuthal mean of (u_r, u_theta) is set aside in cyl_vel_mean, and the remainder is held in Cartesian components, (u_Y, u_Z) = (u_r sin + u_theta cos, u_r cos - u_theta sin) at the cell's theta (a map that is its own inverse). An axisymmetric flow is all mean and a uniform flow across the axis is a constant remainder, so the reconstruction is exact for both.  <br /></td></tr>
+<tr class="memitem:a2ec61249d174293a4b781005e8facb58" id="r_a2ec61249d174293a4b781005e8facb58"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a2ec61249d174293a4b781005e8facb58">s_cyl_face_velocity_to_polar</a> ()</td></tr>
+<tr class="memdesc:a2ec61249d174293a4b781005e8facb58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns the azimuthal face states' velocity back to (u_r, u_theta) at the face's theta and restores the ring mean: the left state of cell l sits at z_cb(l - 1), the right state at <a class="el" href="namespacem__global__parameters.html#a1cfe668d84e8e6994b1145ddfaf24491">z_cb(l)</a>. Reads z_cb of the current frame: AMR blocks are advanced one at a time in 3D cylindrical (amr_bat_lim = 1), since a batch of stacked blocks would not carry each member's cell boundaries.  <br /></td></tr>
 <tr class="memitem:aad210ee751b85ed6cfcc7f9377a8b819" id="r_aad210ee751b85ed6cfcc7f9377a8b819"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#aad210ee751b85ed6cfcc7f9377a8b819">s_reconstruct_riemann_states</a> (id)</td></tr>
 <tr class="memdesc:aad210ee751b85ed6cfcc7f9377a8b819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstructs the left/right Riemann states (cell-boundary values) for one sweep direction into the module face buffers (qL/qR_rs*_vf and, for WENO-reconstructed viscous fluxes, dqL/dqR_rs*_vf). Depends only on q_prim_qp, so it runs once per sweep direction; both anchored passes of the fused dual-pass HLLD solve in that direction reuse these buffers.  <br /></td></tr>
 <tr class="memitem:a065e99a12f3bb0255e3338dd40f126aa" id="r_a065e99a12f3bb0255e3338dd40f126aa"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a065e99a12f3bb0255e3338dd40f126aa">s_amr_flatten_seam_faces</a> (q_prim_vf, vl, vr, id)</td></tr>
@@ -222,6 +226,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a57152973452372d93258f52d8f5c6604" id="r_a57152973452372d93258f52d8f5c6604"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a57152973452372d93258f52d8f5c6604">qr_rs_vf</a></td></tr>
 <tr class="memitem:a8ba51e4bc9437d164bfd7f67fe2e688f" id="r_a8ba51e4bc9437d164bfd7f67fe2e688f"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a8ba51e4bc9437d164bfd7f67fe2e688f">dql_rs_vf</a></td></tr>
 <tr class="memitem:a3cb3845bd42cdbf679b193ae127f80c6" id="r_a3cb3845bd42cdbf679b193ae127f80c6"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a3cb3845bd42cdbf679b193ae127f80c6">dqr_rs_vf</a></td></tr>
+<tr class="memitem:ab823ef26cb688992d01f25893cd70600" id="r_ab823ef26cb688992d01f25893cd70600"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#ab823ef26cb688992d01f25893cd70600">cyl_vel_mean</a></td></tr>
+<tr class="memdesc:ab823ef26cb688992d01f25893cd70600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Azimuthal mean of (u_r, u_theta) on each ring of a 3D cylindrical grid, (x, r, component), for the azimuthal reconstruction.  <br /></td></tr>
 <tr class="memitem:a1058e51ceef6f840388dade057198ce9" id="r_a1058e51ceef6f840388dade057198ce9"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a1058e51ceef6f840388dade057198ce9">iglob</a></td></tr>
 <tr id="var-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">The first-order spatial derivatives of the primitive variables at cell- interior Gaussian quadrature points. These are</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>WENO-reconstructed from their respective cell-average values, obtained through the application of the divergence theorem on the integral-average cell-boundary values of the primitive variables, located in qK_prim_n, where K = L or R. </p>
@@ -291,7 +297,7 @@ Variables</h2></td></tr>
 
 <p>Batched fine advance: in the ghost band between two stacked members, stencils along the stacked dim span both members' ghosts and sweeps across it run on ghost rows, which can give unphysical faces (negative pressure). No member's interior reads those faces, so they take the cell state instead: the whole band for a transverse sweep id, all but each member's first ghost on either side for the stacked one. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08970">8970</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09242">9242</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -321,7 +327,7 @@ Here is the caller graph for this function:</div>
 
 <p>Zero the RHS at the body cells of the installed grid frame (marker /= 0). A face between two body cells takes its cells' own states. Only body cells see it, and s_zero_rhs_at_body discards their RHS, but a reconstruction across a thin body can give unphysical states there (a negative WENO density, #2510). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l14457">14457</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l14774">14774</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -376,7 +382,7 @@ Here is the caller graph for this function:</div>
 
 <p>Add viscous, surface-tension, species-diffusion, and heat-conduction source flux contributions to the RHS for a direction. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l11050">11050</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l11331">11331</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -421,7 +427,7 @@ Here is the caller graph for this function:</div>
 
 <p>Accumulate advection source contributions from a given coordinate direction into the RHS. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09085">9085</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09357">9357</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -461,7 +467,7 @@ Here is the caller graph for this function:</div>
 
 <p>Computes one sweep direction's contribution to the RHS: the Riemann solve on the reconstructed cell-boundary states followed by the advection source term. For dual-pass HLLD the fused solve computes BOTH anchored flux sets in one call; this routine assembles the hat_L (is_hat_L=.true.) partial RHS, and the caller finalizes + assembles the hat_R set afterwards. is_hat_L selects which one-sided flux difference the advection source applies into rhs_vf. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09039">9039</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09311">9311</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -541,16 +547,69 @@ Here is the caller graph for this function:</div>
 
 <p>Compute the right-hand side of the semi-discrete governing equations for a single time stage. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08098">8098</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08148">8148</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_a37d36d411217c838e6a9fbef27ccc70e_cgraph.svg" width="100%" height="593"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_a37d36d411217c838e6a9fbef27ccc70e_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_a37d36d411217c838e6a9fbef27ccc70e_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a2ec61249d174293a4b781005e8facb58" name="a2ec61249d174293a4b781005e8facb58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ec61249d174293a4b781005e8facb58">&#9670;&#160;</a></span>s_cyl_face_velocity_to_polar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_rhs::s_cyl_face_velocity_to_polar</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Turns the azimuthal face states' velocity back to (u_r, u_theta) at the face's theta and restores the ring mean: the left state of cell l sits at z_cb(l - 1), the right state at <a class="el" href="namespacem__global__parameters.html#a1cfe668d84e8e6994b1145ddfaf24491">z_cb(l)</a>. Reads z_cb of the current frame: AMR blocks are advanced one at a time in 3D cylindrical (amr_bat_lim = 1), since a batch of stacked blocks would not carry each member's cell boundaries. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08941">8941</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_a2ec61249d174293a4b781005e8facb58_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a86de72a74e9ec9b88ea2cf0177296666" name="a86de72a74e9ec9b88ea2cf0177296666"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86de72a74e9ec9b88ea2cf0177296666">&#9670;&#160;</a></span>s_cyl_swap_velocity_basis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_rhs::s_cyl_swap_velocity_basis </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>v_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>to_cart</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Moves the r-theta velocity of a 3D cylindrical primitive field to (to_cart) or back from the form the azimuthal sweep reconstructs: each ring's azimuthal mean of (u_r, u_theta) is set aside in cyl_vel_mean, and the remainder is held in Cartesian components, (u_Y, u_Z) = (u_r sin + u_theta cos, u_r cos - u_theta sin) at the cell's theta (a map that is its own inverse). An axisymmetric flow is all mean and a uniform flow across the axis is a constant remainder, so the reconstruction is exact for both. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08814">8814</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_a86de72a74e9ec9b88ea2cf0177296666_icgraph.svg" width="100%" height="412"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -569,7 +628,7 @@ Here is the caller graph for this function:</div>
 
 <p>Module deallocation and/or disassociation procedures. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12348">12348</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12631">12631</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -587,7 +646,7 @@ Here is the caller graph for this function:</div>
 
 <p>Select the q_cons_qp components the per-RHS copy fills: only those q_prim_qp aliases need it (ghost layers); otherwise the conversion reads q_cons_vf directly. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08039">8039</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08089">8089</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -610,7 +669,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize the RHS module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00771">771</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00785">785</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -666,7 +725,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12024">12024</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12307">12307</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -706,7 +765,7 @@ Here is the caller graph for this function:</div>
 
 <p>Perform first-order (piecewise constant) reconstruction of left and right cell-boundary values. The direction setup is shared with s_reconstruct_cell_boundary_values; keep the two in sync. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12124">12124</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l12407">12407</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -732,11 +791,11 @@ Here is the caller graph for this function:</div>
 
 <p>Reconstructs the left/right Riemann states (cell-boundary values) for one sweep direction into the module face buffers (qL/qR_rs*_vf and, for WENO-reconstructed viscous fluxes, dqL/dqR_rs*_vf). Depends only on q_prim_qp, so it runs once per sweep direction; both anchored passes of the fused dual-pass HLLD solve in that direction reuse these buffers. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l08762">8762</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l09009">9009</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_aad210ee751b85ed6cfcc7f9377a8b819_cgraph.svg" width="384" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__rhs_aad210ee751b85ed6cfcc7f9377a8b819_cgraph.svg" width="418" height="350"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -765,7 +824,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l14529">14529</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l14846">14846</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -906,6 +965,24 @@ Here is the caller graph for this function:</div>
 <p>Bounds for the convert call (device-resident). </p>
 
 <p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00654">654</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="ab823ef26cb688992d01f25893cd70600" name="ab823ef26cb688992d01f25893cd70600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab823ef26cb688992d01f25893cd70600">&#9670;&#160;</a></span>cyl_vel_mean</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:), allocatable m_rhs::cyl_vel_mean</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Azimuthal mean of (u_r, u_theta) on each ring of a 3D cylindrical grid, (x, r, component), for the azimuthal reconstruction. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00725">725</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1145,7 +1222,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00737">737</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00751">751</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1425,7 +1502,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00753">753</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00767">767</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1441,7 +1518,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00753">753</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__rhs_8fpp_8f90_source.html#l00767">767</a> of file <a class="el" href="m__rhs_8fpp_8f90_source.html">m_rhs.fpp.f90</a>.</p>
 
 </div>
 </div>

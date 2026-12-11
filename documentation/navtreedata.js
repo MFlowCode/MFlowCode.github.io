@@ -120,7 +120,9 @@ var NAVTREE =
         ] ],
         [ "4. Viscous Stress Tensor (<span class=\"tt\">viscous = .true.</span>)", "equations.html#autotoc_md166", null ],
         [ "4a. Fourier Heat Conduction (<span class=\"tt\">fluid_pp(i)%k_therm</span>)", "equations.html#autotoc_md168", null ],
-        [ "5. Cylindrical Coordinates (<span class=\"tt\">cyl_coord = .true.</span>) (<a class=\"el\" href=\"citelist.html#CITEREF_wilfong26\">[114]</a> Sec. 2.3)", "equations.html#autotoc_md170", null ],
+        [ "5. Cylindrical Coordinates (<span class=\"tt\">cyl_coord = .true.</span>) (<a class=\"el\" href=\"citelist.html#CITEREF_wilfong26\">[114]</a> Sec. 2.3)", "equations.html#autotoc_md170", [
+          [ "5.1 The radial direction and the axis in 3D", "equations.html#sec-cyl-axis", null ]
+        ] ],
         [ "6. Sub-Grid Bubble Dynamics (<a class=\"el\" href=\"citelist.html#CITEREF_wilfong26\">[114]</a> Sec. 4.1)", "equations.html#autotoc_md172", [
           [ "6.1 Euler-Euler Bubbles (<span class=\"tt\">bubbles_euler = .true.</span>)", "equations.html#autotoc_md173", [
             [ "6.1.1 Method of Classes (<a class=\"el\" href=\"citelist.html#CITEREF_commander89\">[18]</a>; <a class=\"el\" href=\"citelist.html#CITEREF_ando11\">[2]</a>)", "equations.html#autotoc_md174", null ],
@@ -312,7 +314,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "amr.html",
-"thermochemistry.html#autotoc_md768"
+"thermochemistry.html#autotoc_md767"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

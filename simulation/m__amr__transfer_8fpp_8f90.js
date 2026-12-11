@@ -29,6 +29,7 @@ var m__amr__transfer_8fpp_8f90 =
     [ "m_amr_transfer::s_interpolate_coarse_to_fine", "namespacem__amr__transfer.html#a0d76c7d75f2b0eb9ffed726405ad48e6", null ],
     [ "m_amr_transfer::s_populate_amr_fine", "namespacem__amr__transfer.html#a5d229813884ded6984f4af647b2f4560", null ],
     [ "m_amr_transfer::s_prolong_alphas_closure", "namespacem__amr__transfer.html#a5b83f4b1d2ee3400fda6004443a9e0ae", null ],
+    [ "m_amr_transfer::s_prolong_cyl3_pair", "namespacem__amr__transfer.html#a3f95fbf35cf7c04373f389299b9c343e", null ],
     [ "m_amr_transfer::s_prolong_guard", "namespacem__amr__transfer.html#a50621504577aa05d23788e0bd3f077df", null ],
     [ "m_amr_transfer::s_prolong_one_var", "namespacem__amr__transfer.html#a9a94e0f0ceb978f57c087cb713b53f6f", null ],
     [ "m_amr_transfer::s_prolong_species_closure", "namespacem__amr__transfer.html#a831c408c00a47ff1dcb052e52d5aa9df", null ],

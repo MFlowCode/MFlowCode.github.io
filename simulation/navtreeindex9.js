@@ -1,5 +1,14 @@
 var NAVTREEINDEX9 =
 {
+"namespacem__ib__patches.html#a2568d2af0a921c1735a653a22bfa0d03":[1,0,54,27],
+"namespacem__ib__patches.html#a2c208eaa07423c3a019f09e2bfc6dc27":[1,0,54,20],
+"namespacem__ib__patches.html#a2f2726804aed4c375250dbdf05995ba2":[1,0,54,0],
+"namespacem__ib__patches.html#a363a5b71ee508a58459e0bc88d2cb47f":[1,0,54,1],
+"namespacem__ib__patches.html#a391bc6342b15b9fc9d1064acdbde06cb":[1,0,54,12],
+"namespacem__ib__patches.html#a3fac0670be32c86ef2c65393e8477083":[1,0,54,25],
+"namespacem__ib__patches.html#a5eb95c7b234b83782c65a50d308c0989":[1,0,54,7],
+"namespacem__ib__patches.html#a7ae39b1544784fe4bd5a599a80a1045a":[1,0,54,6],
+"namespacem__ib__patches.html#a7ccc03863294a400274298c2a74ebd27":[1,0,54,23],
 "namespacem__ib__patches.html#a9650167f1a82661c074e7a73c9746eb4":[1,0,54,15],
 "namespacem__ib__patches.html#ab06da168882fb777f4122978c8ddd91a":[1,0,54,5],
 "namespacem__ib__patches.html#abfcdfffea457406a168e900cab0de3b2":[1,0,54,2],
@@ -240,14 +249,5 @@ var NAVTREEINDEX9 =
 "namespacem__ibm.html#ac922ef4566b7018082b062fabf82b9c9":[1,0,57,137],
 "namespacem__ibm.html#aca8f6ef6c2e4860baea1995dd3335316":[1,0,57,100],
 "namespacem__ibm.html#acc7ed13037973f4ef56e2297c9ad070e":[1,0,57,195],
-"namespacem__ibm.html#acc9f47644a6a0bd6f43b35942e653c78":[1,0,57,178],
-"namespacem__ibm.html#acd27ec8ed7c73a7799df708327707e89":[1,0,57,14],
-"namespacem__ibm.html#acf0d50161a7223487bb03df2cd846ea9":[1,0,57,74],
-"namespacem__ibm.html#ad06a9db2d2cbe759ab1f60e6210ede51":[1,0,57,85],
-"namespacem__ibm.html#ad1dde33e8f98e6f1b53223a7c2696e5e":[1,0,57,27],
-"namespacem__ibm.html#ad212559d0d0a81b7bbbe019f5c16fd41":[1,0,57,181],
-"namespacem__ibm.html#ad2465b7de3e3492cee9562f6bd9b7c51":[1,0,57,72],
-"namespacem__ibm.html#ad3dce12c4a6cff32a68586faf3484f27":[1,0,57,155],
-"namespacem__ibm.html#ad3fb495d3b16594e3fbf7d5cc33e82dd":[1,0,57,94],
-"namespacem__ibm.html#ad49da9d892d70073d98aa3f65035d7fd":[1,0,57,158]
+"namespacem__ibm.html#acc9f47644a6a0bd6f43b35942e653c78":[1,0,57,178]
 };

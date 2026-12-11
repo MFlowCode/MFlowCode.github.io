@@ -206,6 +206,12 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:a56ce38b9dbb9399b6db63852b6b2c328"><td class="mdescLeft">&#160;</td><td class="mdescRight">minmod slope limiter: 0 if a,b differ in sign, else the smaller-magnitude argument.  <br /></td></tr>
 <tr class="memitem:aa06d07aaf3f2e05098e3a665530c5481" id="r_aa06d07aaf3f2e05098e3a665530c5481"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#aa06d07aaf3f2e05098e3a665530c5481">f_amr_lin</a> (u0, xm, xp, ym, yp, zm, zp, xix, xiy, xiz)</td></tr>
 <tr class="memdesc:aa06d07aaf3f2e05098e3a665530c5481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minmod-limited linear value at fine offset (xix, xiy, xiz) in coarse cell u0, from its face neighbours (m, p) per direction; pass u0 for both neighbours of a direction without a slope.  <br /></td></tr>
+<tr class="memitem:ac7e803c67e72651e37d03458b9fc04b3" id="r_ac7e803c67e72651e37d03458b9fc04b3"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#ac7e803c67e72651e37d03458b9fc04b3">f_amr_cyl3_turn</a> (vr, vt, ang, second)</td></tr>
+<tr class="memdesc:ac7e803c67e72651e37d03458b9fc04b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D cylindrical: one component of the (r, theta) momentum pair of a cell at the angle ang from a reference cell, mapped to the reference cell's basis. second = .false. returns the r component, .true. the theta component. The (r, theta) basis turns with theta, so the components of one vector differ between a cell and its azimuthal neighbours, and between a parent and its children. The map is I + tan(ang/2) J, with J a quarter turn: a turn by ang/2 over cos(ang/2), not the turn by ang. With it, a pair that is the same around the ring (axisymmetric flow) maps to v + tan(ang/2) J v and a uniform vector maps to u - tan(ang/2) J u: both are a constant plus tan(ang/2) times a constant. The coarse-fine transfers are exact for such data, so they keep an axisymmetric flow and a uniform flow across the axis, and the children's maps average to the parent.  <br /></td></tr>
+<tr class="memitem:a6076e644ccdc99e4a026e929f9d63071" id="r_a6076e644ccdc99e4a026e929f9d63071"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a6076e644ccdc99e4a026e929f9d63071">f_amr_cyl3_unturn</a> (vr, vt, ang, second)</td></tr>
+<tr class="memdesc:a6076e644ccdc99e4a026e929f9d63071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inverse of f_amr_cyl3_turn: a pair given in the reference cell's basis, as the pair of the cell at the angle ang from it.  <br /></td></tr>
+<tr class="memitem:a4d8dd7f09383f4b267ebc983238ff3c5" id="r_a4d8dd7f09383f4b267ebc983238ff3c5"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a4d8dd7f09383f4b267ebc983238ff3c5">f_amr_cyl3_lin_fix</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a7592a5109a55c163c58d7ea7fdc1e888">rm</a>, <a class="el" href="namespacem__global__parameters.html#a7c02cc28add79f8e14e3ed53517e74d0">r0</a>, rp, tm, t0, tp, xiz, dth, second)</td></tr>
+<tr class="memdesc:a4d8dd7f09383f4b267ebc983238ff3c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D cylindrical, limited-linear prolongation: what to add to one component of a child's (r, theta) momentum pair after the pair was interpolated component by component as any other variable. (rm, tm), (r0, t0), (rp, tp) are the pair of the parent's lower neighbour in theta, of the parent and of its upper neighbour, xiz is the child's offset in theta and dth the parent's width. The theta slope of the components is taken out and replaced by that of the mapped pair (f_amr_cyl3_turn), mapped to the child's basis. The mapped pair of an axisymmetric pair and of a uniform vector is linear in tan(k dth/2), not in k, so its slope is evaluated at tan(xiz dth/2)/tan(dth/2). Both fields then come out exact, the x and r slopes stay as interpolated, and the corrections of the two children in theta, mapped to the parent's basis, average to zero.  <br /></td></tr>
 <tr class="memitem:ab79af0cb6714e862f5b6a24ae3503faf" id="r_ab79af0cb6714e862f5b6a24ae3503faf"><td class="memItemLeft">pure logical function&#160;</td><td class="memItemRight"><a class="el" href="#ab79af0cb6714e862f5b6a24ae3503faf">f_amr_cons_ok</a> (fi, fj, fk, loc)</td></tr>
 <tr class="memdesc:ab79af0cb6714e862f5b6a24ae3503faf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admissible fine cell: positive density and (except model 4) positive internal energy; a NaN state is inadmissible.  <br /></td></tr>
 <tr class="memitem:a073bc8098703eaf202865d7124683ed4" id="r_a073bc8098703eaf202865d7124683ed4"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a073bc8098703eaf202865d7124683ed4">f_amr_quartic_child</a> (q, xi)</td></tr>
@@ -489,7 +495,7 @@ Here is the caller graph for this function:</div>
 
 <p>Bytes of one block's column of the flat store (one field family): the mbuf extents (interior plus ghost layers) x sys_size at the store's precision. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02157">2157</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02262">2262</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -529,7 +535,7 @@ Here is the caller graph for this function:</div>
 
 <p>Admissible fine cell: positive density and (except model 4) positive internal energy; a NaN state is inadmissible. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01327">1327</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01432">1432</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -562,6 +568,156 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a4746bf5fd078bec44a9214d839816c65_icgraph.svg" width="164" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4d8dd7f09383f4b267ebc983238ff3c5" name="a4d8dd7f09383f4b267ebc983238ff3c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d8dd7f09383f4b267ebc983238ff3c5">&#9670;&#160;</a></span>f_amr_cyl3_lin_fix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_state::f_amr_cyl3_lin_fix </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>r0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>rp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>tm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>t0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>tp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>xiz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>dth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>3D cylindrical, limited-linear prolongation: what to add to one component of a child's (r, theta) momentum pair after the pair was interpolated component by component as any other variable. (rm, tm), (r0, t0), (rp, tp) are the pair of the parent's lower neighbour in theta, of the parent and of its upper neighbour, xiz is the child's offset in theta and dth the parent's width. The theta slope of the components is taken out and replaced by that of the mapped pair (f_amr_cyl3_turn), mapped to the child's basis. The mapped pair of an axisymmetric pair and of a uniform vector is linear in tan(k dth/2), not in k, so its slope is evaluated at tan(xiz dth/2)/tan(dth/2). Both fields then come out exact, the x and r slopes stay as interpolated, and the corrections of the two children in theta, mapped to the parent's basis, average to zero. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01399">1399</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a4d8dd7f09383f4b267ebc983238ff3c5_cgraph.svg" width="382" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a4d8dd7f09383f4b267ebc983238ff3c5_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac7e803c67e72651e37d03458b9fc04b3" name="ac7e803c67e72651e37d03458b9fc04b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7e803c67e72651e37d03458b9fc04b3">&#9670;&#160;</a></span>f_amr_cyl3_turn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_state::f_amr_cyl3_turn </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>vr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>vt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ang</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>3D cylindrical: one component of the (r, theta) momentum pair of a cell at the angle ang from a reference cell, mapped to the reference cell's basis. second = .false. returns the r component, .true. the theta component. The (r, theta) basis turns with theta, so the components of one vector differ between a cell and its azimuthal neighbours, and between a parent and its children. The map is I + tan(ang/2) J, with J a quarter turn: a turn by ang/2 over cos(ang/2), not the turn by ang. With it, a pair that is the same around the ring (axisymmetric flow) maps to v + tan(ang/2) J v and a uniform vector maps to u - tan(ang/2) J u: both are a constant plus tan(ang/2) times a constant. The coarse-fine transfers are exact for such data, so they keep an axisymmetric flow and a uniform flow across the axis, and the children's maps average to the parent. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01333">1333</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_ac7e803c67e72651e37d03458b9fc04b3_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6076e644ccdc99e4a026e929f9d63071" name="a6076e644ccdc99e4a026e929f9d63071"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6076e644ccdc99e4a026e929f9d63071">&#9670;&#160;</a></span>f_amr_cyl3_unturn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function m_amr_state::f_amr_cyl3_unturn </td>
+          <td>(</td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>vr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>vt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>ang</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">logical, intent(in)</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inverse of f_amr_cyl3_turn: a pair given in the reference cell's basis, as the pair of the cell at the angle ang from it. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01362">1362</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a6076e644ccdc99e4a026e929f9d63071_icgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -602,7 +758,7 @@ Here is the caller graph for this function:</div>
 
 <p>Axisymmetric radial pass of the quartic fill: child b of global row j (level ratio rl) from the volume averages q(-2:2) of rows j-2..j+2. Where those rows are equal-width (above the axis cell's descendants), r*q is quartic-filled as plain averages and divided by the child's centroid radius, so the children's r dr-weighted mean is q(0) and a uniform state stays exact; nearer the axis, minmod-limited linear about the parent's volume centroid (f_amr_cyl_child_xi). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01428">1428</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01533">1533</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -736,7 +892,7 @@ Here is the caller graph for this function:</div>
 
 <p>Largest Mie-Gruneisen compression over this rank's fine blocks, as a fraction of each phase's mu_max. Level 0 holds only the restricted average, so a fine cell past the limit would otherwise go unreported (<a class="el" href="namespacem__eos.html" title="Equations of state in Gamma/Pi form, rho e = Gamma(rho) p + Pi(rho).">m_eos</a> clamps mu silently). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02167">2167</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02272">2272</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -825,11 +981,11 @@ Here is the caller graph for this function:</div>
 
 <p>Average over one child (offset xi: +/-1/4 at ratio 2, +/-1/8 or +/-3/8 at ratio 4) of the middle of five cell averages q: the conservative quartic, or MC-limited linear where any child leaves the range of the three nearest averages. That range is widened only where the three second differences share a sign (smooth data): by the smallest of them, c, at a local extremum of the averages, and where they are monotone by c/4 times the ratio of the smallest to the largest, never across zero. A smooth extremum in the next cell needs c/8 for halves and 5c/32 for quarters (without it the fill is second order there) and has a ratio near one; at the foot of a steep front c is as large as q(0) and the ratio is small; at an under- or overshoot beside a front the differences change sign and the quartic's slope is the front's, not the cell's. All children are tested so siblings share one reconstruction (their mean stays q(0)). The sign tests see differences within round-off of the stencil's magnitude as zero: otherwise a plateau's round-off noise picks the branch, and the fill jumps by up to c. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01372">1372</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01477">1477</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a073bc8098703eaf202865d7124683ed4_icgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a073bc8098703eaf202865d7124683ed4_icgraph.svg" width="100%" height="425"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -859,7 +1015,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a56ce38b9dbb9399b6db63852b6b2c328_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__amr__state_a56ce38b9dbb9399b6db63852b6b2c328_icgraph.svg" width="100%" height="550"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -885,7 +1041,7 @@ Here is the caller graph for this function:</div>
 
 <p>Level 0 as amr_nst fields (amr_q0 from q, amr_q0s from the step-start qs): views of the conserved variables and of pb_ts/mv_ts, so the AMR fills, folds, regrids and restarts carry pb/mv with the rest. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01505">1505</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01610">1610</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1105,7 +1261,7 @@ Here is the caller graph for this function:</div>
 
 <p>Free the retired device wire pools (finalize only: no transfer can reach them after this). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02132">2132</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02237">2237</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1313,7 +1469,7 @@ Here is the caller graph for this function:</div>
 
 <p>Allocate the pooled q_prim/rhs advance scratch (idempotent). The lockstep driver associates it for every block, so it must exist on every rank, including one that never allocates a slot. rhs gets the igr widening. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01574">1574</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01679">1679</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1343,7 +1499,7 @@ Here is the caller graph for this function:</div>
 
 <p>Grow-on-demand sizing for append-only tables and pools: a grow preserves the entries already appended. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02034">2034</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02139">2139</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1371,7 +1527,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02051">2051</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02156">2156</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1406,7 +1562,7 @@ Here is the call graph for this function:</div>
 
 <p>Wire pools, growing by doubling. dev keeps the pool device-resident: the old one is retired (kept allocated and mapped until finalize, see amr_retired) and the new one created; contents never survive a wave, so nothing is copied. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02080">2080</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02185">2185</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1436,7 +1592,7 @@ Here is the call graph for this function:</div>
 
 <p>s_amr_size_int for a table of n columns of r ints. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02061">2061</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02166">2166</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1481,7 +1637,7 @@ Here is the caller graph for this function:</div>
 
 <p>Point fs(i) at column c = i - sys_size of the pb/mv pair (pb(:,:,:,q,b) for c &lt;= nnode*nb, then mv's), lower bounds lo. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01463">1463</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l01568">1568</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1567,7 +1723,7 @@ Here is the caller graph for this function:</div>
 
 <p>Cells advanced per step on each level (0 = base grid). Block regions are global, so any rank can count them. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02244">2244</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__state_8fpp_8f90_source.html#l02349">2349</a> of file <a class="el" href="m__amr__state_8fpp_8f90_source.html">m_amr_state.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

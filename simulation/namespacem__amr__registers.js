@@ -57,6 +57,7 @@ var namespacem__amr__registers =
     [ "bmax", "namespacem__amr__registers.html#acc299ada9f3a825b7d6d5d992a7f5ce6", null ],
     [ "creg", "namespacem__amr__registers.html#a5df7ee03a933cc24c1b4e8edc44a131e", null ],
     [ "freg", "namespacem__amr__registers.html#a9c1c4fe301a4f4f97cd9fead2d9d47b1", null ],
+    [ "freg_ring", "namespacem__amr__registers.html#a78fa8df840e8a151982bb31bb94e6baa", null ],
     [ "rc", "namespacem__amr__registers.html#aeaef5156c56150951ef70ea7e5e066cd", null ],
     [ "rf", "namespacem__amr__registers.html#ada3af4f7887217e463e1a7e9c7b98a6e", null ]
 ];

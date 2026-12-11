@@ -16,7 +16,7 @@ var searchData=
   ['3_20time_20integration_13',['15.3 Time Integration',['../equations.html#autotoc_md214',1,'']]],
   ['300_20mach_200_202_3a_20drag_20and_20nusselt_20number_14',['3D Sphere, Re 20-300, Mach 0.2: Drag and Nusselt Number',['../examples.html#autotoc_md479',1,'']]],
   ['3_3a_20running_20pace_20paraview_20server_15',['Step 3: Running pace-paraview-server',['../visualization.html#autotoc_md1026',1,'']]],
-  ['3d_16',['3D',['../examples.html#autotoc_md458',1,'IBM Bow Shock (3D)'],['../examples.html#autotoc_md457',1,'Premixed H2/Air Flame and a Vortex Ring (3D)'],['../examples.html#autotoc_md486',1,'Rayleigh-Taylor Instability (3D)'],['../examples.html#autotoc_md449',1,'Taylor-Green Vortex (3D)'],['../examples.html#autotoc_md492',1,'Turbulent Mixing Layer (3D)']]],
+  ['3d_16',['3D',['../equations.html#sec-cyl-axis',1,'5.1 The radial direction and the axis in 3D'],['../examples.html#autotoc_md458',1,'IBM Bow Shock (3D)'],['../examples.html#autotoc_md457',1,'Premixed H2/Air Flame and a Vortex Ring (3D)'],['../examples.html#autotoc_md486',1,'Rayleigh-Taylor Instability (3D)'],['../examples.html#autotoc_md449',1,'Taylor-Green Vortex (3D)'],['../examples.html#autotoc_md492',1,'Turbulent Mixing Layer (3D)']]],
   ['3d_20canonical_20pitch_20up_20plate_20validation_20against_20published_20dns_17',['3D Canonical Pitch-Up Plate (validation against published DNS)',['../examples.html#autotoc_md472',1,'']]],
   ['3d_20cylindrical_18',['Azimuthal Fourier conduction convergence (3D cylindrical)',['../examples.html#autotoc_md452',1,'']]],
   ['3d_20flapping_20flat_20plate_20prescribed_20immersed_20boundary_20kinematics_19',['3D Flapping Flat Plate (prescribed immersed-boundary kinematics)',['../examples.html#autotoc_md460',1,'']]],

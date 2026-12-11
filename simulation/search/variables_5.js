@@ -70,7 +70,8 @@ var searchData=
   ['fp_67',['fp',['../structm__derived__types_1_1field__position.html#ab3739d21e99742473b7fdfb99b9d9dbe',1,'m_derived_types::field_position']]],
   ['fqs_5ffluct_68',['fqs_fluct',['../namespacem__particles__el.html#a31281d145aba95c8bdec5ef7fb40f45d',1,'m_particles_el']]],
   ['freg_69',['freg',['../namespacem__amr__registers.html#a9c1c4fe301a4f4f97cd9fead2d9d47b1',1,'m_amr_registers']]],
-  ['freq_70',['freq',['../structm__derived__types_1_1spbf__parameters.html#a5ef89294d46f5d2399b4cf56e7464f55',1,'m_derived_types::spbf_parameters::freq'],['../namespacem__body__forces.html#a60ffd7bffadca618855a8bb6d37e1af8',1,'m_body_forces::freq']]],
-  ['frequency_71',['frequency',['../structm__derived__types_1_1acoustic__parameters.html#a2e07a70596715caaa5d4eca019cc7aec',1,'m_derived_types::acoustic_parameters::frequency'],['../namespacem__acoustic__src.html#ae58e593fe352876d15a8514a284f9355',1,'m_acoustic_src::frequency']]],
-  ['fullmom_72',['fullmom',['../structm__derived__types_1_1qbmm__idx__info.html#a49559aa1540ceb867c9f9792625606c4',1,'m_derived_types::qbmm_idx_info']]]
+  ['freg_5fring_70',['freg_ring',['../namespacem__amr__registers.html#a78fa8df840e8a151982bb31bb94e6baa',1,'m_amr_registers']]],
+  ['freq_71',['freq',['../structm__derived__types_1_1spbf__parameters.html#a5ef89294d46f5d2399b4cf56e7464f55',1,'m_derived_types::spbf_parameters::freq'],['../namespacem__body__forces.html#a60ffd7bffadca618855a8bb6d37e1af8',1,'m_body_forces::freq']]],
+  ['frequency_72',['frequency',['../structm__derived__types_1_1acoustic__parameters.html#a2e07a70596715caaa5d4eca019cc7aec',1,'m_derived_types::acoustic_parameters::frequency'],['../namespacem__acoustic__src.html#ae58e593fe352876d15a8514a284f9355',1,'m_acoustic_src::frequency']]],
+  ['fullmom_73',['fullmom',['../structm__derived__types_1_1qbmm__idx__info.html#a49559aa1540ceb867c9f9792625606c4',1,'m_derived_types::qbmm_idx_info']]]
 ];

@@ -170,6 +170,14 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memitem:a95aff8b19cde2704bb340f70f90dea14" id="r_a95aff8b19cde2704bb340f70f90dea14"><td class="memItemLeft">program&#160;</td><td class="memItemRight"><a class="el" href="#a95aff8b19cde2704bb340f70f90dea14">__m_fftw_fpp_f90__</a></td></tr>
 <tr class="memitem:ad31ec9abcaf83dce22662383555606b8" id="r_ad31ec9abcaf83dce22662383555606b8"><td class="memItemLeft">pure integer function&#160;</td><td class="memItemRight"><a class="el" href="#ad31ec9abcaf83dce22662383555606b8">f_fourier_ring_modes</a> (jg, np)</td></tr>
 <tr class="memdesc:ad31ec9abcaf83dce22662383555606b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modes ring jg keeps out of an azimuth of np cells: 3 on ring 0, min(floor(2 pi jg), np/2 + 1) on the others (np/2 + 1 keeps them all). The level-0 filter's rule (s_apply_fourier_filter), applied to a ring index of any level.  <br /></td></tr>
+<tr class="memitem:a423c2e2849a84f4f6a909207a2dc3b29" id="r_a423c2e2849a84f4f6a909207a2dc3b29"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a423c2e2849a84f4f6a909207a2dc3b29">s_cyl_swap_momentum_basis</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, nr)</td></tr>
+<tr class="memdesc:a423c2e2849a84f4f6a909207a2dc3b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the r-theta momentum components of rings 0:nr between the local (r, theta) basis and the Cartesian one. A flow that crosses the axis has r and theta components that vary as sin/cos around a ring though the vector is smooth; the filter acts on the Cartesian components, where a uniform momentum is the ring's mode 0. The map is its own inverse.  <br /></td></tr>
+<tr class="memitem:a886ea3b2697690249e75c20d49b0eafb" id="r_a886ea3b2697690249e75c20d49b0eafb"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a886ea3b2697690249e75c20d49b0eafb">s_filter_line_buffers</a> (nr, ng)</td></tr>
+<tr class="memdesc:a886ea3b2697690249e75c20d49b0eafb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sizes the line copies for rows 0:nr of the current frame, and sets the limiter's chunk counts for global rings 0:ng.  <br /></td></tr>
+<tr class="memitem:a9fce1450c67b840cb982dbfcb80d1bc2" id="r_a9fce1450c67b840cb982dbfcb80d1bc2"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a9fce1450c67b840cb982dbfcb80d1bc2">s_cyl_save_unfiltered_rings</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, nr)</td></tr>
+<tr class="memdesc:a9fce1450c67b840cb982dbfcb80d1bc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies rows 0:nr of the conservative variables to the line copies (fb_tmp), for the filter's limiter.  <br /></td></tr>
+<tr class="memitem:a8d09eb1caae6c672ecd844419c3b2140" id="r_a8d09eb1caae6c672ecd844419c3b2140"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a8d09eb1caae6c672ecd844419c3b2140">s_cyl_limit_filtered_rings</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>, nr, j0)</td></tr>
+<tr class="memdesc:a8d09eb1caae6c672ecd844419c3b2140"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limits the filtered rows 0:nr (row k is global ring j0 + k) against the unfiltered ones in fb_tmp. Truncating the azimuthal modes of a ring that holds a jump over- and undershoots, which can leave a negative density or a pressure below -p_inf. Each filtered line is pulled back toward a target T that has the same sum and cannot overshoot, the averages of the unfiltered line over chunks of cells: q = T + t (q - T), with one t in [0, 1] per line for every variable. t is the largest value that keeps each partial density and advected variable inside the range it had on the line before filtering, and the energy g (below) above its smallest value there (g is concave in the conservative variables, so the bound holds along the segment). The bounds are widened by fl_slack times the line's smallest value, and by fl_relax (min/max)^2 times that range: fl_relax times the range on a nearly uniform line, where truncating a smooth profile overshoots its extremes slightly, and nothing across a strong jump. A line whose truncation stays inside the bounds has t = 1 and keeps the plain filter. Momentum is in Cartesian components here.  <br /></td></tr>
 <tr class="memitem:a46bae2bfb1d4ac90734ff1d9d35044a3" id="r_a46bae2bfb1d4ac90734ff1d9d35044a3"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a46bae2bfb1d4ac90734ff1d9d35044a3">s_apply_fourier_filter_block</a> (<a class="el" href="m__phase__change_8fpp_8f90.html#a6d2af1366163bbea81771912d405abfa">q_cons_vf</a>)</td></tr>
 <tr class="memdesc:a46bae2bfb1d4ac90734ff1d9d35044a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The azimuthal filter on an AMR fine block in 3D cylindrical coordinates, whose frame spans the whole azimuth (p + 1 cells). Its row k is global fine ring jg = amr_cyl_j0 + k of level ratio amr_cyl_rl; rings jg &lt; amr_cyl_rl*(fourier_rings + 1), the radius level 0 filters, keep f_fourier_ring_modes(jg, p + 1) modes, the level-0 rule at the fine ring index. The FFT plans are sized for level 0, so the filter is the equivalent real-space convolution with the kernel K(d) = (1 + 2 sum_{f=1}^{nfq-1} cos(2 pi f d/(p + 1)))/(p + 1), built on the host once per (p, level ratio). Mode 0, the ring's azimuthal mean, is kept, so the filter conserves.  <br /></td></tr>
 <tr class="memitem:a4c88813fc52404bc70d2fa1d120dd85b" id="r_a4c88813fc52404bc70d2fa1d120dd85b"><td class="memItemLeft">impure subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a4c88813fc52404bc70d2fa1d120dd85b">s_initialize_fftw_module</a></td></tr>
@@ -206,7 +214,7 @@ Functions/Subroutines</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a95aff8b19cde2704bb340f70f90dea14_cgraph.svg" width="596" height="259"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a95aff8b19cde2704bb340f70f90dea14_cgraph.svg" width="615" height="452"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -232,7 +240,7 @@ Here is the call graph for this function:</div>
 
 <p>Modes ring jg keeps out of an azimuth of np cells: 3 on ring 0, min(floor(2 pi jg), np/2 + 1) on the others (np/2 + 1 keeps them all). The level-0 filter's rule (s_apply_fourier_filter), applied to a ring index of any level. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00483">483</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00510">510</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -266,11 +274,11 @@ Here is the caller graph for this function:</div>
 
 <p>Apply a Fourier low-pass filter in the azimuthal direction to remove high-frequency content. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00974">974</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01907">1907</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a0445c608f2e6e220d266cbc3e7ce4a48_cgraph.svg" width="368" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a0445c608f2e6e220d266cbc3e7ce4a48_cgraph.svg" width="396" height="350"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -305,11 +313,11 @@ Here is the caller graph for this function:</div>
 
 <p>The azimuthal filter on an AMR fine block in 3D cylindrical coordinates, whose frame spans the whole azimuth (p + 1 cells). Its row k is global fine ring jg = amr_cyl_j0 + k of level ratio amr_cyl_rl; rings jg &lt; amr_cyl_rl*(fourier_rings + 1), the radius level 0 filters, keep f_fourier_ring_modes(jg, p + 1) modes, the level-0 rule at the fine ring index. The FFT plans are sized for level 0, so the filter is the equivalent real-space convolution with the kernel K(d) = (1 + 2 sum_{f=1}^{nfq-1} cos(2 pi f d/(p + 1)))/(p + 1), built on the host once per (p, level ratio). Mode 0, the ring's azimuthal mean, is kept, so the filter conserves. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00501">501</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01543">1543</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a46bae2bfb1d4ac90734ff1d9d35044a3_cgraph.svg" width="376" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a46bae2bfb1d4ac90734ff1d9d35044a3_cgraph.svg" width="396" height="298"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -353,11 +361,168 @@ Here is the caller graph for this function:</div>
 
 <p>Create and commit, on the device, a batched 1D real DFT plan with the given per-transform input/output strides. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01684">1684</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l02656">2656</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_aff7b74a4a397f411bc169cdb5258b0da_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8d09eb1caae6c672ecd844419c3b2140" name="a8d09eb1caae6c672ecd844419c3b2140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d09eb1caae6c672ecd844419c3b2140">&#9670;&#160;</a></span>s_cyl_limit_filtered_rings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine __m_fftw_fpp_f90__::s_cyl_limit_filtered_rings </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>j0</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Limits the filtered rows 0:nr (row k is global ring j0 + k) against the unfiltered ones in fb_tmp. Truncating the azimuthal modes of a ring that holds a jump over- and undershoots, which can leave a negative density or a pressure below -p_inf. Each filtered line is pulled back toward a target T that has the same sum and cannot overshoot, the averages of the unfiltered line over chunks of cells: q = T + t (q - T), with one t in [0, 1] per line for every variable. t is the largest value that keeps each partial density and advected variable inside the range it had on the line before filtering, and the energy g (below) above its smallest value there (g is concave in the conservative variables, so the bound holds along the segment). The bounds are widened by fl_slack times the line's smallest value, and by fl_relax (min/max)^2 times that range: fl_relax times the range on a nearly uniform line, where truncating a smooth profile overshoots its extremes slightly, and nothing across a strong jump. A line whose truncation stays inside the bounds has t = 1 and keeps the plain filter. Momentum is in Cartesian components here. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00898">898</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a8d09eb1caae6c672ecd844419c3b2140_icgraph.svg" width="100%" height="415"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a9fce1450c67b840cb982dbfcb80d1bc2" name="a9fce1450c67b840cb982dbfcb80d1bc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fce1450c67b840cb982dbfcb80d1bc2">&#9670;&#160;</a></span>s_cyl_save_unfiltered_rings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine __m_fftw_fpp_f90__::s_cyl_save_unfiltered_rings </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(in)</td>          <td class="paramname"><span class="paramname"><em>q_cons_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copies rows 0:nr of the conservative variables to the line copies (fb_tmp), for the filter's limiter. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00836">836</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a9fce1450c67b840cb982dbfcb80d1bc2_icgraph.svg" width="100%" height="415"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a423c2e2849a84f4f6a909207a2dc3b29" name="a423c2e2849a84f4f6a909207a2dc3b29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a423c2e2849a84f4f6a909207a2dc3b29">&#9670;&#160;</a></span>s_cyl_swap_momentum_basis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine __m_fftw_fpp_f90__::s_cyl_swap_momentum_basis </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_cons_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Swaps the r-theta momentum components of rings 0:nr between the local (r, theta) basis and the Cartesian one. A flow that crosses the axis has r and theta components that vary as sin/cos around a ring though the vector is smooth; the filter acts on the Cartesian components, where a uniform momentum is the ring's mode 0. The map is its own inverse. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00525">525</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a423c2e2849a84f4f6a909207a2dc3b29_icgraph.svg" width="100%" height="415"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a886ea3b2697690249e75c20d49b0eafb" name="a886ea3b2697690249e75c20d49b0eafb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a886ea3b2697690249e75c20d49b0eafb">&#9670;&#160;</a></span>s_filter_line_buffers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">impure subroutine __m_fftw_fpp_f90__::s_filter_line_buffers </td>
+          <td>(</td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>nr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>ng</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sizes the line copies for rows 0:nr of the current frame, and sets the limiter's chunk counts for global rings 0:ng. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00582">582</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__fftw_8fpp_8f90_a886ea3b2697690249e75c20d49b0eafb_icgraph.svg" width="100%" height="415"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -384,7 +549,7 @@ Here is the caller graph for this function:</div>
 
 <p>Finalize the FFTW module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01408">1408</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l02346">2346</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -415,7 +580,7 @@ Here is the caller graph for this function:</div>
 
 <p>Batched complex-to-real FFT of data_fltr_cmplx_gpu into data_real_gpu, on the device (unnormalized). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01609">1609</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l02581">2581</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -446,7 +611,7 @@ Here is the caller graph for this function:</div>
 
 <p>Batched real-to-complex FFT of data_real_gpu into data_cmplx_gpu, on the device. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01536">1536</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l02508">2508</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -477,7 +642,7 @@ Here is the caller graph for this function:</div>
 
 <p>Initialize the FFTW module. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l00793">793</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__fftw_8fpp_8f90_source.html#l01726">1726</a> of file <a class="el" href="m__fftw_8fpp_8f90_source.html">m_fftw.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

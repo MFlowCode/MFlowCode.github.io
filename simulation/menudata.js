@@ -164,5 +164,9 @@ var menudata={children:[
 {text:"q",url:"globals.html#index_q"},
 {text:"r",url:"globals.html#index_r"},
 {text:"s",url:"globals.html#index_s"}]},
-{text:"Functions/Subroutines",url:"globals_func.html"},
+{text:"Functions/Subroutines",url:"globals_func.html",children:[
+{text:"_",url:"globals_func.html#index__5F"},
+{text:"f",url:"globals_func.html#index_f"},
+{text:"p",url:"globals_func.html#index_p"},
+{text:"s",url:"globals_func.html#index_s"}]},
 {text:"Variables",url:"globals_vars.html"}]}]}]}
