@@ -86,7 +86,7 @@ var searchData=
   ['surface_5ftension_5fmodel_5fcsf_83',['surface_tension_model_csf',['../namespacem__constants.html#a4606cccaa63e62ea8b524d9f27505b6b',1,'m_constants']]],
   ['surface_5ftension_5fmodel_5fstress_84',['surface_tension_model_stress',['../namespacem__constants.html#abc69764bcc477a4fdbe5a2cfd3070f84',1,'m_constants']]],
   ['suth_85',['suth',['../structm__derived__types_1_1particle__lagrange__parameters.html#a93deed264f91712e0e519a6ca1ea4f54',1,'m_derived_types::particle_lagrange_parameters']]],
-  ['sw_5fbc_5fy_5fbeg_86',['sw_bc_y_beg',['../namespacem__amr__state.html#a3032b6494c44aa31200ca0d97ce2a2b9',1,'m_amr_state']]],
+  ['sw_5fbc_86',['sw_bc',['../namespacem__amr__state.html#a1c968ef87ac8d7c1de6c662a266a04c9',1,'m_amr_state']]],
   ['sw_5fdx_87',['sw_dx',['../namespacem__amr__state.html#a184a847d385a4943b2b289b790757573',1,'m_amr_state']]],
   ['sw_5fdy_88',['sw_dy',['../namespacem__amr__state.html#aa86566990f949554507925d3ea168904',1,'m_amr_state']]],
   ['sw_5fdz_89',['sw_dz',['../namespacem__amr__state.html#a6ece5f6efcfa32c55feb9d772b6aa415',1,'m_amr_state']]],

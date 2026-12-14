@@ -781,6 +781,8 @@ amr_check</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--tol</span>  </td><td class="markdownTableBodyNone">Largest relative difference allowed in the core.  </td><td class="markdownTableBodyNone"><span class="tt">1e-08</span>  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">--levels</span>  </td><td class="markdownTableBodyNone">Static levels (amr_max_level): the uniform run is amr_ref_ratio^levels finer and the core is that of the innermost block, at least the stencil reach of every level away from that level's coarse-fine edges.  </td><td class="markdownTableBodyNone"><span class="tt">1</span>  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">--ic-on-blocks</span>  </td><td class="markdownTableBodyNone">The blocks evaluate the initial condition on their own cells (e.g. patch_ib thermal_layer), so the saved level-0 start is not a restriction of the fine one: skip that comparison.  </td><td class="markdownTableBodyNone"><span class="tt">false</span>  </td></tr>
 </table>
 <p><b>Examples:</b></p>
@@ -789,6 +791,9 @@ amr_check</h3>
 <div class="line"> </div>
 <div class="line"># Two steps, forwarding options to run</div>
 <div class="line">./mfc.sh amr_check case.py --steps 2 -- --gpu mp -n 2</div>
+<div class="line"> </div>
+<div class="line"># A two-level static hierarchy against a uniform run 4x finer</div>
+<div class="line">./mfc.sh amr_check case.py --levels 2</div>
 </div><!-- fragment --><hr  />
 <h3 class="doxsection"><a class="anchor" id="lint"></a>
 lint</h3>
@@ -1109,7 +1114,7 @@ Verbosity (<span class="tt">-v, --verbose</span>)</h3>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Debug Logging (<span class="tt">-d, --debug-log</span>)</h3>
 <p>Enables debug logging for the Python toolchain (mfc.sh internals). This is for troubleshooting the build system, not the MFC simulation code.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-13</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-14</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

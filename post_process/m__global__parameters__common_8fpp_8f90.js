@@ -11,6 +11,7 @@ var m__global__parameters__common_8fpp_8f90 =
     [ "m_global_parameters_common::alpha_wrt", "namespacem__global__parameters__common.html#a4758b2b07114b4c029eb9f8617ce50fa", null ],
     [ "m_global_parameters_common::alt_soundspeed", "namespacem__global__parameters__common.html#a8639a9fccbe089056a2a64d2ef72fb41", null ],
     [ "m_global_parameters_common::amr", "namespacem__global__parameters__common.html#a156fb725a0f2632e07765da6811be58e", null ],
+    [ "m_global_parameters_common::amr_frame_bc", "namespacem__global__parameters__common.html#a58b577fcf53fd0db25debfccd3cf8d75", null ],
     [ "m_global_parameters_common::amr_in_fine_advance", "namespacem__global__parameters__common.html#aa62be5e8fa0f6eb70b86d58a6022dd6b", null ],
     [ "m_global_parameters_common::any_state_dependent_eos", "namespacem__global__parameters__common.html#aaa444a960761cc93e73732d001e840c2", null ],
     [ "m_global_parameters_common::avg_state", "namespacem__global__parameters__common.html#ab05ba2cf97e55309cc76ef937ab78be3", null ],

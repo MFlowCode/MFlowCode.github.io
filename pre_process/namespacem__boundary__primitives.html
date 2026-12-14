@@ -185,6 +185,8 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:aff77027a69840a149990776fe2432c7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply Dirichlet boundary conditions by prescribing ghost cell values from stored boundary buffers.  <br /></td></tr>
 <tr class="memitem:a3e5f49cde5d0774da4c67bc8eb91f847" id="r_a3e5f49cde5d0774da4c67bc8eb91f847"><td class="memItemLeft">pure real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>) function&#160;</td><td class="memItemRight"><a class="el" href="#a3e5f49cde5d0774da4c67bc8eb91f847">f_dir_vel</a> (i, dir)</td></tr>
 <tr class="memdesc:a3e5f49cde5d0774da4c67bc8eb91f847"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ramp factor for variable i of a Dirichlet ghost cell on a dir-normal face: <a class="el" href="#a0eb42fcb3d8506588ac125a2cb2becca" title="f_vel_ramp per direction, applied to Dirichlet ghost velocities; set by the time stepper when a ramp ...">bc_vel_ramp(dir)</a> for velocities, else 1.  <br /></td></tr>
+<tr class="memitem:a65d723d88b946bf174703ab0e6f24b67" id="r_a65d723d88b946bf174703ab0e6f24b67"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a65d723d88b946bf174703ab0e6f24b67">s_dirichlet_amr</a> (q_prim_vf, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, q_t_sf)</td></tr>
+<tr class="memdesc:a65d723d88b946bf174703ab0e6f24b67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirichlet ghosts of an AMR fine frame resting on the face: the boundary data of the level-0 cell under each fine boundary cell (amr_dpx..z; transverse indices clamped into the face), as s_dirichlet fills them from bc_buffers on the coarse grid.  <br /></td></tr>
 <tr class="memitem:a977f09bf86f219050a313e91f50631a7" id="r_a977f09bf86f219050a313e91f50631a7"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a977f09bf86f219050a313e91f50631a7">s_qbmm_extrapolation</a> (bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>, pb_in, mv_in)</td></tr>
 <tr class="memdesc:a977f09bf86f219050a313e91f50631a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrapolate QBMM bubble pressure and mass-vapor variables into ghost cells by copying boundary values.  <br /></td></tr>
 <tr class="memitem:a55342895e5e8de409f6c701463f97b01" id="r_a55342895e5e8de409f6c701463f97b01"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a55342895e5e8de409f6c701463f97b01">s_color_function_periodic</a> (c_divs, bc_dir, bc_loc, <a class="el" href="m__phase__change_8fpp_8f90.html#ab59687ec5969af6d5b7b9ba5cf2835aa">k</a>, <a class="el" href="m__phase__change_8fpp_8f90.html#ae9acc6b70aad4473254a118fe7e38e72">l</a>)</td></tr>
@@ -215,6 +217,13 @@ Variables</h2></td></tr>
 <tr class="memdesc:af5ff1932b1331f5c805e6db3f96aa627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ghost pressure at a swirling 3D cylindrical wall in radial equilibrium; set where the ghosts hold primitive variables.  <br /></td></tr>
 <tr class="memitem:a0eb42fcb3d8506588ac125a2cb2becca" id="r_a0eb42fcb3d8506588ac125a2cb2becca"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(3), public&#160;</td><td class="memItemRight"><a class="el" href="#a0eb42fcb3d8506588ac125a2cb2becca">bc_vel_ramp</a> = 1._wp</td></tr>
 <tr class="memdesc:a0eb42fcb3d8506588ac125a2cb2becca"><td class="mdescLeft">&#160;</td><td class="mdescRight">f_vel_ramp per direction, applied to Dirichlet ghost velocities; set by the time stepper when a ramp is active  <br /></td></tr>
+<tr class="memitem:aa884cb6c85dec32dc337e369eec78ec8" id="r_aa884cb6c85dec32dc337e369eec78ec8"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#aa884cb6c85dec32dc337e369eec78ec8">amr_dpx</a></td></tr>
+<tr class="memdesc:aa884cb6c85dec32dc337e369eec78ec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR: a Dirichlet (bc = -17) domain face's boundary data over the whole face at level-0 resolution, (variable, first and second transverse index, side), gathered by the simulation on every rank; a fine frame resting on the face reads it through amr_dfr_lo/amr_dfr_rl (s_dirichlet_amr), as the coarse cell under each fine cell (injection).  <br /></td></tr>
+<tr class="memitem:a6faed41e4af5377ba8a9b3819bfe767a" id="r_a6faed41e4af5377ba8a9b3819bfe767a"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a6faed41e4af5377ba8a9b3819bfe767a">amr_dpy</a></td></tr>
+<tr class="memitem:a6d8f69a751d53b6fbc40dabcd3a52647" id="r_a6d8f69a751d53b6fbc40dabcd3a52647"><td class="memItemLeft">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable&#160;</td><td class="memItemRight"><a class="el" href="#a6d8f69a751d53b6fbc40dabcd3a52647">amr_dpz</a></td></tr>
+<tr class="memitem:a334600ecc26071e9c391e025ec43dcfe" id="r_a334600ecc26071e9c391e025ec43dcfe"><td class="memItemLeft">integer, dimension(3)&#160;</td><td class="memItemRight"><a class="el" href="#a334600ecc26071e9c391e025ec43dcfe">amr_dfr_lo</a> = 0</td></tr>
+<tr class="memdesc:a334600ecc26071e9c391e025ec43dcfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">AMR fine frame: level-L index of the frame's cell 0 per dim and the level's ratio amr_ref_ratio**L; amr_dfr_rl = 0 on the coarse grid.  <br /></td></tr>
+<tr class="memitem:a81537eaba52a017629dad404c1d59f83" id="r_a81537eaba52a017629dad404c1d59f83"><td class="memItemLeft">integer&#160;</td><td class="memItemRight"><a class="el" href="#a81537eaba52a017629dad404c1d59f83">amr_dfr_rl</a> = 0</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per-cell noncharacteristic boundary condition primitives applied in the ghost cells. </p>
@@ -240,11 +249,11 @@ Variables</h2></td></tr>
 
 <p>Ramp factor for variable i of a Dirichlet ghost cell on a dir-normal face: <a class="el" href="#a0eb42fcb3d8506588ac125a2cb2becca" title="f_vel_ramp per direction, applied to Dirichlet ghost velocities; set by the time stepper when a ramp ...">bc_vel_ramp(dir)</a> for velocities, else 1. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01711">1711</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01735">1735</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a3e5f49cde5d0774da4c67bc8eb91f847_icgraph.svg" width="410" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a3e5f49cde5d0774da4c67bc8eb91f847_icgraph.svg" width="634" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -280,7 +289,7 @@ Here is the caller graph for this function:</div>
 
 <p>Velocity scaling for a GRCBC inflow that is ramping up: unity unless <span class="tt">bc_[x,y,z]vel_in_ramp</span> is set, so an unramped case is untouched. Takes the time as an argument: the callers pass the stage time <span class="tt">t_rhs</span>, on the device (GRCBC) or on the host (Dirichlet ghost velocities). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00463">463</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00483">483</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -325,7 +334,7 @@ Here is the caller graph for this function:</div>
 
 <p>Apply axis boundary conditions for cylindrical coordinates by reflecting values across the axis with azimuthal phase shift. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01092">1092</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01112">1112</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -368,7 +377,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02527">2527</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02632">2632</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -416,7 +425,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02418">2418</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02523">2523</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -464,7 +473,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02617">2617</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02722">2722</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -494,7 +503,7 @@ Here is the caller graph for this function:</div>
 
 <p>3D cylindrical axis: the color gradient's ghost rows from the half-turn partner across the axis, as s_axis. e_r and e_theta reverse there, so the r (2) and theta (3) components change sign; the axial component and the magnitude do not. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02039">2039</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02144">2144</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -534,7 +543,7 @@ Here is the caller graph for this function:</div>
 
 <p>Extrapolate the color function and its divergence into ghost cells by copying boundary values. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02095">2095</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02200">2200</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -574,7 +583,7 @@ Here is the caller graph for this function:</div>
 
 <p>Apply periodic boundary conditions to the color function and its divergence fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01825">1825</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01930">1930</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -619,7 +628,7 @@ Here is the caller graph for this function:</div>
 
 <p>Reflect the color function's gradient and its magnitude into the ghost cells (a 90 degree contact angle): the wall-normal component changes sign. off as in s_mirror_into_ghost_cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01985">1985</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02090">2090</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -682,11 +691,66 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01581">1581</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01601">1601</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_aff77027a69840a149990776fe2432c7a_cgraph.svg" width="438" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_aff77027a69840a149990776fe2432c7a_cgraph.svg" width="662" height="155"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a65d723d88b946bf174703ab0e6f24b67" name="a65d723d88b946bf174703ab0e6f24b67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65d723d88b946bf174703ab0e6f24b67">&#9670;&#160;</a></span>s_dirichlet_amr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine m_boundary_primitives::s_dirichlet_amr </td>
+          <td>(</td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), dimension(<a class="el" href="namespacem__global__parameters__common.html#a24989ab8aea70a422ebcd4053412dcd2">sys_size</a>), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>q_prim_vf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_dir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>bc_loc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">integer, intent(in)</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">type(<a class="el" href="structm__derived__types_1_1scalar__field.html">scalar_field</a>), intent(inout), optional</td>          <td class="paramname"><span class="paramname"><em>q_t_sf</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dirichlet ghosts of an AMR fine frame resting on the face: the boundary data of the level-0 cell under each fine boundary cell (amr_dpx..z; transverse indices clamped into the face), as s_dirichlet fills them from bc_buffers on the coarse grid. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01762">1762</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a65d723d88b946bf174703ab0e6f24b67_cgraph.svg" width="410" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacem__boundary__primitives_a65d723d88b946bf174703ab0e6f24b67_icgraph.svg" width="410" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -745,7 +809,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00550">550</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00570">570</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -800,7 +864,7 @@ Here is the caller graph for this function:</div>
 
 <p>Mirror a field into the ghost cells, times sgn: about the domain face (off = 1, a symmetry plane or ghost-cell wall) or about the boundary cell's center (off = 0, where a characteristic wall sits). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01916">1916</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02021">2021</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -864,7 +928,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01368">1368</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01388">1388</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -938,7 +1002,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00918">918</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00938">938</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -983,7 +1047,7 @@ Here is the call graph for this function:</div>
 
 <p>Extrapolate QBMM bubble pressure and mass-vapor variables into ghost cells by copying boundary values. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01737">1737</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01842">1842</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1023,7 +1087,7 @@ Here is the call graph for this function:</div>
 
 <p>Extrapolate a scalar field into ghost cells by copying boundary values. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02341">2341</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02446">2446</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1063,7 +1127,7 @@ Here is the call graph for this function:</div>
 
 <p>Apply periodic boundary conditions to a scalar field by copying values from the opposite domain boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02185">2185</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02290">2290</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1103,7 +1167,7 @@ Here is the call graph for this function:</div>
 
 <p>Apply reflective boundary conditions to a scalar field by mirroring values across the boundary. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02263">2263</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l02368">2368</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 
 </div>
 </div>
@@ -1162,7 +1226,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01172">1172</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l01192">1192</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1236,7 +1300,7 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00672">672</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00692">692</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1281,7 +1345,7 @@ Here is the call graph for this function:</div>
 
 <p>Pressure ghost at the curved wall r = R (3D cylindrical): radial equilibrium dp/dr = rho u_theta^2/r, integrated by the trapezoid rule from the source cell (k, ks, l) to the ghost (k, n + j, l), whose velocities and densities are already set. Exact for solid-body rotation. Primitive variables only (bc_wall_swirl_p): conservative ghosts keep the plain copy. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00495">495</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00515">515</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1291,6 +1355,90 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a334600ecc26071e9c391e025ec43dcfe" name="a334600ecc26071e9c391e025ec43dcfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a334600ecc26071e9c391e025ec43dcfe">&#9670;&#160;</a></span>amr_dfr_lo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer, dimension(3) m_boundary_primitives::amr_dfr_lo = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR fine frame: level-L index of the frame's cell 0 per dim and the level's ratio amr_ref_ratio**L; amr_dfr_rl = 0 on the coarse grid. </p>
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00464">464</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a81537eaba52a017629dad404c1d59f83" name="a81537eaba52a017629dad404c1d59f83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81537eaba52a017629dad404c1d59f83">&#9670;&#160;</a></span>amr_dfr_rl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">integer m_boundary_primitives::amr_dfr_rl = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00464">464</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="aa884cb6c85dec32dc337e369eec78ec8" name="aa884cb6c85dec32dc337e369eec78ec8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa884cb6c85dec32dc337e369eec78ec8">&#9670;&#160;</a></span>amr_dpx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable m_boundary_primitives::amr_dpx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>AMR: a Dirichlet (bc = -17) domain face's boundary data over the whole face at level-0 resolution, (variable, first and second transverse index, side), gathered by the simulation on every rank; a fine frame resting on the face reads it through amr_dfr_lo/amr_dfr_rl (s_dirichlet_amr), as the coarse cell under each fine cell (injection). </p>
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00461">461</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a6faed41e4af5377ba8a9b3819bfe767a" name="a6faed41e4af5377ba8a9b3819bfe767a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6faed41e4af5377ba8a9b3819bfe767a">&#9670;&#160;</a></span>amr_dpy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable m_boundary_primitives::amr_dpy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00461">461</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+
+</div>
+</div>
+<a id="a6d8f69a751d53b6fbc40dabcd3a52647" name="a6d8f69a751d53b6fbc40dabcd3a52647"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d8f69a751d53b6fbc40dabcd3a52647">&#9670;&#160;</a></span>amr_dpz</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real(<a class="el" href="namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a">wp</a>), dimension(:,:,:,:), allocatable m_boundary_primitives::amr_dpz</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html#l00461">461</a> of file <a class="el" href="m__boundary__primitives_8fpp_8f90_source.html">m_boundary_primitives.fpp.f90</a>.</p>
+
+</div>
+</div>
 <a id="a5a16ad022cc238854bb910adc2a65351" name="a5a16ad022cc238854bb910adc2a65351"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5a16ad022cc238854bb910adc2a65351">&#9670;&#160;</a></span>bc_buffers</h2>
 

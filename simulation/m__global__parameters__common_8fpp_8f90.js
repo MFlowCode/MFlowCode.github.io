@@ -22,6 +22,7 @@ var m__global__parameters__common_8fpp_8f90 =
     [ "m_global_parameters_common::amr_buf", "namespacem__global__parameters__common.html#a6459c006124412d430f92889c428fde9", null ],
     [ "m_global_parameters_common::amr_cluster_eff", "namespacem__global__parameters__common.html#aaf097747bf68576f8706b2decb6ffa4d", null ],
     [ "m_global_parameters_common::amr_device_pack", "namespacem__global__parameters__common.html#a22a5f7c0318e742c89b6259c4c08b067", null ],
+    [ "m_global_parameters_common::amr_frame_bc", "namespacem__global__parameters__common.html#a58b577fcf53fd0db25debfccd3cf8d75", null ],
     [ "m_global_parameters_common::amr_in_fine_advance", "namespacem__global__parameters__common.html#aa62be5e8fa0f6eb70b86d58a6022dd6b", null ],
     [ "m_global_parameters_common::amr_max_blocks", "namespacem__global__parameters__common.html#a2ff63ed8306603f9b13b2ef6c099ec61", null ],
     [ "m_global_parameters_common::amr_max_grid_size", "namespacem__global__parameters__common.html#a5128db612bdb016acf653dfd24360457", null ],

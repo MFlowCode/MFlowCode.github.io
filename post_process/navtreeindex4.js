@@ -1,5 +1,12 @@
 var NAVTREEINDEX4 =
 {
+"namespacem__precision__select.html#a2823609812c944857e9491ea2728815e":[1,0,27,5],
+"namespacem__precision__select.html#a2b608490c14fd56612c88ae5b505da4c":[1,0,27,4],
+"namespacem__precision__select.html#a40bfd97e30d4c33e317f21fbfefe8aad":[1,0,27,7],
+"namespacem__precision__select.html#a58b9947019e89944546c02c6b675f850":[1,0,27,8],
+"namespacem__precision__select.html#a5bf02cdf1175e7fe7137a3dbfe4bb30c":[1,0,27,6],
+"namespacem__precision__select.html#a5c61bc246bcd3d3239269c38473c000a":[1,0,27,12],
+"namespacem__precision__select.html#a8e215e7c91f83ee6dc188b8ab12cd368":[1,0,27,9],
 "namespacem__precision__select.html#aae1265756d05d3113702b0a0383a50c9":[1,0,27,3],
 "namespacem__precision__select.html#acd6899441d0c646c22f322e87cfe2c23":[1,0,27,11],
 "namespacem__precision__select.html#ae769e44e0858808e47fa4ca9bda06315":[1,0,27,1],
@@ -242,12 +249,5 @@ var NAVTREEINDEX4 =
 "structm__derived__types_1_1bc__patch__parameters.html#a9211d712b44c95d45a3b0b2872d9b0ac":[2,0,2,25,3],
 "structm__derived__types_1_1bc__patch__parameters.html#ab245c4037ea0896c766495925f638909":[1,0,13,25,0],
 "structm__derived__types_1_1bc__patch__parameters.html#ab245c4037ea0896c766495925f638909":[2,0,2,25,0],
-"structm__derived__types_1_1bc__patch__parameters.html#ad3f9f5a3ca7e50ead115ffbd9c85deaa":[1,0,13,25,5],
-"structm__derived__types_1_1bc__patch__parameters.html#ad3f9f5a3ca7e50ead115ffbd9c85deaa":[2,0,2,25,5],
-"structm__derived__types_1_1bc__patch__parameters.html#af8285d960e49a96e8f0d1b738366041d":[1,0,13,25,1],
-"structm__derived__types_1_1bc__patch__parameters.html#af8285d960e49a96e8f0d1b738366041d":[2,0,2,25,1],
-"structm__derived__types_1_1bc__xyz__info.html":[1,0,13,16],
-"structm__derived__types_1_1bc__xyz__info.html":[2,0,2,16],
-"structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946":[1,0,13,16,0],
-"structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946":[2,0,2,16,0]
+"structm__derived__types_1_1bc__patch__parameters.html#ad3f9f5a3ca7e50ead115ffbd9c85deaa":[1,0,13,25,5]
 };

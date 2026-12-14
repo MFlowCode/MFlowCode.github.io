@@ -180,6 +180,12 @@ Functions/Subroutines</h2></td></tr>
 <tr class="memdesc:acd4f52b755635cf7b0e75d1352b27b1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute WENO polynomial coefficients, ideal weights, and smoothness indicators for a given direction.  <br /></td></tr>
 <tr class="memitem:a6d255d1e689ea0866fbfb37c8f05969a" id="r_a6d255d1e689ea0866fbfb37c8f05969a"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__weno.html#a6d255d1e689ea0866fbfb37c8f05969a">m_weno::s_weno_fine_weights</a> (fine)</td></tr>
 <tr class="memdesc:a6d255d1e689ea0866fbfb37c8f05969a"><td class="mdescLeft">&#160;</td><td class="mdescRight">amr: refined blocks stay inside the domain, so fine frames must not see the null_weights edit at bc = -4 (columns 0, 1, s-1 and s of the coarse tables). fine: park those columns and install the unedited uniform-grid weights of the subdomain tail; .not. fine: put the coarse columns back. Call with the coarse extents installed.  <br /></td></tr>
+<tr class="memitem:a0e3787dc00917ca90c3b8cc8fcaabd0a" id="r_a0e3787dc00917ca90c3b8cc8fcaabd0a"><td class="memItemLeft">impure subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__weno.html#a0e3787dc00917ca90c3b8cc8fcaabd0a">m_weno::s_weno_frame_null_weights</a> (on)</td></tr>
+<tr class="memdesc:a0e3787dc00917ca90c3b8cc8fcaabd0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">amr: the null_weights edit on an installed fine frame (bc codes and extents its block's): on a face resting on a bc = -4 domain face (s_amr_domain_frame), the frame's first or last columns take the edit s_compute_weno_coefficients makes at the domain boundary, applied to the uniform-grid weights (the tables' last column, which s_weno_fine_weights also installs); .not. on puts the uniform weights back. on is called after the frame is installed, .not. on before it is restored.  <br /></td></tr>
+<tr class="memitem:a15bd56e932848a90dc87526e1f7ce42d" id="r_a15bd56e932848a90dc87526e1f7ce42d"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a15bd56e932848a90dc87526e1f7ce42d">s_null_edit_beg</a> (d)</td></tr>
+<tr class="memdesc:a15bd56e932848a90dc87526e1f7ce42d"><td class="mdescLeft">&#160;</td><td class="mdescRight">columns 0 and 1 of a table: as s_compute_weno_coefficients edits them at a bc = -4 beginning  <br /></td></tr>
+<tr class="memitem:a6ca7576283994d46ed1e284da196aca3" id="r_a6ca7576283994d46ed1e284da196aca3"><td class="memItemLeft">subroutine&#160;</td><td class="memItemRight"><a class="el" href="#a6ca7576283994d46ed1e284da196aca3">s_null_edit_end</a> (d)</td></tr>
+<tr class="memdesc:a6ca7576283994d46ed1e284da196aca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">columns e - 1 and e (here 0 and 1) of a table: as s_compute_weno_coefficients edits them at a bc = -4 end  <br /></td></tr>
 <tr class="memitem:a460ab8e85252045e6f4d66797e1fa18f" id="r_a460ab8e85252045e6f4d66797e1fa18f"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__weno.html#a460ab8e85252045e6f4d66797e1fa18f">m_weno::s_pack_weno_input_arr</a> (v_vf)</td></tr>
 <tr class="memitem:ab90c2c4e1b3ace5e3c82a7ca37c9f47a" id="r_ab90c2c4e1b3ace5e3c82a7ca37c9f47a"><td class="memItemLeft">subroutine, public&#160;</td><td class="memItemRight"><a class="el" href="namespacem__weno.html#ab90c2c4e1b3ace5e3c82a7ca37c9f47a">m_weno::s_weno</a> (v_vf, vl_rs_vf_x, vr_rs_vf_x, weno_dir, is1_weno_d, is2_weno_d, is3_weno_d, packed)</td></tr>
 <tr class="memdesc:ab90c2c4e1b3ace5e3c82a7ca37c9f47a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform WENO reconstruction of left and right cell-boundary values from cell-averaged variables.  <br /></td></tr>
@@ -235,7 +241,76 @@ Variables</h2></td></tr>
 <div class="textblock"><p>Contains module <a class="el" href="namespacem__weno.html" title="WENO/WENO-Z/TENO reconstructions with optional monotonicity-preserving bounds and mapped weights.">m_weno</a>. </p>
 
 <p class="definition">Definition in file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function/Subroutine Documentation</h2>
+<a id="a15bd56e932848a90dc87526e1f7ce42d" name="a15bd56e932848a90dc87526e1f7ce42d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15bd56e932848a90dc87526e1f7ce42d">&#9670;&#160;</a></span>s_null_edit_beg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine s_weno_frame_null_weights::s_null_edit_beg </td>
+          <td>(</td>
+          <td class="paramtype">real(wp), dimension(0:,0:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>columns 0 and 1 of a table: as s_compute_weno_coefficients edits them at a bc = -4 beginning </p>
+
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03871">3871</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__weno_8fpp_8f90_a15bd56e932848a90dc87526e1f7ce42d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6ca7576283994d46ed1e284da196aca3" name="a6ca7576283994d46ed1e284da196aca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ca7576283994d46ed1e284da196aca3">&#9670;&#160;</a></span>s_null_edit_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">subroutine s_weno_frame_null_weights::s_null_edit_end </td>
+          <td>(</td>
+          <td class="paramtype">real(wp), dimension(0:,0:), intent(inout)</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>columns e - 1 and e (here 0 and 1) of a table: as s_compute_weno_coefficients edits them at a bc = -4 end </p>
+
+<p class="definition">Definition at line <a class="el" href="m__weno_8fpp_8f90_source.html#l03885">3885</a> of file <a class="el" href="m__weno_8fpp_8f90_source.html">m_weno.fpp.f90</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="m__weno_8fpp_8f90_a6ca7576283994d46ed1e284da196aca3_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
