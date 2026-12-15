@@ -211,7 +211,7 @@ var searchData=
   ['s_5famr_5fparent_5ffill_5fwave_208',['s_amr_parent_fill_wave',['../namespacem__amr__exchange.html#a9e81853d8aa4a46bfcb1a6bec7de54bb',1,'m_amr_exchange']]],
   ['s_5famr_5fparent_5ffoot_209',['s_amr_parent_foot',['../namespacem__amr__registers.html#abb0df846df36141f1ea868b281e44b27',1,'m_amr_registers']]],
   ['s_5famr_5fparent_5fframe_210',['s_amr_parent_frame',['../namespacem__amr__exchange.html#a4fdc2da40ae8a9c628999ecaec7e1609',1,'m_amr_exchange']]],
-  ['s_5famr_5fparent_5fslabs_211',['s_amr_parent_slabs',['../namespacem__amr__exchange.html#a4fb96b52ae86e7623123b9060d765e84',1,'m_amr_exchange']]],
+  ['s_5famr_5fparent_5fslabs_211',['s_amr_parent_slabs',['../namespacem__amr__exchange.html#ab1fd6d65b079c879cfa706af240aa0ff',1,'m_amr_exchange']]],
   ['s_5famr_5fpatch_5fbox_212',['s_amr_patch_box',['../namespacem__amr__state.html#a3e727af9b6a683c71cacfea571e8bc51',1,'m_amr_state']]],
   ['s_5famr_5fpatch_5fcore_213',['s_amr_patch_core',['../namespacem__amr__state.html#af95027d23bafcdd21f60a40caf83a2f5',1,'m_amr_state']]],
   ['s_5famr_5fpatch_5fwidth_214',['s_amr_patch_width',['../namespacem__amr__exchange.html#ac85364c6a78740cc4d49cfc01fd43a07',1,'m_amr_exchange']]],

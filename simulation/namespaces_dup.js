@@ -193,7 +193,7 @@ var namespaces_dup =
       [ "s_amr_parent_fill_exchange", "namespacem__amr__exchange.html#a6c29d34d791f46c91be251217e5a0116", null ],
       [ "s_amr_parent_fill_wave", "namespacem__amr__exchange.html#a9e81853d8aa4a46bfcb1a6bec7de54bb", null ],
       [ "s_amr_parent_frame", "namespacem__amr__exchange.html#a4fdc2da40ae8a9c628999ecaec7e1609", null ],
-      [ "s_amr_parent_slabs", "namespacem__amr__exchange.html#a4fb96b52ae86e7623123b9060d765e84", null ],
+      [ "s_amr_parent_slabs", "namespacem__amr__exchange.html#ab1fd6d65b079c879cfa706af240aa0ff", null ],
       [ "s_amr_patch_width", "namespacem__amr__exchange.html#ac85364c6a78740cc4d49cfc01fd43a07", null ],
       [ "s_amr_poison_patch_device", "namespacem__amr__exchange.html#aef339a6c61d6ab5026db91535ad12c78", null ],
       [ "s_amr_restrict_rows_sf", "namespacem__amr__exchange.html#a497be034cb4645b310d76e5f221b9ff8", null ],
