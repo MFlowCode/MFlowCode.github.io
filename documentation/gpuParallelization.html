@@ -164,10 +164,10 @@ $(function(){initNavTree('gpuParallelization.html','',''); });
 <p><a href="https://openacc-best-practices-guide.readthedocs.io/en/latest/01-Introduction.html">OpenACC Quick start Guide</a></p>
 <p><a href="https://www.openacc.org/sites/default/files/inline-files/API%20Guide%202.7.pdf">OpenACC API Documentation</a></p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md537"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md552"></a>
 Macro API Documentation</h2>
 <p>Note: Use key-value pairing when using macros, since ordering is not guaranteed or stable.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md538"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
 Data Type Meanings</h3>
 <ul>
 <li>Integer is a number</li>
@@ -181,7 +181,7 @@ Data Type Meanings</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md539"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md554"></a>
 Data Flow</h3>
 <ul>
 <li>Data on the GPU has a reference counter</li>
@@ -191,7 +191,7 @@ Data Flow</h3>
 <li>When data is referred to as being detached, the attachment counter is decremented, and the data is actually detached if the counter is zero.</li>
 </ul>
 <hr  />
-<h3 class="doxsection"><a class="anchor" id="autotoc_md541"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md556"></a>
 Computation Macros</h3>
 <details >
 <summary >
@@ -403,7 +403,7 @@ Computation Macros</h3>
 </div><!-- fragment --><p></p>
 </details>
 <hr  />
-<h3 class="doxsection"><a class="anchor" id="autotoc_md543"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md558"></a>
 Data Control Macros</h3>
 <details >
 <summary >
@@ -631,7 +631,7 @@ Data Control Macros</h3>
 </div><!-- fragment --><p></p>
 </details>
 <hr  />
-<h3 class="doxsection"><a class="anchor" id="autotoc_md545"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md560"></a>
 Synchronization Macros</h3>
 <details >
 <summary >
@@ -708,7 +708,7 @@ Synchronization Macros</h3>
 </div><!-- fragment --><p></p>
 </details>
 <hr  />
-<h3 class="doxsection"><a class="anchor" id="autotoc_md547"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md562"></a>
 Miscellaneous Macros</h3>
 <details >
 <summary >
@@ -773,7 +773,7 @@ Miscellaneous Macros</h3>
 </div><!-- fragment --><p></p>
 </details>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md549"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md564"></a>
 Writing GPU_ROUTINE Device Helpers</h2>
 <p><span class="tt">GPU_ROUTINE</span> marks a subroutine or function as callable from within a GPU kernel (an OpenACC <span class="tt">routine</span> or OpenMP <span class="tt">declare target</span> directive). The standard idiom for pure, sequential per-thread helpers is:</p>
 <div class="fragment"><div class="line"><span class="keyword">subroutine </span>s_compute_mixture_coefficients(alpha_rho_K, alpha_K, rho_K, gamma_K, pi_inf_K, qv_K)</div>
@@ -798,7 +798,7 @@ Writing GPU_ROUTINE Device Helpers</h2>
 <p><b>Caller-loads, helper-computes.</b> Callers do all coordinate-indexed array loads from the global state arrays (<span class="tt">qL_rs_vf</span>, <span class="tt">qR_rs_vf</span>, etc.) before the call. The helper receives only scalars or small arrays with explicit-shape dimensioning. This pattern is required because the <span class="tt">SF</span> indexing lambda used in solver loops is defined locally inside each solver's <span class="tt">#:for NORM_DIR</span> block and cannot be referenced from a helper.</p>
 <p><b>Fixed-bound compatibility (amdflang, Intel GPUs).</b> Without <span class="tt">--case-optimization</span>, amdflang builds and Intel GPU (ifx offload) builds must declare arrays sized by runtime parameters with an explicit constant bound. The fypp switch <span class="tt">FIXED_BOUNDS</span> (<span class="tt">USING_AMD</span> or an Intel GPU build) selects those declarations. Use an explicit <span class="tt">n</span> argument (e.g., <span class="tt">integer, intent(in) :: nf</span>) to dimension helpers as <span class="tt">dimension(nf)</span> instead of <span class="tt">dimension(num_fluids)</span>. See <span class="tt">s_compute_interface_reynolds</span> in <span class="tt">src/simulation/m_riemann_state.fpp</span> for the <span class="tt">#:if not MFC_CASE_OPTIMIZATION and FIXED_BOUNDS</span> guard pattern. Never guard on <span class="tt">USING_AMD</span> alone: the source lint rejects it, because Intel GPU builds would keep runtime-sized locals, which IGC miscompiles. The guard is placed on the dummy-argument declaration in the helper's definition, with matching guards on the callers' local declarations so that the actual and dummy bounds agree.</p>
 <p><b>Declare scoping.</b> The <span class="tt">GPU_ROUTINE</span> directive must appear in the source file that defines the routine. Helpers added to <span class="tt">m_riemann_state.fpp</span> are automatically in scope for every solver module that <span class="tt">use</span>s it. No additional declare-target annotations are needed at call sites.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md550"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md565"></a>
 Module boundaries and NVHPC inlining</h2>
 <p><b>Moving a device helper into another file can silently cost ~25% on NVHPC.</b> Since NVHPC has no device LTO, MFC's only cross-file inlining is the two-pass <span class="tt">-Mextract=lib:</span> / <span class="tt">-Minline=lib:</span> scheme in <span class="tt">cmake/MFCTargets.cmake</span>. That inliner <b>refuses any device routine that has a subroutine call anywhere in its call tree</b> and reports:</p>
 <div class="fragment"><div class="line">subprogram not inlined -- missing prototype during crossing files: &lt;name&gt;</div>
@@ -819,9 +819,9 @@ Module boundaries and NVHPC inlining</h2>
 <p><b>Symptom.</b> For unchanged source semantics, grind time regresses on NVHPC alone. Confirm by comparing per-routine stack frames with <span class="tt">-Minfo=inline</span> and <span class="tt">-gpu=ptxinfo</span>, which are already on. The fingerprint is <span class="tt">Function properties for ...</span> lines that jump from ~8 bytes to 200-350 bytes with matching <span class="tt">spill stores</span>/<span class="tt">spill loads</span>. In <span class="tt">ncu</span>, the same problem appears as registers per thread going <em>down</em> while the kernel gets slower.</p>
 <p><b>Rule of thumb.</b> Draw a module boundary where inlining already fails, not in the middle of a chain that currently inlines. Solver kernels never inlined <span class="tt">s_compute_mixture_coefficients</span> or <span class="tt">s_compute_speed_of_sound</span> even before <span class="tt">m_eos</span> existed, which makes that a free cut point. The phase chain those two call (<span class="tt">s_phase_coefficients</span> -&gt; <span class="tt">s_eos_coefficients</span> -&gt; <span class="tt">s_reference_curve</span>) must stay in the same file as them. This is why those four routines are in <span class="tt">src/common/m_eos.fpp</span> alongside the EOS operators, even though mixture closure is not, strictly, an equation of state.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md552"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md567"></a>
 Debugging Tools and Tips for GPUs</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md553"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md568"></a>
 OpenMP tools</h2>
 <div class="fragment"><div class="line">OMP_DISPLAY_ENV=true | false | verbose</div>
 </div><!-- fragment --><ul>
@@ -842,9 +842,9 @@ OpenMP tools</h2>
 </div><!-- fragment --><ul>
 <li>Will display affinity bindings for each OpenMP thread, containing the hostname, process identifier, OS thread identifier, OpenMP thread identifier, and affinity binding.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md554"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md569"></a>
 Cray Compiler Tools</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md555"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md570"></a>
 Cray General Options</h3>
 <div class="fragment"><div class="line">CRAY_ACC_DEBUG: 0 (off), 1, 2, 3 (very noisy)</div>
 </div><!-- fragment --><ul>
@@ -862,7 +862,7 @@ Cray General Options</h3>
 <li>Default behavior without an environment variable is to defer initialization until first use</li>
 <li>Device initialization includes initializing the GPU vendor's low-level device runtime library (e.g., libcuda for NVIDIA GPUs) and establishing all necessary software contexts for interacting with the device</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md556"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md571"></a>
 Cray OpenACC Options</h3>
 <div class="fragment"><div class="line">CRAY_ACC_PRESENT_DUMP_SAVE_NAMES=1</div>
 </div><!-- fragment --><ul>
@@ -872,9 +872,9 @@ Cray OpenACC Options</h3>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md557"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md572"></a>
 NVHPC Compiler Options</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md558"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md573"></a>
 NVHPC General Options</h3>
 <div class="fragment"><div class="line">STATIC_RANDOM_SEED=1</div>
 </div><!-- fragment --><ul>
@@ -886,7 +886,7 @@ NVHPC General Options</h3>
 <li><span class="tt">[no]debug</span>: Enables/disables just-in-time debugging (debugging invoked on error)</li>
 <li><span class="tt">[no]trace</span>: Enables/disables stack traceback on error</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md559"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md574"></a>
 NVHPC OpenACC Options</h3>
 <div class="fragment"><div class="line">NVCOMPILER_ACC_NOTIFY= &lt;bitmask&gt;</div>
 </div><!-- fragment --><ul>
@@ -915,7 +915,7 @@ NVHPC OpenACC Options</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md560"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md575"></a>
 NVHPC OpenMP Options</h3>
 <div class="fragment"><div class="line">LIBOMPTARGET_PROFILE=run.json</div>
 </div><!-- fragment --><ul>
@@ -955,27 +955,27 @@ NVHPC OpenMP Options</h3>
 <li>If set, the image will only be passed through the backend.</li>
 <li>The backend is invoked with the <span class="tt">LIBOMPTARGET_JIT_OPT_LEVEL</span> flag.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md561"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md576"></a>
 AMD flang (amdflang) Known Issues</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md562"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md577"></a>
 Whole-image device codegen instability (worked around in the build)</h3>
 <p>amdflang generates device code for the whole image at link time. Once the image contains enough OpenMP target regions, the device link's <span class="tt">Attributor</span> pass exceeds its <span class="tt">AAPointerInfo</span> access cap on a heavily shared object. The pointer information then becomes pessimistic, after which <span class="tt">OpenMPOpt</span>'s <span class="tt">__kmpc_parallel</span> cleanup fails for the whole module. As a visible effect, adding (or removing) ANY kernel anywhere silently regenerates UNTOUCHED kernels with far worse ISA. These kernels were measured to be 2.4-4.5x slower, with register spills and an extra 512 B of LDS in every kernel. A wall-time A/B between two commits that differ in target-region count is confounded by this whole-image effect.</p>
 <p>MFC's build raises the cap with <span class="tt">-attributor-max-pi-accesses=16384</span>, which is passed to the offload linker in <span class="tt">cmake/MFCTargets.cmake</span>. The higher cap restores full pointer precision for the whole image and makes kernel quality independent of unrelated edits at the cost of a longer device link. If a build's device link is unexpectedly slow, this flag is the reason. Do not remove it. Kernel performance becomes nondeterministic across commits without it. The cap is unchanged in AFAR 24.3 (<a href="https://github.com/ROCm/llvm-project/issues/4070">ROCm/llvm-project#4070</a>; fix proposed in <a href="https://github.com/ROCm/llvm-project/pull/4094">#4094</a>).</p>
 <p>Without the flag, the failure signature is as follows. After a kernel is added, the resource usage of unrelated kernels shifts image-wide (uniform LDS increase, scratch/spill jumps visible in <span class="tt">rocprofv3</span> dispatch records) and previously fast kernels slow several-fold.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md563"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md578"></a>
 Contended atomics and launch cost (measured on MI300A, AFAR 24.3)</h3>
 <ul>
 <li>A <span class="tt">GPU_ATOMIC</span> update of a double lowers to a <span class="tt">flat_atomic_cmpswap</span> loop, which <span class="tt">-munsafe-fp-atomics</span> does not change on amdflang (checked in the device ISA). Many threads that add to one address serialize. For the roughly 900 shell cells of a 512 x 512 circle summing its gas mass, this sum took 700 us, compared with 56 us when the adds were spread over 32 sums (<span class="tt">ib_part</span>).</li>
 <li>A kernel's launch cost grows with the number of arrays it names. The general <span class="tt">s_accumulate_ib_face_fluxes</span> kernel (120 arguments) left a 0.5 ms host gap before every launch, and the mass-only <span class="tt">s_accumulate_ib_mass</span> (a few arrays) left a gap of 25 to 50 us. A kernel that the common case does not need should not carry the arrays of the rare ones.</li>
 <li>A <span class="tt">GPU_UPDATE</span> host/device round trip of a few bytes is a device sync costing about 0.5 ms. Skip it where the data are not read on the host (one rank needs no allreduce).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md564"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md579"></a>
 Target regions inside Fortran BLOCK constructs are silently dropped</h3>
 <p>A <span class="tt">GPU_PARALLEL_LOOP</span> (OpenMP target region) written inside a Fortran <span class="tt">block ... end block</span> construct compiles cleanly, but amdflang omits it from the device image while the host still registers it. The first launch aborts with </p><pre class="fragment">hsa_executable_get_symbol_by_name(__omp_offloading_..._l&lt;line&gt;.kd):
 HSA_STATUS_ERROR_INVALID_SYMBOL_NAME
 omptarget error: Failed to load kernel ...
 </pre><p>followed by a segmentation fault. Never place a GPU kernel inside a <span class="tt">block</span> construct. Hoist it into its own (module) subroutine with the locals passed as arguments. A minimal reproducer runs correctly on AFAR 24.3. On AFAR 24.4 an MFC kernel inside a <span class="tt">block</span> (with a <span class="tt">block</span>-local <span class="tt">firstprivate</span>) is present in the device image and passes its tests. The rule can therefore be removed once CI no longer uses 24.3.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md565"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md580"></a>
 Device heap allocations in kernels</h3>
 <p>A temporary whose size or layout amdflang cannot fix at compile time becomes a per-thread device heap allocation (<span class="tt">__llvm_libc::gpu::allocate</span>, <span class="tt">malloc</span>, or <span class="tt">__kmpc_alloc_shared</span>) at every launch. CCE does the same for some of them (<span class="tt">__cray_device_alloc_vla</span>), and NVHPC does it for a <span class="tt">GPU_ROUTINE</span> local sized at run time (<span class="tt">DEVICE FORTRAN AUTO ALLOCATION FAILED</span> once the heap is exhausted). Such a kernel can run 30x slower and use gigabytes of extra device memory. Not every use of these forms allocates, but each one has in MFC. Inside a GPU kernel or <span class="tt">GPU_ROUTINE</span>, write the alternative instead:</p>
 <table class="markdownTable">
@@ -996,7 +996,7 @@ Device heap allocations in kernels</h3>
 </table>
 <p>The Frontier AMD CI lane runs <span class="tt">.github/scripts/check-device-allocs.py</span> on the built binaries and fails if any kernel reaches an allocator. It names the kernel's routine and the call path; a justified exception goes in <span class="tt">.github/scripts/device-alloc-allowlist.txt</span> with its reason. To check a local AFAR build, load the AFAR modules and run <span class="tt">python3 .github/scripts/check-device-allocs.py build/install</span>.</p>
 <p>Do not build with <span class="tt">-mmlir --enable-allocation-placement</span> or <span class="tt">-mmlir -fdynamic-heap-array</span> to remove these allocations. On AFAR they miscompile mapped runtime-sized automatic arrays (the kernel's reads and writes of them are deleted) until <a href="https://github.com/llvm/llvm-project/pull/244008">llvm/llvm-project#244008</a> ships in an AFAR release.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md566"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md581"></a>
 Intel ifx (Intel GPUs) Notes</h2>
 <p>Intel GPU builds use ifx OpenMP offload (<span class="tt">--gpu mp</span>), tested on ALCF Aurora (PVC) with oneAPI 2026.1.</p>
 <ul>
@@ -1028,12 +1028,13 @@ Silent-Failure Traps</h2>
 <li><b>A device routine that NVHPC leaves as a call can read a module array stale.</b> <span class="tt">s_accumulate_ib_mass</span> (<span class="tt">src/simulation/m_ibm.fpp</span>) took the face mass flux through <span class="tt">f_ib_face_mass</span>, which reads the module array <span class="tt">flux_rs_vf</span>. NVHPC 25.11 inlined the subroutine into its caller and, in that copy, called <span class="tt">f_ib_face_mass</span> instead of inlining it (<span class="tt">-Minfo=accel</span> lists what each kernel inlined). For OpenACC on an A100, the call returned the fluxes of the first RHS evaluation at every step, while <span class="tt">flux_rs_vf(j, k, l, 1)</span> in the same kernel read the current ones. As a result, <span class="tt">ib_mass_relax</span> did nothing for a fixed body without IB output (#2414). NVHPC 25.5 OpenACC behaved the same, and OpenMP offload was correct. The larger kernel of <span class="tt">s_accumulate_ib_face_fluxes</span> inlines the same routine and was also correct. The fix reads the array in the kernel body.</li>
 <li><b>Pass a named array, never an array expression, to a device routine.</b> In a <span class="tt">GPU_ROUTINE</span> called from a kernel, an actual argument such as <span class="tt">wall_loc + d*wall_normal</span> needs a temporary. NVHPC does not inline the callee ("array reshaping not enabled" in <span class="tt">-Minfo=inline</span>) and builds the temporary on the device heap at every call. In <span class="tt">s_wall_fill</span> (<span class="tt">src/simulation/m_ibm.fpp</span>, <span class="tt">ib_wall_order = 2</span>), two such calls made the ghost-point kernel of <span class="tt">s_ibm_correct_state</span> 80 times slower on an A100 (NVHPC 25.11: 58 us to 4.6 ms on a 20-particle cloud, +62 % per step), with correct results. Assign the expression to a local array first. Look for the remark in the build's <span class="tt">-Minfo</span> output, or for one kernel that dominates an <span class="tt">nsys</span> profile after a small change.</li>
 <li><b>In a kernel body, assign an array-valued function's result straight to a private array that is not among its arguments.</b> When the result is used in an expression (<span class="tt">f_ib_cell_xyz(i, j, k) - center</span>) or overwrites an argument (<span class="tt">r = f_cyl_to_cart(r)</span>), NVHPC 25.5 (OpenACC and OpenMP) puts the result in a temporary in the host routine. The kernel then shares it across all threads, whether the call is inlined or not. <span class="tt">-Minfo</span> lists it as a numbered copy of the result name, <span class="tt">default present(xyz8(:))</span> (OpenACC) or <span class="tt">implicit map(tofrom:xyz8(:))</span> (OpenMP). In PR #2605, the IB marker kernels raced on this temporary, and a sphere marked no cells. The moving-wall force of <span class="tt">s_accumulate_ib_face_fluxes</span> raced in the same way. AMD and Cray were correct. Write <span class="tt">x = f(...)</span>, then <span class="tt">x = x - c</span>.</li>
+<li><b>Do not bound a <span class="tt">GPU_UPDATE</span> array section with a local scalar that nothing else reads.</b> In <span class="tt">s_mg_exchange</span> (<span class="tt">src/simulation/m_multigrid_exchange.fpp</span>), <span class="tt">nt = ...</span> followed by <span class="tt">GPU_UPDATE(host='[mg_send_buf(1:nt)]')</span> compiled under NVHPC 26.3 OpenMP to an update of length zero: the assignment was dropped, since only the directive read <span class="tt">nt</span>. MPI then sent uninitialised host memory, the multigrid ghost layers at rank seams stayed zero, and the 2-rank projection tests missed their goldens by 2% with no error. OpenACC was correct, and a <span class="tt">print</span> of <span class="tt">nt</span> hid it. Bound the section with a stored value (<span class="tt">mg_buf_len(lv)</span>), or update the whole array.</li>
 <li><b>Run <span class="tt">GPU_UPDATE(device=...)</span> and <span class="tt">GPU_ENTER_DATA</span> of static module data only after the rank is bound to its GPU.</b> <span class="tt">s_mpi_initialize</span> (<span class="tt">src/common/m_mpi_common.fpp</span>) updated <span class="tt">num_procs</span> and <span class="tt">proc_rank</span> on the device before <span class="tt">s_initialize_mpi_domain</span> (<span class="tt">src/simulation/m_start_up.fpp</span>) called <span class="tt">acc_set_device_num</span> / <span class="tt">omp_set_default_device</span>. The update went to the default device, which means that a rank bound to another device kept an uninitialised copy. <span class="tt">f_local_rank_owns_location</span> then returned <span class="tt">.true.</span> on both ranks. The collision force was applied twice and summed. The bug was reproduced on an NVIDIA A100 as a deterministic difference between <span class="tt">-g 0</span> and <span class="tt">-g 0 2</span>. AMD CI hides it because each rank sees one GPU and the binding is a no-op. Test a 2-rank GPU change with both ranks on one GPU and on two GPUs. The fix is #2371.</li>
 <li><b>A CI result that looks like a code failure can be the harness.</b> A Phoenix lane that hits its Slurm time limit, or a launch failure such as <span class="tt">Submitting batch file for Interactive failed</span>, is no result for the PR. Check the job log for <span class="tt">TIMEOUT</span> before reading it as a code failure. At the time of writing, NVHPC 25.5 and 25.11 differ by 1.8% on chemistry test <span class="tt">124D7972</span> (issue #2181). A lane on another compiler version that disagrees with a golden file is therefore not yet evidence of a regression.</li>
 <li><span class="tt">@:ACC_SETUP_VFs</span> and <span class="tt">@:ACC_SETUP_SFs</span> compile only under Cray. Around MPI, use <span class="tt">GPU_UPDATE(host=...)</span> before a send and <span class="tt">GPU_UPDATE(device=...)</span> after a receive.</li>
 </ul>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md568"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md583"></a>
 Compiler Documentation</h2>
 <ul>
 <li><a href="https://cpe.ext.hpe.com/docs/24.11/cce/man7/intro_openmp.7.html#environment-variables">Cray &amp; OpenMP Docs</a></li>
@@ -1047,7 +1048,7 @@ Compiler Documentation</h2>
 <li><a href="https://www.openmp.org/spec-html/5.1/openmp.html">OpenMP Docs</a></li>
 <li><a href="https://www.openacc.org/sites/default/files/inline-files/OpenACC.2.7.pdf">OpenACC Docs</a></li>
 </ul>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-08</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-14</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

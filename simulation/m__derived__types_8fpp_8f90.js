@@ -4,6 +4,8 @@ var m__derived__types_8fpp_8f90 =
     [ "m_derived_types::scalar_field", "structm__derived__types_1_1scalar__field.html", "structm__derived__types_1_1scalar__field" ],
     [ "m_derived_types::pres_field", "structm__derived__types_1_1pres__field.html", "structm__derived__types_1_1pres__field" ],
     [ "m_derived_types::integer_field", "structm__derived__types_1_1integer__field.html", "structm__derived__types_1_1integer__field" ],
+    [ "m_derived_types::mg_level", "structm__derived__types_1_1mg__level.html", "structm__derived__types_1_1mg__level" ],
+    [ "m_derived_types::mg_bottom_level", "structm__derived__types_1_1mg__bottom__level.html", "structm__derived__types_1_1mg__bottom__level" ],
     [ "m_derived_types::levelset_field", "structm__derived__types_1_1levelset__field.html", "structm__derived__types_1_1levelset__field" ],
     [ "m_derived_types::levelset_norm_field", "structm__derived__types_1_1levelset__norm__field.html", "structm__derived__types_1_1levelset__norm__field" ],
     [ "m_derived_types::mpi_io_var", "structm__derived__types_1_1mpi__io__var.html", "structm__derived__types_1_1mpi__io__var" ],

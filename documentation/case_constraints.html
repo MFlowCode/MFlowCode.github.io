@@ -165,12 +165,12 @@ $(function(){initNavTree('case_constraints.html','',''); });
 <blockquote class="doxtable">
 <p>Auto-generated from <span class="tt">case_validator.py</span> and <span class="tt">examples/</span>. </p>
 </blockquote>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
 Case Design Playbook</h2>
 <blockquote class="doxtable">
 <p><b>Learn by example:</b> The cases below are curated from MFC's <span class="tt">examples/</span> directory and are validated, working configurations. Use them as blueprints for building your own simulations. </p>
 </blockquote>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
 Beginner Examples</h3>
 <details >
 <summary >
@@ -196,7 +196,7 @@ Beginner Examples</h3>
 </ul>
 <p></p>
 </details>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
 Intermediate Examples</h3>
 <details >
 <summary >
@@ -329,7 +329,7 @@ Intermediate Examples</h3>
 </ul>
 <p></p>
 </details>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
 Advanced Examples</h3>
 <details >
 <summary >
@@ -551,7 +551,6 @@ Model Equations</h2>
 <ul>
 <li><b>Use for:</b> Phase change, cavitation</li>
 <li><b>Value:</b> <span class="tt">model_eqns = 3</span></li>
-<li><b>Requirements:</b> <span class="tt">riemann_solver</span> = <span class="tt">2</span> (HLLC), <span class="tt">avg_state</span> = <span class="tt">2</span> (arithmetic), <span class="tt">wave_speeds</span> = <span class="tt">1</span> (direct)</li>
 <li><b>Note:</b> Not compatible with bubbles or 3D cylindrical </li>
 </ul>
 </details>
@@ -831,6 +830,7 @@ Quick Parameter Reference</h2>
 <p><b>Incompatibilities</b> (errors):</p><ul>
 <li>curvature_cap does not support AMR: its curvature reads the neighbouring cells</li>
 <li>curvature_cap does not support 3D cylindrical coordinates</li>
+<li>surface_tension_model = 2 (balanced-force CSF) does not support curvature_cap with proj_method</li>
 </ul>
 <p><b>Valid values</b> (errors):</p><ul>
 <li>curvature_cap must be positive</li>
@@ -1132,7 +1132,6 @@ Quick Parameter Reference</h2>
 </ul>
 <p><b>Dependencies:</b></p><ul>
 <li>When = 2, requires: <span class="tt">num_fluids</span></li>
-<li>When = 3, requires <span class="tt">riemann_solver</span> = <span class="tt">2</span> (HLLC), <span class="tt">avg_state</span> = <span class="tt">2</span> (arithmetic), <span class="tt">wave_speeds</span> = <span class="tt">1</span> (direct)</li>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>5-equation model (model_eqns = 2) requires num_fluids to be set</li>
@@ -1373,6 +1372,99 @@ Quick Parameter Reference</h2>
 </ul>
 <p><b>Requirements</b> (errors):</p><ul>
 <li>fd_order must be specified for probe_wrt</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_lag_corr</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Choices: <span class="tt">0</span> = off, <span class="tt">1</span> = mass, <span class="tt">2</span> = mass and momentum</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_max_acfl</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 0</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_max_iters</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 1</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_bottom</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Choices: <span class="tt">-1</span> = auto, <span class="tt">1</span> = exact, <span class="tt">2</span> = V-cycle</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_cg_ranks</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 1</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_k_ranks</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 1</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_kcycle</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: -1</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_sweeps</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 1</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_mg_trunc</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 0</li>
+</ul>
+<p></p>
+</details>
+<details >
+<summary >
+<b><span class="tt">proj_tol</span></b></summary>
+<p></p>
+<p><b>Schema constraints:</b></p><ul>
+<li>Min: 0</li>
+</ul>
+<p><b>Valid values</b> (errors):</p><ul>
+<li>proj_tol must be positive</li>
 </ul>
 <p></p>
 </details>
@@ -1781,7 +1873,7 @@ Physics Warnings</h2>
 </table>
 <hr  />
 <p><b>Tip:</b> If you encounter a validation error, check the relevant section above or review <a href="https://github.com/MFlowCode/MFC/blob/master/toolchain/mfc/case_validator.py"><span class="tt">case_validator.py</span></a> for complete validation logic.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-15</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-16</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

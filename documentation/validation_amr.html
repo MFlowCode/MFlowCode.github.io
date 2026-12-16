@@ -159,7 +159,7 @@ $(function(){initNavTree('validation_amr.html','',''); });
   <div class="headertitle"><div class="title">Adaptive Mesh Refinement: Shock Tube, Conservation, Seams, Blast and Wake </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md834"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md850"></a>
 AMR validation</h1>
 <p><b>Status:</b> validated (each check below states its own status). <b>Examples:</b> <span class="tt">examples/1D_amr_sod</span>, <span class="tt">examples/2D_amr_conservation</span>, <span class="tt">examples/2D_amr_isentropic_vortex</span>, <span class="tt">examples/3D_amr_sedov</span>, <span class="tt">examples/2D_amr_cylinder_wake</span>.</p>
 <p>AMR (<a class="el" href="amr.html" title="Adaptive Mesh Refinement">Adaptive Mesh Refinement</a>) must give the uniform fine-grid answer where the blocks cover the flow and keep the uniform grid's order of accuracy through coarse/fine seams. Furthermore, no mass, momentum or energy may be created or destroyed at coarse/fine faces, in regrids or in subcycling. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
@@ -179,7 +179,7 @@ Sod shock tube against the exact Riemann solution</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Compared  </td><td class="markdownTableBodyLeft">AMR on base N; uniform N; uniform at the finest AMR spacing (2N, 4N); N = 100, 200, 400  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">exact Riemann solution (pressure function and Newton iteration, Toro <a class="el" href="citelist.html#CITEREF_toro09">[108]</a> ch. 4), computed in <span class="tt">check_sod.py</span>: \(p^*\) = 0.30313, \(u^*\) = 0.92745, contact at 0.68549, shock at 0.85043  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">exact Riemann solution (pressure function and Newton iteration, Toro <a class="el" href="citelist.html#CITEREF_toro09">[115]</a> ch. 4), computed in <span class="tt">check_sod.py</span>: \(p^*\) = 0.30313, \(u^*\) = 0.92745, contact at 0.68549, shock at 0.85043  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">on the composite grid (finest level covering each point): \(L_1 = \sum_i \vert\rho_i - \bar\rho_i^{exact}\vert\,\Delta x_i\) with the exact cell average, and the contact and shock positions (where \(\rho\) crosses the middle of its exact jump), by <span class="tt">check_sod.py</span>  </td></tr>
 </table>
@@ -251,7 +251,7 @@ Smooth flow across block seams</h2>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Item  </th><th class="markdownTableHeadLeft">Value  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Flow  </td><td class="markdownTableBodyLeft">isentropic vortex Shu <a class="el" href="citelist.html#CITEREF_shu1998">[91]</a>, \(\epsilon = 5\), \(\gamma = 1.4\), \(\rho_\infty = p_\infty = 1\), carried by \(u = 1\) from \(x = -3\) to \(x = 3\) ( \(t = 6\)) on a periodic \([-10, 10]^2\)  </td></tr>
+<td class="markdownTableBodyLeft">Flow  </td><td class="markdownTableBodyLeft">isentropic vortex Shu <a class="el" href="citelist.html#CITEREF_shu1998">[98]</a>, \(\epsilon = 5\), \(\gamma = 1.4\), \(\rho_\infty = p_\infty = 1\), carried by \(u = 1\) from \(x = -3\) to \(x = 3\) ( \(t = 6\)) on a periodic \([-10, 10]^2\)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Grids  </td><td class="markdownTableBodyLeft">base N = 128, 256, 512, 1024; one 2:1 level. Static: one block over \([-1.25, 1.25] \times [-2.5, 2.5]\) (3.1 % of the domain), which the vortex enters, crosses and leaves. Regrid: density-jump tags ( \(\epsilon_\text{tag} = 0.006\,\Delta x\), down to \(r \approx 2.5\)), <span class="tt">amr_buf = 3</span>, regrid every 10 steps (6.5-9 % of the domain refined)  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -343,7 +343,7 @@ Sedov-Taylor blast</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">MUSCL-2 (minmod), HLLC, SSP-RK3, CFL 0.3 (adaptive)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">\(R = \xi_0 (E t^2/\rho_0)^{1/5}\) Taylor <a class="el" href="citelist.html#CITEREF_taylorblast1950">[102]</a> Sedov <a class="el" href="citelist.html#CITEREF_sedov1959">[87]</a> with \(\xi_0 = 1.0328\) for \(\gamma = 1.4\), from the energy integral of the similarity equations (<span class="tt">check_sedov.py</span> integrates them; \(\gamma = 5/3\) gives 1.1517); post-shock density \((\gamma + 1)/(\gamma - 1) = 6\)  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">\(R = \xi_0 (E t^2/\rho_0)^{1/5}\) Taylor <a class="el" href="citelist.html#CITEREF_taylorblast1950">[109]</a> Sedov <a class="el" href="citelist.html#CITEREF_sedov1959">[94]</a> with \(\xi_0 = 1.0328\) for \(\gamma = 1.4\), from the energy integral of the similarity equations (<span class="tt">check_sedov.py</span> integrates them; \(\gamma = 5/3\) gives 1.1517); post-shock density \((\gamma + 1)/(\gamma - 1) = 6\)  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft">per save, on the composite grid: \(E\) from the data (total energy above the ambient), the shell-averaged density in shells one finest cell thick, \(R\) at the outermost half-jump between \(\rho_0\) and the peak, by <span class="tt">check_sedov.py</span>  </td></tr>
 </table>
@@ -423,7 +423,7 @@ Cylinder wake</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Numerics  </td><td class="markdownTableBodyLeft">WENO5-M with <span class="tt">mp_weno</span>, HLLC, SSP-RK3, <span class="tt">weno_Re_flux</span>, <span class="tt">fd_order = 2</span>, fixed \(\Delta t\) at CFL 0.38 on the finest cells (level-0 cells when subcycled), to t = 650 (130 D/U)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">Henderson <a class="el" href="citelist.html#CITEREF_henderson1995">[36]</a> (Cd 1.35), Park et al. <a class="el" href="citelist.html#CITEREF_park1998">[70]</a> (Cd 1.33, St 0.165), Williamson's fit <a class="el" href="citelist.html#CITEREF_williamson1989">[115]</a> (St 0.1643); all incompressible and unconfined  </td></tr>
+<td class="markdownTableBodyLeft">Reference  </td><td class="markdownTableBodyLeft">Henderson <a class="el" href="citelist.html#CITEREF_henderson1995">[39]</a> (Cd 1.35), Park et al. <a class="el" href="citelist.html#CITEREF_park1998">[76]</a> (Cd 1.33, St 0.165), Williamson's fit <a class="el" href="citelist.html#CITEREF_williamson1989">[123]</a> (St 0.1643); all incompressible and unconfined  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Measured  </td><td class="markdownTableBodyLeft"><span class="tt">D/ib_forces.dat</span> by <span class="tt">check_wake.py</span>: mean Cd and St = D/(U T), T the mean spacing of the upward zero crossings of Cl, over the whole periods in t = 400-650 (8 periods); an FFT of the window agrees to 0.2 %  </td></tr>
 </table>

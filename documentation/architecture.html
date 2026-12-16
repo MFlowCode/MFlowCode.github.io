@@ -269,6 +269,18 @@ Solver Core</h3>
 <td class="markdownTableBodyNone"><span class="tt">m_variables_conversion</span>  </td><td class="markdownTableBodyNone">Conservative-to-primitive variable conversion, mixture property evaluation, and pressure computation  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">m_thinc</span>  </td><td class="markdownTableBodyNone">THINC and MTHINC interface compression for volume fraction sharpening  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">m_projection</span>  </td><td class="markdownTableBodyNone">All-Mach pressure projection, Fuster and Popinet JCP (2018): advection by a persistent face velocity, then the face-based pressure equation p - rho*c^2*tau^2*div(rho_f^-1 grad p) = p_adv - rho*c^2*tau*div(u*_f), solved by m_multigrid  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">m_projection_helpers</span>  </td><td class="markdownTableBodyNone">Stateless helpers of the pressure projection (m_projection): loop bounds and the face formulas its kernels share  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">m_multigrid</span>  </td><td class="markdownTableBodyNone">Flexible PCG for the projection's pressure system A = D + face conductances (seven-point, SPD), preconditioned by one V- or K-cycle of a Galerkin multigrid hierarchy that coarsens to one cell per rank, then solves the gathered bottom (m_multigrid_bottom)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">m_multigrid_levels</span>  </td><td class="markdownTableBodyNone">Layout and storage of the multigrid hierarchy, shared by the cycle (m_multigrid), the ghost exchange (m_multigrid_exchange) and the gathered bottom solve (m_multigrid_bottom)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">m_multigrid_exchange</span>  </td><td class="markdownTableBodyNone">Ghost-layer exchange of the multigrid levels: periodic seams a rank owns alone are copied in place, and the sides facing other ranks travel in one aggregated message per neighbor rank  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">m_multigrid_bottom</span>  </td><td class="markdownTableBodyNone">Bottom solve of the multigrid hierarchy: the last device level, one cell per rank or a few cells in all, gathered to every rank and solved there by a host hierarchy of its own  </td></tr>
 </table>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Physics Models</h3>
@@ -492,7 +504,7 @@ Adding New Physics</h2>
 <li><b>Add the module to <span class="tt">docs/module_categories.json</span></b> so it appears in this page</li>
 </ol>
 <p>Follow the pattern of existing modules like <span class="tt">m_body_forces</span> (simple) or <span class="tt">m_viscous</span> (more involved) as a template.</p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-15</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-16</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

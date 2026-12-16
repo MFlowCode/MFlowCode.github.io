@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['x_0',['x',['../structm__derived__types_1_1vec3__dt.html#a776e3e58a5157b55bc1671fbb9bb43f3',1,'m_derived_types::vec3_dt::x'],['../structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946',1,'m_derived_types::bc_xyz_info::x']]],
+  ['x_0',['x',['../structm__derived__types_1_1mg__bottom__level.html#a1857543f6d8cd3bd784e858f060a214f',1,'m_derived_types::mg_bottom_level::x'],['../structm__derived__types_1_1vec3__dt.html#a776e3e58a5157b55bc1671fbb9bb43f3',1,'m_derived_types::vec3_dt::x'],['../structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946',1,'m_derived_types::bc_xyz_info::x']]],
   ['x_5faccel_1',['x_accel',['../namespacem__derived__variables.html#ade7f2b3caf70e9839dbcd5937a6fc982',1,'m_derived_variables']]],
   ['x_5fboundary_2',['x_boundary',['../namespacem__icpp__patches.html#ad6dfc7826591d093ce5bfdb96be4efc6',1,'m_icpp_patches']]],
   ['x_5fcb_3',['x_cb',['../structm__amr__state_1_1t__level.html#a33ff7b63d758f5d1e497f86bfec67216',1,'m_amr_state::t_level::x_cb'],['../namespacem__global__parameters.html#afb3e7bebce44e29008791168d897d229',1,'m_global_parameters::x_cb']]],

@@ -211,7 +211,7 @@ Functions/Subroutines</h2></td></tr>
 
 <p>Axisymmetric frame: the radial WENO weights follow the block's non-uniform cells (a half-width axis cell split amr_ref_ratio ways). bc_ybeg (the axis code on a block resting on the axis, an interior face elsewhere) is set by s_amr_domain_frame, so the solver's axis rows act exactly on the blocks that hold the axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00643">643</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00646">646</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -247,7 +247,7 @@ Here is the caller graph for this function:</div>
 
 <p>The current block's own face codes, installed in bc_x..bc_z for the fine advance: a face resting on a domain face it may touch (amr_dom_bc) reads as that face's code, so the solver applies the boundary there from the block's own cells, and every other face reads as an interior face (this rank), whose ghosts come from the coarse fill. The axisymmetric axis is the block's low y face on the axis (s_amr_cyl_frame); the 3D cylindrical azimuth keeps its periodic codes (a block spans it whole). amr_frame_bc holds the negative codes, 0 elsewhere. A block on a domain face advances alone (s_amr_form_batch). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00568">568</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00571">571</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -315,7 +315,7 @@ Here is the caller graph for this function:</div>
 
 <p>Extend one axis of the installed fine grid into the ghost shell with the same parent-cell bisection the interior uses: boundary jg belongs to parent cell cl = isect_lo + floor(jg/rr), and k = modulo(jg, rr) picks the rr-way split. The parent boundaries are gcb for a level-1 block; a level&gt;=2 block's parent grid is rebuilt from replicated metadata (the parent's own arrays exist only on its owner). Blocks stay buff_size inside the domain, so every ghost parent is an in-domain cell. A level&gt;=2 block may touch its parent's edge (seam nesting), so the parent grid is rebuilt padded past it. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00655">655</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00658">658</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -343,7 +343,7 @@ Here is the caller graph for this function:</div>
 
 <p>Swap to the current fine block and load its solver frame amr_cons_br; paired with s_amr_fine_leave. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00403">403</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00406">406</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -371,7 +371,7 @@ Here is the caller graph for this function:</div>
 
 <p>Store the solver frame back to the fine block and restore the coarse grid. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00414">414</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00417">417</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -407,7 +407,7 @@ Here is the caller graph for this function:</div>
 
 <p>Restore the coarse jac/jac_old saved by s_amr_igr_swap_sigma (bounds already restored). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00997">997</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l01000">1000</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -438,7 +438,7 @@ Here is the caller graph for this function:</div>
 
 <p>Save the coarse jac/jac_old and seed the (already swapped-in) fine block's sigma by piecewise-constant parent injection from the saved coarse sigma: interior = initial guess, ghost shell = frozen Dirichlet coupling data. </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00756">756</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00759">759</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -470,7 +470,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00694">694</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00697">697</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -509,7 +509,7 @@ Here is the caller graph for this function:</div>
 
 <p>Install face codes in bc_x..bc_z (host and device). </p>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00619">619</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00622">622</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -541,7 +541,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00425">425</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
+<p class="definition">Definition at line <a class="el" href="m__amr__frame_8fpp_8f90_source.html#l00428">428</a> of file <a class="el" href="m__amr__frame_8fpp_8f90_source.html">m_amr_frame.fpp.f90</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

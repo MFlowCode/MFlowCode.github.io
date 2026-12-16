@@ -21,6 +21,7 @@ var m__surface__tension_8fpp_8f90 =
     [ "m_surface_tension::c_divs", "namespacem__surface__tension.html#a3968d7b7224aa8ea0040a5061df390d9", null ],
     [ "m_surface_tension::csf_avg_rad", "namespacem__surface__tension.html#a4ef1821152df4a63a60b6181b116cf8b", null ],
     [ "m_surface_tension::csf_cs", "namespacem__surface__tension.html#abcb6b3a7d1623d44de47f015db0e5c14", null ],
+    [ "m_surface_tension::csf_flux", "namespacem__surface__tension.html#afe9422c92da6ea8b8d5699ca91b8de50", null ],
     [ "m_surface_tension::csf_kappa", "namespacem__surface__tension.html#a50ee06fb8a795e5de00488bff326f282", null ],
     [ "m_surface_tension::csf_kappa_raw", "namespacem__surface__tension.html#aae71b5e27161123124cfc211325014e3", null ],
     [ "m_surface_tension::csf_pc_face", "namespacem__surface__tension.html#af0bf8347a10eaa030b136e593abdb9cc", null ],

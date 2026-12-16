@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['x_0',['x',['../structm__derived__types_1_1vec3__dt.html#a776e3e58a5157b55bc1671fbb9bb43f3',1,'m_derived_types::vec3_dt::x'],['../structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946',1,'m_derived_types::bc_xyz_info::x']]],
+  ['x_0',['x',['../structm__derived__types_1_1mg__bottom__level.html#a1857543f6d8cd3bd784e858f060a214f',1,'m_derived_types::mg_bottom_level::x'],['../structm__derived__types_1_1vec3__dt.html#a776e3e58a5157b55bc1671fbb9bb43f3',1,'m_derived_types::vec3_dt::x'],['../structm__derived__types_1_1bc__xyz__info.html#a4a92070e3e7eb4a322ca183b80fdc946',1,'m_derived_types::bc_xyz_info::x']]],
   ['x_5fa_1',['x_a',['../namespacem__global__parameters__common.html#adb7401a7e91f56acac820b57ade9f8b9',1,'m_global_parameters_common']]],
   ['x_5fb_2',['x_b',['../namespacem__global__parameters__common.html#abf2158edd47ef927225913240c0649ae',1,'m_global_parameters_common']]],
   ['x_5fboundary_3',['x_boundary',['../namespacem__boundary__conditions.html#a977302a23bbf19fff7035036593a67be',1,'m_boundary_conditions::x_boundary'],['../namespacem__icpp__patches.html#ad6dfc7826591d093ce5bfdb96be4efc6',1,'m_icpp_patches::x_boundary']]],

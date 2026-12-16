@@ -4,7 +4,7 @@ var m__body__forces_8fpp_8f90 =
     [ "m_body_forces::f_is_fluid_cell", "namespacem__body__forces.html#ae5e3477dc5dd198879fbbd3e1b44d957", null ],
     [ "m_body_forces::s_apply_bodyforces", "namespacem__body__forces.html#a46b85693adf4283dc698d99194967710", null ],
     [ "m_body_forces::s_apply_synthetic_turbulence_force", "namespacem__body__forces.html#a50eae5fd4940e011039d3ec6e9e5bd18", null ],
-    [ "m_body_forces::s_compute_acceleration", "namespacem__body__forces.html#ab227c5ae90649946f0090c234e5d0163", null ],
+    [ "m_body_forces::s_compute_acceleration", "namespacem__body__forces.html#a7432e0334f977148e18b72e92faf9d0a", null ],
     [ "m_body_forces::s_compute_body_force_with_spatial_support", "namespacem__body__forces.html#a418c876a8a4e110aec2d4754123b1311", null ],
     [ "m_body_forces::s_compute_body_forces_rhs", "namespacem__body__forces.html#a8a252017f5b7cb68e75a1b3676856b81", null ],
     [ "m_body_forces::s_compute_mixture_density", "namespacem__body__forces.html#ad7fa644abec73f19de32e59aa7d4a7f7", null ],

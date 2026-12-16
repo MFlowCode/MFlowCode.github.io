@@ -12,6 +12,8 @@ var annotated_dup =
       [ "scalar_field", "structm__derived__types_1_1scalar__field.html", "structm__derived__types_1_1scalar__field" ],
       [ "pres_field", "structm__derived__types_1_1pres__field.html", "structm__derived__types_1_1pres__field" ],
       [ "integer_field", "structm__derived__types_1_1integer__field.html", "structm__derived__types_1_1integer__field" ],
+      [ "mg_level", "structm__derived__types_1_1mg__level.html", "structm__derived__types_1_1mg__level" ],
+      [ "mg_bottom_level", "structm__derived__types_1_1mg__bottom__level.html", "structm__derived__types_1_1mg__bottom__level" ],
       [ "levelset_field", "structm__derived__types_1_1levelset__field.html", "structm__derived__types_1_1levelset__field" ],
       [ "levelset_norm_field", "structm__derived__types_1_1levelset__norm__field.html", "structm__derived__types_1_1levelset__norm__field" ],
       [ "mpi_io_var", "structm__derived__types_1_1mpi__io__var.html", "structm__derived__types_1_1mpi__io__var" ],

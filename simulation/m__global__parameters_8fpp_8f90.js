@@ -181,6 +181,8 @@ var m__global__parameters_8fpp_8f90 =
     [ "m_global_parameters::phi_gv", "namespacem__global__parameters.html#a8b9e56ff9c0da6dca164f0445c3fa77b", null ],
     [ "m_global_parameters::phi_vg", "namespacem__global__parameters.html#a79b71da01b221ac9a8dd02a7e5021cb4", null ],
     [ "m_global_parameters::proc_rank", "namespacem__global__parameters.html#a383c6ff025d4ea09ddd4e2356042d86b", null ],
+    [ "m_global_parameters::proj_pcg_iters", "namespacem__global__parameters.html#ab60bd9ccfb81a04e8d1f2df0523c64f4", null ],
+    [ "m_global_parameters::proj_pcg_res", "namespacem__global__parameters.html#a484bec2cd59865a14964929774ed57c4", null ],
     [ "m_global_parameters::ptil", "namespacem__global__parameters.html#ac532c5576aac6bae04c5dfc7da249e22", null ],
     [ "m_global_parameters::pv", "namespacem__global__parameters.html#ae3a8a13b274ed1d409f89868ae1c8b7d", null ],
     [ "m_global_parameters::qbmm_idx", "namespacem__global__parameters.html#a32abf25abe0194ee18b40123f06cbab0", null ],

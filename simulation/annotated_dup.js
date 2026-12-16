@@ -17,11 +17,16 @@ var annotated_dup =
     [ "m_assign_variables", "namespacem__assign__variables.html", [
       [ "s_assign_patch_xxxxx_primitive_variables", "interfacem__assign__variables_1_1s__assign__patch__xxxxx__primitive__variables.html", "interfacem__assign__variables_1_1s__assign__patch__xxxxx__primitive__variables" ]
     ] ],
+    [ "m_collisions", "namespacem__collisions.html", [
+      [ "t_bin_grid", "structm__collisions_1_1t__bin__grid.html", "structm__collisions_1_1t__bin__grid" ]
+    ] ],
     [ "m_derived_types", "namespacem__derived__types.html", [
       [ "field_position", "structm__derived__types_1_1field__position.html", "structm__derived__types_1_1field__position" ],
       [ "scalar_field", "structm__derived__types_1_1scalar__field.html", "structm__derived__types_1_1scalar__field" ],
       [ "pres_field", "structm__derived__types_1_1pres__field.html", "structm__derived__types_1_1pres__field" ],
       [ "integer_field", "structm__derived__types_1_1integer__field.html", "structm__derived__types_1_1integer__field" ],
+      [ "mg_level", "structm__derived__types_1_1mg__level.html", "structm__derived__types_1_1mg__level" ],
+      [ "mg_bottom_level", "structm__derived__types_1_1mg__bottom__level.html", "structm__derived__types_1_1mg__bottom__level" ],
       [ "levelset_field", "structm__derived__types_1_1levelset__field.html", "structm__derived__types_1_1levelset__field" ],
       [ "levelset_norm_field", "structm__derived__types_1_1levelset__norm__field.html", "structm__derived__types_1_1levelset__norm__field" ],
       [ "mpi_io_var", "structm__derived__types_1_1mpi__io__var.html", "structm__derived__types_1_1mpi__io__var" ],
