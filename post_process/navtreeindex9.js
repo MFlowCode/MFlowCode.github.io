@@ -1,5 +1,7 @@
 var NAVTREEINDEX9 =
 {
+"structm__derived__types_1_1spbf__parameters.html#af6f283ce2e4ee7182bf19285ecb13054":[1,0,13,45,1],
+"structm__derived__types_1_1spbf__parameters.html#af6f283ce2e4ee7182bf19285ecb13054":[2,0,2,45,1],
 "structm__derived__types_1_1species__parameters.html":[1,0,13,48],
 "structm__derived__types_1_1species__parameters.html":[2,0,2,48],
 "structm__derived__types_1_1species__parameters.html#a056f8eb0cfc59c46e1b562c1b5f1482e":[1,0,13,48,0],

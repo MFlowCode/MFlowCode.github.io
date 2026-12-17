@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_proj_taylor_green.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Taylor-Green Vortex </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md948"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md949"></a>
 All-Mach projection: Taylor-Green vortex and conservation</h1>
 <p><b>Status:</b> partially validated (energy and enstrophy at 512^3 agree with a spectral DNS to 1.4 % and 2.2 %; total energy is not conserved, cause partly unexplained). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> <span class="tt">examples/3D_TaylorGreenVortex_projection</span>, <span class="tt">examples/2D_TaylorGreenVortex</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md949"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md950"></a>
 Purpose</h2>
 <p>The Taylor-Green vortex at Re = 1600 passes from a smooth start through transition to decaying turbulence. This check compares the projection (<span class="tt">proj_method</span>) at Mach 0.01 with a spectral DNS over grid refinement, and measures what the method conserves.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md950"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md951"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -173,9 +173,9 @@ Setup</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Taylor-Green vortex  </td><td class="markdownTableBodyLeft">Re = 1600, Mach 0.01, N = 64 to 512 cells per direction, to 20 convective times with 40 outputs; 512^3 on four A100s  </td><td class="markdownTableBodyLeft">512^3 spectral DNS Dairay et al. <a class="el" href="citelist.html#CITEREF_dairay2017">[23]</a>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md951"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md952"></a>
 Results</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md952"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md953"></a>
 Comparison with the DNS</h3>
 <p>The energy E, its dissipation rate and the enstrophy are in units of \(U_0\) and the convective time. Errors are relative to the DNS.</p>
 <table class="markdownTable">
@@ -197,7 +197,7 @@ Comparison with the DNS</h3>
 <li>At 512^3 the energy and the enstrophy agree with the DNS to 1.4 % and 2.2 %.</li>
 <li>The peak of -dE/dt remains 3.6 % low at 512^3 because it is differenced from outputs half a convective time apart.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md953"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md954"></a>
 Conservation</h3>
 <p>Domain totals of periodic Taylor-Green runs. The viscous runs are the 3D vortex above (Re = 1600, Mach 0.01, to 20 convective times). The inviscid runs are the 2D vortex of <a class="el" href="validation_proj_convergence.html" title="All Mach: Convergence">All Mach: Convergence</a> without viscosity, to 10 convective times, with the projection at an advective CFL of 0.5 (<span class="tt">proj_tol = 1e-10</span>) and the explicit solver (HLLC, <span class="tt">low_Mach = 2</span>) at an acoustic CFL of 0.5. Changes are relative to the initial kinetic energy.</p>
 <table class="markdownTable">
@@ -224,7 +224,7 @@ Conservation</h3>
 <li>Without viscosity, the projection's energy error converges to zero at third order (2.98, 2.90, 2.92 between grids).</li>
 <li>The projection dissipates more kinetic energy than the explicit solver: 160 times as much at N = 32 and 640 times at N = 64. A rerun of N = 64 at a tenth of the step reduces the loss by a factor of 8, which is consistent with first-order time accuracy.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md954"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md955"></a>
 Known limitations</h2>
 <ul>
 <li><b>Coarse grids are dissipative.</b> At 64^3 the vortex's late energy is 68 % high; the scheme is second order in space and first order in time (<a class="el" href="validation_proj_convergence.html" title="All Mach: Convergence">All Mach: Convergence</a>).</li>
@@ -232,7 +232,7 @@ Known limitations</h2>
 <li><b>Internal energy loss (open).</b> In the inviscid runs the internal energy also falls, by 0.7 to 0.8 of the kinetic energy lost, where the ideal is no change. The ratio is the same at a tenth of the time step. The cause is not identified.</li>
 <li>The conservation totals come from an analysis script outside the repository; <span class="tt">check_tgv.py</span> covers the comparison with the DNS.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md955"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md956"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/3D_TaylorGreenVortex_projection/case.py --case-optimization</div>
 <div class="line">python3 examples/3D_TaylorGreenVortex_projection/check_tgv.py examples/3D_TaylorGreenVortex_projection</div>

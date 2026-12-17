@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_proj_surface_tension.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Surface Tension </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md940"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md941"></a>
 All-Mach projection: surface tension</h1>
 <p><b>Status:</b> partially validated (Laplace jump and the n = 2 oscillation frequency agree with theory; spurious currents do not converge and the decay rate is 3.9 % high). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> <span class="tt">examples/2D_oscillating_bubble_projection</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md941"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md942"></a>
 Purpose</h2>
 <p>With <span class="tt">proj_method</span> and <span class="tt">surface_tension_model = 2</span> (the balanced-force model), the capillary force acts on cell faces, where the pressure gradient of the solve balances it. These checks measure that balance for a bubble at rest and the capillary dynamics of a perturbed bubble, with the five- and six-equation models (<span class="tt">model_eqns = 2</span> and <span class="tt">3</span>).</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md942"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md943"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -176,9 +176,9 @@ Setup</h2>
 <td class="markdownTableBodyLeft">Oscillating bubble  </td><td class="markdownTableBodyLeft">gas bubble in a liquid 1000 times denser, started as an ellipse of semi-axes \(R (1 \pm 0.05)\) (the n = 2 mode); one quadrant, 32 cells per radius, five periods  </td><td class="markdownTableBodyLeft">Lamb's frequency \(\omega^2 = n (n^2 - 1) \sigma / ((\rho_g + \rho_l) R^3)\) <a class="el" href="citelist.html#CITEREF_lamb1932">[49]</a> and the viscous decay rate \(\beta = 2 n (n + 1) \nu_l / R^2\)  </td></tr>
 </table>
 <p>The pressure jump of the static bubble is the mean pressure inside r &lt; R/2 minus that outside r &gt; 2R. The oscillation frequency comes from the zero crossings of the difference of the semi-axes and the decay rate from its peaks. Interface compression (<span class="tt">int_comp = 2</span>) is on unless noted.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md943"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md944"></a>
 Results</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md944"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md945"></a>
 Static bubble</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -207,7 +207,7 @@ Static bubble</h3>
 <li>The final jump error decreases with grid refinement at observed orders 1.8 and 1.4, the same for the three models.</li>
 <li>The spurious currents do not decrease with grid refinement: Ca settles at 1e-4 to 3e-4 on every grid.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md945"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md946"></a>
 Oscillating bubble</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -220,14 +220,14 @@ Oscillating bubble</h3>
 <td class="markdownTableBodyLeft">6-equation, Wood's modulus  </td><td class="markdownTableBodyRight">2.454 (+0.24 %)  </td><td class="markdownTableBodyRight">0.1247 (+3.9 %)  </td><td class="markdownTableBodyRight">1.3e-4  </td></tr>
 </table>
 <p>The three models agree because the gas volume does not change in this case. A run at 16 cells per radius on 1 and on 4 MPI ranks agrees to 8e-9 (relative) in every field at every output.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md946"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md947"></a>
 Known limitations</h2>
 <ul>
 <li><b>Spurious currents do not converge.</b> The curvature comes from gradients of the volume fraction, and its error does not vanish with grid refinement Popinet <a class="el" href="citelist.html#CITEREF_popinet2009">[82]</a>.</li>
 <li><b>The decay rate is 3.9 % high</b> in the oscillating bubble; the cause was not examined.</li>
 <li>The static-bubble case is an edited copy of the example and is not in the repository. <span class="tt">check_oscillation.py</span> does not measure its pressure jump.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md947"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md948"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_oscillating_bubble_projection/case.py -n 4</div>
 <div class="line">python3 examples/2D_oscillating_bubble_projection/check_oscillation.py examples/2D_oscillating_bubble_projection</div>

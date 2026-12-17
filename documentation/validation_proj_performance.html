@@ -159,15 +159,15 @@ $(function(){initNavTree('validation_proj_performance.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Solver Performance </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md933"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md934"></a>
 All-Mach projection: cost against the explicit solver</h1>
 <p><b>Status:</b> comparison only (no external reference; the projection is compared with MFC's explicit solver on the same cases). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> <span class="tt">examples/2D_couette_projection</span>, <span class="tt">examples/3D_TaylorGreenVortex_projection</span>, <span class="tt">examples/2D_rising_bubble_projection</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md934"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md935"></a>
 Purpose</h2>
 <p>The projection (<span class="tt">proj_method</span>) exists to remove the acoustic step limit at low Mach number. These checks measure the steps and wall time it saves over the explicit solver at equal accuracy, and whether the cost of its pressure solve grows with the grid.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md935"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md936"></a>
 Results</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md936"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md937"></a>
 Comparison with the explicit solver</h3>
 <p><span class="tt">--explicit</span> runs each example with the explicit HLLC solver and the <span class="tt">low_Mach = 2</span> correction at the acoustic limit.</p>
 <table class="markdownTable">
@@ -194,7 +194,7 @@ Comparison with the explicit solver</h3>
 <li>At 64^3 the explicit solver is closer to the DNS late in the vortex run (E(20) 0.024 compared with 0.036; DNS 0.0215). The difference decreases with grid refinement (table above).</li>
 <li>Rising-bubble test case 1 at h = 1/40 (<a class="el" href="validation_proj_buoyant_bubbles.html" title="All Mach: Buoyant Bubbles">All Mach: Buoyant Bubbles</a>) takes 1,660 projection steps (35 s on one A100) and about 720,000 explicit steps (18 minutes).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md937"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md938"></a>
 Pressure-solve iterations</h3>
 <p>Conjugate-gradient iterations per pressure solve in the Taylor-Green runs (advective CFL 0.5, acoustic CFL about 50, <span class="tt">proj_tol = 1e-6</span>):</p>
 <table class="markdownTable">
@@ -210,14 +210,14 @@ Pressure-solve iterations</h3>
 <td class="markdownTableBodyRight">512 (4 ranks)  </td><td class="markdownTableBodyRight">8.1  </td><td class="markdownTableBodyRight">10.0  </td></tr>
 </table>
 <p>The iteration count does not increase with the grid size.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md938"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md939"></a>
 Known limitations</h2>
 <ul>
 <li>Wall times are single runs on one A100 (four for 512^3) with other jobs on the node, and vary by tens of percent between campaigns.</li>
 <li>At 64^3 the explicit solver is the more accurate of the two late in the vortex run; see <a class="el" href="validation_proj_taylor_green.html" title="All Mach: Taylor-Green Vortex">All Mach: Taylor-Green Vortex</a> for the refinement.</li>
 <li>Iteration counts are for one case and one tolerance (<span class="tt">proj_tol = 1e-6</span>); no two-fluid count is tabulated.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md939"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md940"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_couette_projection/case.py --case-optimization -- --explicit</div>
 <div class="line">./mfc.sh run examples/3D_TaylorGreenVortex_projection/case.py --case-optimization -- --explicit</div>

@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_proj_buoyant_bubbles.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Buoyant Bubbles </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md919"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md920"></a>
 All-Mach projection: buoyant bubbles and hydrostatic balance</h1>
 <p><b>Status:</b> partially validated (rising-bubble test case 1 agrees with the benchmark to 0.4 %; test case 2, the gas expansion of a rising bubble and the 1000:1 column at rest remain unvalidated). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> <span class="tt">examples/2D_rising_bubble_projection</span>, <span class="tt">examples/2D_rising_bubble_expansion</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md920"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md921"></a>
 Purpose</h2>
 <p>With <span class="tt">proj_method</span>, gravity acts on cell faces, where the pressure gradient of the solve balances it. These checks measure a buoyant bubble with viscosity and surface tension against benchmark data, the hydrostatic balance of two fluids at rest, and the gas volume change that the five- and six-equation models (<span class="tt">model_eqns = 2</span> and <span class="tt">3</span>) give as a bubble rises to lower pressure.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md921"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md922"></a>
 Setup</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -178,9 +178,9 @@ Setup</h2>
 <td class="markdownTableBodyLeft">Expanding bubble  </td><td class="markdownTableBodyLeft">4 mm gas bubble rising through a 30 cm column of viscous liquid (Eo = 5, Mo = 0.01) to a pressure outlet at 1 atm; the hydrostatic pressure falls by 28 % over the column; 32 cells per diameter, t = 0.4 s  </td><td class="markdownTableBodyLeft">gas area on the adiabat at the bubble's height  </td></tr>
 </table>
 <p>Interface compression (<span class="tt">int_comp = 2</span>) is on unless noted.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md922"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md923"></a>
 Results</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md923"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md924"></a>
 Rising bubble</h3>
 <p>Test case 1:</p>
 <table class="markdownTable">
@@ -202,7 +202,7 @@ Rising bubble</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Centroid height at t = 3  </td><td class="markdownTableBodyRight">1.089  </td><td class="markdownTableBodyRight">1.104  </td><td class="markdownTableBodyRight">1.138  </td><td class="markdownTableBodyRight">-3.0 %  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md924"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md925"></a>
 Column at rest</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -214,7 +214,7 @@ Column at rest</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Density ratio 1000, <span class="tt">int_comp = 0</span>  </td><td class="markdownTableBodyRight">9.7e-5  </td><td class="markdownTableBodyRight">5.4e-5  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md925"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md926"></a>
 Expanding bubble</h3>
 <p>Increase of the total gas area at t = 0.4 s, when the adiabat at the bubble's height gives +7.0 %:</p>
 <table class="markdownTable">
@@ -228,7 +228,7 @@ Expanding bubble</h3>
 <td class="markdownTableBodyLeft">6-equation, frozen modulus  </td><td class="markdownTableBodyRight">+6.4 %  </td><td class="markdownTableBodyRight">92 %  </td></tr>
 </table>
 <p>The area increases are read from the figure in the example's <span class="tt">README.md</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md926"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md927"></a>
 Known limitations</h2>
 <ul>
 <li><b>Rising-bubble test case 2 is not converged.</b> The centroid is 3.0 % low at h = 1/80, the second rise-velocity peak near t = 2 is not reproduced, and the late rise velocity is about 15 % low.</li>
@@ -236,7 +236,7 @@ Known limitations</h2>
 <li><b>Expansion deficit (open).</b> The six-equation model still gives 8 to 11 % less expansion than the adiabat. No grid-refinement values are tabulated here for 2D or 3D.</li>
 <li>The column-at-rest case is an edited copy of the example and is not in the repository.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md927"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md928"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_rising_bubble_projection/case.py --case-optimization -- --case 1</div>
 <div class="line">./mfc.sh run examples/2D_rising_bubble_projection/case.py --case-optimization -- --case 2</div>

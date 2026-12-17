@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_proj_convergence.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Convergence </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md928"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md929"></a>
 All-Mach projection: convergence</h1>
 <p><b>Status:</b> validated (second order in space and first order in time, as designed; fifth and third order for pure advection). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> projection copies of <span class="tt">examples/1D_euler_convergence</span>, <span class="tt">examples/1D_conduction_convergence</span> and <span class="tt">examples/2D_TaylorGreenVortex</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md929"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md930"></a>
 Purpose</h2>
 <p>The projection (<span class="tt">proj_method</span>) transports the state with the WENO reconstruction and the Runge-Kutta scheme of the explicit solver, and then solves an implicit pressure equation each stage with compact face operators. These checks measure the order of accuracy that results.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md930"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md931"></a>
 Order of accuracy</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -222,14 +222,14 @@ Order of accuracy</h2>
 <li>The 2D viscous case has a flat temporal error (2.8e-4 in u) until the step resolves the sound speed (acoustic CFL about 1). The incompressible initial pressure is not balanced at Mach 0.1 and radiates acoustic waves, which large steps damp and the small-step reference keeps.</li>
 <li>Temporal orders slightly above 1 come from the reference, which is only 8 times finer than the finest run.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md931"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md932"></a>
 Known limitations</h2>
 <ul>
 <li><b>Second order in space and first order in time</b> for any flow that compresses, whatever the WENO order or time stepper.</li>
 <li>Only smooth, periodic, single-fluid cases are measured. Grid refinement of the two-fluid cases is in <a class="el" href="validation_proj_surface_tension.html" title="All Mach: Surface Tension">All Mach: Surface Tension</a> and <a class="el" href="validation_proj_buoyant_bubbles.html" title="All Mach: Buoyant Bubbles">All Mach: Buoyant Bubbles</a>, and of the Taylor-Green vortex against a DNS in <a class="el" href="validation_proj_taylor_green.html" title="All Mach: Taylor-Green Vortex">All Mach: Taylor-Green Vortex</a>.</li>
 <li>The convergence cases are modified copies of the examples and are not in the repository.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md932"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md933"></a>
 Reproduce</h2>
 <p>The convergence cases add <span class="tt">proj_method = T</span> and <span class="tt">proj_tol = 1e-12</span> to the examples named above and fix the time step. The registered tests <span class="tt">Projection</span>, <span class="tt">Projection -&gt; Viscous</span> and <span class="tt">Projection -&gt; Conduction</span> (1D, 2D and 3D) run a few steps of the same solver paths:</p>
 <div class="fragment"><div class="line">./mfc.sh test -o Projection</div>

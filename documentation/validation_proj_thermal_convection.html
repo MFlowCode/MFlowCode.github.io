@@ -159,13 +159,13 @@ $(function(){initNavTree('validation_proj_thermal_convection.html','',''); });
   <div class="headertitle"><div class="title">All Mach: Thermal Convection </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md956"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md957"></a>
 All-Mach projection: Rayleigh-Benard convection</h1>
 <p><b>Status:</b> validated (steady Nusselt number at Ra = 4e4, Pr = 7 within 1 % of a reference read from a figure). <b>Code:</b> <span class="tt">allMachProjectionCore</span> at d7622eb1 (#2098). <b>Examples:</b> <span class="tt">examples/2D_rayleigh_benard_projection</span>. <b>Last run:</b> 2026-12-05. See also <a class="el" href="validation.html" title="Validation">Validation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md957"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md958"></a>
 Purpose</h2>
 <p>Buoyant convection between heated plates has a Mach number of about 1e-5, far out of reach of an explicit compressible step. This check compares the heat transfer the projection (<span class="tt">proj_method</span>) gives with gravity, viscosity and heat conduction against a published value.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md958"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md959"></a>
 Setup</h2>
 <p>The example runs on one A100 with a single ideal gas and the five-equation model.</p>
 <table class="markdownTable">
@@ -174,7 +174,7 @@ Setup</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyLeft">Rayleigh-Benard  </td><td class="markdownTableBodyLeft">air (conductivity set by Pr) between isothermal no-slip plates, periodic over two gaps; Ra = 4e4, Pr = 7, 64 cells across the gap, t = 300 s (<span class="tt">ny</span> and <span class="tt">tstop</span> edited in <span class="tt">case.py</span>)  </td><td class="markdownTableBodyLeft">steady Nu of about 3.7 at L/H = 2, read from Fig. 1 of Waleffe et al. <a class="el" href="citelist.html#CITEREF_waleffe2015">[119]</a>  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md959"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md960"></a>
 Results</h2>
 <p>The Nusselt number is the plate-mean wall temperature gradient (second order, from the wall temperature and the first two cells) over \(\Delta T / H\).</p>
 <table class="markdownTable">
@@ -186,13 +186,13 @@ Results</h2>
 <td class="markdownTableBodyLeft">Cold  </td><td class="markdownTableBodyRight">3.67  </td><td class="markdownTableBodyRight">-0.9 %  </td></tr>
 </table>
 <p>The largest Mach number in the run is 2e-5. At the example's defaults (Ra = 1e5, Pr = 0.71, 256 x 128 cells, 20 s) the two plates give Nu = 4.97 and 4.99; no reference value is quoted for that case.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md960"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md961"></a>
 Known limitations</h2>
 <ul>
 <li><b>The Rayleigh-Benard reference is read from a figure</b>, so the comparison is good to about 0.05 in Nu.</li>
 <li>One Rayleigh and Prandtl number is compared; no grid refinement is tabulated.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md961"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md962"></a>
 Reproduce</h2>
 <div class="fragment"><div class="line">./mfc.sh run examples/2D_rayleigh_benard_projection/case.py --case-optimization</div>
 <div class="line">python3 examples/2D_rayleigh_benard_projection/check_nusselt.py examples/2D_rayleigh_benard_projection --nu-ref 3.7</div>

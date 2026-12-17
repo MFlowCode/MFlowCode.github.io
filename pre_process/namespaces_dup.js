@@ -788,6 +788,7 @@ var namespaces_dup =
       [ "stl_bounding_boxes", "namespacem__model.html#aade7401ea1ee10374b17168b0842d998", null ]
     ] ],
     [ "m_mpi_common", "namespacem__mpi__common.html", [
+      [ "f_rdma_padded_count", "namespacem__mpi__common.html#a60123054aa74983109dea3732f17f2d3", null ],
       [ "s_apply_decomposition_policies", "namespacem__mpi__common.html#af0f1fec8c6c9fe2f7c4cd8d5b8594a69", null ],
       [ "s_apply_grid_from_global_dim", "namespacem__mpi__common.html#a60205c097faf19c0240af2eb40b28fee", null ],
       [ "s_check_mpi_file_open", "namespacem__mpi__common.html#a43b25b98517883b9eb717081e80a068e", null ],
@@ -832,6 +833,7 @@ var namespaces_dup =
       [ "halo_size", "namespacem__mpi__common.html#af2cb4d00741a037730c041b4c5795b2e", null ],
       [ "num_beta_vars", "namespacem__mpi__common.html#a6d9ff0ae30dfe1de2d956eb5e7b4a48e", null ],
       [ "num_beta_vars_max", "namespacem__mpi__common.html#aaa20775dc8178024c87d09bdc2fca7e0", null ],
+      [ "rdma_pad_words", "namespacem__mpi__common.html#aed58b04732ee882e249c5df53581cd7b", null ],
       [ "use_rdma_transport", "namespacem__mpi__common.html#a954696d8f8bf2b37e7ebe78a5b77f94f", null ],
       [ "v_size", "namespacem__mpi__common.html#a8f9044f9e60879f65ae11de6de95c213", null ]
     ] ],

@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"structm__derived__types_1_1ghost__point.html#a9d3df6e996facf4a53a91130027a3579":[2,0,3,47,1],
+"structm__derived__types_1_1ghost__point.html#a9e33937f4756520112c48c3102f35936":[1,0,16,47,15],
 "structm__derived__types_1_1ghost__point.html#a9e33937f4756520112c48c3102f35936":[2,0,3,47,15],
 "structm__derived__types_1_1ghost__point.html#abb6741d6f09ca4fbd71491deff59feca":[1,0,16,47,0],
 "structm__derived__types_1_1ghost__point.html#abb6741d6f09ca4fbd71491deff59feca":[2,0,3,47,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "structm__derived__types_1_1ic__patch__parameters.html#a14ab0ad536844406d181e43519aa3ec0":[2,0,3,35,37],
 "structm__derived__types_1_1ic__patch__parameters.html#a18d3fb00e6b277410a5d3957bdf1ac51":[1,0,16,35,0],
 "structm__derived__types_1_1ic__patch__parameters.html#a18d3fb00e6b277410a5d3957bdf1ac51":[2,0,3,35,0],
-"structm__derived__types_1_1ic__patch__parameters.html#a1e1bb0d754aa7f3eaf43204794f18e05":[1,0,16,35,36],
-"structm__derived__types_1_1ic__patch__parameters.html#a1e1bb0d754aa7f3eaf43204794f18e05":[2,0,3,35,36],
-"structm__derived__types_1_1ic__patch__parameters.html#a2c713897a2aaaa72122138366f5142be":[1,0,16,35,45]
+"structm__derived__types_1_1ic__patch__parameters.html#a1e1bb0d754aa7f3eaf43204794f18e05":[1,0,16,35,36]
 };

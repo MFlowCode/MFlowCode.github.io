@@ -350,33 +350,70 @@ GPU weak scaling</h3>
 <li><b>LLNL El Capitan</b>: AMD MI300A APUs</li>
 <li><b>OLCF Frontier</b>: AMD MI250X GPUs (65,536 GCDs, 87% of the machine, 96% efficiency)</li>
 <li><b>CSCS Alps</b>: NVIDIA GH200 GPUs</li>
+<li><b>ALCF Aurora</b>: Intel Data Center GPU Max 1550 (61,440 GPUs, 96% of the machine, 95% efficiency; see below)</li>
 </ul>
-<p><img src="../res/weakScaling/weakscaling-dark.png" alt="" style="width:60%; border-radius: 10pt" class="inline"/></p>
+<p> 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../res/weakScaling/weakscaling-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="../res/weakScaling/weakscaling.svg"/>
+  <img src="../res/weakScaling/weakscaling.svg" alt="Weak scaling on El Capitan, Frontier, Alps, and Aurora" style="width:60%"/>
+</picture>
+</p>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md528"></a>
+Intel Data Center GPU Max 1550 (ALCF Aurora)</h3>
+<p>MFC weak scales to 10,240 Aurora nodes (61,440 GPUs, about 96% of the machine) with 95% efficiency relative to 8 nodes. The largest run has 972 billion grid cells (12047 x 10039 x 8031).</p>
+<p>The case is <span class="tt">examples/scaling/benchmark.py</span> (3D, two-fluid 5-equation model, WENO5, HLLC) with <span class="tt">--case-optimization</span>, 20 time steps, one MPI rank per GPU (six per node, <span class="tt">ZE_FLAT_DEVICE_HIERARCHY=COMPOSITE</span>), built with ifx 2026.1 (<span class="tt">--gpu mp</span>) and run with Aurora's MPICH 5.0. Time per right-hand-side evaluation (s/rhs, the maximum over ranks, from <span class="tt">time_data.dat</span>) should stay constant; efficiency is the 8-node time divided by the time at N nodes. The base is 8 nodes rather than 1 so that every rank exchanges halos with ranks on other nodes, as at scale. Each run writes its case directory, restart data included, to node-local <span class="tt">/tmp</span> with <span class="tt">file_per_process = 'T'</span>. GPU-aware MPI (<span class="tt">rdma_mpi = 'T'</span>) and host-staged MPI (<span class="tt">rdma_mpi = 'F'</span>) are both shown.</p>
+<p>Results are for 16M grid cells per GPU (<span class="tt">--scaling weak --memory 32</span>):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadRight">Nodes  </th><th class="markdownTableHeadRight">GPUs  </th><th class="markdownTableHeadRight">Grid cells  </th><th class="markdownTableHeadRight">GPU-aware s/rhs  </th><th class="markdownTableHeadRight">Efficiency  </th><th class="markdownTableHeadRight">Host-staged s/rhs  </th><th class="markdownTableHeadRight">Efficiency  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">8  </td><td class="markdownTableBodyRight">48  </td><td class="markdownTableBodyRight">0.76B  </td><td class="markdownTableBodyRight">0.0908  </td><td class="markdownTableBodyRight">100%  </td><td class="markdownTableBodyRight">0.0977  </td><td class="markdownTableBodyRight">100%  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">16  </td><td class="markdownTableBodyRight">96  </td><td class="markdownTableBodyRight">1.5B  </td><td class="markdownTableBodyRight">0.0916  </td><td class="markdownTableBodyRight">99%  </td><td class="markdownTableBodyRight">0.1001  </td><td class="markdownTableBodyRight">98%  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">64  </td><td class="markdownTableBodyRight">384  </td><td class="markdownTableBodyRight">6.1B  </td><td class="markdownTableBodyRight">0.0943  </td><td class="markdownTableBodyRight">96%  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">256  </td><td class="markdownTableBodyRight">1,536  </td><td class="markdownTableBodyRight">24B  </td><td class="markdownTableBodyRight">0.0949  </td><td class="markdownTableBodyRight">96%  </td><td class="markdownTableBodyRight">0.0984  </td><td class="markdownTableBodyRight">99%  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">512  </td><td class="markdownTableBodyRight">3,072  </td><td class="markdownTableBodyRight">49B  </td><td class="markdownTableBodyRight">0.0955  </td><td class="markdownTableBodyRight">95%  </td><td class="markdownTableBodyRight">0.0988  </td><td class="markdownTableBodyRight">99%  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">1,024  </td><td class="markdownTableBodyRight">6,144  </td><td class="markdownTableBodyRight">97B  </td><td class="markdownTableBodyRight">0.0949  </td><td class="markdownTableBodyRight">96%  </td><td class="markdownTableBodyRight">0.0997  </td><td class="markdownTableBodyRight">98%  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">2,048  </td><td class="markdownTableBodyRight">12,288  </td><td class="markdownTableBodyRight">194B  </td><td class="markdownTableBodyRight">0.0953  </td><td class="markdownTableBodyRight">95%  </td><td class="markdownTableBodyRight">0.1026  </td><td class="markdownTableBodyRight">95%  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">4,096  </td><td class="markdownTableBodyRight">24,576  </td><td class="markdownTableBodyRight">389B  </td><td class="markdownTableBodyRight">0.0956  </td><td class="markdownTableBodyRight">95%  </td><td class="markdownTableBodyRight">0.1034  </td><td class="markdownTableBodyRight">95%  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyRight">8,192  </td><td class="markdownTableBodyRight">49,152  </td><td class="markdownTableBodyRight">777B  </td><td class="markdownTableBodyRight">0.0958  </td><td class="markdownTableBodyRight">95%  </td><td class="markdownTableBodyRight"></td><td class="markdownTableBodyRight"></td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyRight">10,240  </td><td class="markdownTableBodyRight">61,440  </td><td class="markdownTableBodyRight">972B  </td><td class="markdownTableBodyRight">0.0960  </td><td class="markdownTableBodyRight">95%  </td><td class="markdownTableBodyRight">0.1025  </td><td class="markdownTableBodyRight">95%  </td></tr>
+</table>
+<p>The 8- and 16-node times are the mean of two runs, which differed by less than 1%. The 4,096-node GPU-aware time is the faster of two runs in the same job; the other took 0.0963 s/rhs (94%). From 8 to 10,240 nodes the median rank's time grows only 2% with GPU-aware MPI (0.0896 to 0.0910 s/rhs) and not at all with host-staged MPI. Most of the efficiency loss is the spread across GPUs: the slowest rank, which sets the pace, is 1-2% behind the median at 8 nodes and 4-8% behind at 4,096 nodes and above. From 2,048 to 10,240 nodes the efficiency changes by less than 1%. GPU-aware MPI is 3-9% faster than host-staged MPI. On Intel GPUs, MFC pads GPU-aware MPI halo messages to a multiple of 64 KiB: Aurora's MPICH crashes (an <span class="tt">ofi_pipeline.c</span> assertion in <span class="tt">MPI_Waitall</span>) when the last 1 MiB pipeline chunk of a device message is only a few KiB, which uneven domain decompositions produce. At 4,096 nodes, ROMIO's collective read of the grid files (<span class="tt">MPI_File_read_all</span> in <span class="tt">s_read_parallel_grid_data_files</span>) stalled for more than 10 minutes; at 2,048 nodes pre-processing took 14 s. With the case directory on node-local storage, every rank can read its own copy: put <span class="tt">romio_cb_read disable</span> in a file and point the <span class="tt">ROMIO_HINTS</span> environment variable at it. Pre-processing at 4,096 nodes then took 16 s.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md529"></a>
 NVIDIA V100 GPU (historical)</h3>
 <p>MFC weak scales to (at least) 13,824 NVIDIA V100 GPUs on OLCF Summit with 97% efficiency. This corresponds to 50% of the entire machine.</p>
 <p><img src="../res/weakScaling/summit.svg" alt="" style="height: 50%; width:50%; border-radius: 10pt pointer-events: none;" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md529"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md530"></a>
 IBM Power9 CPU (historical)</h3>
 <p>MFC weak scales to 13,824 Power9 CPU cores on OLCF Summit to within 1% of ideal scaling.</p>
 <p><img src="../res/weakScaling/cpuScaling.svg" alt="" style="height: 50%; width:50%; border-radius: 10pt pointer-events: none;" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md530"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md531"></a>
 Strong scaling</h2>
 <p>Strong scaling results are obtained by keeping the problem size constant and increasing the number of processes so that work per process decreases.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md531"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
 NVIDIA V100 GPU</h3>
 <p>For these tests, the base case uses 8 GPUs with one MPI process per GPU. The performance is analyzed at two problem sizes, 16M and 64M grid points, for which the "base case" uses 2M and 8M grid points per process.</p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md532"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md533"></a>
 16M Grid Points</h4>
 <p><img src="../res/strongScaling/strongScaling16.svg" alt="" style="width: 50%; border-radius: 10pt pointer-events: none;" class="inline"/></p>
-<h4 class="doxsection"><a class="anchor" id="autotoc_md533"></a>
+<h4 class="doxsection"><a class="anchor" id="autotoc_md534"></a>
 64M Grid Points</h4>
 <p><img src="../res/strongScaling/strongScaling64.svg" alt="" style="width: 50%; border-radius: 10pt pointer-events: none;" class="inline"/></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md534"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md535"></a>
 IBM Power9 CPU</h3>
 <p>CPU strong scaling tests are done with problem sizes of 16, 32, and 64M grid points, for which the base case uses 2, 4, and 8M cells per process.</p>
 <p><img src="../res/strongScaling/cpuStrongScaling.svg" alt="" style="width: 50%; border-radius: 10pt pointer-events: none;" class="inline"/></p>
-<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-11-28</div> </div></div><!-- contents -->
+<div style="text-align:center; font-size:0.75rem; color:#888; padding:16px 0 0;">Page last updated: 2026-12-15</div> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
